@@ -496,11 +496,11 @@ def build_yue2_request_from_plan(
     abc_score: str | None = None,
     cfg_scale: float | None = 2.4,
     semantic_temperature: float | None = 0.80,
-    source_tokens: tuple[str, float] | None = None,
+    source_tokens: tuple[str, float] | tuple[str, float, float] | None = None,
     semantic_tokens: str | None = None,
     auto_compile_instrumental_abc: bool = True,
 ) -> dict[str, Any]:
-    """Build exact V7.2-compatible YuE2 request JSON from a CompositionPlan (with Official ABC, Reference Blueprint & Taste conditioning)."""
+    """Build exact V7.2-compatible YuE2 request JSON from a CompositionPlan (with Continuity DNA, Official ABC, Reference Blueprint & Taste conditioning)."""
     ident = plan.musicalIdentity
     hg = plan.harmonyAndGroove or {}
     genre_key = str(ident.get("genre", "rnb_neosoul"))
@@ -508,6 +508,8 @@ def build_yue2_request_from_plan(
         "rnb_neosoul": "sophisticated late-night alternative R&B, neo-soul, jazzy instrumental hip-hop",
         "hiphop": "warm jazzy instrumental hip-hop, laid-back boom-bap pocket",
         "indie_rock": "warm modern indie rock band instrumental, shimmering electric guitars and live acoustic drums",
+        "alternative_rock": "experimental melancholic British alternative rock, art-rock harmonic tension, organic studio band",
+        "slowcore": "intimate hushed melancholic slowcore indie alternative ballad, sparse atmospheric tension",
         "house": "hypnotic late-night progressive deep house instrumental",
         "lofi": "warm jazzy lo-fi instrumental with dusty vinyl feel",
         "synthwave": "atmospheric analog synthwave instrumental",
@@ -519,7 +521,7 @@ def build_yue2_request_from_plan(
     bpm = int(round(float(ident.get("tempoBpm", 90.0))))
     key = str(ident.get("key", "D minor"))
     instrumental = bool(ident.get("instrumentalOnly", True))
-    duration = int(min(120, max(15, round(float(ident.get("durationSec") or 22.0)))))
+    duration = int(min(180, max(15, round(float(ident.get("durationSec") or 22.0)))))
 
     motif_desc = str(plan.signatureMotif.get("concept") or "")
     chords_hint = " to ".join(str(c) for c in (hg.get("chordProgression") or [])[:4])
@@ -528,6 +530,14 @@ def build_yue2_request_from_plan(
     np_cfg = dict((plan.generationStrategy or {}).get("nativePerformance") or {})
     np_type = str(np_cfg.get("performanceType") or "").strip()
     custom_style_prompt = str(np_cfg.get("stylePrompt") or "").strip()
+
+    # Phase 05.4 Prompt Continuity Rule (Section 13):
+    # If this plan inherits an existing project's Music DNA, use the DNA-compiled effectiveStylePrompt
+    # and NEVER let an unrelated Native Performance Style Template overwrite the project's genre/style!
+    cont_cfg = dict((plan.generationStrategy or {}).get("continuity") or {})
+    if cont_cfg.get("inheritedFromMusicDna") and cont_cfg.get("effectiveStylePrompt") and not custom_style_prompt:
+        custom_style_prompt = str(cont_cfg["effectiveStylePrompt"]).strip()
+        np_type = ""
 
     NATIVE_PERFORMANCE_STYLE_TEMPLATES: dict[str, str] = {
         "funk_guitar_riff": (
@@ -668,9 +678,18 @@ def build_yue2_request_from_plan(
         if not ok:
             raise ValueError(f"Instrumental ABC gate rejected score: {'; '.join(issues)}")
 
+    # Vocal Preservation (Section 25 & TEST 07): preserve lyrics on vocal projects; stay strictly empty on instrumental!
+    preserved_lyrics = ""
+    if not instrumental:
+        preserved_lyrics = str(
+            ident.get("lyrics")
+            or (cont_cfg.get("vocalProfile") or {}).get("lyrics")
+            or ""
+        )
+
     req: dict[str, Any] = {
         "style": style,
-        "lyrics": "",
+        "lyrics": preserved_lyrics,
         "duration": duration,
         "seed": int(seed),
         "lm_seed": int(seed),
@@ -685,9 +704,13 @@ def build_yue2_request_from_plan(
     if abc_score is not None:
         req["abc"] = abc_score
     if source_tokens is not None:
-        toks, end_sec = source_tokens
+        if len(source_tokens) == 3:
+            toks, start_sec, end_sec = source_tokens  # type: ignore[misc]
+        else:
+            toks, end_sec = source_tokens  # type: ignore[misc]
+            start_sec = 0.0
         req["source_tokens"] = toks
-        req["source_start"] = 0.0
+        req["source_start"] = float(start_sec)
         req["source_end"] = float(end_sec)
     if semantic_tokens is not None:
         if source_tokens is not None:
@@ -1113,8 +1136,9 @@ def run_yue2_generation(
     abc_score: str | None = None,
     cfg_scale: float | None = 2.4,
     semantic_temperature: float | None = 0.80,
-    source_tokens: tuple[str, float] | None = None,
+    source_tokens: tuple[str, float] | tuple[str, float, float] | None = None,
     semantic_tokens: str | None = None,
+    max_seq: int | None = None,
     cancel_event: threading.Event | None = None,
     timeout_sec: float = 480.0,
     use_demucs_vocal_qa: bool = False,
@@ -1177,6 +1201,11 @@ def run_yue2_generation(
     plan_out_path = out_wav.parent / "plan.abc"
     tokens_out_path = out_wav.parent / "semantic_tokens.csv"
 
+    # Use --max-seq 16384 for continuations or longer tracks to guarantee single-chunk NAR!
+    resolved_max_seq = int(max_seq) if max_seq is not None else (
+        16384 if (source_tokens is not None or float(req_payload.get("duration") or 0) > 45.0) else 8192
+    )
+
     cmd = [
         str(synth_bin),
         "--model",
@@ -1186,7 +1215,7 @@ def run_yue2_generation(
         "--request",
         str(req_path),
         "--max-seq",
-        "8192",
+        str(resolved_max_seq),
         "--out",
         str(out_wav),
         "--score",

@@ -252,7 +252,15 @@ class GenerationJobManager:
 
         job_id = make_id("gjob")
         take_id = make_id("take")
-        actual_seed = int(seed if seed is not None else (int(time.time() * 1000) % 100000))
+        cont_cfg = dict((plan.generationStrategy or {}).get("continuity") or {})
+        inherited_seed = cont_cfg.get("inheritedSeed")
+        # Section 20 Seed Continuity: inherit parent seed on revisions unless explicit seed or variation override given
+        if seed is not None:
+            actual_seed = int(seed)
+        elif inherited_seed is not None and cont_cfg.get("intent") not in ("NEW_MUSIC", "ALTERNATIVE_TAKE"):
+            actual_seed = int(inherited_seed)
+        else:
+            actual_seed = int(time.time() * 1000) % 100000
         cancel_ev = threading.Event()
 
         job_record: dict[str, Any] = {
@@ -308,17 +316,93 @@ class GenerationJobManager:
                     self._append_log(job_id, "generating", 40, "Running native YuE2 synthesis (official resting-voice ABC + yue-synth Metal)")
                     out_wav = take_dir / "preview.wav"
                     np_cfg = dict(plan.generationStrategy.get("nativePerformance") or {})
+                    cont_meta = dict(plan.generationStrategy.get("continuity") or {})
+                    inh_params = dict(cont_meta.get("inheritedParameters") or {})
+
+                    # Reuse parent ABC score if available & not overridden (Section 19 ABC Continuity)
+                    resolved_abc = np_cfg.get("abcScore")
+                    source_tokens_arg = None
+                    semantic_tokens_arg = None
+                    continuation_join_sec: float | None = None
+                    continuation_parent_wav: Path | None = None
+
+                    if cont_meta.get("inheritedFromMusicDna"):
+                        from engine.continuity import (
+                            load_abc_score_text,
+                            load_continuity_state,
+                            load_semantic_token_string,
+                            trim_semantic_tokens_for_range,
+                            verify_token_asset_compatibility,
+                        )
+
+                        c_state = load_continuity_state(proj)
+                        if resolved_abc is None and cont_meta.get("parentAbcAssetId") and cont_meta.get("editMethod") != "native_continuation":
+                            abc_obj = next((a for a in c_state.abcAssets if a.id == cont_meta["parentAbcAssetId"]), None)
+                            if abc_obj:
+                                try:
+                                    resolved_abc = load_abc_score_text(project_id, abc_obj)
+                                except Exception:
+                                    pass
+
+                        # Wire real Source Token Continuation (Section 18) when editMethod == "native_continuation"
+                        if cont_meta.get("editMethod") == "native_continuation" and cont_meta.get("parentTokenAssetId"):
+                            tok_obj = next((t for t in c_state.tokenAssets if t.id == cont_meta["parentTokenAssetId"]), None)
+                            if tok_obj:
+                                compat = verify_token_asset_compatibility(tok_obj, project_id=project_id)
+                                if compat.get("compatible"):
+                                    raw_tok_csv = load_semantic_token_string(project_id, tok_obj)
+                                    src_range = dict(cont_meta.get("sourceRange") or {})
+                                    s_start = float(src_range.get("startSec", 0.0))
+                                    s_end = float(src_range["endSec"]) if src_range.get("endSec") is not None else tok_obj.durationSec
+                                    sliced_csv, act_start, act_end, _ = trim_semantic_tokens_for_range(
+                                        raw_tok_csv,
+                                        source_start_sec=s_start,
+                                        source_end_sec=s_end,
+                                    )
+                                    source_tokens_arg = (sliced_csv, act_start, act_end)
+                                    continuation_join_sec = act_end
+                                    p_ver = next((v for v in c_state.versionTree.versions if v.versionId == cont_meta.get("parentVersionId")), None)
+                                    if p_ver and p_ver.audioRelativePath:
+                                        cand_p = store.project_dir(project_id) / p_ver.audioRelativePath
+                                        if cand_p.is_file():
+                                            continuation_parent_wav = cand_p
+
+                        # Wire optional Semantic Token Resynthesis (Section 17) when explicitly requested
+                        if cont_meta.get("editMethod") == "semantic_token_resynthesis" and cont_meta.get("parentTokenAssetId"):
+                            tok_obj = next((t for t in c_state.tokenAssets if t.id == cont_meta["parentTokenAssetId"]), None)
+                            if tok_obj and verify_token_asset_compatibility(tok_obj, project_id=project_id).get("compatible"):
+                                semantic_tokens_arg = load_semantic_token_string(project_id, tok_obj)
+
+                    resolved_cot = str(np_cfg.get("cot") or inh_params.get("cot") or ("full" if source_tokens_arg else "melody"))
+                    resolved_cfg = float(np_cfg["cfgScale"]) if np_cfg.get("cfgScale") is not None else float(inh_params.get("cfg_scale", 2.4))
+                    resolved_temp = float(np_cfg["semanticTemperature"]) if np_cfg.get("semanticTemperature") is not None else float(inh_params.get("semantic_temperature", 0.80))
+
+                    raw_synth_wav = (take_dir / "raw_continuation.wav") if continuation_parent_wav else out_wav
                     yue_res = run_yue2_generation(
                         plan,
-                        out_wav,
+                        raw_synth_wav,
                         seed=actual_seed,
-                        cot=str(np_cfg.get("cot") or "melody"),
-                        abc_score=np_cfg.get("abcScore"),
-                        cfg_scale=float(np_cfg["cfgScale"]) if np_cfg.get("cfgScale") is not None else 2.4,
-                        semantic_temperature=float(np_cfg["semanticTemperature"]) if np_cfg.get("semanticTemperature") is not None else 0.80,
+                        cot=resolved_cot,
+                        abc_score=resolved_abc,
+                        cfg_scale=resolved_cfg,
+                        semantic_temperature=resolved_temp,
+                        source_tokens=source_tokens_arg,
+                        semantic_tokens=semantic_tokens_arg,
                         cancel_event=cancel_ev,
                         use_demucs_vocal_qa=True,
                     )
+                    seam_report = None
+                    if continuation_parent_wav and continuation_join_sec is not None:
+                        from engine.continuity import splice_continuation_preserving_original
+
+                        seam_report = splice_continuation_preserving_original(
+                            continuation_parent_wav,
+                            raw_synth_wav,
+                            out_wav,
+                            join_sec=continuation_join_sec,
+                        )
+                        yue_res["durationSec"] = seam_report["combinedDurationSec"]
+                        yue_res["seamReport"] = seam_report
                     self._update(job_id, status="validating_quality", stage="validating_quality", progress=84)
                     self._append_log(job_id, "validating_quality", 86, "Analyzing actual YuE2 WAV (BS.1770-4, BPM, Vocal QA, 5-Gate Quality Gate)")
                     audio, sr = sf.read(str(out_wav), dtype="float32", always_2d=True)
@@ -523,6 +607,110 @@ class GenerationJobManager:
                     raise GenerationCancelledError("Cancelled before persisting take")
 
                 persist_take(project_id, take)
+
+                # Phase 05.4 Continuity Persistence (Sections 7, 15, 16, 26):
+                # Persist Semantic Token Asset, ABC Asset, GenerationLineage & MusicalVersion cleanly!
+                if engine_choice == "yue2-native":
+                    try:
+                        from engine.continuity import (
+                            MusicDNA,
+                            PromptVersion,
+                            load_continuity_state,
+                            record_derived_version,
+                            register_root_version,
+                        )
+                        from engine.continuity.schema import IdentityBlock, MusicalStructureDNA, VocalProfileDNA
+
+                        c_state = load_continuity_state(store.load_project(project_id))
+                        cont_meta = dict(plan.generationStrategy.get("continuity") or {})
+                        tok_path = yue_res.get("semanticTokensPath")
+                        abc_path_str = yue_res.get("planAbcPath")
+                        abc_txt = Path(abc_path_str).read_text(encoding="utf-8") if (abc_path_str and Path(abc_path_str).is_file()) else None
+                        if cont_meta.get("inheritedFromMusicDna") and cont_meta.get("updatedDna") and cont_meta.get("promptVersion"):
+                            upd_dna = MusicDNA.model_validate(cont_meta["updatedDna"])
+                            pv_obj = PromptVersion.model_validate(cont_meta["promptVersion"])
+                            record_derived_version(
+                                project_id,
+                                parent_version_id=cont_meta.get("parentVersionId"),
+                                label=take.title,
+                                user_instruction=plan.instruction,
+                                edit_intent=str(cont_meta.get("intent") or "REFINE_EXISTING"),
+                                edit_method=str(cont_meta.get("editMethod") or "score_conditioned_variation"),
+                                updated_dna=upd_dna,
+                                prompt_version=pv_obj,
+                                take_id=take.id,
+                                plan_id=plan.id,
+                                audio_relative_path=take.previewRelativePath,
+                                raw_tokens_path_or_csv=tok_path,
+                                abc_text=abc_txt,
+                                abc_source=str(yue_res.get("scoreSource") or "compiled"),
+                                seed=actual_seed,
+                                model_version=str(yue_res.get("modelVersion") or "YuE2-3B-Q8_0 + YuE2-Vae-F32"),
+                                engine_parameters={
+                                    "cot": (yue_res.get("request") or {}).get("cot"),
+                                    "cfg_scale": (yue_res.get("request") or {}).get("cfg_scale"),
+                                    "semantic_temperature": ((yue_res.get("request") or {}).get("semantic_sampling") or {}).get("temperature"),
+                                },
+                                protected_prefix_sec=(yue_res.get("seamReport") or {}).get("protectedPrefixSec"),
+                                activate_immediately=False,  # Section 27: never silently overwrite approved version!
+                                run_panns_gate=False,
+                            )
+                        elif c_state.musicDna is None:
+                            ident = plan.musicalIdentity or {}
+                            hg = plan.harmonyAndGroove or {}
+                            new_dna = MusicDNA(
+                                projectId=project_id,
+                                rootTakeId=take.id,
+                                identity=IdentityBlock(
+                                    genre=ident.get("genre"),
+                                    mood=[m.strip() for m in str(ident.get("mood") or "").split(",") if m.strip()],
+                                    musicalIntent=plan.instruction,
+                                ),
+                                plannedIdentity=IdentityBlock(
+                                    genre=ident.get("genre"),
+                                    mood=[m.strip() for m in str(ident.get("mood") or "").split(",") if m.strip()],
+                                    musicalIntent=plan.instruction,
+                                ),
+                                musicalStructure=MusicalStructureDNA(
+                                    bpm=ident.get("tempoBpm"),
+                                    timeSignature=ident.get("timeSignature", "4/4"),
+                                    key=ident.get("key"),
+                                    scale=ident.get("scale"),
+                                    chordProgression=list(hg.get("chordProgression") or []),
+                                    signatureMotif=dict(plan.signatureMotif or {}),
+                                    grooveProfile={"feel": hg.get("grooveFeel"), "swingRatio": hg.get("swingRatio")},
+                                    arrangement=[s.model_dump() for s in plan.arrangement],
+                                ),
+                                vocalProfile=VocalProfileDNA(
+                                    hasVocals=not bool(ident.get("instrumentalOnly", True)),
+                                    instrumentalPolicy="instrumental_strict" if bool(ident.get("instrumentalOnly", True)) else "vocal_enabled",
+                                    lyrics=ident.get("lyrics"),
+                                ),
+                            )
+                            register_root_version(
+                                project_id,
+                                dna=new_dna,
+                                label=take.title,
+                                user_instruction=plan.instruction,
+                                effective_prompt=str((yue_res.get("request") or {}).get("style") or ""),
+                                take_id=take.id,
+                                plan_id=plan.id,
+                                audio_relative_path=take.previewRelativePath,
+                                raw_tokens_path_or_csv=tok_path,
+                                abc_text=abc_txt,
+                                abc_source=str(yue_res.get("scoreSource") or "compiled"),
+                                seed=actual_seed,
+                                model_version=str(yue_res.get("modelVersion") or "YuE2-3B-Q8_0 + YuE2-Vae-F32"),
+                                engine_parameters={
+                                    "cot": (yue_res.get("request") or {}).get("cot"),
+                                    "cfg_scale": (yue_res.get("request") or {}).get("cfg_scale"),
+                                    "semantic_temperature": ((yue_res.get("request") or {}).get("semantic_sampling") or {}).get("temperature"),
+                                },
+                                mark_user_approved=False,
+                            )
+                    except Exception:
+                        pass
+
                 self._update(job_id, status="ready_for_preview", stage="ready_for_preview", progress=100, takeId=take.id)
                 self._append_log(job_id, "ready_for_preview", 100, f"Take ready for preview ({take.title})")
                 event_bus.publish("take.created", {"projectId": project_id, "take": take.model_dump()})
