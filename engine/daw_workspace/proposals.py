@@ -299,6 +299,101 @@ def interpret_producer_instruction(
                 "messageEn": f"This request is not supported yet (scheduled for {phase_label}). Currently supported: AI composition, precision transcription, Pro Instruments, EQ/Compressor/Sidechain/Reverb/Delay/Amp FX, Automation, and clip editing.",
             }
 
+    # 0.-1 Phase 05.4 Context-First Continuity Router (Sections 8, 9, 21-24, 36):
+    # Whenever a project has active Music DNA, classify edit intent & check real edit capability FIRST
+    # before keyword-based Native Performance Templates can overwrite genre/style or silently regenerate!
+    if project.musicContinuity and (project.musicContinuity.get("musicDna") or project.musicContinuity.get("versionTree", {}).get("versions")):
+        try:
+            from engine.continuity import classify_music_edit_intent, create_music_revision_plan
+
+            c_intent = classify_music_edit_intent(
+                project,
+                text,
+                selection=sel,
+                active_reference_id=active_reference_id,
+            )
+            # 1. Blocked Unsupported Selective Edit (e.g. TEST 04: "이 음악에서 기타만 빼고 나머지는 전부 유지해줘")
+            if c_intent.get("blocked") and c_intent.get("editMethod") == "unsupported_selective_edit":
+                return {
+                    "supported": False,
+                    "blocked": True,
+                    "action": "unsupported_selective_edit",
+                    "intent": c_intent["intent"],
+                    "editMethod": "unsupported_selective_edit",
+                    "silentFallbackBlocked": True,
+                    "silentRegenerationBlocked": True,
+                    "requiresUserChoice": True,
+                    "alternatives": c_intent.get("alternatives", []),
+                    "parentVersionId": c_intent.get("parentVersionId"),
+                    "messageKo": c_intent["reasonKo"],
+                    "messageEn": c_intent["reasonEn"],
+                }
+            # 2. Version Revert / Branch navigation (e.g. TEST 05: "두 번째 버전이 더 좋아. 그 버전에서 다시 디벨롭하자.")
+            if c_intent.get("intent") == "REVERT_OR_BRANCH":
+                return {
+                    "supported": True,
+                    "action": "continuity_version_action",
+                    "intent": "REVERT_OR_BRANCH",
+                    "targetVersionId": c_intent.get("targetVersionId") or c_intent.get("parentVersionId"),
+                    "branchRequested": bool(c_intent.get("branchRequested", False)),
+                    "instruction": text,
+                    "messageKo": c_intent["reasonKo"],
+                    "messageEn": c_intent["reasonEn"],
+                }
+            # 3. Sound Design without Regeneration (e.g. TEST 03 V3: "공간감과 음색을 조금 더 세련되게")
+            if c_intent.get("intent") == "SOUND_DESIGN":
+                from engine.sound_design import plan_sound_design_operations
+
+                sd_plan = plan_sound_design_operations(
+                    project,
+                    text,
+                    selection=sel,
+                    active_reference_id=active_reference_id,
+                )
+                if sd_plan and sd_plan.get("matched") and sd_plan.get("operations"):
+                    return {
+                        "supported": True,
+                        "action": "stage_proposal",
+                        "intent": "SOUND_DESIGN",
+                        "editMethod": "studio_sound_design",
+                        "requiresYue2Regeneration": False,
+                        "soundDesignIntent": sd_plan["intent"],
+                        "diagnosis": sd_plan.get("diagnosis"),
+                        "soundDesignPlan": sd_plan.get("soundDesignPlan"),
+                        "preservedNote": sd_plan.get("preservedNote") or "원본 오디오 보존 · YuE2 재생성 없음",
+                        "summary": sd_plan["summary"],
+                        "operations": sd_plan["operations"],
+                        "messageKo": f"[Sound Design · 재생성 없음] {sd_plan['summary']} (원본 연주·파형 100% 유지)",
+                        "messageEn": f"[Sound Design · No Regeneration] {sd_plan['summary']}",
+                    }
+            # 4. Follow-up Musical Revision / Continuation inheriting Music DNA (blocks Neo Soul template overwrite!)
+            if c_intent.get("inheritMusicDna") and c_intent.get("intent") in (
+                "REFINE_EXISTING",
+                "MODIFY_INSTRUMENT",
+                "EXTEND_MUSIC",
+                "ALTERNATIVE_TAKE",
+            ) and not any(k in low for k in ("볼륨", "volume", "게인", "gain", "뮤트", "mute", "솔로 해제", "복제", "duplicate", "구간 마커", "마커만")):
+                rev_plan = create_music_revision_plan(
+                    project.id,
+                    text,
+                    selection=sel,
+                    active_reference_id=active_reference_id,
+                    persist_feedback=False,
+                )
+                return {
+                    "supported": True,
+                    "action": "composition_plan",
+                    "instruction": text,
+                    "continuityRevision": rev_plan,
+                    "intent": c_intent["intent"],
+                    "editMethod": rev_plan.get("editMethod"),
+                    "changePreview": rev_plan.get("changePreview"),
+                    "messageKo": f"[{c_intent['intent']} · {rev_plan.get('parentVersionId') or 'DNA'} 계승] {c_intent['reasonKo']}",
+                    "messageEn": f"[{c_intent['intent']}] {c_intent['reasonEn']}",
+                }
+        except Exception:
+            pass
+
     # 0.0 Phase 05.2 AI Session & Loop Production Router (Layer-by-Layer, Solo, Percussion, Funk Guitar, Bridge)
     # Runs BEFORE generic Sound Design / Arrangement / Full-Music Composition while strictly protecting:
     # - Phase 05.1 full-music YuE2 First ("인디 록 만들어줘", "R&B 힙합 인스트루멘탈 만들어줘")

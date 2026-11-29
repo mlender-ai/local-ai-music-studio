@@ -49,6 +49,38 @@ GENRE_PROFILES: dict[str, dict[str, Any]] = {
             ("OUTRO", 4, 0.44, ["guitar", "pad"]),
         ],
     },
+    "alternative_rock": {
+        "defaultBpm": 82.0,
+        "defaultKey": "G minor",
+        "scale": "natural_minor",
+        "grooveFeel": "organic_art_rock_pulse",
+        "swingRatio": 0.51,
+        "chords": ["Gm", "Daug", "Eb", "D7"],
+        "motifConcept": "Haunting melancholic art-rock harmonic motif with restrained dynamics and organic tension",
+        "motifDegrees": [1, 3, 5, 6, 5, 4, 3, 2],
+        "sections": [
+            ("INTRO", 4, 0.38, ["keys", "guitar"]),
+            ("VERSE", 8, 0.64, ["drums", "bass", "guitar", "keys"]),
+            ("CLIMAX", 8, 0.92, ["drums", "bass", "guitar", "keys"]),
+            ("OUTRO", 4, 0.35, ["keys", "guitar"]),
+        ],
+    },
+    "slowcore": {
+        "defaultBpm": 73.0,
+        "defaultKey": "A major",
+        "scale": "major",
+        "grooveFeel": "hushed_slowcore_sway",
+        "swingRatio": 0.50,
+        "chords": ["A", "F#m7", "E6", "Dmaj7"],
+        "motifConcept": "Bare intimate slow-burn acoustic strum and melancholic harmonic lift",
+        "motifDegrees": [1, 3, 2, 5, 4, 3, 2, 1],
+        "sections": [
+            ("INTRO", 4, 0.32, ["guitar"]),
+            ("VERSE", 8, 0.58, ["guitar", "bass"]),
+            ("CLIMAX", 8, 0.90, ["drums", "bass", "guitar"]),
+            ("OUTRO", 4, 0.30, ["guitar"]),
+        ],
+    },
     "house": {
         "defaultBpm": 126.0,
         "defaultKey": "F minor",
@@ -211,6 +243,11 @@ ROLE_CATALOG: dict[str, dict[str, Any]] = {
 
 def _detect_genre(text: str, ref_bpm: float | None = None) -> str:
     low = text.lower()
+    if any(k in low for k in ("radiohead", "라디오헤드", "얼터너티브 록", "alternative rock", "아트록", "art-rock", "포스트록", "post-rock", "실험적")):
+        if any(k in low for k in ("록", "rock", "radiohead", "라디오헤드", "기타", "guitar", "밴드", "band", "art-rock")):
+            return "alternative_rock"
+    if any(k in low for k in ("slowcore", "슬로우코어", "페이크 플라스틱", "fake plastic")):
+        return "slowcore"
     if any(k in low for k in ("r&b", "rnb", "알앤비", "네오소울", "neo soul", "neo-soul", "소울", "soul")):
         return "rnb_neosoul"
     if any(k in low for k in ("인디 록", "인디록", "indie rock", "록", "rock", "밴드", "band", "개러지", "shoegaze")):
@@ -516,31 +553,117 @@ def create_composition_plan(
         or bool(chord_timeline)
     )
 
-    genre = _detect_genre(instruction, ref_bpm=ref_bpm)
-    profile = GENRE_PROFILES[genre]
+    # Phase 05.4 Continuity-First Context Inheritance (Sections 4.1, 4.2, 9, 12):
+    # If project has active Music DNA and this is NOT an explicit NEW_MUSIC request, inherit genre, BPM, key,
+    # chords, motif, groove, vocal policy & prompt lineage instead of resetting via stateless `_detect_genre`!
+    continuity_meta: dict[str, Any] | None = None
+    inherited_dna = None
+    inherited_pv = None
+    try:
+        from engine.continuity import (
+            classify_music_edit_intent,
+            compute_prompt_diff,
+            load_continuity_state,
+            validate_prompt_diff,
+        )
 
-    prompt_bpm = _extract_bpm(instruction)
-    bpm = prompt_bpm or ref_bpm or (project.bpm if resolved_mode != "full_music" else profile["defaultBpm"])
-    bpm = round(float(bpm), 1)
+        cont_state = load_continuity_state(project)
+        if cont_state.musicDna is not None:
+            intent_info = classify_music_edit_intent(
+                project,
+                instruction,
+                selection=selection,
+                active_reference_id=(reference_ids[0] if reference_ids else None),
+                continuity_state=cont_state,
+            )
+            if intent_info.get("inheritMusicDna"):
+                parent_vid = intent_info.get("parentVersionId") or cont_state.versionTree.activeVersionId
+                parent_ver = next((v for v in cont_state.versionTree.versions if v.versionId == parent_vid), None)
+                parent_pv = next(
+                    (p for p in cont_state.promptHistory if parent_ver and p.versionId == parent_ver.promptVersionId),
+                    cont_state.promptHistory[-1] if cont_state.promptHistory else None,
+                )
+                diff_res = compute_prompt_diff(
+                    cont_state.musicDna,
+                    instruction,
+                    intent=intent_info["intent"],
+                    parent_prompt_version=parent_pv,
+                    target_instruments=intent_info.get("targetInstruments"),
+                )
+                inherited_dna = diff_res["updatedDna"]
+                inherited_pv = diff_res["promptVersion"]
+                gate_b = validate_prompt_diff(
+                    cont_state.musicDna,
+                    inherited_dna,
+                    inherited_pv,
+                    allow_genre_change=("genre" in inherited_pv.updatedFields),
+                )
+                continuity_meta = {
+                    "inheritedFromMusicDna": True,
+                    "songId": inherited_dna.songId,
+                    "parentVersionId": parent_vid,
+                    "parentTakeId": parent_ver.takeId if parent_ver else inherited_dna.rootTakeId,
+                    "parentTokenAssetId": (parent_ver.tokenAssetId if parent_ver else None) or inherited_dna.generation.semanticTokenAssetId,
+                    "parentAbcAssetId": (parent_ver.abcAssetId if parent_ver else None) or inherited_dna.generation.abcScoreAssetId,
+                    "intent": intent_info["intent"],
+                    "editMethod": intent_info["editMethod"],
+                    "effectiveStylePrompt": inherited_pv.effectivePrompt,
+                    "promptVersion": inherited_pv.model_dump(),
+                    "promptContinuityGate": gate_b,
+                    "preservedFields": diff_res["preservedFields"],
+                    "updatedFields": diff_res["updatedFields"],
+                    "inheritedSeed": inherited_dna.generation.seed,
+                    "inheritedParameters": dict(inherited_dna.generation.parameters),
+                    "vocalProfile": inherited_dna.vocalProfile.model_dump(),
+                    "updatedDna": inherited_dna.model_dump(),
+                }
+    except Exception:
+        continuity_meta = None
+        inherited_dna = None
 
-    prompt_key = _extract_key(instruction)
-    key = prompt_key or ref_key or profile["defaultKey"]
-    scale = "major" if "major" in key.lower() else profile["scale"]
-
-    # Chord progression: strictly honor locked Chord Track / Reference Chord Timeline (NEVER replace with generic genre defaults!)
-    ref_chords = binding.appliedFeatures.get("referenceChords") or []
-    valid_ref_chords = [c for c in ref_chords if c and c not in ("N/C", "uncertain")]
-    if chord_timeline and valid_ref_chords:
-        chords = valid_ref_chords[:16]
-    elif len(valid_ref_chords) >= 2 and (
-        eff_locks.get("chord_progression") in ("locked", "reference")
-        or any(k in binding.selectedInfluences for k in ("bass_movement", "mood_energy", "harmony_mood"))
-    ):
-        chords = valid_ref_chords[:8]
-    elif genre in ("rnb_neosoul", "lofi") and key == profile["defaultKey"]:
-        chords = list(profile["chords"])
+    if inherited_dna is not None:
+        dna_genre = inherited_dna.identity.genre or inherited_dna.plannedIdentity.genre
+        genre = dna_genre if dna_genre in GENRE_PROFILES else (dna_genre or _detect_genre(instruction, ref_bpm=ref_bpm))
+        profile = GENRE_PROFILES.get(genre, GENRE_PROFILES["alternative_rock"])
+        prompt_bpm = _extract_bpm(instruction)
+        bpm = round(float(prompt_bpm or inherited_dna.musicalStructure.bpm or ref_bpm or project.bpm), 1)
+        prompt_key = _extract_key(instruction)
+        key = prompt_key or inherited_dna.musicalStructure.key or ref_key or profile["defaultKey"]
+        scale = inherited_dna.musicalStructure.scale or ("major" if "major" in key.lower() else profile["scale"])
+        dna_chords = [c for c in (inherited_dna.musicalStructure.chordProgression or []) if c and c not in ("N/C", "uncertain")]
+        if dna_chords:
+            chords = dna_chords[:16]
+        elif chord_timeline and [c for c in (binding.appliedFeatures.get("referenceChords") or []) if c not in ("N/C", "uncertain")]:
+            chords = [c for c in binding.appliedFeatures["referenceChords"] if c not in ("N/C", "uncertain")][:16]
+        else:
+            chords = _chords_for_key(key, profile["chords"])
+        valid_ref_chords = [c for c in (binding.appliedFeatures.get("referenceChords") or []) if c and c not in ("N/C", "uncertain")]
     else:
-        chords = _chords_for_key(key, profile["chords"])
+        genre = _detect_genre(instruction, ref_bpm=ref_bpm)
+        profile = GENRE_PROFILES[genre]
+
+        prompt_bpm = _extract_bpm(instruction)
+        bpm = prompt_bpm or ref_bpm or (project.bpm if resolved_mode != "full_music" else profile["defaultBpm"])
+        bpm = round(float(bpm), 1)
+
+        prompt_key = _extract_key(instruction)
+        key = prompt_key or ref_key or profile["defaultKey"]
+        scale = "major" if "major" in key.lower() else profile["scale"]
+
+        # Chord progression: strictly honor locked Chord Track / Reference Chord Timeline (NEVER replace with generic genre defaults!)
+        ref_chords = binding.appliedFeatures.get("referenceChords") or []
+        valid_ref_chords = [c for c in ref_chords if c and c not in ("N/C", "uncertain")]
+        if chord_timeline and valid_ref_chords:
+            chords = valid_ref_chords[:16]
+        elif len(valid_ref_chords) >= 2 and (
+            eff_locks.get("chord_progression") in ("locked", "reference")
+            or any(k in binding.selectedInfluences for k in ("bass_movement", "mood_energy", "harmony_mood"))
+        ):
+            chords = valid_ref_chords[:8]
+        elif genre in ("rnb_neosoul", "lofi") and key == profile["defaultKey"]:
+            chords = list(profile["chords"])
+        else:
+            chords = _chords_for_key(key, profile["chords"])
 
     bpb = project.timeSignature.beats_per_bar
     prompt_bars = _extract_bars(instruction)
@@ -698,7 +821,11 @@ def create_composition_plan(
     low_inst = instruction.lower()
     preserve_existing = any(k in low_inst for k in ("유지", "보존", "그대로", "preserve", "keep")) or resolved_mode != "full_music"
     default_inst_only = bool(eff_taste.get("defaultInstrumentalOnly", policy.get("instrumentalByDefault", True)))
-    instrumental_only = _is_instrumental_only(instruction, default_instrumental=default_inst_only)
+    if inherited_dna is not None:
+        # Vocal Preservation (Section 25 & TEST 07): inherit parent vocal/instrumental policy strictly!
+        instrumental_only = not bool(inherited_dna.vocalProfile.hasVocals)
+    else:
+        instrumental_only = _is_instrumental_only(instruction, default_instrumental=default_inst_only)
 
     climax_sec = max(planned_sections, key=lambda s: s.energy)
     duration_sec = round(requested_dur_sec if requested_dur_sec is not None else (total_bars * bpb * (60.0 / bpm)), 2)
@@ -819,7 +946,11 @@ def create_composition_plan(
         musicalIdentity={
             "title": title_base,
             "genre": genre,
-            "mood": _extract_mood(instruction, genre),
+            "mood": (
+                ", ".join(inherited_dna.identity.mood)
+                if (inherited_dna is not None and inherited_dna.identity.mood)
+                else _extract_mood(instruction, genre)
+            ),
             "tempoBpm": bpm,
             "timeSignature": f"{project.timeSignature.numerator}/{project.timeSignature.denominator}",
             "key": key,
@@ -827,6 +958,7 @@ def create_composition_plan(
             "barCount": total_bars,
             "durationSec": duration_sec,
             "instrumentalOnly": instrumental_only,
+            "lyrics": (inherited_dna.vocalProfile.lyrics if (inherited_dna is not None and inherited_dna.vocalProfile.hasVocals) else None),
         },
         signatureMotif={
             "concept": motif_concept,
@@ -882,6 +1014,7 @@ def create_composition_plan(
             "preserveExistingTracks": preserve_existing,
             "startBeats": start_beats,
             "durationBeats": total_beats if (total_beats := total_bars * bpb) else total_bars * bpb,
+            "continuity": continuity_meta,
         },
         referenceBinding=binding,
         providerProvenance=prov_meta,

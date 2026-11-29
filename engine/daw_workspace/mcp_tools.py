@@ -1432,3 +1432,309 @@ def submit_performance_feedback_tool(
     from engine.session_lab import submit_performance_feedback
 
     return submit_performance_feedback(asset_id, rating=rating, comment=comment, detail_tags=detail_tags, project_id=project_id)
+
+
+# --- Phase 05.4 Music Continuity & Iterative Production MCP Tools (Section 40) ---
+
+
+def get_music_dna(project_id: str | None = None) -> dict[str, Any]:
+    from engine.continuity import get_continuity_capabilities, load_continuity_state
+
+    pid = _resolve_project_id(project_id)
+    proj = store.load_project(pid)
+    state = load_continuity_state(proj)
+    return {
+        "projectId": pid,
+        "revision": proj.revision,
+        "hasMusicDna": state.musicDna is not None,
+        "musicDna": state.musicDna.model_dump() if state.musicDna else None,
+        "activeVersionId": state.versionTree.activeVersionId,
+        "projectMemory": state.projectMemory.model_dump(),
+        "capabilities": get_continuity_capabilities(),
+    }
+
+
+def get_active_music_version(project_id: str | None = None) -> dict[str, Any]:
+    from engine.continuity import load_continuity_state
+
+    pid = _resolve_project_id(project_id)
+    proj = store.load_project(pid)
+    state = load_continuity_state(proj)
+    avid = state.versionTree.activeVersionId
+    ver = next((v for v in state.versionTree.versions if v.versionId == avid), None) if avid else None
+    pv = next((p for p in state.promptHistory if ver and p.versionId == ver.promptVersionId), None)
+    return {
+        "projectId": pid,
+        "rootVersionId": state.versionTree.rootVersionId,
+        "activeVersionId": avid,
+        "lastGeneratedVersionId": state.versionTree.lastGeneratedVersionId,
+        "lastApprovedVersionId": state.versionTree.lastApprovedVersionId,
+        "selectedVersionId": state.versionTree.selectedVersionId,
+        "activeVersion": ver.model_dump() if ver else None,
+        "activePromptVersion": pv.model_dump() if pv else None,
+    }
+
+
+def list_music_versions(project_id: str | None = None) -> dict[str, Any]:
+    from engine.continuity import load_continuity_state
+
+    pid = _resolve_project_id(project_id)
+    proj = store.load_project(pid)
+    state = load_continuity_state(proj)
+    return {
+        "projectId": pid,
+        "songId": state.versionTree.songId,
+        "rootVersionId": state.versionTree.rootVersionId,
+        "activeVersionId": state.versionTree.activeVersionId,
+        "lastGeneratedVersionId": state.versionTree.lastGeneratedVersionId,
+        "lastApprovedVersionId": state.versionTree.lastApprovedVersionId,
+        "versions": [v.model_dump() for v in state.versionTree.versions],
+        "tokenAssetCount": len(state.tokenAssets),
+        "abcAssetCount": len(state.abcAssets),
+    }
+
+
+def get_prompt_history(project_id: str | None = None) -> dict[str, Any]:
+    from engine.continuity import load_continuity_state
+
+    pid = _resolve_project_id(project_id)
+    proj = store.load_project(pid)
+    state = load_continuity_state(proj)
+    return {
+        "projectId": pid,
+        "count": len(state.promptHistory),
+        "promptHistory": [p.model_dump() for p in state.promptHistory],
+    }
+
+
+def get_prompt_diff(prompt_version_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.continuity import load_continuity_state
+
+    pid = _resolve_project_id(project_id)
+    proj = store.load_project(pid)
+    state = load_continuity_state(proj)
+    if not state.promptHistory:
+        return {"projectId": pid, "found": False, "promptDiff": None}
+    pv = (
+        next((p for p in state.promptHistory if p.versionId == prompt_version_id or p.musicalVersionId == prompt_version_id), None)
+        if prompt_version_id
+        else state.promptHistory[-1]
+    )
+    if pv is None:
+        raise FileNotFoundError(f"Prompt version not found: {prompt_version_id}")
+    return {
+        "projectId": pid,
+        "found": True,
+        "versionId": pv.versionId,
+        "musicalVersionId": pv.musicalVersionId,
+        "parentVersionId": pv.parentVersionId,
+        "editIntent": pv.editIntent,
+        "userInstruction": pv.userInstruction,
+        "previousPrompt": pv.previousPrompt,
+        "effectivePrompt": pv.effectivePrompt,
+        "structuredChanges": [c.model_dump() for c in pv.structuredChanges],
+        "preservedFields": pv.preservedFields,
+        "updatedFields": pv.updatedFields,
+        "blockedDriftFields": pv.blockedDriftFields,
+    }
+
+
+def create_music_revision_plan_tool(
+    instruction: str,
+    parent_version_id: str | None = None,
+    allow_explicit_reinterpretation: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import create_music_revision_plan
+
+    pid = _resolve_project_id(project_id)
+    return create_music_revision_plan(
+        pid,
+        instruction,
+        parent_version_id=parent_version_id,
+        allow_explicit_reinterpretation=allow_explicit_reinterpretation,
+    )
+
+
+def generate_music_revision_tool(
+    instruction: str,
+    parent_version_id: str | None = None,
+    allow_explicit_reinterpretation: bool = False,
+    seed: int | None = None,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import create_music_revision_plan
+
+    pid = _resolve_project_id(project_id)
+    rev_plan = create_music_revision_plan(
+        pid,
+        instruction,
+        parent_version_id=parent_version_id,
+        allow_explicit_reinterpretation=allow_explicit_reinterpretation,
+    )
+    if rev_plan.get("blocked"):
+        return rev_plan
+    if rev_plan.get("editMethod") == "studio_sound_design":
+        return {
+            **rev_plan,
+            "requiresYue2Regeneration": False,
+            "messageKo": "사운드 디자인 요청은 YuE2 재생성을 실행하지 않습니다. DAW FX 제안을 통해 원본 오디오를 보존하세요.",
+        }
+    proj = store.load_project(pid)
+    plan = _build_plan(
+        project=proj,
+        instruction=instruction,
+        mode="full_music",
+        production_mode="neural_audio",
+    )
+    if rev_plan.get("updatedDna") and rev_plan.get("promptVersion"):
+        plan.generationStrategy["continuity"] = {
+            **(plan.generationStrategy.get("continuity") or {}),
+            "inheritedFromMusicDna": True,
+            "parentVersionId": rev_plan.get("parentVersionId"),
+            "parentTakeId": rev_plan.get("parentTakeId"),
+            "parentTokenAssetId": rev_plan.get("parentTokenAssetId"),
+            "parentAbcAssetId": rev_plan.get("parentAbcAssetId"),
+            "intent": rev_plan.get("intent"),
+            "editMethod": rev_plan.get("editMethod"),
+            "effectiveStylePrompt": rev_plan["promptVersion"]["effectivePrompt"],
+            "promptVersion": rev_plan["promptVersion"],
+            "updatedDna": rev_plan["updatedDna"],
+        }
+    return generation_jobs.start_composition_job(
+        project_id=pid,
+        plan=plan,
+        engine_choice="yue2-native",
+        seed=seed,
+        sync=sync,
+        production_mode="neural_audio",
+    )
+
+
+def continue_music_tool(
+    instruction: str = "지금 음악에서 자연스럽게 이어지는 짧은 브릿지를 만들어줘.",
+    parent_version_id: str | None = None,
+    extend_bars: int = 8,
+    source_start_sec: float = 0.0,
+    source_end_sec: float | None = None,
+    seed: int | None = None,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import create_music_revision_plan
+
+    pid = _resolve_project_id(project_id)
+    rev_plan = create_music_revision_plan(pid, instruction, parent_version_id=parent_version_id)
+    if rev_plan.get("blocked"):
+        return rev_plan
+    if not (rev_plan.get("tokenCompatibility") or {}).get("compatible"):
+        return {
+            "supported": False,
+            "blocked": True,
+            "reason": "missing_or_incompatible_semantic_tokens",
+            "tokenCompatibility": rev_plan.get("tokenCompatibility"),
+            "messageKo": "부모 버전에 호환 가능한 Semantic Token 자산이 없어 Native Continuation을 실행할 수 없습니다. 무관한 음악을 생성하여 붙이지 않습니다.",
+            "messageEn": "Parent version has no compatible SemanticTokenAsset for native continuation. Refusing to splice unrelated audio.",
+        }
+    proj = store.load_project(pid)
+    plan = _build_plan(
+        project=proj,
+        instruction=instruction,
+        mode="full_music",
+        production_mode="neural_audio",
+    )
+    bpm = float(plan.musicalIdentity.get("tempoBpm") or proj.bpm or 90.0)
+    tok_dur = float((rev_plan.get("tokenCompatibility") or {}).get("durationSec") or 24.0)
+    end_s = float(source_end_sec) if source_end_sec is not None else tok_dur
+    ext_sec = extend_bars * 4.0 * (60.0 / max(45.0, bpm))
+    plan.musicalIdentity["durationSec"] = round(min(180.0, end_s + ext_sec + 4.0), 1)
+    plan.generationStrategy["continuity"] = {
+        **(plan.generationStrategy.get("continuity") or {}),
+        "inheritedFromMusicDna": True,
+        "parentVersionId": rev_plan.get("parentVersionId"),
+        "parentTakeId": rev_plan.get("parentTakeId"),
+        "parentTokenAssetId": rev_plan.get("parentTokenAssetId"),
+        "parentAbcAssetId": rev_plan.get("parentAbcAssetId"),
+        "intent": "EXTEND_MUSIC",
+        "editMethod": "native_continuation",
+        "sourceRange": {"startSec": source_start_sec, "endSec": end_s},
+        "effectiveStylePrompt": (rev_plan.get("promptVersion") or {}).get("effectivePrompt"),
+        "promptVersion": rev_plan.get("promptVersion"),
+        "updatedDna": rev_plan.get("updatedDna"),
+    }
+    return generation_jobs.start_composition_job(
+        project_id=pid,
+        plan=plan,
+        engine_choice="yue2-native",
+        seed=seed,
+        sync=sync,
+        production_mode="neural_audio",
+    )
+
+
+def validate_music_continuity_tool(
+    version_id: str | None = None,
+    parent_version_id: str | None = None,
+    run_panns: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import compare_music_versions, load_continuity_state
+
+    pid = _resolve_project_id(project_id)
+    proj = store.load_project(pid)
+    state = load_continuity_state(proj)
+    vid = version_id or state.versionTree.lastGeneratedVersionId or state.versionTree.activeVersionId
+    ver = next((v for v in state.versionTree.versions if v.versionId == vid), None) if vid else None
+    if ver is None:
+        return {"projectId": pid, "validated": False, "reason": "No musical version found."}
+    pvid = parent_version_id or ver.parentVersionId or state.versionTree.rootVersionId
+    if not pvid or pvid == ver.versionId:
+        return {"projectId": pid, "validated": True, "versionId": ver.versionId, "continuityReport": ver.continuityReport}
+    return compare_music_versions(pid, pvid, ver.versionId, run_panns=run_panns)
+
+
+def compare_music_versions_tool(
+    version_a_id: str,
+    version_b_id: str,
+    run_panns: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import compare_music_versions
+
+    pid = _resolve_project_id(project_id)
+    return compare_music_versions(pid, version_a_id, version_b_id, run_panns=run_panns)
+
+
+def select_music_version_tool(
+    version_id: str,
+    approve: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import select_or_restore_version
+
+    pid = _resolve_project_id(project_id)
+    return select_or_restore_version(pid, version_id, approve=approve, restore_fx=False)
+
+
+def branch_music_version_tool(
+    base_version_id: str,
+    instruction: str = "",
+    branch_label: str | None = None,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import branch_music_version
+
+    pid = _resolve_project_id(project_id)
+    return branch_music_version(pid, base_version_id, instruction=instruction, branch_label=branch_label)
+
+
+def restore_music_version_tool(
+    version_id: str,
+    restore_fx: bool = True,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.continuity import select_or_restore_version
+
+    pid = _resolve_project_id(project_id)
+    return select_or_restore_version(pid, version_id, approve=False, restore_fx=restore_fx)

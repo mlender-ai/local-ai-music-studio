@@ -995,6 +995,131 @@ def daw_submit_performance_feedback(
     return daw_mcp.submit_performance_feedback_tool(asset_id, rating, comment, detail_tags, project_id)
 
 
+# --- AI-Native DAW Phase 05.4 Music Continuity & Iterative Production MCP Tools ---
+
+
+@server.tool(name="daw.get_music_dna", annotations=READ)
+def daw_get_music_dna(project_id: str | None = None) -> dict:
+    """Read the project's persistent Music DNA (Planned/Observed/Approved identity, structure, vocal profile, capabilities)."""
+    return daw_mcp.get_music_dna(project_id)
+
+
+@server.tool(name="daw.get_active_music_version", annotations=READ)
+def daw_get_active_music_version(project_id: str | None = None) -> dict:
+    """Get active, root, last-generated, and last-approved Musical Version pointers and active PromptVersion."""
+    return daw_mcp.get_active_music_version(project_id)
+
+
+@server.tool(name="daw.list_music_versions", annotations=READ)
+def daw_list_music_versions(project_id: str | None = None) -> dict:
+    """List the full parent-child Musical Version Tree (V1 -> V2 -> V3 / branches) and asset counts."""
+    return daw_mcp.list_music_versions(project_id)
+
+
+@server.tool(name="daw.get_prompt_history", annotations=READ)
+def daw_get_prompt_history(project_id: str | None = None) -> dict:
+    """List the immutable Prompt Version chain linking original requests, structured diffs, and effective prompts."""
+    return daw_mcp.get_prompt_history(project_id)
+
+
+@server.tool(name="daw.get_prompt_diff", annotations=READ)
+def daw_get_prompt_diff(prompt_version_id: str | None = None, project_id: str | None = None) -> dict:
+    """Inspect structured Prompt Diff changes, preserved fields, and blocked drift fields for a prompt version."""
+    return daw_mcp.get_prompt_diff(prompt_version_id, project_id)
+
+
+@server.tool(name="daw.create_music_revision_plan", annotations=WRITE)
+def daw_create_music_revision_plan(
+    instruction: str,
+    parent_version_id: str | None = None,
+    allow_explicit_reinterpretation: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Classify edit intent, compute structured Prompt Diff & Change Preview, and block unsupported selective edits honestly."""
+    return daw_mcp.create_music_revision_plan_tool(instruction, parent_version_id, allow_explicit_reinterpretation, project_id)
+
+
+@server.tool(name="daw.generate_music_revision", annotations=WRITE)
+def daw_generate_music_revision(
+    instruction: str,
+    parent_version_id: str | None = None,
+    allow_explicit_reinterpretation: bool = False,
+    seed: int | None = None,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Execute a DNA-preserving musical revision (never silently resetting genre or replacing unsupported edits with MIDI)."""
+    return daw_mcp.generate_music_revision_tool(instruction, parent_version_id, allow_explicit_reinterpretation, seed, sync, project_id)
+
+
+@server.tool(name="daw.continue_music", annotations=WRITE)
+def daw_continue_music(
+    instruction: str = "지금 음악에서 자연스럽게 이어지는 짧은 브릿지를 만들어줘.",
+    parent_version_id: str | None = None,
+    extend_bars: int = 8,
+    source_start_sec: float = 0.0,
+    source_end_sec: float | None = None,
+    seed: int | None = None,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Extend an existing take via verified YuE2 source_tokens continuation while protecting original WAV verbatim."""
+    return daw_mcp.continue_music_tool(instruction, parent_version_id, extend_bars, source_start_sec, source_end_sec, seed, sync, project_id)
+
+
+@server.tool(name="daw.validate_music_continuity", annotations=READ)
+def daw_validate_music_continuity(
+    version_id: str | None = None,
+    parent_version_id: str | None = None,
+    run_panns: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Evaluate Music Continuity Quality Gates A-F (Intent, Prompt, Structure, Audio, Protected Assets, Subjective=UNVERIFIED)."""
+    return daw_mcp.validate_music_continuity_tool(version_id, parent_version_id, run_panns, project_id)
+
+
+@server.tool(name="daw.compare_music_versions", annotations=READ)
+def daw_compare_music_versions(
+    version_a_id: str,
+    version_b_id: str,
+    run_panns: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Compare two musical versions (DNA diff, audio continuity metrics, and level-matched A/B playback URLs)."""
+    return daw_mcp.compare_music_versions_tool(version_a_id, version_b_id, run_panns, project_id)
+
+
+@server.tool(name="daw.select_music_version", annotations=WRITE)
+def daw_select_music_version(
+    version_id: str,
+    approve: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Set the active Musical Version (and optionally mark user listening approval) without deleting other versions."""
+    return daw_mcp.select_music_version_tool(version_id, approve, project_id)
+
+
+@server.tool(name="daw.branch_music_version", annotations=WRITE)
+def daw_branch_music_version(
+    base_version_id: str,
+    instruction: str = "",
+    branch_label: str | None = None,
+    project_id: str | None = None,
+) -> dict:
+    """Create a new branch starting from an earlier Musical Version (preserving all sibling/child versions untouched)."""
+    return daw_mcp.branch_music_version_tool(base_version_id, instruction, branch_label, project_id)
+
+
+@server.tool(name="daw.restore_music_version", annotations=WRITE)
+def daw_restore_music_version(
+    version_id: str,
+    restore_fx: bool = True,
+    project_id: str | None = None,
+) -> dict:
+    """Revert/restore active Music DNA, Prompt Version, Take/Token references & FX snapshot to an earlier version while protecting all others."""
+    return daw_mcp.restore_music_version_tool(version_id, restore_fx, project_id)
+
+
 def main():
     server.run(transport="stdio")
 

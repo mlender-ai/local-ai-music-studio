@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "policyId": "ai-native-daw-permanent-production-policy",
   "defaultFullMusicEngine": "yue2-native",
   "defaultPerformanceEngine": "yue2-native",
@@ -14,6 +14,18 @@
   "requireEngineProvenance": true,
   "preserveOriginalTake": true,
   "requireUserApprovalForPaidServices": true,
+  "continuityPolicy": {
+    "preserveMusicalIdentityOnEdit": true,
+    "inheritParentPrompt": true,
+    "inheritCompatibleGenerationParameters": true,
+    "requireParentVersionForRevision": true,
+    "allowSilentGenreReset": false,
+    "allowSilentFullRegeneration": false,
+    "allowSilentMidiFallback": false,
+    "preserveApprovedAudioAssets": true,
+    "requireExplicitAlternativeForUnsupportedEdit": true,
+    "requireContinuityReport": true
+  },
   "shortValidationDurationSec": {
     "min": 15,
     "default": 22,

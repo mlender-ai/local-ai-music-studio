@@ -71,6 +71,9 @@ def _ensure_project_folders(pdir: Path) -> None:
         "assets/audio",
         "assets/midi",
         "assets/references",
+        "assets/tokens",
+        "assets/scores",
+        "assets/requests",
         "cache/waveforms",
         "cache/analysis",
         "cache/extracted",
@@ -122,6 +125,8 @@ def migrate_project_dict(data: dict[str, Any]) -> dict[str, Any]:
         out["takes"] = []
     if "musicMemory" not in out or not isinstance(out["musicMemory"], dict):
         out["musicMemory"] = {}
+    if "musicContinuity" not in out or not isinstance(out["musicContinuity"], dict):
+        out["musicContinuity"] = {}
     if "chordTrack" not in out or not isinstance(out["chordTrack"], list):
         out["chordTrack"] = []
     out.setdefault("chordTrackLocked", False)

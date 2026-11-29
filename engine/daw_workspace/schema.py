@@ -184,6 +184,7 @@ class Project(DawModel):
     compositionPlans: list[dict[str, Any]] = Field(default_factory=list)
     takes: list[dict[str, Any]] = Field(default_factory=list)
     musicMemory: dict[str, Any] = Field(default_factory=dict)
+    musicContinuity: dict[str, Any] = Field(default_factory=dict)
     notes: str = ""
     createdAt: str = Field(default_factory=utc_now_iso)
     updatedAt: str = Field(default_factory=utc_now_iso)

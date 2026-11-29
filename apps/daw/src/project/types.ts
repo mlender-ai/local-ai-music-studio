@@ -778,6 +778,31 @@ export interface ChangeProposal {
   resolvedAt?: string | null;
 }
 
+export interface ChangePreview {
+  baseVersionId?: string | null;
+  requestedChanges?: string[];
+  preserved?: string[];
+  actualExecutionMethod?: string;
+  exactInstrumentPreservationGuaranteed?: boolean;
+  honestLimitationKo?: string;
+}
+
+export interface MusicalVersionItem {
+  versionId: string;
+  label: string;
+  parentVersionId?: string | null;
+  rootVersionId: string;
+  branchName?: string;
+  editIntent: string;
+  editMethod: string;
+  userInstruction: string;
+  audioAssetId?: string | null;
+  audioRelativePath?: string | null;
+  subjectiveStatus: "UNVERIFIED" | "APPROVED" | "REJECTED" | "NEEDS_REVISION";
+  userApproved: boolean;
+  createdAt: string;
+}
+
 export interface ProducerInstructResponse {
   supported: boolean;
   action: string;
@@ -787,6 +812,7 @@ export interface ProducerInstructResponse {
   job?: AnalysisJobStatus;
   project?: Project;
   reconstructResult?: Record<string, unknown>;
+  changePreview?: ChangePreview;
   projectRevision?: number;
   referenceId?: string;
   messageKo?: string;

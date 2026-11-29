@@ -831,4 +831,60 @@ export const dawApi = {
       body: JSON.stringify({}),
     });
   },
+
+  // --- Phase 05.4: Music Continuity & Version Control ---
+
+  listMusicVersions(projectId: string): Promise<{
+    projectId: string;
+    rootVersionId: string | null;
+    activeVersionId: string | null;
+    lastGeneratedVersionId: string | null;
+    lastApprovedVersionId: string | null;
+    versions: Array<{
+      versionId: string;
+      label: string;
+      parentVersionId?: string | null;
+      rootVersionId: string;
+      branchName?: string;
+      editIntent: string;
+      editMethod: string;
+      userInstruction: string;
+      audioAssetId?: string | null;
+      subjectiveStatus: "UNVERIFIED" | "APPROVED" | "REJECTED" | "NEEDS_REVISION";
+      userApproved: boolean;
+      createdAt: string;
+    }>;
+  }> {
+    return apiFetch(`/api/projects/${encodeURIComponent(projectId)}/continuity/versions`);
+  },
+
+  selectMusicVersion(
+    projectId: string,
+    versionId: string,
+    approve = false
+  ): Promise<{ activeVersionId: string; revision: number }> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/continuity/versions/${encodeURIComponent(versionId)}/select`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ approve }),
+      }
+    );
+  },
+
+  restoreMusicVersion(
+    projectId: string,
+    versionId: string,
+    restoreFx = true
+  ): Promise<{ activeVersionId: string; revision: number }> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/continuity/versions/${encodeURIComponent(versionId)}/restore`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ restoreFx }),
+      }
+    );
+  },
 };

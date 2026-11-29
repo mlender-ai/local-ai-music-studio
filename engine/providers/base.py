@@ -35,6 +35,7 @@ class ProducerContext:
     activeReference: dict[str, Any] | None
     references: list[dict[str, Any]]
     capabilities: dict[str, Any]
+    musicContinuity: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return asdict(self)
@@ -144,6 +145,13 @@ def build_producer_context(
                 ],
             }
 
+    try:
+        from engine.continuity import get_compact_continuity_context
+
+        continuity_ctx = get_compact_continuity_context(project)
+    except Exception:
+        continuity_ctx = {"hasActiveMusicDna": False}
+
     ctx = ProducerContext(
         project={
             "id": project.id,
@@ -172,5 +180,6 @@ def build_producer_context(
         activeReference=active_ref_ctx,
         references=refs_compact,
         capabilities=capabilities_summary or {},
+        musicContinuity=continuity_ctx,
     )
     return ctx.to_dict()
