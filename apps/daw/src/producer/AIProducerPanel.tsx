@@ -21,7 +21,7 @@ import { useDaw } from "../commands/store";
 import { isImeComposing, useI18n } from "../i18n";
 import { beatsToSeconds, formatBarRange } from "../project/time";
 import { dawApi } from "../project/api";
-import type { ArrangementEditPlan, CompositionPlan } from "../project/types";
+import type { ArrangementEditPlan, ChangePreview, CompositionPlan, MusicalVersionItem } from "../project/types";
 
 interface AIProducerPanelProps {
   width: number;
@@ -36,6 +36,7 @@ interface ChatItem {
   ok?: boolean;
   plan?: CompositionPlan;
   arrangementPlan?: ArrangementEditPlan;
+  changePreview?: ChangePreview;
 }
 
 const TARGET_INSTRUMENT_OPTIONS = [
@@ -102,8 +103,13 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
   const [showDevDetails, setShowDevDetails] = useState(false);
   const [showPayload, setShowPayload] = useState(false);
   const [playingTakeKey, setPlayingTakeKey] = useState<string | null>(null);
+  const [continuityInfo, setContinuityInfo] = useState<{
+    activeVersionId: string | null;
+    lastApprovedVersionId: string | null;
+    versions: MusicalVersionItem[];
+  } | null>(null);
 
-  // Sync Studio Preview parity status cleanly whenever project revision changes
+  // Sync Studio Preview parity & Music Continuity Version Tree cleanly whenever project revision changes
   useEffect(() => {
     if (!project?.id) return;
     let cancelled = false;
@@ -111,6 +117,20 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
       .getStudioPreviewStatus(project.id)
       .then((st) => {
         if (!cancelled) setStudioPreviewStatus(st);
+      })
+      .catch(() => {
+        // Non-fatal in unit tests / offline mode
+      });
+    void dawApi
+      .listMusicVersions(project.id)
+      .then((res) => {
+        if (!cancelled) {
+          setContinuityInfo({
+            activeVersionId: res.activeVersionId,
+            lastApprovedVersionId: res.lastApprovedVersionId,
+            versions: res.versions ?? [],
+          });
+        }
       })
       .catch(() => {
         // Non-fatal in unit tests / offline mode
@@ -227,6 +247,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
             text: msg,
             plan: res.plan,
             arrangementPlan: res.arrangementPlan,
+            changePreview: res.changePreview,
           });
           if (res.action === "arrangement_edit_plan_created" && res.arrangementPlan) {
             setVarIntensity(res.arrangementPlan.intensity);
@@ -505,6 +526,89 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
                 </div>
               </div>
 
+              {/* Phase 05.4 Minimal Music Continuity Version Bar (shown only when project has tracked versions) */}
+              {continuityInfo && continuityInfo.versions.length > 0 && (() => {
+                const activeVer = continuityInfo.versions.find((v) => v.versionId === continuityInfo.activeVersionId) ?? continuityInfo.versions[0];
+                return (
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: 4,
+                      padding: "5px 6px",
+                      borderRadius: 4,
+                      background: "rgba(100, 142, 168, 0.08)",
+                      border: "1px solid var(--border-subtle)",
+                    }}
+                    data-testid="music-continuity-version-bar"
+                  >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 4 }}>
+                      <span style={{ fontSize: 10, fontWeight: 600, color: "#c9deec" }}>
+                        DNA · {activeVer.versionId}
+                        {activeVer.parentVersionId ? ` (← ${activeVer.parentVersionId})` : " (Root)"}
+                      </span>
+                      <span style={{ fontSize: 9, color: "var(--text-muted)" }}>
+                        {activeVer.editMethod}
+                      </span>
+                    </div>
+                    <div style={{ display: "flex", gap: 3, flexWrap: "wrap", alignItems: "center" }}>
+                      {continuityInfo.versions.slice(-6).map((v) => {
+                        const isAct = v.versionId === continuityInfo.activeVersionId;
+                        const playKey = `ver-${v.versionId}`;
+                        return (
+                          <div key={v.versionId} style={{ display: "inline-flex", gap: 2, alignItems: "center" }}>
+                            <button
+                              className={isAct ? "pill-toggle active" : ""}
+                              style={{ height: 18, padding: "0 5px", fontSize: 9.5 }}
+                              title={`${v.label} (${v.editMethod})`}
+                              onClick={async () => {
+                                try {
+                                  await dawApi.restoreMusicVersion(project.id, v.versionId, false);
+                                  const refreshed = await dawApi.listMusicVersions(project.id);
+                                  setContinuityInfo({
+                                    activeVersionId: refreshed.activeVersionId,
+                                    lastApprovedVersionId: refreshed.lastApprovedVersionId,
+                                    versions: refreshed.versions ?? [],
+                                  });
+                                  showToast(`활성 버전 전환: ${v.versionId} (다른 버전 보존됨)`);
+                                } catch (err) {
+                                  showToast(`버전 전환 실패: ${(err as Error).message}`, "error");
+                                }
+                              }}
+                              data-testid={`btn-select-ver-${v.versionId}`}
+                            >
+                              {v.versionId}
+                            </button>
+                            {v.audioAssetId && (
+                              <button
+                                style={{ height: 18, padding: "0 4px", fontSize: 9 }}
+                                title={`${v.versionId} A/B 청취`}
+                                onClick={async () => {
+                                  if (playingTakeKey === playKey) {
+                                    audioEngine.stopReferencePreview();
+                                    setPlayingTakeKey(null);
+                                    return;
+                                  }
+                                  audioEngine.stopReferencePreview();
+                                  await audioEngine.playReferencePreview(
+                                    dawApi.assetFileUrl(project.id, v.audioAssetId!),
+                                    0
+                                  );
+                                  setPlayingTakeKey(playKey);
+                                }}
+                                data-testid={`btn-play-ver-${v.versionId}`}
+                              >
+                                {playingTakeKey === playKey ? <Square size={8} /> : <Play size={8} />}
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })()}
+
               {/* Production Mode Selector (YuE2 First Policy — No Silent Substitution) */}
               <div style={{ display: "flex", gap: 3, flexWrap: "wrap", alignItems: "center" }}>
                 {(
@@ -774,7 +878,35 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
                       color: msg.ok === false ? "#f2b8b8" : "var(--text-primary)",
                     }}
                   >
-                    {msg.text}
+                    <div>{msg.text}</div>
+                    {msg.changePreview && (
+                      <div
+                        style={{
+                          marginTop: 5,
+                          padding: "5px 6px",
+                          borderRadius: 4,
+                          background: "rgba(255,255,255,0.03)",
+                          border: "1px solid var(--border-subtle)",
+                          fontSize: 10,
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: 3,
+                        }}
+                        data-testid="continuity-change-preview"
+                      >
+                        <div style={{ fontWeight: 600, color: "#c9deec" }}>
+                          {msg.changePreview.baseVersionId ? `${msg.changePreview.baseVersionId} 기반 수정` : "Music DNA 수정"} · {msg.changePreview.actualExecutionMethod}
+                        </div>
+                        {msg.changePreview.preserved && msg.changePreview.preserved.length > 0 && (
+                          <div style={{ color: "var(--text-muted)" }}>
+                            유지: {msg.changePreview.preserved.join(", ")}
+                          </div>
+                        )}
+                        {msg.changePreview.honestLimitationKo && (
+                          <div style={{ color: "#d9b468" }}>{msg.changePreview.honestLimitationKo}</div>
+                        )}
+                      </div>
+                    )}
                   </div>
                 ))}
               </div>

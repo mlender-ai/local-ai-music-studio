@@ -799,21 +799,43 @@ def post_producer_instruct(project_id: str, body: ProducerInstructBody) -> dict[
             "messageKo": f"독립 세션 레이어 '{layer_res['trackName']}' ({layer_res['performanceType']})를 생성했습니다. Solo / 합주 / Before A-B 프리뷰로 확인하세요.",
             "messageEn": f"Generated independent session layer '{layer_res['trackName']}' ({layer_res['performanceType']}).",
         }
+    if routed.get("action") == "continuity_version_action":
+        from engine.continuity import branch_music_version, select_or_restore_version
+
+        target_vid = str(routed.get("targetVersionId") or "V1")
+        if routed.get("branchRequested"):
+            br = branch_music_version(project_id, target_vid, instruction=body.instruction)
+            return {
+                "supported": True,
+                "action": "continuity_branched",
+                "branch": br,
+                "messageKo": f"{target_vid} 버전을 기준으로 새 분기({br['nextBranchVersionId']})를 준비했습니다. 기존 다른 버전({', '.join(br['preservedVersionIds'])})은 그대로 보호됩니다.",
+                "messageEn": f"Prepared branch {br['nextBranchVersionId']} from {target_vid} while preserving all other versions.",
+            }
+        rest = select_or_restore_version(project_id, target_vid, approve=False, restore_fx=True)
+        return {
+            "supported": True,
+            "action": "continuity_restored",
+            "restored": rest,
+            "messageKo": f"{target_vid} 버전의 Music DNA·프롬프트·토큰 참조를 복원했습니다 (다른 버전 보존됨).",
+            "messageEn": f"Restored active version to {target_vid} (all other versions preserved).",
+        }
     if routed.get("action") == "composition_plan":
         ref_id = routed.get("referenceId") or body.activeReferenceId
         np_meta = routed.get("nativePerformance")
+        cont_rev = routed.get("continuityRevision")
         plan = create_composition_plan(
             project=proj,
             instruction=body.instruction,
-            mode="full_music" if np_meta else None,
+            mode="full_music" if (np_meta or cont_rev) else None,
             reference_ids=[ref_id] if ref_id else None,
             selection=body.selection,
             feature_locks=routed.get("featureLocks"),
             reference_mode=str(routed.get("referenceMode") or "reference_compose"),
             use_project_chord_track=bool(routed.get("useProjectChordTrack", False)),
-            production_mode="neural_audio" if np_meta else None,
+            production_mode="neural_audio" if (np_meta or cont_rev) else None,
         )
-        if np_meta:
+        if np_meta and not cont_rev:
             plan.generationStrategy["nativePerformance"] = dict(np_meta)
         saved_plan, rev = save_composition_plan(project_id, plan)
         notice_ko = f" ({np_meta['isolationNoticeKo']})" if isinstance(np_meta, dict) and np_meta.get("isolationNoticeKo") else ""
@@ -822,6 +844,8 @@ def post_producer_instruct(project_id: str, body: ProducerInstructBody) -> dict[
             "action": "composition_plan_created",
             "plan": saved_plan,
             "nativePerformance": np_meta,
+            "continuityRevision": cont_rev,
+            "changePreview": routed.get("changePreview"),
             "projectRevision": rev,
             "messageKo": f"작곡 계획이 생성되었습니다: {plan.summaryKo}{notice_ko}",
             "messageEn": f"Composition plan created: {plan.summaryEn}",
@@ -1850,6 +1874,215 @@ def api_session_library_feedback(asset_id: str, body: SessionFeedbackBody) -> di
         comment=body.comment,
         detail_tags=body.detailTags,
         project_id=body.projectId,
+    )
+
+
+# --- Phase 05.4 Music Continuity & Iterative Production REST Endpoints (Section 40) ---
+
+
+class ContinuityRevisionPlanBody(BaseModel):
+    instruction: str = Field(min_length=1, max_length=1500)
+    parentVersionId: str | None = None
+    allowExplicitReinterpretation: bool = False
+    selection: dict[str, Any] | None = None
+    activeReferenceId: str | None = None
+
+
+class ContinuityGenerateRevisionBody(BaseModel):
+    instruction: str = Field(min_length=1, max_length=1500)
+    parentVersionId: str | None = None
+    allowExplicitReinterpretation: bool = False
+    seed: int | None = None
+    sync: bool = False
+
+
+class ContinuityContinueBody(BaseModel):
+    instruction: str = "지금 음악에서 자연스럽게 이어지는 짧은 브릿지를 만들어줘."
+    parentVersionId: str | None = None
+    extendBars: int = Field(default=8, ge=4, le=16)
+    sourceStartSec: float = Field(default=0.0, ge=0.0)
+    sourceEndSec: float | None = Field(default=None, gt=0.0)
+    seed: int | None = None
+    sync: bool = False
+
+
+class ContinuityCompareBody(BaseModel):
+    versionAId: str
+    versionBId: str
+    runPanns: bool = False
+
+
+class ContinuityValidateBody(BaseModel):
+    versionId: str | None = None
+    parentVersionId: str | None = None
+    runPanns: bool = False
+
+
+class ContinuitySelectBody(BaseModel):
+    approve: bool = False
+    restoreFx: bool = False
+
+
+class ContinuityBranchBody(BaseModel):
+    instruction: str = ""
+    branchLabel: str | None = None
+
+
+class ContinuityFeedbackBody(BaseModel):
+    note: str = Field(min_length=1, max_length=1000)
+    category: str = "accepted_direction"
+    versionId: str | None = None
+    featureKey: str | None = None
+    approveVersion: bool = False
+
+
+@app.get("/api/continuity/capabilities")
+def api_continuity_capabilities() -> dict[str, Any]:
+    from engine.continuity import get_continuity_capabilities
+
+    return get_continuity_capabilities()
+
+
+@app.get("/api/projects/{project_id}/continuity/dna")
+def api_get_music_dna(project_id: str) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.get_music_dna(project_id)
+
+
+@app.get("/api/projects/{project_id}/continuity/active-version")
+def api_get_active_music_version(project_id: str) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.get_active_music_version(project_id)
+
+
+@app.get("/api/projects/{project_id}/continuity/versions")
+def api_list_music_versions(project_id: str) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.list_music_versions(project_id)
+
+
+@app.get("/api/projects/{project_id}/continuity/prompts")
+def api_get_prompt_history(project_id: str) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.get_prompt_history(project_id)
+
+
+@app.get("/api/projects/{project_id}/continuity/prompts/{prompt_version_id}/diff")
+def api_get_prompt_diff(project_id: str, prompt_version_id: str) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.get_prompt_diff(prompt_version_id, project_id)
+
+
+@app.post("/api/projects/{project_id}/continuity/revision-plan")
+def api_create_music_revision_plan(project_id: str, body: ContinuityRevisionPlanBody) -> dict[str, Any]:
+    from engine.continuity import create_music_revision_plan
+
+    return create_music_revision_plan(
+        project_id,
+        body.instruction,
+        parent_version_id=body.parentVersionId,
+        selection=body.selection,
+        active_reference_id=body.activeReferenceId,
+        allow_explicit_reinterpretation=body.allowExplicitReinterpretation,
+    )
+
+
+@app.post("/api/projects/{project_id}/continuity/revisions/generate")
+def api_generate_music_revision(project_id: str, body: ContinuityGenerateRevisionBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.generate_music_revision_tool(
+        instruction=body.instruction,
+        parent_version_id=body.parentVersionId,
+        allow_explicit_reinterpretation=body.allowExplicitReinterpretation,
+        seed=body.seed,
+        sync=body.sync,
+        project_id=project_id,
+    )
+
+
+@app.post("/api/projects/{project_id}/continuity/continue")
+def api_continue_music(project_id: str, body: ContinuityContinueBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.continue_music_tool(
+        instruction=body.instruction,
+        parent_version_id=body.parentVersionId,
+        extend_bars=body.extendBars,
+        source_start_sec=body.sourceStartSec,
+        source_end_sec=body.sourceEndSec,
+        seed=body.seed,
+        sync=body.sync,
+        project_id=project_id,
+    )
+
+
+@app.post("/api/projects/{project_id}/continuity/validate")
+def api_validate_music_continuity(project_id: str, body: ContinuityValidateBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.validate_music_continuity_tool(
+        version_id=body.versionId,
+        parent_version_id=body.parentVersionId,
+        run_panns=body.runPanns,
+        project_id=project_id,
+    )
+
+
+@app.post("/api/projects/{project_id}/continuity/compare")
+def api_compare_music_versions(project_id: str, body: ContinuityCompareBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.compare_music_versions_tool(
+        version_a_id=body.versionAId,
+        version_b_id=body.versionBId,
+        run_panns=body.runPanns,
+        project_id=project_id,
+    )
+
+
+@app.post("/api/projects/{project_id}/continuity/versions/{version_id}/select")
+def api_select_music_version(project_id: str, version_id: str, body: ContinuitySelectBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.select_music_version_tool(version_id=version_id, approve=body.approve, project_id=project_id)
+
+
+@app.post("/api/projects/{project_id}/continuity/versions/{version_id}/branch")
+def api_branch_music_version(project_id: str, version_id: str, body: ContinuityBranchBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.branch_music_version_tool(
+        base_version_id=version_id,
+        instruction=body.instruction,
+        branch_label=body.branchLabel,
+        project_id=project_id,
+    )
+
+
+@app.post("/api/projects/{project_id}/continuity/versions/{version_id}/restore")
+def api_restore_music_version(project_id: str, version_id: str, body: ContinuitySelectBody) -> dict[str, Any]:
+    from engine.daw_workspace import mcp_tools as daw_mcp
+
+    return daw_mcp.restore_music_version_tool(version_id=version_id, restore_fx=body.restoreFx, project_id=project_id)
+
+
+@app.post("/api/projects/{project_id}/continuity/feedback")
+def api_record_continuity_feedback(project_id: str, body: ContinuityFeedbackBody) -> dict[str, Any]:
+    from engine.continuity import record_musical_feedback
+
+    return record_musical_feedback(
+        project_id,
+        note=body.note,
+        category=body.category,
+        version_id=body.versionId,
+        feature_key=body.featureKey,
+        approve_version=body.approveVersion,
     )
 
 
