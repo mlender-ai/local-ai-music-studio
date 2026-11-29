@@ -7,7 +7,8 @@
 - **Stacked Branches (all pushed, open & unmerged pending user review):**
   1–15. Phases 01–05.1 (`PR #15`–`PR #29`, latest native baseline `feat/daw-yue2-native-production` @ `a124b21`)
   16. `feat/daw-ai-session-loop-production` (`PR #30` @ `2999bdf`) — Phase 05.2 Session/Layer/Library infrastructure (SF3 audio output rejected on user listening; technical infrastructure retained)
-  17. **`experiment/yue2-native-performance-lab` (HEAD → `feat/daw-ai-session-loop-production`) — Phase 05.3 Native Musical Performance Lab, Permanent Native Performance Mode Routing, Demucs+PANNs Vocal QA & 8 YuE2 Listening Experiments (A–H)**
+  17. `experiment/yue2-native-performance-lab` (`PR #31` @ `6695c4a`) — Phase 05.3 Native Musical Performance Lab, Permanent Native Performance Mode Routing, Demucs+PANNs Vocal QA & 8 YuE2 Listening Experiments (A–H)
+  18. **`feat/daw-music-continuity` (HEAD → `experiment/yue2-native-performance-lab`) — Phase 05.4 Music Continuity & Iterative Production (`engine/continuity/`, Music DNA, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)**
 
 ## Run Commands
 
@@ -16,12 +17,23 @@
 ./scripts/start_daw.sh
 
 # Verification suites
-.venv/bin/python -m pytest -v tests/test_phase052_session_loop.py tests/test_phase051_native_production.py tests/test_phase04_arrangement.py tests/test_phase03_composition.py tests/test_agent_bridge.py
+.venv/bin/python -m pytest -v tests/test_phase054_music_continuity.py tests/test_phase052_session_loop.py tests/test_phase051_native_production.py tests/test_phase04_arrangement.py tests/test_phase03_composition.py tests/test_agent_bridge.py
 cd apps/daw && npm test && npm run build
 
-# MCP STDIO server (exposes 9 music.* + 95 daw.* = 104 tools)
+# MCP STDIO server (exposes 9 music.* + 108 daw.* = 117 tools)
 .venv/bin/python -m app.mcp_server
 ```
+
+## Phase 05.4 Architecture & Validation Summary
+
+- **Continuity Core (`engine/continuity/`):**
+  - `schema.py`: `MusicDNA` (3-way Planned/Observed/Approved identity + `VocalProfileDNA` with Phase 05.5 hook), `PromptVersion`, `GenerationLineage`, external `SemanticTokenAsset`/`AbcScoreAsset` storage under `assets/tokens/` & `assets/scores/`, `MusicalVersionTree`, `ProjectMusicalMemory`, and honest legacy DNA bootstrapper.
+  - `intent.py` & `prompt_evolution.py`: 8-intent Context-First classifier, Capability-Aware edit routing (blocking unsupported stereo selective edits without silent regen/MIDI fallback), structured Prompt Diff Engine, Drift Guard, and DNA-preserving Prompt Compiler wired into `director.py`, `proposals.py`, and `yue2_adapter.py`.
+  - `capabilities.py`, `continuation.py`, `versioning.py`, `quality_gate.py`: Empirically verified YuE2 capability audit (incl. TEST 02 `semantic_tokens` Replay/Reinterpretation), real `source_tokens` continuation (`--max-seq 16384`) + `splice_continuation_preserving_original()`, Git-like Version Tree (Branch/Revert/Active vs LastApproved separation), and Gates A–F + Style Drift Detection (`userListeningStatus: "UNVERIFIED"`).
+- **Deliverables (`docs/production-tests/PHASE_054_MUSIC_CONTINUITY_REPORT.md`):**
+  - Saved DAW Project: **`Music Continuity Validation 001`** (`outputs/daw/projects/proj_653314d183/`, 4 tracks `01 Original V1` … `04 Continuation Bridge V4`, full persisted Music DNA, Prompt History, Version Tree, Token/ABC assets).
+  - 4 standalone 48 kHz Stereo 24-bit listening WAVs under `outputs/exports/Music_Continuity_Validation_001/` (`00_Original_V1.wav`, `01_Refined_V2.wav`, `02_Sound_Design_V3.wav`, `03_Continuation_V4.wav`).
+  - Live Browser QA (`http://127.0.0.1:8796`, post-restart): **`0` console / page / HTTP 4xx–5xx errors**; verified minimal `DNA · V4 (← V3)` bar, `V2 <-> V4` switching, and live TEST 04 blocked UI card.
 
 ## Phase 05.3 Architecture & Experiment Summary
 
