@@ -27,8 +27,21 @@ def _read_json(path: Path, fallback: dict[str, Any]) -> dict[str, Any]:
         return dict(fallback)
 
 
+DEFAULT_CONTINUITY_POLICY: dict[str, Any] = {
+    "preserveMusicalIdentityOnEdit": True,
+    "inheritParentPrompt": True,
+    "inheritCompatibleGenerationParameters": True,
+    "requireParentVersionForRevision": True,
+    "allowSilentGenreReset": False,
+    "allowSilentFullRegeneration": False,
+    "allowSilentMidiFallback": False,
+    "preserveApprovedAudioAssets": True,
+    "requireExplicitAlternativeForUnsupportedEdit": True,
+    "requireContinuityReport": True,
+}
+
 DEFAULT_POLICY_FALLBACK: dict[str, Any] = {
-    "schemaVersion": 1,
+    "schemaVersion": 3,
     "policyId": "ai-native-daw-permanent-production-policy",
     "defaultFullMusicEngine": "yue2-native",
     "allowSilentMidiFallback": False,
@@ -40,6 +53,7 @@ DEFAULT_POLICY_FALLBACK: dict[str, Any] = {
     "requireEngineProvenance": True,
     "preserveOriginalTake": True,
     "requireUserApprovalForPaidServices": True,
+    "continuityPolicy": dict(DEFAULT_CONTINUITY_POLICY),
     "shortValidationDurationSec": {"min": 15, "default": 22, "max": 30},
 }
 
@@ -48,7 +62,16 @@ def load_production_policy() -> dict[str, Any]:
     data = _read_json(POLICY_DIR / "default_policy.json", DEFAULT_POLICY_FALLBACK)
     merged = dict(DEFAULT_POLICY_FALLBACK)
     merged.update(data)
+    cp = dict(DEFAULT_CONTINUITY_POLICY)
+    if isinstance(data.get("continuityPolicy"), dict):
+        cp.update(data["continuityPolicy"])
+    merged["continuityPolicy"] = cp
     return merged
+
+
+def load_continuity_policy() -> dict[str, Any]:
+    """Return Permanent Music Continuity Policy enforced across AI Producer, REST, MCP, Planner & Jobs."""
+    return dict(load_production_policy().get("continuityPolicy") or DEFAULT_CONTINUITY_POLICY)
 
 
 def load_engine_routing() -> dict[str, Any]:
