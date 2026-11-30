@@ -210,6 +210,85 @@ class GenerationJobManager:
             resolve_production_route,
         )
 
+        from engine.continuity import load_continuity_state
+        from engine.continuity.continuation import ContinuationBlocked, resolve_continuation_source
+        from engine.continuity.intent import classify_music_edit_intent
+
+        def blocked(reason: str) -> dict[str, Any]:
+            return {
+                "supported": False, "blocked": True, "status": "BLOCKED_UNSUPPORTED",
+                "silentFallbackBlocked": True, "projectId": project_id,
+                "baseVersionId": cont_cfg.get("parentVersionId"),
+                "reason": reason, "messageEn": reason,
+                "messageKo": "이 수정은 현재 프로젝트 상태에서 안전하게 실행할 수 없습니다. " + reason,
+            }
+
+        plan = plan.model_copy(deep=True)
+        cont_cfg = dict(plan.generationStrategy.get("continuity") or {})
+        method = cont_cfg.get("editMethod")
+        project = store.load_project(project_id)
+        state = load_continuity_state(project)
+        canonical = bool((project.musicContinuity or {}).get("versionTree", {}).get("versions"))
+        explicit_legacy_midi = (
+            not canonical
+            and (
+                plan.mode == "loop_midi"
+                or (engine_choice == "local-multitrack-composer"
+                    and (production_mode or plan.generationStrategy.get("productionMode")) == "editable_midi")
+            )
+            and method != "native_continuation"
+            and cont_cfg.get("intent") != "EXTEND_MUSIC"
+        )
+        if explicit_legacy_midi:
+            # Draft projects can still use their explicit MIDI tools. A bootstrap
+            # preview of a version is not a registered production parent.
+            cont_cfg = {}
+            method = None
+        if plan.projectId != project_id:
+            return blocked("Composition plan belongs to another project")
+        if cont_cfg.get("blocked") or cont_cfg.get("requiresUserChoice"):
+            return blocked("An unresolved user choice blocks execution")
+        if plan.mode == "full_music" and canonical and not method:
+            inferred = classify_music_edit_intent(project, plan.instruction, continuity_state=state)
+            if inferred["intent"] != "NEW_MUSIC":
+                return blocked("Existing music requires a pinned production edit plan")
+        if method and method not in (
+            "fresh_generation", "native_continuation", "semantic_token_resynthesis",
+            "score_conditioned_variation", "full_reinterpretation"
+        ):
+            return blocked("This edit requires a supported scoped editing workflow")
+        is_native_continuation = method == "native_continuation"
+        if cont_cfg.get("intent") == "EXTEND_MUSIC" and not is_native_continuation:
+            return blocked("An extension requires native continuation")
+        scope = cont_cfg.get("productionScope") or {}
+        if method and method != "fresh_generation":
+            if (scope.get("projectId") != project_id
+                or scope.get("baseVersionId") != cont_cfg.get("parentVersionId")
+                or scope.get("baseRevision") != project.revision
+                or scope.get("executionMethod") != method
+                or not any(v.versionId == scope.get("baseVersionId") for v in state.versionTree.versions)):
+                return blocked("A current project revision and an explicit parent version are required")
+            if method in ("score_conditioned_variation", "full_reinterpretation") and not cont_cfg.get("allowFullRerender"):
+                return blocked("Whole-mix regeneration requires an explicit alternative take request")
+        continuation_source = None
+        if is_native_continuation:
+            if engine_choice not in ("auto", "yue2-native") or plan.mode != "full_music":
+                return blocked("Native continuation requires the YuE2 full-music engine")
+            if not cont_cfg.get("inheritedFromMusicDna") or not cont_cfg.get("updatedDna") or not cont_cfg.get("promptVersion"):
+                return blocked("Native continuation is missing its persistent revision plan")
+            runtime = probe_yue2()
+            if not runtime.get("available") or not runtime.get("modelVersion"):
+                return blocked("No verified YuE2 runtime is available")
+            try:
+                continuation_source = resolve_continuation_source(
+                    project, state, cont_cfg, store.project_dir(project_id), runtime["modelVersion"]
+                )
+                _, _, (_, start, end) = continuation_source
+                if min(180, max(15, round(float(plan.musicalIdentity.get("durationSec") or 22)))) < end - start + .5:
+                    raise ContinuationBlocked("Requested duration leaves no room for a new section")
+            except (ContinuationBlocked, ValueError, OSError) as exc:
+                return blocked(str(exc))
+
         resolved_prod_mode = production_mode or (str(plan.generationStrategy.get("productionMode") or "") or None)
         route = resolve_production_route(
             mode=plan.mode,
@@ -245,10 +324,13 @@ class GenerationJobManager:
         engine_choice = routed_engine
 
         # Capture baseRevision & track fingerprints BEFORE generation starts (Section 15 concurrent edit safety!)
-        save_composition_plan(project_id, plan)
-        snap_proj = store.load_project(project_id)
-        base_rev = snap_proj.revision
-        base_fps = snapshot_track_fingerprints(snap_proj)
+        if is_native_continuation and routed_engine != "yue2-native":
+            return blocked("Routing resolved to a different engine")
+        try:
+            _, base_rev = save_composition_plan(project_id, plan, expected_revision=project.revision)
+        except store.RevisionConflictError:
+            return blocked("Project changed while queuing the production plan")
+        base_fps = snapshot_track_fingerprints(project)
 
         job_id = make_id("gjob")
         take_id = make_id("take")
@@ -272,6 +354,7 @@ class GenerationJobManager:
             "engineRequested": engine_choice,
             "seed": actual_seed,
             "baseRevision": base_rev,
+            "baseVersionId": cont_cfg.get("parentVersionId"),
             "status": "planning",
             "stage": "planning",
             "progress": 5,
@@ -316,7 +399,16 @@ class GenerationJobManager:
                     self._append_log(job_id, "generating", 40, "Running native YuE2 synthesis (official resting-voice ABC + yue-synth Metal)")
                     out_wav = take_dir / "preview.wav"
                     np_cfg = dict(plan.generationStrategy.get("nativePerformance") or {})
-                    cont_meta = dict(plan.generationStrategy.get("continuity") or {})
+                    cont_meta = cont_cfg
+                    persisted_continuation_tokens = None
+                    if continuation_source:
+                        if proj.revision != base_rev:
+                            raise ContinuationBlocked("Project revision changed before generation")
+                        current_source = resolve_continuation_source(
+                            proj, load_continuity_state(proj), cont_meta, pdir, runtime["modelVersion"]
+                        )
+                        if current_source != continuation_source:
+                            raise ContinuationBlocked("Pinned parent changed before generation")
                     inh_params = dict(cont_meta.get("inheritedParameters") or {})
 
                     # Reuse parent ABC score if available & not overridden (Section 19 ABC Continuity)
@@ -329,9 +421,7 @@ class GenerationJobManager:
                     if cont_meta.get("inheritedFromMusicDna"):
                         from engine.continuity import (
                             load_abc_score_text,
-                            load_continuity_state,
                             load_semantic_token_string,
-                            trim_semantic_tokens_for_range,
                             verify_token_asset_compatibility,
                         )
 
@@ -344,28 +434,9 @@ class GenerationJobManager:
                                 except Exception:
                                     pass
 
-                        # Wire real Source Token Continuation (Section 18) when editMethod == "native_continuation"
-                        if cont_meta.get("editMethod") == "native_continuation" and cont_meta.get("parentTokenAssetId"):
-                            tok_obj = next((t for t in c_state.tokenAssets if t.id == cont_meta["parentTokenAssetId"]), None)
-                            if tok_obj:
-                                compat = verify_token_asset_compatibility(tok_obj, project_id=project_id)
-                                if compat.get("compatible"):
-                                    raw_tok_csv = load_semantic_token_string(project_id, tok_obj)
-                                    src_range = dict(cont_meta.get("sourceRange") or {})
-                                    s_start = float(src_range.get("startSec", 0.0))
-                                    s_end = float(src_range["endSec"]) if src_range.get("endSec") is not None else tok_obj.durationSec
-                                    sliced_csv, act_start, act_end, _ = trim_semantic_tokens_for_range(
-                                        raw_tok_csv,
-                                        source_start_sec=s_start,
-                                        source_end_sec=s_end,
-                                    )
-                                    source_tokens_arg = (sliced_csv, act_start, act_end)
-                                    continuation_join_sec = act_end
-                                    p_ver = next((v for v in c_state.versionTree.versions if v.versionId == cont_meta.get("parentVersionId")), None)
-                                    if p_ver and p_ver.audioRelativePath:
-                                        cand_p = store.project_dir(project_id) / p_ver.audioRelativePath
-                                        if cand_p.is_file():
-                                            continuation_parent_wav = cand_p
+                        if continuation_source:
+                            continuation_parent_wav, parent_sha, source_tokens_arg = continuation_source
+                            _, source_start_sec, continuation_join_sec = source_tokens_arg
 
                         # Wire optional Semantic Token Resynthesis (Section 17) when explicitly requested
                         if cont_meta.get("editMethod") == "semantic_token_resynthesis" and cont_meta.get("parentTokenAssetId"):
@@ -373,6 +444,8 @@ class GenerationJobManager:
                             if tok_obj and verify_token_asset_compatibility(tok_obj, project_id=project_id).get("compatible"):
                                 semantic_tokens_arg = load_semantic_token_string(project_id, tok_obj)
 
+                    if method == "semantic_token_resynthesis" and not semantic_tokens_arg:
+                        raise ContinuationBlocked("Token replay requires a verified parent stream")
                     resolved_cot = str(np_cfg.get("cot") or inh_params.get("cot") or ("full" if source_tokens_arg else "melody"))
                     resolved_cfg = float(np_cfg["cfgScale"]) if np_cfg.get("cfgScale") is not None else float(inh_params.get("cfg_scale", 2.4))
                     resolved_temp = float(np_cfg["semanticTemperature"]) if np_cfg.get("semanticTemperature") is not None else float(inh_params.get("semantic_temperature", 0.80))
@@ -390,22 +463,55 @@ class GenerationJobManager:
                         semantic_tokens=semantic_tokens_arg,
                         cancel_event=cancel_ev,
                         use_demucs_vocal_qa=True,
+                        require_continuation=is_native_continuation,
                     )
                     seam_report = None
                     if continuation_parent_wav and continuation_join_sec is not None:
                         from engine.continuity import splice_continuation_preserving_original
 
+                        from engine.continuity.schema import normalize_token_csv_string
+
+                        report_tokens = yue_res.get("semanticTokensPath")
+                        if not report_tokens:
+                            raise ContinuationBlocked("Native continuation did not return a token stream")
+                        actual_request = yue_res.get("request") or {}
+                        if (actual_request.get("source_tokens") != source_tokens_arg[0]
+                            or actual_request.get("source_start") != source_start_sec
+                            or actual_request.get("source_end") != continuation_join_sec
+                            or actual_request.get("semantic_tokens")):
+                            raise ContinuationBlocked("Actual native request did not match the pinned continuation")
+                        full_tokens = source_tokens_arg[0].split(",")
+                        start_frame = round(source_start_sec * 25)
+                        end_frame = round(continuation_join_sec * 25)
+                        rendered_csv, rendered_count = normalize_token_csv_string(Path(report_tokens).read_text())
+                        rendered = rendered_csv.split(",")
+                        sent_context = full_tokens[start_frame:end_frame]
+                        if (rendered[:len(sent_context)] != sent_context or rendered_count <= len(sent_context)
+                            or abs(sf.info(raw_synth_wav).duration - rendered_count / 25) > .04):
+                            raise ContinuationBlocked("Native render does not prove a prefix-inclusive token timeline")
+                        persisted_continuation_tokens = ",".join(full_tokens[:end_frame] + rendered[len(sent_context):])
                         seam_report = splice_continuation_preserving_original(
                             continuation_parent_wav,
                             raw_synth_wav,
                             out_wav,
                             join_sec=continuation_join_sec,
+                            source_start_sec=source_start_sec,
+                            expected_original_sha256=parent_sha,
                         )
                         yue_res["durationSec"] = seam_report["combinedDurationSec"]
                         yue_res["seamReport"] = seam_report
+                    if is_native_continuation and (
+                        not seam_report or not seam_report["protectedPcmExact"] or seam_report["seamClickDetected"]
+                    ):
+                        raise ContinuationBlocked("Protected PCM or splice integrity check failed")
                     self._update(job_id, status="validating_quality", stage="validating_quality", progress=84)
                     self._append_log(job_id, "validating_quality", 86, "Analyzing actual YuE2 WAV (BS.1770-4, BPM, Vocal QA, 5-Gate Quality Gate)")
                     audio, sr = sf.read(str(out_wav), dtype="float32", always_2d=True)
+                    audio_integrity = None
+                    if seam_report:
+                        from engine.continuity.quality_gate import inspect_continuation_integrity
+
+                        audio_integrity = inspect_continuation_integrity(audio, sr, seam_report["joinBoundarySec"])
                     loud = loudness.measure_loudness(audio, sr)
                     lvl_gain = round(max(-12.0, min(12.0, -16.0 - float(loud["integratedLufs"]))), 2)
                     vocal_sc = yue_res["vocalScreening"]
@@ -464,6 +570,14 @@ class GenerationJobManager:
                         silent_fallback_occurred=False,
                     )
 
+                    gen_prov["productionExecution"] = {
+                        "method": method or ("score_conditioned_variation" if resolved_abc else "fresh_generation"),
+                        "baseVersionId": cont_cfg.get("parentVersionId"),
+                        "scope": scope or None,
+                        "requestRelativePath": f"takes/{take_id}/request.json",
+                        "splice": seam_report,
+                        "audioIntegrity": audio_integrity,
+                    }
                     warn_list: list[str] = []
                     if vocal_sc.get("status") == "REJECT":
                         warn_list.append("Vocal leakage REJECTED — do not approve as instrumental.")
@@ -495,6 +609,7 @@ class GenerationJobManager:
                         artifacts=[
                             TakeArtifact(
                                 role="full_mix",
+                                productionSourceKind="native_full_mix",
                                 name=f"{plan.musicalIdentity.get('title', 'YuE2 Mix')} (Native Audio)",
                                 trackType="audio",
                                 color="#6a997c",
@@ -606,7 +721,8 @@ class GenerationJobManager:
                 if cancel_ev.is_set():
                     raise GenerationCancelledError("Cancelled before persisting take")
 
-                persist_take(project_id, take)
+                if not is_native_continuation:
+                    persist_take(project_id, take)
 
                 # Phase 05.4 Continuity Persistence (Sections 7, 15, 16, 26):
                 # Persist Semantic Token Asset, ABC Asset, GenerationLineage & MusicalVersion cleanly!
@@ -615,7 +731,6 @@ class GenerationJobManager:
                         from engine.continuity import (
                             MusicDNA,
                             PromptVersion,
-                            load_continuity_state,
                             record_derived_version,
                             register_root_version,
                         )
@@ -623,7 +738,7 @@ class GenerationJobManager:
 
                         c_state = load_continuity_state(store.load_project(project_id))
                         cont_meta = dict(plan.generationStrategy.get("continuity") or {})
-                        tok_path = yue_res.get("semanticTokensPath")
+                        tok_path = persisted_continuation_tokens or yue_res.get("semanticTokensPath")
                         abc_path_str = yue_res.get("planAbcPath")
                         abc_txt = Path(abc_path_str).read_text(encoding="utf-8") if (abc_path_str and Path(abc_path_str).is_file()) else None
                         if cont_meta.get("inheritedFromMusicDna") and cont_meta.get("updatedDna") and cont_meta.get("promptVersion"):
@@ -652,6 +767,9 @@ class GenerationJobManager:
                                     "semantic_temperature": ((yue_res.get("request") or {}).get("semantic_sampling") or {}).get("temperature"),
                                 },
                                 protected_prefix_sec=(yue_res.get("seamReport") or {}).get("protectedPrefixSec"),
+                                source_range={"startSec": source_start_sec, "endSec": continuation_join_sec} if is_native_continuation else None,
+                                candidate_take=take.model_dump() if is_native_continuation else None,
+                                audio_integrity=audio_integrity,
                                 activate_immediately=False,  # Section 27: never silently overwrite approved version!
                                 run_panns_gate=False,
                             )
@@ -709,7 +827,8 @@ class GenerationJobManager:
                                 mark_user_approved=False,
                             )
                     except Exception:
-                        pass
+                        if is_native_continuation:
+                            raise
 
                 self._update(job_id, status="ready_for_preview", stage="ready_for_preview", progress=100, takeId=take.id)
                 self._append_log(job_id, "ready_for_preview", 100, f"Take ready for preview ({take.title})")
@@ -808,6 +927,7 @@ class GenerationJobManager:
                     rel = st["wavPath"].relative_to(pdir).as_posix()
                     artifacts.append(
                         TakeArtifact(
+                            productionSourceKind="separated_stem",
                             role=st["role"],
                             name=st["name"],
                             trackType="stem",
@@ -863,13 +983,21 @@ class GenerationJobManager:
 generation_jobs = GenerationJobManager()
 
 
-def save_composition_plan(project_id: str, plan: CompositionPlan) -> tuple[dict[str, Any], int]:
+def save_composition_plan(project_id: str, plan: CompositionPlan, *, expected_revision: int | None = None) -> tuple[dict[str, Any], int]:
     proj = store.load_project(project_id)
     plan_dict = plan.model_dump()
+    scope = (plan_dict["generationStrategy"].get("continuity") or {}).get("productionScope")
+    if scope and scope.get("baseRevision") == proj.revision:
+        scope["baseRevision"] = proj.revision + 1
     existing = [p for p in proj.compositionPlans if p.get("id") != plan.id]
     existing.append(plan_dict)
-    proj.compositionPlans = existing[-20:]
-    saved = store.save_project(proj, clear_autosave=False, expected_revision=proj.revision)
+    pinned = {
+        v.get("planId") for v in
+        ((proj.musicContinuity or {}).get("versionTree") or {}).get("versions", [])
+    }
+    recent = {p["id"] for p in existing[-20:]}
+    proj.compositionPlans = [p for p in existing if p["id"] in pinned or p["id"] in recent]
+    saved = store.save_project(proj, clear_autosave=False, expected_revision=proj.revision if expected_revision is None else expected_revision)
     return plan_dict, saved.revision
 
 
@@ -887,7 +1015,12 @@ def persist_take(project_id: str, take: Take) -> tuple[dict[str, Any], int]:
     take_dict = take.model_dump()
     existing = [t for t in proj.takes if t.get("id") != take.id]
     existing.append(take_dict)
-    proj.takes = existing[-30:]
+    pinned = {
+        v.get("takeId") for v in
+        ((proj.musicContinuity or {}).get("versionTree") or {}).get("versions", [])
+    }
+    recent = {t["id"] for t in existing[-30:]}
+    proj.takes = [t for t in existing if t["id"] in pinned or t["id"] in recent]
     saved = store.save_project(proj, clear_autosave=False, expected_revision=proj.revision)
     return take_dict, saved.revision
 
@@ -933,6 +1066,17 @@ def reject_take(project_id: str, take_id: str) -> tuple[dict[str, Any], int]:
             break
     if not target:
         raise FileNotFoundError(f"Take not found: {take_id}")
+    if proj.musicContinuity:
+        from engine.continuity import load_continuity_state
+
+        state = load_continuity_state(proj)
+        candidate = next((v for v in state.versionTree.versions if v.takeId == take_id), None)
+        if candidate:
+            if candidate.userApproved or candidate.versionId == state.versionTree.activeVersionId:
+                raise ValueError("Select another version before rejecting the active take; approved versions are protected")
+            candidate.subjectiveStatus = "REJECTED"
+            state.projectMemory.rejectedDirections.append({"versionId": candidate.versionId, "takeId": take_id, "at": utc_now_iso()})
+            proj.musicContinuity = state.model_dump()
     # Record rejection into Project Music Memory
     mem = dict(proj.musicMemory or {})
     rej = list(mem.get("rejectedTakes") or [])
@@ -977,6 +1121,26 @@ def apply_take(
     take = next((t for t in proj.takes if t.get("id") == take_id), None)
     if not take:
         raise FileNotFoundError(f"Take not found: {take_id}")
+
+    if take.get("status") == "rejected":
+        raise ValueError("Rejected takes cannot be applied")
+    execution = ((take.get("provenance") or {}).get("generationProvenance") or {}).get("productionExecution") or {}
+    if execution.get("method") == "native_continuation" and mode != "keep_take":
+        from engine.continuity import load_continuity_state
+
+        state = load_continuity_state(proj)
+        candidate = next((v for v in state.versionTree.versions if v.takeId == take_id), None)
+        if not candidate or not candidate.userApproved or candidate.subjectiveStatus != "APPROVED":
+            raise ValueError("Approve the continuation version before applying it")
+        if (expected_revision != proj.revision
+            or snapshot_track_fingerprints(proj) != take.get("baseTrackFingerprints")
+            or state.versionTree.activeVersionId not in (candidate.versionId, candidate.parentVersionId)):
+            raise ValueError("The continuation's project revision or production scope changed")
+        parent = next((v for v in state.versionTree.versions if v.versionId == candidate.parentVersionId), None)
+        target = next((t for t in proj.tracks if t.id == target_track_id), None)
+        if (mode != "alternative_take" or not target or not parent or not parent.audioAssetId
+            or not any(c.assetId == parent.audioAssetId for c in target.clips)):
+            raise ValueError("Apply a continuation as an inactive alternative take on its parent audio track")
 
     # Duplicate-apply protection (Section 15)
     if take.get("status") == "applied" and not force_reapply and mode not in ("new_project", "alternative_take"):
@@ -1054,6 +1218,7 @@ def apply_take(
                         kind_hint="midi" if art.get("trackType") == "midi" else "audio",
                         source=take.get("provenance", {}).get("engine", "ai-composition"),
                         provenance=f"Take {take_id} ({take.get('title', '')})",
+                        production_source_kind=art.get("productionSourceKind"),
                     )
                     imported_assets[idx] = asset.id
                     if asset.id not in before_ids:

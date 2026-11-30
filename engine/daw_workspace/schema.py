@@ -143,12 +143,19 @@ class Track(DawModel):
     clips: list[Clip] = Field(default_factory=list)
 
 
+ProductionSourceKind = Literal[
+    "native_full_mix", "native_isolated_stem", "separated_stem",
+    "generated_instrument_audio", "sample_performance", "synth_performance", "midi_preview",
+]
+
+
 class Asset(DawModel):
     id: str = Field(default_factory=lambda: make_id("ast"))
     name: str = Field(min_length=1, max_length=160)
     kind: Literal["audio", "midi", "reference"]
     relativePath: str = Field(min_length=1)
     source: str = "imported"
+    productionSourceKind: ProductionSourceKind | None = None
     provenance: str = ""
     sha256: str = Field(min_length=8)
     sampleRate: int = Field(default=0, ge=0)

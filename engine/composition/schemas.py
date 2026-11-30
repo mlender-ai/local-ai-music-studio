@@ -6,7 +6,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from engine.daw_workspace.schema import make_id, utc_now_iso
+from engine.daw_workspace.schema import ProductionSourceKind, make_id, utc_now_iso
 
 
 class CompModel(BaseModel):
@@ -82,6 +82,7 @@ class TakeProvenance(CompModel):
 
 class TakeArtifact(CompModel):
     role: str
+    productionSourceKind: ProductionSourceKind | None = None
     name: str
     trackType: Literal["audio", "stem", "midi"]
     instrumentRef: str | None = None

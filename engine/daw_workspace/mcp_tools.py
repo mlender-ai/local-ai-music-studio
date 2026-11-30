@@ -1573,9 +1573,14 @@ def generate_music_revision_tool(
         parent_version_id=parent_version_id,
         allow_explicit_reinterpretation=allow_explicit_reinterpretation,
     )
-    if rev_plan.get("blocked"):
+    if rev_plan.get("blocked") or rev_plan.get("requiresUserChoice"):
         return rev_plan
-    if rev_plan.get("editMethod") == "studio_sound_design":
+    if rev_plan.get("editMethod") == "native_continuation":
+        return continue_music_tool(
+            instruction=instruction, parent_version_id=rev_plan.get("parentVersionId"),
+            extend_bars=rev_plan.get("extendBars") or 8, seed=seed, sync=sync, project_id=pid,
+        )
+    if rev_plan.get("editMethod") in ("studio_sound_design", "direct_audio_edit"):
         return {
             **rev_plan,
             "requiresYue2Regeneration": False,
@@ -1597,6 +1602,10 @@ def generate_music_revision_tool(
             "parentTokenAssetId": rev_plan.get("parentTokenAssetId"),
             "parentAbcAssetId": rev_plan.get("parentAbcAssetId"),
             "intent": rev_plan.get("intent"),
+            "productionScope": rev_plan.get("productionScope"),
+            "allowFullRerender": rev_plan.get("allowFullRerender", False),
+            "blocked": False,
+            "requiresUserChoice": False,
             "editMethod": rev_plan.get("editMethod"),
             "effectiveStylePrompt": rev_plan["promptVersion"]["effectivePrompt"],
             "promptVersion": rev_plan["promptVersion"],
@@ -1628,10 +1637,11 @@ def continue_music_tool(
     rev_plan = create_music_revision_plan(pid, instruction, parent_version_id=parent_version_id)
     if rev_plan.get("blocked"):
         return rev_plan
-    if not (rev_plan.get("tokenCompatibility") or {}).get("compatible"):
+    if not rev_plan.get("parentVersionId") or not (rev_plan.get("tokenCompatibility") or {}).get("compatible"):
         return {
             "supported": False,
             "blocked": True,
+            "status": "BLOCKED_UNSUPPORTED",
             "reason": "missing_or_incompatible_semantic_tokens",
             "tokenCompatibility": rev_plan.get("tokenCompatibility"),
             "messageKo": "부모 버전에 호환 가능한 Semantic Token 자산이 없어 Native Continuation을 실행할 수 없습니다. 무관한 음악을 생성하여 붙이지 않습니다.",
@@ -1648,7 +1658,11 @@ def continue_music_tool(
     tok_dur = float((rev_plan.get("tokenCompatibility") or {}).get("durationSec") or 24.0)
     end_s = float(source_end_sec) if source_end_sec is not None else tok_dur
     ext_sec = extend_bars * 4.0 * (60.0 / max(45.0, bpm))
-    plan.musicalIdentity["durationSec"] = round(min(180.0, end_s + ext_sec + 4.0), 1)
+    plan.musicalIdentity["durationSec"] = round(min(180.0, end_s - source_start_sec + ext_sec + 4.0), 1)
+    if rev_plan.get("updatedDna"):
+        profile = rev_plan["updatedDna"].get("vocalProfile") or {}
+        plan.musicalIdentity["instrumentalOnly"] = not profile.get("hasVocals", False)
+        plan.musicalIdentity["lyrics"] = profile.get("lyrics") or ""
     plan.generationStrategy["continuity"] = {
         **(plan.generationStrategy.get("continuity") or {}),
         "inheritedFromMusicDna": True,
@@ -1658,6 +1672,9 @@ def continue_music_tool(
         "parentAbcAssetId": rev_plan.get("parentAbcAssetId"),
         "intent": "EXTEND_MUSIC",
         "editMethod": "native_continuation",
+        "blocked": False,
+        "requiresUserChoice": False,
+        "productionScope": {**(rev_plan.get("productionScope") or {}), "executionMethod": "native_continuation"},
         "sourceRange": {"startSec": source_start_sec, "endSec": end_s},
         "effectiveStylePrompt": (rev_plan.get("promptVersion") or {}).get("effectivePrompt"),
         "promptVersion": rev_plan.get("promptVersion"),

@@ -49,27 +49,10 @@ def compute_layer_integrity_hash(project: Project, track_id: str) -> str:
         return "missing"
     asset_hashes = {a.id: a.sha256 for a in project.assets}
     payload = {
-        "id": trk.id,
-        "type": trk.type,
-        "instrumentRef": trk.instrumentRef,
-        "instrumentConfig": trk.instrumentConfig,
-        "effects": trk.effects,
-        "sends": trk.sends,
-        "gainDb": trk.gainDb,
-        "pan": trk.pan,
-        "clips": [
-            {
-                "id": c.id,
-                "type": c.type,
-                "assetId": c.assetId,
-                "assetSha256": asset_hashes.get(c.assetId or "", ""),
-                "start": c.timelineStartBeats,
-                "dur": c.durationBeats,
-                "offset": c.sourceOffsetSec,
-                "notes": [n.model_dump() for n in c.notes],
-            }
-            for c in trk.clips
-        ],
+        "track": trk.model_dump(exclude={"takeLanes"}),
+        "clipAssets": {
+            c.assetId: asset_hashes.get(c.assetId, "") for c in trk.clips if c.assetId
+        },
     }
     return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")).hexdigest()[:20]
 

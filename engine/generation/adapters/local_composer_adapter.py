@@ -444,6 +444,7 @@ def execute_local_composition(
         start_b = float(plan.generationStrategy.get("startBeats") or 0.0)
         artifacts.append(
             TakeArtifact(
+                productionSourceKind="midi_preview",
                 role=rk,
                 name=f"{rname} ({ident.get('genre', 'AI').title()})",
                 trackType="midi",

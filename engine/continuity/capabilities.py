@@ -25,6 +25,11 @@ def get_continuity_capabilities() -> dict[str, Any]:
     bin_path = Path(str(yue2.get("binaryPath") or "")) if yue2.get("binaryPath") else None
     yue_tokenize_exists = bool(bin_path and bin_path.parent.is_dir() and (bin_path.parent / "yue-tokenize").is_file())
 
+    models_dir = Path(str(yue2.get("modelPath") or "/")).parent
+    audio_tokenizer_weights = any(models_dir.glob("*realaudio*gguf"))
+    audio_encoder_weights = any(models_dir.glob("*MERT*gguf")) or any(models_dir.glob("*mert*gguf"))
+    tokenizer_ready = yue2_ready and yue_tokenize_exists and audio_tokenizer_weights and audio_encoder_weights
+
     yue2_caps = {
         "fresh_generation": {
             "status": "SUPPORTED_VERIFIED" if yue2_ready else "UNAVAILABLE",
@@ -63,16 +68,16 @@ def get_continuity_capabilities() -> dict[str, Any]:
             "verified": yue2_ready,
             "requiresMaxSeq16384": True,
             "note": (
-                "Passing `source_tokens` + `source_start`/`source_end` (25Hz) extends an existing take seamlessly. "
+                "Passing `source_tokens` + `source_start`/`source_end` (25Hz) conditions an extension on the parent. "
                 "Must use `--max-seq 16384` for single-chunk NAR and protect original WAV verbatim before join point."
             ),
         },
         "audio_conditioned_generation": {
-            "status": "SUPPORTED" if (yue2_ready and yue_tokenize_exists) else "UNSUPPORTED_LOCAL",
+            "status": "INSTALLED_UNVERIFIED" if tokenizer_ready else "UNSUPPORTED_LOCAL",
             "verified": False,
             "note": (
                 "Requires optional `yue-tokenize` binary + MERT-v2 + realaudio-tokenizer GGUF (not installed on this host)."
-                if not yue_tokenize_exists
+                if not tokenizer_ready
                 else "yue-tokenize binary detected; verify realaudio adapter before use."
             ),
         },

@@ -20,6 +20,7 @@ class ArrModel(BaseModel):
 class EditScope(ArrModel):
     projectId: str
     baseRevision: int
+    baseVersionId: str | None = None
     targetTrackIds: list[str] = Field(default_factory=list)
     targetClipIds: list[str] = Field(default_factory=list)
     startBeats: float = Field(ge=0.0)
@@ -324,6 +325,7 @@ def create_arrangement_edit_plan(
     scope = EditScope(
         projectId=project.id,
         baseRevision=project.revision,
+        baseVersionId=((project.musicContinuity or {}).get("versionTree") or {}).get("activeVersionId"),
         targetTrackIds=target_track_ids,
         targetClipIds=target_clip_ids,
         startBeats=round(sb, 4),

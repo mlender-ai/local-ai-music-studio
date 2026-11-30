@@ -33,6 +33,37 @@ def _sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
+def inspect_continuation_integrity(audio: np.ndarray, sample_rate: int, join_seconds: float) -> dict[str, Any]:
+    """Measure signal integrity without replacing listening or inferring instrumentation."""
+    if not len(audio) or not np.isfinite(audio).all():
+        return {"status": "FAIL", "reason": "Missing or non-finite PCM"}
+    hop = max(1, sample_rate // 4)
+    count = len(audio) // hop
+    blocks = audio[:count*hop].reshape(count, hop, audio.shape[1])
+    magnitude = np.max(np.abs(blocks), axis=(1, 2))
+    quiet = np.flatnonzero(magnitude < .001)
+    runs = np.split(quiet, np.where(np.diff(quiet) != 1)[0] + 1)
+    quiet_ranges = [
+        {"startSec": int(run[0])*hop/sample_rate, "endSec": (int(run[-1])+1)*hop/sample_rate}
+        for run in runs if len(run)*hop >= sample_rate
+    ]
+    tail = audio[round(join_seconds*sample_rate):]
+    repeated = sum(np.array_equal(blocks[i - 1], blocks[i]) and magnitude[i] >= .001
+                   for i in range(1, count))
+    clipped = int(np.count_nonzero(np.abs(tail) >= 1))
+    suspect_gaps = [r for r in quiet_ranges if r["startSec"] >= join_seconds and
+                    r["endSec"] < len(audio)/sample_rate-1]
+    stereo = None
+    if audio.shape[1] == 2 and min(np.std(audio, axis=0)) > 1e-10:
+        stereo = float(np.corrcoef(audio.T)[0, 1])
+    return {
+        "status": "FAIL" if not len(tail) or clipped else ("UNCERTAIN" if repeated or suspect_gaps else "PASS"),
+        "quietRanges": quiet_ranges, "interiorTailQuietRanges": suspect_gaps,
+        "repeatedAdjacentNonSilentBlocks": repeated, "clippedTailSamples": clipped,
+        "stereoCorrelation": stereo, "musicalListeningStatus": "UNVERIFIED",
+    }
+
+
 def _chroma_profile(mono: np.ndarray, sr: int) -> np.ndarray:
     """12-bin harmonic chroma energy vector over 55-2000 Hz."""
     if len(mono) < 512:

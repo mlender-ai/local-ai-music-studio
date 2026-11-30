@@ -201,6 +201,24 @@ def reject_proposal(project_id: str, proposal_id: str) -> dict[str, Any]:
     return prop
 
 
+def _restore_timeline_snapshot(current: Project, snapshot: dict[str, Any]) -> Project:
+    restored = Project.model_validate(store.migrate_project_dict(snapshot))
+    versions = ((current.musicContinuity or {}).get("versionTree") or {}).get("versions")
+    if not versions:
+        return restored
+    # Timeline undo/redo does not undo independently stored production decisions.
+    restored.musicContinuity = current.musicContinuity
+    restored.assets = list({a.id: a for a in [*restored.assets, *current.assets]}.values())
+    restored.takes = list({t["id"]: t for t in [*restored.takes, *current.takes]}.values())
+    restored.compositionPlans = list({
+        plan["id"]: plan for plan in [*restored.compositionPlans, *current.compositionPlans]
+    }.values())
+    old_locks = (restored.musicMemory or {}).get("layerStates", {})
+    live_locks = (current.musicMemory or {}).get("layerStates", {})
+    restored.musicMemory = {**restored.musicMemory, "layerStates": {**old_locks, **live_locks}}
+    return restored
+
+
 def undo_project(project_id: str) -> Project:
     proj = store.load_project(project_id)
     with _prop_lock:
@@ -209,10 +227,9 @@ def undo_project(project_id: str) -> Project:
             raise ValueError("Nothing to undo on server history")
         prev_dict = hist["undo"].pop()
         hist["redo"].append(proj.model_dump())
+        restored = _restore_timeline_snapshot(proj, prev_dict)
+        saved = store.save_project(restored, clear_autosave=False, expected_revision=proj.revision)
         _save_history(project_id, hist)
-
-    restored = Project.model_validate(store.migrate_project_dict(prev_dict))
-    saved = store.save_project(restored, clear_autosave=False, expected_revision=proj.revision)
     event_bus.publish(
         "project.updated",
         {"projectId": project_id, "revision": saved.revision, "reason": "Undo", "project": saved.model_dump()},
@@ -228,10 +245,9 @@ def redo_project(project_id: str) -> Project:
             raise ValueError("Nothing to redo on server history")
         next_dict = hist["redo"].pop()
         hist["undo"].append(proj.model_dump())
+        restored = _restore_timeline_snapshot(proj, next_dict)
+        saved = store.save_project(restored, clear_autosave=False, expected_revision=proj.revision)
         _save_history(project_id, hist)
-
-    restored = Project.model_validate(store.migrate_project_dict(next_dict))
-    saved = store.save_project(restored, clear_autosave=False, expected_revision=proj.revision)
     event_bus.publish(
         "project.updated",
         {"projectId": project_id, "revision": saved.revision, "reason": "Redo", "project": saved.model_dump()},
@@ -380,6 +396,8 @@ def interpret_producer_instruction(
                     active_reference_id=active_reference_id,
                     persist_feedback=False,
                 )
+                if rev_plan.get("blocked") or rev_plan.get("requiresUserChoice"):
+                    return {**rev_plan, "supported": False, "blocked": True, "action": "unsupported_selective_edit"}
                 return {
                     "supported": True,
                     "action": "composition_plan",

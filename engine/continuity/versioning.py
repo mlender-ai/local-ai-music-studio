@@ -57,8 +57,8 @@ def load_continuity_state(project: Project) -> ContinuityState:
                     state.musicDna = boot
                     state.versionTree.songId = boot.songId
             return state
-        except Exception:
-            pass
+        except (ValueError, TypeError) as exc:
+            raise ValueError("Persisted continuity state could not be read") from exc
 
     state = ContinuityState()
     boot = bootstrap_music_dna_from_project(project)
@@ -173,6 +173,8 @@ def register_root_version(
     state = load_continuity_state(project) if (project := proj) else ContinuityState()
     pdir = store.project_dir(project_id)
 
+    if (proj.musicContinuity or {}).get("versionTree", {}).get("versions"):
+        raise ValueError("Project already has a canonical root version")
     v_id = "V1"
     dna.projectId = project_id
     dna.activeVersionId = v_id
@@ -243,6 +245,8 @@ def register_root_version(
         if ast:
             audio_relative_path = ast.relativePath
             audio_sha = ast.sha256
+    if tok_asset:
+        tok_asset.audioSha256 = audio_sha
 
     lineage = GenerationLineage(
         takeId=take_id,
@@ -322,6 +326,19 @@ def register_root_version(
     }
 
 
+def _assert_approvable(version: MusicalVersion) -> None:
+    if version.subjectiveStatus == "REJECTED":
+        raise ValueError("A rejected version cannot be approved")
+    if version.editMethod == "native_continuation":
+        gates = (version.continuityReport or {}).get("gates") or {}
+        if (version.continuityReport or {}).get("technicalOverallStatus") == "FAIL" or gates.get(
+            "gateE_protectedAssetIntegrity", {}
+        ).get("status") != "PASS" or any(
+            gate.get("status") == "FAIL" for gate in gates.values()
+        ):
+            raise ValueError("Continuation has not passed required integrity checks")
+
+
 def record_musical_feedback(
     project_id: str,
     *,
@@ -362,19 +379,24 @@ def record_musical_feedback(
     )
 
     if approve_version and v_id:
-        for v in state.versionTree.versions:
-            if v.versionId == v_id:
-                v.userApproved = True
-                v.subjectiveStatus = "APPROVED"
-                v.isExperimental = False
-                state.versionTree.lastApprovedVersionId = v_id
-                state.versionTree.activeVersionId = v_id
-                if state.musicDna:
-                    state.musicDna.approvedIdentity.approvedVersionId = v_id
-                    state.musicDna.approvedIdentity.approvedByUser = True
-                    state.musicDna.approvedIdentity.approvedAt = entry["recordedAt"]
-                    state.musicDna.approvedIdentity.notes.append(note.strip())
-                break
+        version = next((v for v in state.versionTree.versions if v.versionId == v_id), None)
+        if version is None:
+            raise ValueError("Music version does not exist")
+        _assert_approvable(version)
+        version.userApproved = True
+        version.subjectiveStatus = "APPROVED"
+        version.isExperimental = False
+        state.versionTree.lastApprovedVersionId = v_id
+        state.versionTree.activeVersionId = v_id
+        state.versionTree.selectedVersionId = v_id
+        if version.musicDnaSnapshot:
+            state.musicDna = MusicDNA.model_validate(version.musicDnaSnapshot)
+        if state.musicDna:
+            state.musicDna.activeVersionId = v_id
+            state.musicDna.approvedIdentity.approvedVersionId = v_id
+            state.musicDna.approvedIdentity.approvedByUser = True
+            state.musicDna.approvedIdentity.approvedAt = entry["recordedAt"]
+            state.musicDna.approvedIdentity.notes.append(note.strip())
 
     saved = save_continuity_state(project_id, state, expected_revision=proj.revision)
     return {
@@ -470,7 +492,7 @@ def create_music_revision_plan(
             )
             if state.musicDna and feat not in state.musicDna.preservationPolicy.protectedFeatureKeys:
                 state.musicDna.preservationPolicy.protectedFeatureKeys.append(feat)
-        save_continuity_state(project_id, state, expected_revision=proj.revision)
+        proj = save_continuity_state(project_id, state, expected_revision=proj.revision)
 
     # Blocked unsupported selective edit -> return honest plan with zero silent regeneration / zero MIDI fallback!
     if blocked:
@@ -524,10 +546,23 @@ def create_music_revision_plan(
     parent_tok_id = (parent_ver.tokenAssetId if parent_ver else None) or (
         parent_dna.generation.semanticTokenAssetId if parent_dna else None
     )
+    if parent_ver:
+        parent_tok_id = parent_ver.tokenAssetId
     if parent_tok_id:
         tok_obj = next((t for t in state.tokenAssets if t.id == parent_tok_id), None)
         if tok_obj:
             token_compat = verify_token_asset_compatibility(tok_obj, project_id=project_id)
+
+    scope = {
+        "projectId": project_id,
+        "baseVersionId": resolved_parent_id,
+        "baseRevision": proj.revision,
+        "targetTrackId": intent_info.get("targetTrackId") or (selection or {}).get("selectedTrackId"),
+        "targetInstruments": list(intent_info.get("targetInstruments") or []),
+        "selection": dict(selection or {}),
+        "executionMethod": edit_method,
+        "preserveExistingAssets": True,
+    }
 
     # Compact Change Preview (Section 38)
     method_labels_ko = {
@@ -558,6 +593,9 @@ def create_music_revision_plan(
         "parentTokenAssetId": parent_tok_id,
         "parentAbcAssetId": parent_ver.abcAssetId if parent_ver else (parent_dna.generation.abcScoreAssetId if parent_dna else None),
         "tokenCompatibility": token_compat,
+        "productionScope": scope,
+        "extendBars": intent_info.get("extendBars"),
+        "allowFullRerender": bool(allow_explicit_reinterpretation or intent_info["intent"] == "ALTERNATIVE_TAKE"),
         "intent": intent_info["intent"],
         "editMethod": edit_method,
         "requiresYue2Regeneration": bool(intent_info.get("requiresYue2Regeneration", False)),
@@ -613,6 +651,8 @@ def record_derived_version(
     is_branch: bool = False,
     activate_immediately: bool = False,
     run_panns_gate: bool = True,
+    candidate_take: dict[str, Any] | None = None,
+    audio_integrity: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Persist a new child version in the Musical Version Tree with full Lineage & Continuity Quality Gate.
 
@@ -628,6 +668,9 @@ def record_derived_version(
         if (parent_ver and parent_ver.musicDnaSnapshot)
         else (state.musicDna or updated_dna)
     )
+
+    if not parent_ver:
+        raise ValueError("A persisted parent version is required")
 
     new_vid, branch_name = _next_version_id(state.versionTree, parent_version_id, is_branch=is_branch)
     root_vid = (parent_ver.rootVersionId if parent_ver else None) or state.versionTree.rootVersionId or new_vid
@@ -689,6 +732,9 @@ def record_derived_version(
             audio_relative_path = ast.relativePath
             cand_wav = pdir / ast.relativePath
 
+    if tok_asset:
+        tok_asset.audioSha256 = _sha256_file(cand_wav) if cand_wav else None
+
     continuity_report = evaluate_music_continuity_gate(
         parent_version_id=parent_version_id,
         new_version_id=new_vid,
@@ -704,6 +750,11 @@ def record_derived_version(
         protected_prefix_sec=protected_prefix_sec,
         run_panns=run_panns_gate,
     )
+
+    if audio_integrity is not None:
+        continuity_report["audioIntegrity"] = audio_integrity
+        if audio_integrity["status"] == "FAIL":
+            continuity_report["technicalOverallStatus"] = "FAIL"
 
     lineage = GenerationLineage(
         takeId=take_id,
@@ -769,7 +820,13 @@ def record_derived_version(
         state.versionTree.selectedVersionId = new_vid
         state.musicDna = updated_dna
 
-    saved = save_continuity_state(project_id, state, expected_revision=proj.revision)
+    if candidate_take is not None:
+        proj.takes = [t for t in proj.takes if t.get("id") != candidate_take["id"]] + [candidate_take]
+        state.updatedAt = utc_now_iso()
+        proj.musicContinuity = state.model_dump()
+        saved = store.save_project(proj, clear_autosave=False, expected_revision=proj.revision)
+    else:
+        saved = save_continuity_state(project_id, state, expected_revision=proj.revision)
     return {
         "projectId": saved.id,
         "revision": saved.revision,
@@ -813,6 +870,7 @@ def select_or_restore_version(
         restored_dna.activeVersionId = target.versionId
         state.musicDna = restored_dna
     if approve:
+        _assert_approvable(target)
         target.userApproved = True
         target.subjectiveStatus = "APPROVED"
         target.isExperimental = False

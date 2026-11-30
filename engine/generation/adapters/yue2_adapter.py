@@ -1142,8 +1142,11 @@ def run_yue2_generation(
     cancel_event: threading.Event | None = None,
     timeout_sec: float = 480.0,
     use_demucs_vocal_qa: bool = False,
+    require_continuation: bool = False,
 ) -> dict[str, Any]:
     """Execute real native YuE2 (`compile_score.py` resting-voice ABC + `yue-synth` Metal + `--tokens` + Demucs vocal QA)."""
+    if require_continuation and (not source_tokens or not source_tokens[0] or semantic_tokens):
+        raise ValueError("Native continuation requires a nonempty parent token stream")
     info = probe_yue2()
     if not info["available"]:
         raise RuntimeError(info["statusNoteEn"])

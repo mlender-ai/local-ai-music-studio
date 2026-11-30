@@ -133,11 +133,16 @@ def _detect_feedback_signals(text: str) -> dict[str, Any]:
 
 def _find_isolated_track_for_instrument(project: Project, inst: str) -> dict[str, Any] | None:
     aliases = dict(INSTRUMENT_KEYWORDS).get(inst, (inst,))
+    assets = {a.id: a for a in project.assets}
     for trk in project.tracks:
         if not trk.clips:
             continue
-        # A full stereo mix track is NOT an isolated instrument track!
-        if trk.type == "audio" and not trk.stemLabel and len(project.tracks) <= 2:
+        source_kind = (trk.stemMeta or {}).get("sourceKind")
+        if (trk.stemLabel == "other" or source_kind == "native_full_mix" or any(
+            assets[c.assetId].productionSourceKind == "native_full_mix" for c in trk.clips if c.assetId in assets
+        )):
+            continue
+        if trk.type == "audio" and not trk.stemLabel:
             if any(k in trk.name.lower() for k in ("mix", "master", "native", "yue2", "take", "suite", "original", "v1", "v2")):
                 continue
         hay = f"{trk.name} {trk.stemLabel or ''} {trk.instrumentRef or ''}".lower()
@@ -381,7 +386,7 @@ def classify_music_edit_intent(
         extend_bars = max(4, min(16, int(bars_m.group(1)))) if bars_m else 8
         return {
             "intent": "EXTEND_MUSIC",
-            "editMethod": "native_continuation" if can_native_cont else "score_conditioned_variation",
+            "editMethod": "native_continuation",
             "hasExistingMusic": True,
             "inheritMusicDna": True,
             "parentVersionId": active_version_id,

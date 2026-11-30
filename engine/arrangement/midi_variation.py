@@ -560,8 +560,18 @@ def execute_arrangement_edit_plan(
     seed: int = 42,
 ) -> dict[str, Any]:
     """Execute structural arrangement edits (`strip_to_tracks`, `extend_section`) or generate a Variation Take."""
+    current = store.load_project(project_id)
+    if plan.scope.projectId != project_id:
+        raise ValueError("Arrangement plan belongs to another project")
+    active = ((current.musicContinuity or {}).get("versionTree") or {}).get("activeVersionId")
+    if active and plan.scope.baseRevision != current.revision:
+        raise store.RevisionConflictError(plan.scope.baseRevision, current.revision, current)
+    if active and plan.scope.baseVersionId != active:
+        raise ValueError("Arrangement plan does not target the current music version")
+    if active and plan.operation in ("replace_range", "alternative_take", "add_layer"):
+        raise ValueError("BLOCKED_UNSUPPORTED: independent audio regeneration is unavailable for this project")
     if plan.operation == "extend_section":
-        proj = store.load_project(project_id)
+        proj = current
         bpb = proj.timeSignature.beats_per_bar
         add_beats = max(bpb, plan.extendBars * bpb)
         split_at = plan.scope.endBeats
@@ -587,13 +597,13 @@ def execute_arrangement_edit_plan(
         return {"applied": True, "operation": "extend_section", "messageKo": msg_ko, "project": saved.model_dump(), "revision": saved.revision}
 
     if plan.operation == "strip_to_tracks":
-        proj = store.load_project(project_id)
+        proj = current
         sb, eb = plan.scope.startBeats, plan.scope.endBeats
         proposals.record_undo_snapshot(proj)
         updated = deepcopy(proj)
         stripped_names: list[str] = []
         for trk in updated.tracks:
-            if trk.id not in plan.keepTrackIds:
+            if trk.id not in plan.keepTrackIds and (not active or trk.id in plan.scope.targetTrackIds):
                 before_cnt = len(trk.clips)
                 updated = _carve_out_range_on_track(updated, trk.id, sb, eb)
                 if before_cnt > 0:
@@ -616,7 +626,7 @@ def execute_arrangement_edit_plan(
     if plan.operation == "audio_fade":
         if not plan.scope.targetClipIds:
             raise ValueError("페이드를 적용할 대상 클립을 선택해 주세요.")
-        proj = store.load_project(project_id)
+        proj = current
         proposals.record_undo_snapshot(proj)
         updated = deepcopy(proj)
         for cid in plan.scope.targetClipIds:

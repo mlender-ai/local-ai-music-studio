@@ -21,6 +21,7 @@ from .schema import (
     Asset,
     Project,
     ProjectSummary,
+    ProductionSourceKind,
     SectionMarker,
     Track,
     make_id,
@@ -223,7 +224,7 @@ def create_project(
         sections=sections,
         tracks=tracks,
     )
-    return save_project(proj, expected_revision=None, bump_revision=False)
+    return save_project(proj, expected_revision=0, bump_revision=False)
 
 
 def _read_project_unlocked(pdir: Path, project_id: str) -> Project:
@@ -256,6 +257,29 @@ def save_project(
             current_rev = existing.revision
             if expected_revision is not None and existing.revision != expected_revision:
                 raise RevisionConflictError(expected_revision, existing.revision, existing)
+
+            old_versions = ((existing.musicContinuity or {}).get("versionTree") or {}).get("versions", [])
+            new_versions = {v["versionId"]: v for v in
+                            ((project.musicContinuity or {}).get("versionTree") or {}).get("versions", [])}
+            old_assets = {a.id: (a.relativePath, a.sha256) for a in existing.assets}
+            new_assets = {a.id: (a.relativePath, a.sha256) for a in project.assets}
+            for version in old_versions:
+                current = new_versions.get(version["versionId"])
+                if current is None or any(current.get(field) != version.get(field) for field in (
+                    "parentVersionId", "audioRelativePath", "audioSha256", "tokenAssetId", "abcAssetId"
+                )):
+                    raise ValueError(f"Cannot remove or replace immutable production version {version['versionId']}")
+                asset_id = version.get("audioAssetId")
+                if asset_id in old_assets and old_assets[asset_id] != new_assets.get(asset_id):
+                    raise ValueError(f"Cannot remove or replace production audio asset {asset_id}")
+
+            from engine.session_lab.context import verify_protected_layers_unchanged, snapshot_protected_layers
+
+            protected = {tid: value for tid, value in snapshot_protected_layers(existing).items()
+                         if value["state"] == "Locked"}
+            result = verify_protected_layers_unchanged(project, protected)
+            if not result["allProtectedIntact"]:
+                raise ValueError("Locked track state changed: " + ", ".join(v["trackId"] for v in result["violations"]))
 
         data = project.model_dump()
         data["schemaVersion"] = SCHEMA_VERSION
@@ -322,6 +346,7 @@ def import_asset_bytes(
     kind_hint: str | None = None,
     source: str = "imported",
     provenance: str = "",
+    production_source_kind: ProductionSourceKind | None = None,
 ) -> tuple[Asset, dict[str, Any]]:
     """Store an immutable audio or MIDI asset and extract real metadata."""
     proj = load_project(project_id)
@@ -345,7 +370,9 @@ def import_asset_bytes(
     digest = hashlib.sha256(raw_bytes).hexdigest()
 
     for existing in proj.assets:
-        if existing.sha256 == digest and existing.kind == kind:
+        if existing.sha256 == digest and existing.kind == kind and (
+            production_source_kind is None or existing.productionSourceKind == production_source_kind
+        ):
             extra: dict[str, Any] = {"projectRevision": proj.revision}
             if kind == "midi":
                 extra["midi"] = parse_midi_bytes(raw_bytes)
@@ -392,6 +419,7 @@ def import_asset_bytes(
         kind=kind,
         relativePath=rel_path,
         source=source,
+        productionSourceKind=production_source_kind,
         provenance=provenance or f"Imported {Path(filename).name}",
         sha256=digest,
         sampleRate=sample_rate,
@@ -402,7 +430,7 @@ def import_asset_bytes(
         mimeType=mime,
     )
     proj.assets.append(asset)
-    saved = save_project(proj, clear_autosave=False)
+    saved = save_project(proj, clear_autosave=False, expected_revision=proj.revision)
     extra_info["projectRevision"] = saved.revision
     return asset, extra_info
 
@@ -429,9 +457,19 @@ def relink_asset_bytes(
         raise ValueError(f"Audio asset must be relinked to a supported audio file ({sorted(ALLOWED_AUDIO_EXTS)})")
 
     digest = hashlib.sha256(raw_bytes).hexdigest()
+    from engine.session_lab.context import snapshot_protected_layers
+
+    protected_tracks = snapshot_protected_layers(proj)
+    version_refs = (proj.musicContinuity or {}).get("versionTree", {}).get("versions", [])
+    protected = any(v.get("audioAssetId") == target.id or v.get("audioRelativePath") == target.relativePath
+                    for v in version_refs) or any(
+        t.id in protected_tracks and any(c.assetId == target.id for c in t.clips) for t in proj.tracks
+    )
+    if protected and digest != target.sha256:
+        raise ValueError("Protected audio can only be relinked to identical bytes")
     subdir = "assets/midi" if target.kind == "midi" else ("assets/references" if target.kind == "reference" else "assets/audio")
     safe_name = _sanitize_filename(filename)
-    rel_path = f"{subdir}/{asset_id}_{safe_name}"
+    rel_path = target.relativePath if protected else f"{subdir}/{asset_id}_{digest}_{safe_name}"
     abs_path = (pdir / rel_path).resolve()
     if not abs_path.is_relative_to(pdir.resolve()):
         raise ValueError("Invalid relink target path")
@@ -457,7 +495,7 @@ def relink_asset_bytes(
         except Exception:
             pass
 
-    saved = save_project(proj, clear_autosave=False)
+    saved = save_project(proj, clear_autosave=False, expected_revision=proj.revision)
     return target, saved.revision
 
 

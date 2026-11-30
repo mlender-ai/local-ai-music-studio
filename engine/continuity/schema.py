@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import hashlib
 import os
+import re
 from pathlib import Path
 from typing import Any, Literal
 
@@ -235,6 +236,7 @@ class SemanticTokenAsset(ContinuityModel):
     runtimeVersion: str = "yue2.cpp"
     tokenFormat: str = "csv_int_25hz"
     tokenCount: int = 0
+    audioSha256: str | None = None
     sha256: str = ""
     durationSec: float = 0.0
     reusable: bool = True
@@ -363,8 +365,12 @@ def _atomic_write_text(path: Path, text: str) -> None:
 
 def normalize_token_csv_string(raw_text: str) -> tuple[str, int]:
     """Normalize whitespace/newline-separated semantic token integers into clean comma-separated CSV."""
-    toks = [t.strip() for t in raw_text.replace("\n", ",").split(",") if t.strip()]
-    return ",".join(toks), len(toks)
+    if not raw_text.strip():
+        return "", 0
+    toks = re.split(r"\s*,\s*|\s+", raw_text.strip())
+    if any(not re.fullmatch(r"[0-9]{1,5}", t) or int(t) >= 32768 for t in toks):
+        raise ValueError("Invalid YuE2 semantic token (expected codec value 0–32767)")
+    return ",".join(str(int(t)) for t in toks), len(toks)
 
 
 def save_semantic_token_asset(
@@ -432,7 +438,9 @@ def load_semantic_token_string(project_id: str, token_asset: SemanticTokenAsset)
     raw_bytes = abs_path.read_bytes()
     if token_asset.sha256 and _sha256_bytes(raw_bytes) != token_asset.sha256:
         raise ValueError(f"Semantic token asset hash mismatch for {token_asset.id}")
-    norm, _ = normalize_token_csv_string(raw_bytes.decode("utf-8"))
+    norm, count = normalize_token_csv_string(raw_bytes.decode("utf-8"))
+    if token_asset.tokenFormat != "csv_int_25hz" or count != token_asset.tokenCount:
+        raise ValueError("Semantic token asset format or frame count mismatch")
     return norm
 
 
@@ -443,30 +451,32 @@ def verify_token_asset_compatibility(
     current_model_version: str = "YuE2-3B-Q8_0 + YuE2-Vae-F32",
 ) -> dict[str, Any]:
     """Check whether a saved SemanticTokenAsset exists, passes SHA-256, and matches the active YuE2 model."""
-    pdir = store.project_dir(project_id)
-    abs_path = (pdir / token_asset.relativePath).resolve()
-    exists = abs_path.is_file()
-    hash_ok = bool(exists and (not token_asset.sha256 or _sha256_bytes(abs_path.read_bytes()) == token_asset.sha256))
-    # Backbone family match (YuE2-3B tokens are compatible across Q8/F16 quantizations of YuE2-3B)
-    cur_family = current_model_version.split("+")[0].strip().lower()
-    ast_family = token_asset.modelVersion.split("+")[0].strip().lower()
-    model_match = ("yue2" in cur_family and "yue2" in ast_family) or (cur_family == ast_family)
-    compatible = bool(exists and hash_ok and model_match and token_asset.reusable and token_asset.tokenCount > 0)
-    reason = "compatible" if compatible else (
-        "token_file_missing" if not exists else (
-            "hash_mismatch" if not hash_ok else (
-                "model_version_incompatible" if not model_match else "marked_non_reusable"
-            )
-        )
-    )
+    try:
+        if not token_asset.sha256:
+            raise ValueError("Missing token hash")
+        load_semantic_token_string(project_id, token_asset)
+        integrity = True
+        failure = ""
+    except FileNotFoundError:
+        integrity = False
+        failure = "token_file_missing"
+    except (ValueError, OSError):
+        integrity = False
+        failure = "token_integrity_failed"
+    def family(version: str) -> str:
+        return re.sub(r"-(?:q[0-9][a-z0-9_]*|f16|f32|bf16)$", "", version.split("+")[0].strip().lower())
+
+    model_match = bool(family(current_model_version)) and family(current_model_version) == family(token_asset.modelVersion)
+    compatible = integrity and model_match and token_asset.reusable and token_asset.tokenCount > 0
     return {
         "compatible": compatible,
-        "exists": exists,
-        "hashValid": hash_ok,
+        "exists": failure != "token_file_missing",
+        "hashValid": integrity,
         "modelVersionMatch": model_match,
         "tokenCount": token_asset.tokenCount,
-        "durationSec": token_asset.durationSec,
-        "reason": reason,
+        "durationSec": token_asset.tokenCount / 25,
+        "reason": ("compatible" if compatible else failure or
+                   ("model_version_incompatible" if not model_match else "marked_non_reusable")),
     }
 
 

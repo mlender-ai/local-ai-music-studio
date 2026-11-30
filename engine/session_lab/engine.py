@@ -300,6 +300,12 @@ def generate_session_layer(
     """Generate a single independent, context-aware instrument layer with strict Layer Protection (Section 7)."""
     role = _normalize_role(target_instrument)
     proj_before = store.load_project(project_id)
+    active = ((proj_before.musicContinuity or {}).get("versionTree") or {}).get("activeVersionId")
+    if active and preferred_strategy != "midi_preview":
+        raise ValueError("BLOCKED_UNSUPPORTED: verified independent audio generation is unavailable; "
+                         "MIDI preview requires explicit opt-in")
+    if preferred_strategy == "midi_preview" and (activate_take or not target_track_id or not as_alternative_take):
+        raise ValueError("Stage a MIDI preview on an explicit existing track as an inactive alternative take")
     bpb = proj_before.timeSignature.beats_per_bar
     end_beats = start_beats + bars * bpb
 
@@ -317,6 +323,9 @@ def generate_session_layer(
             (t for t in reversed(proj_before.tracks) if _infer_track_role(t) == role and t.type == "midi"),
             None,
         )
+
+    if preferred_strategy == "midi_preview" and (existing_target is None or existing_target.type != "midi"):
+        raise ValueError("An existing MIDI track is required for an inactive MIDI preview")
 
     # Enforce strict Layer Protection: NEVER silently overwrite a Locked track!
     mem_states = dict((proj_before.musicMemory or {}).get("layerStates") or {})
