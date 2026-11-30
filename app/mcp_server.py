@@ -1120,6 +1120,229 @@ def daw_restore_music_version(
     return daw_mcp.restore_music_version_tool(version_id, restore_fx, project_id)
 
 
+# --- AI-Native DAW Phase 05.5-05.6 Deep Music Intelligence & Reference Production MCP Tools ---
+
+
+@server.tool(name="daw.get_model_capability_registry", annotations=READ)
+def daw_get_model_capability_registry() -> dict:
+    """List verified, ready, not-installed, and blocked Music Intelligence models with honest Apple Silicon status and licenses."""
+    return daw_mcp.get_model_capability_registry_tool()
+
+
+@server.tool(name="daw.register_reference_url", annotations=WRITE)
+def daw_register_reference_url(url: str, project_id: str | None = None) -> dict:
+    """Register a YouTube / YouTube Music / Direct Audio reference URL with explicit IngestionState & duplicate check (never fakes audio analysis)."""
+    return daw_mcp.register_reference_url_v2_tool(url, project_id)
+
+
+@server.tool(name="daw.resolve_reference_audio", annotations=WRITE)
+def daw_resolve_reference_audio(
+    reference_id: str | None = None,
+    local_audio_path: str | None = None,
+    project_audio_asset_id: str | None = None,
+    take_id: str | None = None,
+    authorization_note: str | None = None,
+    allow_direct_url_fetch: bool = True,
+    project_id: str | None = None,
+) -> dict:
+    """Resolve permitted analyzable audio (local file, DAW asset, Take, or direct URL) without ever bypassing DRM or authentication."""
+    return daw_mcp.resolve_reference_audio_tool(
+        reference_id,
+        local_audio_path,
+        project_audio_asset_id,
+        take_id,
+        authorization_note,
+        allow_direct_url_fetch,
+        project_id,
+    )
+
+
+@server.tool(name="daw.analyze_reference_music", annotations=WRITE)
+def daw_analyze_reference_music(
+    reference_id: str | None = None,
+    use_demucs: bool = True,
+    demucs_model: str = "htdemucs",
+    use_basic_pitch: bool = True,
+    force_recompute: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Run full sequential Deep Music Intelligence analysis (stems, rhythm/multi-meter, 19-quality harmony, melody/motifs, instruments, arrangement, sound/FX, vocal foundation, PANNs 1024-d embeddings -> ReferenceDNA)."""
+    return daw_mcp.analyze_reference_music_tool(
+        reference_id, use_demucs, demucs_model, use_basic_pitch, force_recompute, project_id
+    )
+
+
+@server.tool(name="daw.analyze_reference_range", annotations=WRITE)
+def daw_analyze_reference_range(
+    start_sec: float,
+    end_sec: float,
+    reference_id: str | None = None,
+    use_demucs: bool = True,
+    demucs_model: str = "htdemucs",
+    use_basic_pitch: bool = True,
+    force_recompute: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Run range-bounded Deep Music Intelligence analysis on a specific timestamp window [start_sec, end_sec] without mutating the original reference audio."""
+    return daw_mcp.analyze_reference_range_tool(
+        start_sec, end_sec, reference_id, use_demucs, demucs_model, use_basic_pitch, force_recompute, project_id
+    )
+
+
+@server.tool(name="daw.get_reference_dna", annotations=READ)
+def daw_get_reference_dna(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Read the persisted ReferenceDNA (identity, rhythm, harmony, melody, performance, arrangement, sound, vocal, relationships, understanding report)."""
+    return daw_mcp.get_reference_dna_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_reference_evidence", annotations=READ)
+def daw_get_reference_evidence(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Inspect Evidence & Confidence records (MEASURED / MODEL_ESTIMATED / AI_INTERPRETED / UNCERTAIN / UNSUPPORTED) for a ReferenceDNA."""
+    return daw_mcp.get_reference_evidence_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_reference_stems", annotations=READ)
+def daw_get_reference_stems(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Inspect Demucs stem separation quality metrics (bleed, HF preservation, crest, stereo phase) and honest grouped-'other' disclaimers."""
+    return daw_mcp.get_reference_stems_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_rhythm_profile", annotations=READ)
+def daw_get_rhythm_profile(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Read deep rhythm analysis (tempo map, stability/rubato, multi-meter candidates 4/4..7/8, swing, full-length drum performance & snare layback)."""
+    return daw_mcp.get_rhythm_profile_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_harmonic_profile", annotations=READ)
+def daw_get_harmonic_profile(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Read deep harmony analysis (multi-key/modal candidates, 19-quality sub-bar chord timeline, borrowed chords, tension, modulation)."""
+    return daw_mcp.get_harmonic_profile_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_melody_profile", annotations=READ)
+def daw_get_melody_profile(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Read melody, timestamped self-similarity motifs/hooks, call-and-response pairs, and guitar/piano/bass performance intelligence."""
+    return daw_mcp.get_melody_profile_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_arrangement_profile", annotations=READ)
+def daw_get_arrangement_profile(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Read genre-agnostic section boundaries, energy arc, bridge & transition shift profiles, and stem entry/exit map."""
+    return daw_mcp.get_arrangement_profile_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.get_sound_profile", annotations=READ)
+def daw_get_sound_profile(reference_id: str | None = None, project_id: str | None = None) -> dict:
+    """Read master & per-stem spectral/spatial/FX/mix profiles (BS.1770-4, reverb/delay candidates) plus vocal analysis foundation."""
+    return daw_mcp.get_sound_profile_tool(reference_id, project_id)
+
+
+@server.tool(name="daw.compare_references", annotations=READ)
+def daw_compare_references(
+    reference_ids: list[str] | None = None,
+    feature_source_map: dict[str, str] | None = None,
+    project_id: str | None = None,
+) -> dict:
+    """Compare multiple analyzed references and detect BPM, meter, key, timbre, and over-constraint conflicts."""
+    return daw_mcp.compare_references_tool(reference_ids, feature_source_map, project_id)
+
+
+@server.tool(name="daw.create_reference_production_plan", annotations=WRITE)
+def daw_create_reference_production_plan(
+    reference_id: str | None = None,
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘.",
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    duration_sec: float = 30.0,
+    seed: int = 2026,
+    instrumental_only: bool = True,
+    secondary_reference_ids: list[str] | None = None,
+    feature_source_map: dict[str, str] | None = None,
+    project_id: str | None = None,
+) -> dict:
+    """Design a Reference-Conditioned Production Plan with 15-feature honest influence validation, YuE2 compilation, and MusicDNA continuity seed."""
+    return daw_mcp.create_reference_production_plan_tool(
+        reference_id,
+        instruction,
+        similarity_mode,
+        feature_influences,
+        duration_sec,
+        seed,
+        instrumental_only,
+        secondary_reference_ids,
+        feature_source_map,
+        project_id,
+    )
+
+
+@server.tool(name="daw.compile_reference_to_yue2", annotations=READ)
+def daw_compile_reference_to_yue2(
+    reference_id: str | None = None,
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘.",
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    duration_sec: float = 30.0,
+    seed: int = 2026,
+    instrumental_only: bool = True,
+    project_id: str | None = None,
+) -> dict:
+    """Compile ReferenceDNA into an evidence-driven YuE2 Style Prompt, validated resting-voice ABC (fresh original motif), and mapping provenance."""
+    return daw_mcp.compile_reference_to_yue2_tool(
+        reference_id, instruction, similarity_mode, feature_influences, duration_sec, seed, instrumental_only, project_id
+    )
+
+
+@server.tool(name="daw.generate_reference_conditioned_music", annotations=WRITE)
+def daw_generate_reference_conditioned_music(
+    reference_id: str | None = None,
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘.",
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    duration_sec: float = 30.0,
+    seed: int = 2026,
+    instrumental_only: bool = True,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Generate real YuE2 Native Audio conditioned on ReferenceDNA + validated ABC while seeding Phase 05.4 Continuity lineage."""
+    return daw_mcp.generate_reference_conditioned_music_tool(
+        reference_id, instruction, similarity_mode, feature_influences, duration_sec, seed, instrumental_only, sync, project_id
+    )
+
+
+@server.tool(name="daw.compare_generated_audio_to_reference", annotations=READ)
+def daw_compare_generated_audio_to_reference(
+    reference_id: str | None = None,
+    target_kind: str = "take",
+    target_id: str | None = None,
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    project_id: str | None = None,
+) -> dict:
+    """Run 6-axis Reference Similarity Engine (Rhythm, Harmony, Melody/Anti-Copy, Arrangement, Sound, PANNs 1024-d Semantic Embeddings) & Style Drift check."""
+    return daw_mcp.compare_generated_audio_to_reference_tool(
+        reference_id, target_kind, target_id, similarity_mode, feature_influences, project_id
+    )
+
+
+@server.tool(name="daw.refine_reference_conditioned_music", annotations=WRITE)
+def daw_refine_reference_conditioned_music(
+    reference_id: str | None = None,
+    user_feedback: str = "",
+    target_kind: str = "take",
+    target_id: str | None = None,
+    similarity_mode: str = "style_reference",
+    execute: bool = False,
+    seed: int | None = None,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict:
+    """Bridge detected reference-vs-output gaps and user feedback into a Phase 05.4 Continuity revision plan (no auto infinite loop)."""
+    return daw_mcp.refine_reference_conditioned_music_tool(
+        reference_id, user_feedback, target_kind, target_id, similarity_mode, execute, seed, sync, project_id
+    )
+
+
 def main():
     server.run(transport="stdio")
 

@@ -155,6 +155,7 @@ export function ReferenceAnalysisPanel() {
     reconstructReference,
     requestCompositionPlan,
     attachAudioToReference,
+    openProjectById,
     showToast,
   } = useDaw();
 
@@ -165,6 +166,8 @@ export function ReferenceAnalysisPanel() {
   const [editingChordVal, setEditingChordVal] = useState("");
   const [showAbc, setShowAbc] = useState(false);
   const [busyAction, setBusyAction] = useState<string | null>(null);
+  const [deepAnalyzing, setDeepAnalyzing] = useState(false);
+  const [selectedRange, setSelectedRange] = useState<{ startSec: number; endSec: number; label: string } | null>(null);
   const [compareTarget, setCompareTarget] = useState<string>("project_mix");
   const [comparing, setComparing] = useState(false);
   const [comparison, setComparison] = useState<ReferenceComparisonResult | null>(null);
@@ -323,8 +326,45 @@ export function ReferenceAnalysisPanel() {
     }
   };
 
+  const handleRunDeepDna = async () => {
+    if (deepAnalyzing) return;
+    setDeepAnalyzing(true);
+    try {
+      await dawApi.analyzeReferenceDeep(project.id, activeReference.id, { useDemucs: true, useBasicPitch: true });
+      await openProjectById(project.id, { force: true });
+      showToast(locale === "ko" ? "심층 Reference DNA 분석이 완료되었습니다." : "Deep Reference DNA analysis completed.");
+    } catch (err) {
+      showToast((err as Error).message, "error");
+    } finally {
+      setDeepAnalyzing(false);
+    }
+  };
+
+  const handleRunRangeDna = async (startSec: number, endSec: number, label: string) => {
+    if (deepAnalyzing) return;
+    setDeepAnalyzing(true);
+    setSelectedRange({ startSec, endSec, label });
+    try {
+      await dawApi.analyzeReferenceRange(project.id, activeReference.id, startSec, endSec, { useDemucs: false, useBasicPitch: true });
+      await openProjectById(project.id, { force: true });
+      showToast(
+        locale === "ko"
+          ? `${label} (${startSec.toFixed(1)}s–${endSec.toFixed(1)}s) 구간 심층 분석 완료`
+          : `Analyzed range ${label} (${startSec.toFixed(1)}s–${endSec.toFixed(1)}s)`
+      );
+    } catch (err) {
+      showToast((err as Error).message, "error");
+    } finally {
+      setDeepAnalyzing(false);
+    }
+  };
+
   const analysis = activeReference.analysis;
   const bp = activeReference.blueprint;
+  const refDna = activeReference.referenceDna ?? null;
+  const simReport = activeReference.latestSimilarityReport ?? null;
+  const accessBadge =
+    activeReference.accessStatus || (activeReference.audioAvailable ? "AUDIO_AVAILABLE" : "METADATA_AVAILABLE");
   const audioAssets = project.assets.filter((a) => a.kind !== "midi");
 
   return (
@@ -373,6 +413,13 @@ export function ReferenceAnalysisPanel() {
               {activeReference.durationSec.toFixed(1)}s · {(activeReference.sampleRate / 1000).toFixed(1)} kHz
             </span>
           )}
+          <span
+            className="tag-badge mono"
+            style={{ fontSize: 9 }}
+            data-testid="ref-access-status-badge"
+          >
+            {accessBadge}
+          </span>
           <span style={{ fontSize: 10, color: "var(--text-muted)" }}>· {t("browser.refExcludedNote")}</span>
         </div>
 
@@ -417,6 +464,15 @@ export function ReferenceAnalysisPanel() {
                     <Cpu size={11} />
                     {activeReference.transcription ? t("ref.retranscribe") : t("ref.runTranscription")}
                   </button>
+                  <button
+                    style={{ height: 22, padding: "0 8px", fontSize: 11, borderColor: refDna ? "#5f8772" : undefined }}
+                    disabled={deepAnalyzing}
+                    onClick={() => void handleRunDeepDna()}
+                    data-testid="btn-run-deep-dna"
+                  >
+                    <Sparkles size={11} />
+                    {deepAnalyzing ? "DNA..." : refDna ? "Deep DNA ✓" : "Deep DNA"}
+                  </button>
                 </>
               )}
             </>
@@ -432,6 +488,118 @@ export function ReferenceAnalysisPanel() {
           )}
         </div>
       </div>
+
+      {/* Compact Phase 05.5-05.6 Deep Reference DNA Summary & Section Range Strip */}
+      {refDna && (
+        <div
+          style={{
+            padding: "6px 10px",
+            background: "#13171d",
+            borderBottom: "1px solid var(--border-subtle)",
+            display: "flex",
+            flexDirection: "column",
+            gap: 5,
+            fontSize: 10,
+          }}
+          data-testid="ref-deep-dna-strip"
+        >
+          <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 6 }}>
+            <strong style={{ color: "#d9b468", fontSize: 10.5 }}>Reference DNA</strong>
+            <span className="tag-badge mono">
+              {refDna.rhythm?.globalBpm ?? "?"} BPM · {refDna.rhythm?.timeSignature ?? "4/4"}
+            </span>
+            <span className="tag-badge">
+              {refDna.harmony?.key ?? "Uncertain"} · {refDna.harmony?.harmonicCharacter?.harmonyStyle ?? "harmony"}
+            </span>
+            <span className="tag-badge mono">
+              Motifs {Array.isArray(refDna.melody?.motifs) ? refDna.melody.motifs.length : 0} · Tension{" "}
+              {Number(refDna.harmony?.harmonicCharacter?.harmonicTensionScore ?? 0).toFixed(2)}
+            </span>
+            {Array.isArray(refDna.identity?.genreCandidates) && refDna.identity.genreCandidates[0] && (
+              <span className="tag-badge">
+                PANNs: {refDna.identity.genreCandidates.slice(0, 2).map((g: any) => g.genre).join(" / ")}
+              </span>
+            )}
+            <span className="mono" style={{ color: "var(--text-muted)", marginLeft: "auto" }}>
+              Evidence {Array.isArray(refDna.evidence) ? refDna.evidence.length : 0} · Range{" "}
+              {refDna.coverage?.analyzedRanges?.[0]?.startSec ?? 0}s–
+              {refDna.coverage?.analyzedRanges?.[0]?.endSec ?? activeReference.durationSec}s
+            </span>
+          </div>
+
+          {Array.isArray(refDna.arrangement?.sections) && refDna.arrangement.sections.length > 0 && (
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 4 }}>
+              <span style={{ color: "var(--text-muted)", fontSize: 9.5 }}>
+                {locale === "ko" ? "구간 타임라인:" : "Sections:"}
+              </span>
+              {refDna.arrangement.sections.slice(0, 8).map((sec: any, idx: number) => (
+                <button
+                  key={`${sec.label}-${idx}`}
+                  style={{
+                    height: 19,
+                    padding: "0 6px",
+                    fontSize: 9.5,
+                    borderColor:
+                      selectedRange && selectedRange.startSec === sec.startSec ? "var(--accent-playhead)" : undefined,
+                  }}
+                  title={locale === "ko" ? "클릭: 구간 재생 / Shift+클릭: 구간 심층 분석" : "Click: Play / Shift+Click: Range DNA"}
+                  onClick={(e) => {
+                    if (e.shiftKey) {
+                      void handleRunRangeDna(Number(sec.startSec), Number(sec.endSec), String(sec.label));
+                    } else {
+                      setSelectedRange({ startSec: Number(sec.startSec), endSec: Number(sec.endSec), label: String(sec.label) });
+                      void playAt(Number(sec.startSec));
+                    }
+                  }}
+                  data-testid={`ref-dna-section-${idx}`}
+                >
+                  {sec.label} ({Number(sec.startSec).toFixed(0)}–{Number(sec.endSec).toFixed(0)}s)
+                </button>
+              ))}
+              {selectedRange && (
+                <button
+                  style={{ height: 19, padding: "0 6px", fontSize: 9.5, borderColor: "#648ea8" }}
+                  disabled={deepAnalyzing}
+                  onClick={() => void handleRunRangeDna(selectedRange.startSec, selectedRange.endSec, selectedRange.label)}
+                  data-testid="btn-analyze-selected-range"
+                >
+                  {locale === "ko" ? "선택 구간 DNA" : "Analyze Range"}
+                </button>
+              )}
+            </div>
+          )}
+
+          {simReport?.axes && (
+            <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: 5 }} data-testid="ref-six-axis-similarity">
+              <strong style={{ color: "#8ab8d0", fontSize: 9.5 }}>6-Axis Similarity:</strong>
+              {Object.entries(simReport.axes as Record<string, any>).map(([axisKey, axisVal]) => (
+                <span key={axisKey} className="tag-badge mono" style={{ fontSize: 9 }}>
+                  {axisKey}: {axisVal?.status ?? "N/A"}
+                </span>
+              ))}
+              {simReport.axes?.semantic?.pannsNeuralEmbeddingCosine != null && (
+                <span className="tag-badge mono" style={{ fontSize: 9 }}>
+                  PANNs cos {Number(simReport.axes.semantic.pannsNeuralEmbeddingCosine).toFixed(3)}
+                </span>
+              )}
+              {simReport.styleDrift && (
+                <span
+                  className="tag-badge mono"
+                  style={{
+                    fontSize: 9,
+                    color:
+                      simReport.styleDrift.observedAudioDriftStatus === "STYLE_DRIFT_DETECTED"
+                        ? "#f0cf7b"
+                        : "#a9e1ba",
+                  }}
+                >
+                  {simReport.styleDrift.observedAudioDriftStatus ?? "OBSERVED"}
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Main Scrollable Analysis Content */}
       {!activeReference.audioAvailable ? (

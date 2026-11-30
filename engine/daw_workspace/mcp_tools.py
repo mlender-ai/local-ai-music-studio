@@ -1738,3 +1738,309 @@ def restore_music_version_tool(
 
     pid = _resolve_project_id(project_id)
     return select_or_restore_version(pid, version_id, approve=False, restore_fx=restore_fx)
+
+
+# --- Phase 05.5-05.6 Deep Music Intelligence & Reference-Conditioned Production Tools ---
+
+
+def _resolve_ref_id(pid: str, reference_id: str | None) -> str:
+    if reference_id:
+        return reference_id
+    proj = store.load_project(pid)
+    if not proj.references:
+        raise FileNotFoundError("No references found in project.")
+    return str(proj.references[0]["id"])
+
+
+def get_model_capability_registry_tool() -> dict[str, Any]:
+    from engine.intelligence.service import get_model_capability_registry_service
+
+    return get_model_capability_registry_service()
+
+
+def register_reference_url_v2_tool(url: str, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import register_reference_url_service
+
+    pid = _resolve_project_id(project_id)
+    return register_reference_url_service(pid, url)
+
+
+def resolve_reference_audio_tool(
+    reference_id: str | None = None,
+    local_audio_path: str | None = None,
+    project_audio_asset_id: str | None = None,
+    take_id: str | None = None,
+    authorization_note: str | None = None,
+    allow_direct_url_fetch: bool = True,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import resolve_reference_audio_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return resolve_reference_audio_service(
+        pid,
+        rid,
+        local_audio_path=local_audio_path,
+        project_audio_asset_id=project_audio_asset_id,
+        take_id=take_id,
+        authorization_note=authorization_note,
+        allow_direct_url_fetch=allow_direct_url_fetch,
+    )
+
+
+def analyze_reference_music_tool(
+    reference_id: str | None = None,
+    use_demucs: bool = True,
+    demucs_model: str = "htdemucs",
+    use_basic_pitch: bool = True,
+    force_recompute: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import analyze_reference_music_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return analyze_reference_music_service(
+        pid,
+        rid,
+        use_demucs=use_demucs,
+        demucs_model=demucs_model,
+        use_basic_pitch=use_basic_pitch,
+        force_recompute=force_recompute,
+    )
+
+
+def analyze_reference_range_tool(
+    start_sec: float,
+    end_sec: float,
+    reference_id: str | None = None,
+    use_demucs: bool = True,
+    demucs_model: str = "htdemucs",
+    use_basic_pitch: bool = True,
+    force_recompute: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import analyze_reference_range_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return analyze_reference_range_service(
+        pid,
+        rid,
+        start_sec=start_sec,
+        end_sec=end_sec,
+        use_demucs=use_demucs,
+        demucs_model=demucs_model,
+        use_basic_pitch=use_basic_pitch,
+        force_recompute=force_recompute,
+    )
+
+
+def get_reference_dna_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_dna_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_dna_service(pid, rid)
+
+
+def get_reference_evidence_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_evidence_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_evidence_service(pid, rid)
+
+
+def get_reference_stems_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_stems_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_stems_service(pid, rid)
+
+
+def get_rhythm_profile_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_profile_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_profile_service(pid, rid, "rhythm")
+
+
+def get_harmonic_profile_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_profile_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_profile_service(pid, rid, "harmony")
+
+
+def get_melody_profile_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_profile_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_profile_service(pid, rid, "melody")
+
+
+def get_arrangement_profile_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_profile_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_profile_service(pid, rid, "arrangement")
+
+
+def get_sound_profile_tool(reference_id: str | None = None, project_id: str | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_profile_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return get_reference_profile_service(pid, rid, "sound")
+
+
+def compare_references_tool(
+    reference_ids: list[str] | None = None,
+    feature_source_map: dict[str, str] | None = None,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import compare_references_service
+
+    pid = _resolve_project_id(project_id)
+    return compare_references_service(pid, reference_ids=reference_ids, feature_source_map=feature_source_map)
+
+
+def create_reference_production_plan_tool(
+    reference_id: str | None = None,
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘.",
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    duration_sec: float = 30.0,
+    seed: int = 2026,
+    instrumental_only: bool = True,
+    secondary_reference_ids: list[str] | None = None,
+    feature_source_map: dict[str, str] | None = None,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import create_reference_production_plan_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return create_reference_production_plan_service(
+        pid,
+        rid,
+        instruction=instruction,
+        similarity_mode=similarity_mode,  # type: ignore[arg-type]
+        feature_influences=feature_influences,
+        duration_sec=duration_sec,
+        seed=seed,
+        instrumental_only=instrumental_only,
+        secondary_reference_ids=secondary_reference_ids,
+        feature_source_map=feature_source_map,
+    )
+
+
+def compile_reference_to_yue2_tool(
+    reference_id: str | None = None,
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘.",
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    duration_sec: float = 30.0,
+    seed: int = 2026,
+    instrumental_only: bool = True,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import compile_reference_to_yue2_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return compile_reference_to_yue2_service(
+        pid,
+        rid,
+        instruction=instruction,
+        similarity_mode=similarity_mode,  # type: ignore[arg-type]
+        feature_influences=feature_influences,
+        duration_sec=duration_sec,
+        seed=seed,
+        instrumental_only=instrumental_only,
+    )
+
+
+def generate_reference_conditioned_music_tool(
+    reference_id: str | None = None,
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘.",
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    duration_sec: float = 30.0,
+    seed: int = 2026,
+    instrumental_only: bool = True,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import generate_reference_conditioned_music_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return generate_reference_conditioned_music_service(
+        pid,
+        rid,
+        instruction=instruction,
+        similarity_mode=similarity_mode,  # type: ignore[arg-type]
+        feature_influences=feature_influences,
+        duration_sec=duration_sec,
+        seed=seed,
+        instrumental_only=instrumental_only,
+        sync=sync,
+    )
+
+
+def compare_generated_audio_to_reference_tool(
+    reference_id: str | None = None,
+    target_kind: str = "take",
+    target_id: str | None = None,
+    similarity_mode: str = "style_reference",
+    feature_influences: dict[str, str] | None = None,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import compare_generated_audio_to_reference_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return compare_generated_audio_to_reference_service(
+        pid,
+        rid,
+        target_kind=target_kind,
+        target_id=target_id,
+        similarity_mode=similarity_mode,  # type: ignore[arg-type]
+        feature_influences=feature_influences,
+    )
+
+
+def refine_reference_conditioned_music_tool(
+    reference_id: str | None = None,
+    user_feedback: str = "",
+    target_kind: str = "take",
+    target_id: str | None = None,
+    similarity_mode: str = "style_reference",
+    execute: bool = False,
+    seed: int | None = None,
+    sync: bool = False,
+    project_id: str | None = None,
+) -> dict[str, Any]:
+    from engine.intelligence.service import refine_reference_conditioned_music_service
+
+    pid = _resolve_project_id(project_id)
+    rid = _resolve_ref_id(pid, reference_id)
+    return refine_reference_conditioned_music_service(
+        pid,
+        rid,
+        user_feedback=user_feedback,
+        target_kind=target_kind,
+        target_id=target_id,
+        similarity_mode=similarity_mode,  # type: ignore[arg-type]
+        execute=execute,
+        seed=seed,
+        sync=sync,
+    )

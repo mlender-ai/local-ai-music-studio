@@ -391,13 +391,17 @@ export interface ReferenceItem {
   sampleRate: number;
   channels: number;
   durationSec: number;
-  analysisStatus: "pending" | "completed" | "audio_required";
+  analysisStatus: "pending" | "completed" | "audio_required" | "running" | "failed";
+  accessStatus?: string | null;
   transcriptionStatus?: "pending" | "completed" | null;
   noticeKo?: string | null;
   noticeEn?: string | null;
   analysis: ReferenceAnalysis | null;
   transcription?: ReferenceTranscription | null;
   blueprint: ReferenceBlueprint | null;
+  referenceDna?: Record<string, any> | null;
+  latestProductionPlan?: Record<string, any> | null;
+  latestSimilarityReport?: Record<string, any> | null;
   selectedInfluences: string[];
   featureLocks?: Record<string, FeatureLockState>;
   createdAt: string;
