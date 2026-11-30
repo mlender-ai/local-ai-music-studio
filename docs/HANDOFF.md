@@ -8,7 +8,8 @@
   1–15. Phases 01–05.1 (`PR #15`–`PR #29`, latest native baseline `feat/daw-yue2-native-production` @ `a124b21`)
   16. `feat/daw-ai-session-loop-production` (`PR #30` @ `2999bdf`) — Phase 05.2 Session/Layer/Library infrastructure (SF3 audio output rejected on user listening; technical infrastructure retained)
   17. `experiment/yue2-native-performance-lab` (`PR #31` @ `6695c4a`) — Phase 05.3 Native Musical Performance Lab, Permanent Native Performance Mode Routing, Demucs+PANNs Vocal QA & 8 YuE2 Listening Experiments (A–H)
-  18. **`feat/daw-music-continuity` (HEAD → `experiment/yue2-native-performance-lab`) — Phase 05.4 Music Continuity & Iterative Production (`engine/continuity/`, Music DNA, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)**
+  18. `feat/daw-music-continuity` (`PR #32` @ `64e839b`) — Phase 05.4 Music Continuity & Iterative Production (`engine/continuity/`, Music DNA, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)
+  19. **`feat/daw-deep-music-intelligence` (HEAD → `feat/daw-music-continuity`) — Phase 05.5–05.6 Deep Music Intelligence & Reference-Conditioned Production (`engine/intelligence/`, 8-State Ingestion Lifecycle, 19-Quality Sub-Bar Harmony, Multi-Meter Rhythm, Full-Length Instrument Performance, Genre-Agnostic Arrangement, Sound/FX/Vocal Foundation, PANNs 1024-d Embeddings, YuE2 Reference Compiler, 6-Axis Similarity Engine, 136 MCP Tools & `Reference Intelligence Validation 001`)**
 
 ## Run Commands
 
@@ -16,47 +17,42 @@
 # Single-command launch (starts http://127.0.0.1:8796)
 ./scripts/start_daw.sh
 
-# Verification suites
-.venv/bin/python -m pytest -v tests/test_phase054_music_continuity.py tests/test_phase052_session_loop.py tests/test_phase051_native_production.py tests/test_phase04_arrangement.py tests/test_phase03_composition.py tests/test_agent_bridge.py
+# Verification suites (43 backend + 14 frontend)
+.venv/bin/python -m pytest -v tests/test_phase055_deep_music_intelligence.py tests/test_phase054_music_continuity.py tests/test_phase052_session_loop.py tests/test_phase051_native_production.py tests/test_phase04_arrangement.py tests/test_phase03_composition.py tests/test_agent_bridge.py tests/test_reference_intelligence.py
 cd apps/daw && npm test && npm run build
 
-# MCP STDIO server (exposes 9 music.* + 108 daw.* = 117 tools)
+# MCP STDIO server (exposes 9 music.* + 127 daw.* = 136 tools)
 .venv/bin/python -m app.mcp_server
 ```
 
-## Phase 05.4 Architecture & Validation Summary
+## Phase 05.5–05.6 Architecture & Validation Summary
 
-- **Continuity Core (`engine/continuity/`):**
-  - `schema.py`: `MusicDNA` (3-way Planned/Observed/Approved identity + `VocalProfileDNA` with Phase 05.5 hook), `PromptVersion`, `GenerationLineage`, external `SemanticTokenAsset`/`AbcScoreAsset` storage under `assets/tokens/` & `assets/scores/`, `MusicalVersionTree`, `ProjectMusicalMemory`, and honest legacy DNA bootstrapper.
-  - `intent.py` & `prompt_evolution.py`: 8-intent Context-First classifier, Capability-Aware edit routing (blocking unsupported stereo selective edits without silent regen/MIDI fallback), structured Prompt Diff Engine, Drift Guard, and DNA-preserving Prompt Compiler wired into `director.py`, `proposals.py`, and `yue2_adapter.py`.
-  - `capabilities.py`, `continuation.py`, `versioning.py`, `quality_gate.py`: Empirically verified YuE2 capability audit (incl. TEST 02 `semantic_tokens` Replay/Reinterpretation), real `source_tokens` continuation (`--max-seq 16384`) + `splice_continuation_preserving_original()`, Git-like Version Tree (Branch/Revert/Active vs LastApproved separation), and Gates A–F + Style Drift Detection (`userListeningStatus: "UNVERIFIED"`).
-- **Deliverables (`docs/production-tests/PHASE_054_MUSIC_CONTINUITY_REPORT.md`):**
-  - Saved DAW Project: **`Music Continuity Validation 001`** (`outputs/daw/projects/proj_653314d183/`, 4 tracks `01 Original V1` … `04 Continuation Bridge V4`, full persisted Music DNA, Prompt History, Version Tree, Token/ABC assets).
-  - 4 standalone 48 kHz Stereo 24-bit listening WAVs under `outputs/exports/Music_Continuity_Validation_001/` (`00_Original_V1.wav`, `01_Refined_V2.wav`, `02_Sound_Design_V3.wav`, `03_Continuation_V4.wav`).
-  - Live Browser QA (`http://127.0.0.1:8796`, post-restart): **`0` console / page / HTTP 4xx–5xx errors**; verified minimal `DNA · V4 (← V3)` bar, `V2 <-> V4` switching, and live TEST 04 blocked UI card.
+- **Deep Music Intelligence Core (`engine/intelligence/`):**
+  - `schema.py` & `registry.py`: `ReferenceDNA`, 8-state `IngestionState`, 6-state `EvidenceStatus`, 15 `REFERENCE_FEATURE_KEYS`, `ReferenceMappingItem`, and dynamic 14-model P0–P4 capability registry (`VERIFIED`/`READY`/`NOT_INSTALLED`/`RESEARCH_CANDIDATE`/`BLOCKED`).
+  - `ingestion.py`: SSRF-safe URL classification, duplicate check, honest `METADATA_AVAILABLE`/`AUDIO_UNAVAILABLE` lifecycle (zero DRM/auth bypass), BS.1770-4 preprocessing health check, and Demucs `htdemucs` stem QA (bleed, HF >8 kHz, crest, stereo phase, honest `other` stem notice).
+  - `rhythm_harmony.py` + `engine/transcription/chord_tracker.py`: Tempo Map, multi-meter autocorrelation (`4/4, 3/4, 6/8, 5/4, 7/8`), full-length drum performance (snare layback ms, kick–bass lock), and upgraded 19-quality sub-bar Viterbi chord tracker + Harmonic Character.
+  - `melody_performance.py` & `arrangement_sound.py`: Basic Pitch ONNX melody + timestamped self-similarity motifs, Guitar/Piano/Bass performance analysis, genre-agnostic section/transition segmentation, master/stem BS.1770-4 sound/spatial/FX profiling (with non-reverse-engineering disclaimer), and Phase 05.5+ Vocal Analysis Foundation.
+  - `semantic_dna.py`, `compiler_similarity.py`, `service.py`: Externalized 1024-d PANNs MobileNetV1 embeddings (`assets/embeddings/*.npz`), 10 musical relationships, evidence-driven YuE2 Style Prompt + validated resting-voice ABC compiler (fresh original motif), 15-feature honest `LOCKED → UNSUPPORTED` enforcement, multi-reference conflict detection, 6-Axis Reference Similarity Engine, and Phase 05.4 Continuity refinement bridge (`autoLoopBlocked: true`).
+- **REST, MCP, Routing & Minimal UI:**
+  - 19 new Section 47 MCP tools (**136 total MCP tools**), 15 new REST endpoints, Section 46 conversational routing (`proposals.py` + `/producer/instruct`), and compact Reference DNA / Section Timeline / 6-Axis Similarity UI strip in `apps/daw/src/reference/ReferenceAnalysisPanel.tsx`.
+- **Deliverables & Docs:**
+  - Architecture & Policies: `docs/MUSIC_INTELLIGENCE_ARCHITECTURE.md`, `docs/REFERENCE_DNA_SCHEMA.md`, `docs/REFERENCE_MODEL_BENCHMARK.md`, `docs/REFERENCE_GENERATION_POLICY.md`.
+  - Production Reports: `docs/production-tests/PHASE_055_DEEP_MUSIC_INTELLIGENCE.md`, `docs/production-tests/PHASE_056_REFERENCE_PRODUCTION.md`.
+  - Saved DAW Project: **`Reference Intelligence Validation 001`** (`outputs/daw/projects/proj_239bf01edb/`, 4 tracks, 2 references, persisted `ReferenceDNA`, 6-Axis Similarity, `V1 → V2` Continuity lineage).
+  - Exports: `outputs/exports/Reference_Intelligence_Validation_001/` (`01_Prompt_Only.wav`, `02_Reference_Conditioned.wav`, `03_Reference_Studio_Preview.wav`, `04_Reference_Refinement.wav`, `analysis/*.json`, `generation/*`).
+  - Live Browser QA (`http://127.0.0.1:8796`, `1440×900`): **`0` console / page / HTTP 4xx–5xx errors**.
 
-## Phase 05.3 Architecture & Experiment Summary
+## Phase 05.4 Architecture Summary
 
-- **Permanent Policy Shift (Sections 18–20):**
-  - `config/production/default_policy.json` (`schemaVersion: 2`) & `engine_routing.json`: Sets `defaultPerformanceEngine: "yue2-native"`, `nativePerformanceFirst: true`, and `midiPerformerExplicitOptInOnly: true`.
-  - `engine/daw_workspace/proposals.py`, `app/daw_server.py`, `engine/generation/daw_jobs.py`: General performance prompts (`"기타 리프 만들어줘"`, `"피아노 솔로 만들어줘"`, `"독특한 드럼 그루브 만들어줘"`, `"베이스 리프 만들어줘"`, `"브릿지 만들어줘"`) route by default to **YuE2 Native Performance Mode (`composition_plan`)** with honest isolation notices and approved-recipe matching (`find_approved_native_recipes`). Phase 05.2 MIDI Performer (`session_layer_action`) is invoked **only on explicit MIDI opt-in**.
-  - `engine/production/taste_profile.py` & `engine/session_lab/library.py`: Recorded Phase 05.1 positive and Phase 05.2 SF3 rejection feedback; preserved Phase 05.2 SF3 assets marked `poor` for comparison; stored 8 new YuE2 Native Performance Recipes (`A`–`H`) as `unused` until user listening approval.
-- **YuE2 Native Audio Reliability & Dual Vocal QA:**
-  - `engine/generation/adapters/yue2_adapter.py`: Added Runtime-Registry-loaded local **PANNs MobileNetV1 AudioSet (527-class)** classifier corroborating Demucs `htdemucs` vocal stems (`PASS` / `UNCERTAIN` / `REJECT`), custom `nativePerformance` ABC compilation, and instrumental ABC section normalization (`% verse`/`% chorus`/`% bridge` → `% intro`/`% instrumental`/`% interlude`/`% outro`) to eliminate YuE2 humming/speech leakage.
-  - `engine/sound_design/advisor.py`: Fixed `diagnose_track_audio()` to render from each track's first clip position instead of beat `0.0`.
-- **Deliverables (`docs/production-tests/PHASE_053_NATIVE_PERFORMANCE_LAB.md`):**
-  - Saved DAW Project: **`Native Performance Lab 001`** (`outputs/daw/projects/proj_bdb68c87bd/`, 8 sequential non-overlapping tracks `01`–`08`, 8 section markers, non-destructive EQ/Room, up-to-date `Studio Preview`).
-  - 8 standalone 48 kHz Stereo 24-bit listening WAVs under `outputs/exports/Native_Performance_Lab_001/listening/` (`01_Funk_Guitar_Riff.wav` … `08_Musical_Bridge.wav`), untouched YuE2 originals under `originals/`, and complete JSON provenance under `metadata/`.
-  - Vocal QA results: **7 `PASS`** (A, B, C, D, F, G, H) and **1 `UNCERTAIN`** (E: borderline PANNs `Speech 0.234`, flagged for human listening).
-  - Live Browser QA (`http://127.0.0.1:8796`): **`0` console / page / HTTP 4xx-5xx errors**, verified all 8 tracks, waveforms, Device Rack EQ, `STUDIO PREVIEW` badge, Play/Stop, and reload persistence.
+- **Continuity Core (`engine/continuity/`):** `MusicDNA` (Planned/Observed/Approved + `VocalProfileDNA`), `PromptVersion` + Diff Guard, 8-intent Context-First routing, external `SemanticTokenAsset`/`AbcScoreAsset` files, verified `source_tokens` continuation (`--max-seq 16384`) + prefix PCM protection, Musical Version Tree, and Continuity Gates A–F (`Music Continuity Validation 001`, `proj_653314d183`).
 
-## Local Environment Truth (Current Host: Apple M5, 24 GiB RAM)
+## Local Environment Truth (Apple Silicon macOS 26.2, 24 GiB RAM)
 
-- **Verified & Live:** YuE2 Metal (`yue2.cpp e646d52`, `YuE2-3B-Q8_0.gguf` + `YuE2-Vae-F32.gguf`, `GENERATION_VERIFIED`), Demucs `htdemucs` MPS + local PANNs MobileNetV1 527-class AudioSet corroborator, Pedalboard `0.9.26`, FluidSynth `2.6.3` + `MuseScore_General.sf3` (explicit MIDI opt-in only), Basic Pitch `0.4.0` ONNX, **104-tool MCP Server**, Studio Preview & 48 kHz 24-bit WAV Renderer.
-- **Genuinely Uninstalled / Optional:** `SheetSage2`, `YourMT3+`, `All-In-One`, `REAPER.app`.
+- **Verified & Live:** YuE2 Metal (`YuE2-3B-Q8_0.gguf` + `YuE2-Vae-F32.gguf`), Demucs `htdemucs` 4-stem (`htdemucs_6s` `READY`), PANNs MobileNetV1 527-class + 1024-d embeddings, Basic Pitch `0.4.0` ONNX, `librosa 0.11.0`, Pedalboard `0.9.26`, FluidSynth `2.6.3` (explicit MIDI opt-in only), **136-tool MCP Server**, Studio Preview & 48 kHz 24-bit WAV Renderer.
+- **Uninstalled / Blocked:** `yt-dlp`, `beat-this`, `all-in-one`, `sheetsage2` (Non-Commercial), `mert-v1-95m`, `laion-clap`, `yourmt3-plus` (`NOT_INSTALLED`); `music-flamingo` (`BLOCKED`, CUDA/14 GB VRAM).
 
 ## Next Priorities
 
-1. **Direct User Listening Evaluation (Phase 05.3 Gate):** User auditions `01_Funk_Guitar_Riff.wav` … `08_Musical_Bridge.wav` (including manual vocal check on `05_Drum_Percussion_Groove.wav`) and promotes only approved recipes in `outputs/daw/session_library.json` to `userRating="good"`.
-2. **Post-Approval Evolution:** Only after musical quality is confirmed on approved recipes, explore Demucs stem extraction / hybrid layering / full-song arrangement built from approved Native Audio takes.
+1. **Gate 11 — Unseen User YouTube Reference Test & Direct Listening Evaluation (`UNVERIFIED`):** User auditions `01_Prompt_Only.wav` … `04_Reference_Refinement.wav` and provides an unseen YouTube link (plus authorized audio file if platform-restricted) to validate real-world end-to-end reference intelligence.
+2. **Phase 05.5+ Dedicated Vocal Intelligence & Synthesis Research:** Extend `vocalProfile` (`ReferenceDNA`) and `VocalProfileDNA` (`MusicDNA`) into dedicated vocal timbre/delivery research.
 3. **Phase 06 (AI Mixing & Mastering):** Multi-track masking diagnosis, bus mastering chain, and level-matched reference A/B.
