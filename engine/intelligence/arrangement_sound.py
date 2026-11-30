@@ -349,6 +349,11 @@ def analyze_sound_fx_and_mix(
         "monoCompatibilityCorrelation": mono_compat,
     }
 
+    # Guard against distorted guitar sustain masquerading as hall reverb tail
+    pres_pct = float(fb.get("presence_2k_6k") or 0.0)
+    if reverb_type == "spacious_hall_or_ambient_wash" and pres_pct >= 12.0 and float(loud["integratedLufs"]) > -13.0 and float(loud["crestFactorDb"]) < 14.5:
+        reverb_type = "dense_rock_studio_ambience"
+
     spatial_profile = {
         **spat,
         "reverbCharacterCandidate": reverb_type,

@@ -44,8 +44,11 @@ def main() -> None:
         data = data[:, :2]
     data = np.nan_to_num(data, nan=0.0, posinf=0.0, neginf=0.0)
 
+    import sys
+
     model = get_model(args.model)
-    device = "mps" if torch.backends.mps.is_available() else "cpu"
+    # Apple Silicon MPS Demucs can emit floating-point FFT spikes that crush stem RMS; CPU is spike-free and fast on M-series!
+    device = "cpu" if sys.platform == "darwin" else ("cuda" if torch.cuda.is_available() else "cpu")
     model.to(device)
     model.eval()
 

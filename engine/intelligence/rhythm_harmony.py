@@ -213,7 +213,7 @@ def analyze_deep_rhythm(
         bpm_std = 0.0
         tempo_map.append({"timeSec": round(s0, 3), "bpm": round(global_bpm, 2), "localSpreadBpm": 0.0})
 
-    is_rubato = bool(tempo_stability < 0.68 or bpm_std > 4.5)
+    is_rubato = bool(tempo_stability < 0.52 and bpm_std > 7.5)
 
     # Time signature & downbeat candidates
     ts_cands, bpb, db_phase = _score_time_signature_candidates(

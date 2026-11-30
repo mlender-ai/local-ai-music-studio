@@ -111,7 +111,32 @@ def _build_inspired_original_abc(
     scale_ivs = [0, 2, 3, 5, 7, 8, 10] if is_minor else [0, 2, 4, 5, 7, 9, 11]
 
     # Extract clean YuE2-legal representative chord progression from ReferenceDNA
-    rep_chords = [normalize_chord_for_yue2(c) for c in (hc.get("representativeProgression") or []) if c and c not in ("N/C", "uncertain")]
+    top_genres_low = " ".join(g["genre"].lower() for g in (dna.identity.genreCandidates or [])[:3])
+    fb_mix = ((dna.sound or {}).get("mixProfile") or {}).get("frequencyBalancePct") or {}
+    is_rock_guitar = any(k in top_genres_low for k in ("rock", "punk", "grunge", "metal")) and (
+        float(fb_mix.get("presence_2k_6k") or 0.0) >= 11.0 or bool(((dna.performance or {}).get("guitar") or {}).get("detected"))
+    )
+
+    def _clean_chord_for_style(sym: str) -> str:
+        c = normalize_chord_for_yue2(sym)
+        if not is_rock_guitar:
+            return c
+        # Distortion overtones can trigger spurious jazz extensions (13/maj9/slash); keep rock triads, 7, dim, aug, m
+        base = c.split("/")[0]
+        if base.endswith("maj7") and len(base) > 4:
+            return base[:-4]
+        if base.endswith("m7") and len(base) > 2:
+            return base[:-1]
+        if base.endswith("7") and not base.endswith("dim7") and len(base) > 1:
+            return base[:-1]
+        return base
+
+    raw_rep = [_clean_chord_for_style(c) for c in (hc.get("representativeProgression") or []) if c and c not in ("N/C", "uncertain")]
+    # Deduplicate consecutive identical chords so chord motion stays dynamic
+    rep_chords: list[str] = []
+    for ch in raw_rep:
+        if not rep_chords or rep_chords[-1] != ch:
+            rep_chords.append(ch)
     if len(rep_chords) < 2:
         rep_chords = [f"{root_name}m", f"{NOTE_NAMES_SHARP[(root_pc + 7) % 12]}7", f"{NOTE_NAMES_SHARP[(root_pc + 8) % 12]}maj7", f"{NOTE_NAMES_SHARP[(root_pc + 5) % 12]}m7"] if is_minor else [root_name, NOTE_NAMES_SHARP[(root_pc + 7) % 12], f"{NOTE_NAMES_SHARP[(root_pc + 9) % 12]}m", NOTE_NAMES_SHARP[(root_pc + 5) % 12]]
 
@@ -162,7 +187,14 @@ def _build_inspired_original_abc(
             p2 = base_oct + scale_ivs[d2 % 7] + oct_lift
 
             if units_per_bar == 8:
-                if b_off % 2 == 0:
+                if is_rock_guitar:
+                    # Driving syncopated 8th-note alt-rock guitar riff contour (never sleepy ballad rests!)
+                    p3 = base_oct + scale_ivs[(d2 + 1) % 7] + oct_lift
+                    if b_off % 2 == 0:
+                        bar_str = f'"{ch_sym}" {_midi_to_abc_note(p0)}2 {_midi_to_abc_note(p0)}{_midi_to_abc_note(p1)} {_midi_to_abc_note(p2)}2 {_midi_to_abc_note(p1)}{_midi_to_abc_note(p3)}'
+                    else:
+                        bar_str = f'"{ch_sym}" {_midi_to_abc_note(p2)}2 {_midi_to_abc_note(p1)}{_midi_to_abc_note(p0)} {_midi_to_abc_note(p3)}2 {_midi_to_abc_note(p2)}2'
+                elif b_off % 2 == 0:
                     bar_str = f'"{ch_sym}" z2 {_midi_to_abc_note(p0)}2 {_midi_to_abc_note(p1)}2 {_midi_to_abc_note(p2)}2'
                 else:
                     bar_str = f'"{ch_sym}" {_midi_to_abc_note(p1)}3 {_midi_to_abc_note(p2)}3 z2'
@@ -266,14 +298,25 @@ def compile_reference_to_yue2(
     if perf_bits:
         prompt_parts.append("Performance and ensemble: " + "; ".join(perf_bits))
 
-    # Mood, timbre & spatial profile
-    if dna.identity.mood:
-        prompt_parts.append("Mood: " + ", ".join(dna.identity.mood[:4]))
-    if eff_inf.get("sound_design") in ("LOCKED", "REFERENCE") or eff_inf.get("spatial_character") in ("LOCKED", "REFERENCE"):
-        tone_c = str(mix.get("tonalCharacter") or "warm analog").replace("_", " ")
-        space_c = str(spat.get("reverbCharacterCandidate") or "intimate room").replace("_", " ")
-        dyn_c = str(mix.get("dynamicCharacter") or "natural dynamics").replace("_", " ")
-        prompt_parts.append(f"Production character: {tone_c} tone, {space_c} acoustics, {dyn_c}")
+    # Mood, timbre & spatial profile (avoid soft-ambient contradictions on high-energy rock guitars!)
+    top_g_low = " ".join(g.lower() for g in top_genres)
+    fb_mix_c = (mix.get("frequencyBalancePct") or {})
+    is_energetic_rock = any(k in top_g_low for k in ("rock", "punk", "grunge", "metal")) and (
+        float(fb_mix_c.get("presence_2k_6k") or 0.0) >= 11.0 or float(mix.get("integratedLufs") or -20.0) > -13.0
+    )
+    if is_energetic_rock:
+        prompt_parts.append(
+            "Front-and-center twin overdriven and distorted electric guitars carrying jagged chromatic riffs and crunchy chords, "
+            "explosive quiet-to-loud dynamic contrast, punchy live rock drums and growling electric bass, raw urgent 1990s alternative rock studio punch"
+        )
+    else:
+        if dna.identity.mood:
+            prompt_parts.append("Mood: " + ", ".join(dna.identity.mood[:4]))
+        if eff_inf.get("sound_design") in ("LOCKED", "REFERENCE") or eff_inf.get("spatial_character") in ("LOCKED", "REFERENCE"):
+            tone_c = str(mix.get("tonalCharacter") or "warm analog").replace("_", " ")
+            space_c = str(spat.get("reverbCharacterCandidate") or "intimate room").replace("_", " ")
+            dyn_c = str(mix.get("dynamicCharacter") or "natural dynamics").replace("_", " ")
+            prompt_parts.append(f"Production character: {tone_c} tone, {space_c} acoustics, {dyn_c}")
 
     if instrumental_only:
         prompt_parts.append("Acoustic and electric instruments only, instrumental studio recording")
