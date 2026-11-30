@@ -12,7 +12,6 @@ from __future__ import annotations
 import math
 from typing import Any
 
-from engine.generation.adapters.yue2_adapter import ALLOWED_YUE2_SECTIONS, check_resting_voice
 from engine.runtime import get_runtime_registry
 
 ABC_PITCH_NAMES = ["C", "^C", "D", "^D", "E", "F", "^F", "G", "^G", "A", "^A", "B"]
@@ -178,6 +177,8 @@ def build_yue2_abc_from_reference(
 
         lines.append("V:Ins")
         lines.append(" | ".join(ins_bars) + " |")
+
+    from engine.generation.adapters.yue2_adapter import check_resting_voice
 
     abc_text = "\n".join(lines) + "\n"
     ok, issues = check_resting_voice(abc_text)
