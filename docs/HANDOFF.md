@@ -11,6 +11,10 @@
   18. `feat/daw-music-continuity` (`PR #32` @ `64e839b`) — Phase 05.4 Music Continuity & Iterative Production (`engine/continuity/`, Music DNA, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)
   19. **`feat/daw-deep-music-intelligence` (HEAD → `feat/daw-music-continuity`) — Phase 05.5–05.6 Deep Music Intelligence & Reference-Conditioned Production (`engine/intelligence/`, 8-State Ingestion Lifecycle, 19-Quality Sub-Bar Harmony, Multi-Meter Rhythm, Full-Length Instrument Performance, Genre-Agnostic Arrangement, Sound/FX/Vocal Foundation, PANNs 1024-d Embeddings, YuE2 Reference Compiler, 6-Axis Similarity Engine, 136 MCP Tools & `Reference Intelligence Validation 001`)**
 
+## Phase 05.7 · Next agent
+
+Use `feat/daw-persistent-production-engine` for persistent production work. In the isolated local fixture, reopen `proj_6d5623f584`, select the approved V1 and inspect the version tree and locked tracks before acting. V2 is a technical candidate, pending listening. Use `daw.continue_music` or the existing project continuation endpoint with an explicit parent. Preserve the historical exports and approved original. [Phase contract](phases/PHASE_057.md) · [Verification report](production-tests/PHASE_057_PRODUCTION_CONTINUITY_REPORT.md)
+
 ## Run Commands
 
 ```bash
@@ -51,7 +55,9 @@ cd apps/daw && npm test && npm run build
 - **Verified & Live:** YuE2 Metal (`YuE2-3B-Q8_0.gguf` + `YuE2-Vae-F32.gguf`), Demucs `htdemucs` 4-stem (`htdemucs_6s` `READY`), PANNs MobileNetV1 527-class + 1024-d embeddings, Basic Pitch `0.4.0` ONNX, `librosa 0.11.0`, Pedalboard `0.9.26`, FluidSynth `2.6.3` (explicit MIDI opt-in only), **136-tool MCP Server**, Studio Preview & 48 kHz 24-bit WAV Renderer.
 - **Uninstalled / Blocked:** `yt-dlp`, `beat-this`, `all-in-one`, `sheetsage2` (Non-Commercial), `mert-v1-95m`, `laion-clap`, `yourmt3-plus` (`NOT_INSTALLED`); `music-flamingo` (`BLOCKED`, CUDA/14 GB VRAM).
 
-## Next Priorities
+## Deferred Phase 05.5–05.6 backlog
+
+These items are paused while Phase 05.7 production controls are under development.
 
 1. **Gate 11 — Unseen User YouTube Reference Test & Direct Listening Evaluation (`UNVERIFIED`):** User auditions `01_Prompt_Only.wav` … `04_Reference_Refinement.wav` and provides an unseen YouTube link (plus authorized audio file if platform-restricted) to validate real-world end-to-end reference intelligence.
 2. **Phase 05.5+ Dedicated Vocal Intelligence & Synthesis Research:** Extend `vocalProfile` (`ReferenceDNA`) and `VocalProfileDNA` (`MusicDNA`) into dedicated vocal timbre/delivery research.

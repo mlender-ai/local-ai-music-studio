@@ -1,7 +1,10 @@
 # STATUS.md — Current Development Status
 
-**Last Updated:** 2026-11-30  
-**Active Phase:** **Phase 05.5–05.6 — Deep Music Intelligence & Reference-Conditioned Production (`Music Understanding · Reference DNA · YuE2 Reference Compiler · 6-Axis Similarity Engine`)** — **Gates 0–10 Technically Verified (Subjective Listening & Gate 11 Unseen YouTube Reference `UNVERIFIED`)**  
+**Last Updated:** 2026-12-01
+
+**Active Work:** **Phase 05.7 · Persistent production and non-destructive composition**
+
+**Prior baseline:** **Phase 05.5–05.6 — Deep Music Intelligence & Reference-Conditioned Production (`Music Understanding · Reference DNA · YuE2 Reference Compiler · 6-Axis Similarity Engine`)** — **Gates 0–10 Technically Verified (Subjective Listening & Gate 11 Unseen YouTube Reference `UNVERIFIED`)**
 **Integration Branch:** `develop/ai-native-daw` (unmerged pending user review)  
 **Stacked Task Branches (all pushed, open & unmerged pending user review):**
 1. `feat/daw-workspace-phase-01` (PR #15 → `develop/ai-native-daw`)
@@ -23,6 +26,10 @@
 17. `experiment/yue2-native-performance-lab` (PR #31 → `feat/daw-ai-session-loop-production`) — Phase 05.3 Native Musical Performance Lab, Native Performance Mode Policy, Demucs+PANNs Dual Vocal QA & 8 YuE2 Performance Experiments (A–H)
 18. `feat/daw-music-continuity` (PR #32 → `experiment/yue2-native-performance-lab`) — Phase 05.4 Music Continuity & Iterative Production (`Music DNA`, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)
 19. **`feat/daw-deep-music-intelligence` (HEAD → `feat/daw-music-continuity`) — Phase 05.5–05.6 Deep Music Intelligence & Reference-Conditioned Production (`engine/intelligence/`, 8-State Ingestion Lifecycle, 19-Quality Sub-Bar Harmony, Multi-Meter Rhythm, Full-Length Drum/Guitar/Piano/Bass Intelligence, Genre-Agnostic Arrangement, BS.1770-4 Sound/FX/Vocal Foundation, PANNs 1024-d Neural Embeddings, Evidence-Driven YuE2 Reference Compiler, 6-Axis Similarity Engine, 136 Total MCP Tools & `Reference Intelligence Validation 001`)**
+
+## Phase 05.7 · Persistent production
+
+Work branch `feat/daw-persistent-production-engine` is based on `96e784e`. Native extension now validates the project revision and parent WAV/token lineage before inference, preserves source PCM, and publishes unapproved candidates with their actual request and splice evidence. The real Cut The Cord fixture retained V1 and generated an 8.80-second V2 candidate. Independent instrument generation and musical listening approval remain open. [Phase contract](phases/PHASE_057.md) · [Verification report](production-tests/PHASE_057_PRODUCTION_CONTINUITY_REPORT.md)
 
 ## Completed in Phase 05.5–05.6
 
