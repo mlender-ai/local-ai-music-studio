@@ -71,6 +71,7 @@ def _ensure_project_folders(pdir: Path) -> None:
         "assets/audio",
         "assets/midi",
         "assets/references",
+        "assets/embeddings",
         "assets/tokens",
         "assets/scores",
         "assets/requests",

@@ -693,6 +693,69 @@ def post_producer_instruct(project_id: str, body: ProducerInstructBody) -> dict[
             "messageKo": arr_plan.summaryKo,
             "messageEn": arr_plan.summaryEn,
         }
+    if routed.get("action") == "register_and_analyze_reference_url":
+        from engine.intelligence.service import register_reference_url_service, resolve_reference_audio_service
+
+        reg = register_reference_url_service(project_id, str(routed["url"]))
+        ref_id = str(reg["reference"]["id"])
+        res_audio = resolve_reference_audio_service(project_id, ref_id)
+        return {
+            "supported": True,
+            "action": "reference_url_registered",
+            "referenceId": ref_id,
+            "registration": reg,
+            "audioResolution": res_audio,
+            "project": store.load_project(project_id).model_dump(),
+            "messageKo": res_audio.get("messageKo") or reg.get("messageKo"),
+            "messageEn": res_audio.get("messageEn") or reg.get("messageEn"),
+        }
+    if routed.get("action") == "analyze_reference_range":
+        from engine.intelligence.service import analyze_reference_range_service
+
+        ref_id = str(routed["referenceId"])
+        s0, s1 = float(routed.get("startSec", 0.0)), float(routed.get("endSec", 20.0))
+        res = analyze_reference_range_service(project_id, ref_id, start_sec=s0, end_sec=s1)
+        return {
+            "supported": True,
+            "action": "reference_range_analyzed",
+            "referenceId": ref_id,
+            "rangeAnalysis": res,
+            "project": store.load_project(project_id).model_dump(),
+            "messageKo": f"레퍼런스 {s0:.0f}s~{s1:.0f}s 구간 심층 분석이 완료되었습니다.",
+            "messageEn": f"Completed range-bounded deep music analysis ({s0:.0f}s–{s1:.0f}s).",
+        }
+    if routed.get("action") == "compare_generated_to_reference":
+        from engine.intelligence.service import compare_generated_audio_to_reference_service
+
+        ref_id = str(routed["referenceId"])
+        rep = compare_generated_audio_to_reference_service(project_id, ref_id)
+        return {
+            "supported": True,
+            "action": "reference_similarity_compared",
+            "referenceId": ref_id,
+            "similarityReport": rep,
+            "project": store.load_project(project_id).model_dump(),
+            "messageKo": "6축 레퍼런스 유사도 비교(리듬·화성·멜로디·편곡·사운드·PANNs 임베딩)가 완료되었습니다.",
+            "messageEn": "Completed 6-axis reference similarity comparison.",
+        }
+    if routed.get("action") == "refine_reference_conditioned_music":
+        from engine.intelligence.service import refine_reference_conditioned_music_service
+
+        ref_id = str(routed["referenceId"])
+        ref_plan = refine_reference_conditioned_music_service(
+            project_id,
+            ref_id,
+            user_feedback=body.instruction,
+            execute=False,
+        )
+        return {
+            "supported": True,
+            "action": "reference_refinement_planned",
+            "referenceId": ref_id,
+            "refinementPlan": ref_plan,
+            "messageKo": f"레퍼런스 분석 차이 기반 개선 계획이 생성되었습니다: {ref_plan.get('derivedInstruction', '')}",
+            "messageEn": f"Prepared analysis-driven reference refinement plan: {ref_plan.get('derivedInstruction', '')}",
+        }
     if routed.get("action") == "transcribe_reference":
         ref_id = str(routed["referenceId"])
         job = references.start_reference_transcription_job(project_id, ref_id)
@@ -2083,6 +2146,252 @@ def api_record_continuity_feedback(project_id: str, body: ContinuityFeedbackBody
         version_id=body.versionId,
         feature_key=body.featureKey,
         approve_version=body.approveVersion,
+    )
+
+
+# --- Phase 05.5-05.6 Deep Music Intelligence & Reference-Conditioned Production Endpoints ---
+
+
+class ReferenceRegisterUrlV2Body(BaseModel):
+    url: str = Field(min_length=4, max_length=2048)
+
+
+class ReferenceResolveAudioBody(BaseModel):
+    localAudioPath: str | None = None
+    projectAudioAssetId: str | None = None
+    takeId: str | None = None
+    authorizationNote: str | None = None
+    allowDirectUrlFetch: bool = True
+
+
+class ReferenceDeepAnalyzeBody(BaseModel):
+    useDemucs: bool = True
+    demucsModel: str = "htdemucs"
+    useBasicPitch: bool = True
+    forceRecompute: bool = False
+
+
+class ReferenceRangeAnalyzeBody(BaseModel):
+    startSec: float = Field(ge=0.0)
+    endSec: float = Field(gt=0.0)
+    useDemucs: bool = True
+    demucsModel: str = "htdemucs"
+    useBasicPitch: bool = True
+    forceRecompute: bool = False
+
+
+class MultiReferenceCompareBody(BaseModel):
+    referenceIds: list[str] | None = None
+    featureSourceMap: dict[str, str] | None = None
+
+
+class ReferenceProductionPlanBody(BaseModel):
+    instruction: str = "이 레퍼런스의 음악적 특징을 반영해 새로운 음악을 만들어줘."
+    similarityMode: str = "style_reference"
+    featureInfluences: dict[str, str] | None = None
+    durationSec: float = Field(default=30.0, ge=8.0, le=180.0)
+    seed: int = 2026
+    instrumentalOnly: bool = True
+    secondaryReferenceIds: list[str] | None = None
+    featureSourceMap: dict[str, str] | None = None
+    sync: bool = False
+
+
+class ReferenceCompareGeneratedBody(BaseModel):
+    targetKind: str = "take"
+    targetId: str | None = None
+    similarityMode: str = "style_reference"
+    featureInfluences: dict[str, str] | None = None
+
+
+class ReferenceRefineBody(BaseModel):
+    userFeedback: str = ""
+    targetKind: str = "take"
+    targetId: str | None = None
+    similarityMode: str = "style_reference"
+    execute: bool = False
+    seed: int | None = None
+    sync: bool = False
+
+
+@app.get("/api/intelligence/models")
+def api_get_model_capability_registry() -> dict[str, Any]:
+    from engine.intelligence.service import get_model_capability_registry_service
+
+    return get_model_capability_registry_service()
+
+
+@app.post("/api/projects/{project_id}/references/register-url")
+def api_register_reference_url_v2(project_id: str, body: ReferenceRegisterUrlV2Body) -> dict[str, Any]:
+    from engine.intelligence.service import register_reference_url_service
+
+    return register_reference_url_service(project_id, body.url)
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/resolve-audio")
+def api_resolve_reference_audio(project_id: str, ref_id: str, body: ReferenceResolveAudioBody) -> dict[str, Any]:
+    from engine.intelligence.service import resolve_reference_audio_service
+
+    return resolve_reference_audio_service(
+        project_id,
+        ref_id,
+        local_audio_path=body.localAudioPath,
+        project_audio_asset_id=body.projectAudioAssetId,
+        take_id=body.takeId,
+        authorization_note=body.authorizationNote,
+        allow_direct_url_fetch=body.allowDirectUrlFetch,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/analyze-deep")
+def api_analyze_reference_deep(project_id: str, ref_id: str, body: ReferenceDeepAnalyzeBody | None = None) -> dict[str, Any]:
+    from engine.intelligence.service import analyze_reference_music_service
+
+    cfg = body or ReferenceDeepAnalyzeBody()
+    return analyze_reference_music_service(
+        project_id,
+        ref_id,
+        use_demucs=cfg.useDemucs,
+        demucs_model=cfg.demucsModel,
+        use_basic_pitch=cfg.useBasicPitch,
+        force_recompute=cfg.forceRecompute,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/analyze-range")
+def api_analyze_reference_range(project_id: str, ref_id: str, body: ReferenceRangeAnalyzeBody) -> dict[str, Any]:
+    from engine.intelligence.service import analyze_reference_range_service
+
+    return analyze_reference_range_service(
+        project_id,
+        ref_id,
+        start_sec=body.startSec,
+        end_sec=body.endSec,
+        use_demucs=body.useDemucs,
+        demucs_model=body.demucsModel,
+        use_basic_pitch=body.useBasicPitch,
+        force_recompute=body.forceRecompute,
+    )
+
+
+@app.get("/api/projects/{project_id}/references/{ref_id}/dna")
+def api_get_reference_dna(project_id: str, ref_id: str) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_dna_service
+
+    return get_reference_dna_service(project_id, ref_id)
+
+
+@app.get("/api/projects/{project_id}/references/{ref_id}/evidence")
+def api_get_reference_evidence(project_id: str, ref_id: str) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_evidence_service
+
+    return get_reference_evidence_service(project_id, ref_id)
+
+
+@app.get("/api/projects/{project_id}/references/{ref_id}/stems")
+def api_get_reference_stems(project_id: str, ref_id: str) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_stems_service
+
+    return get_reference_stems_service(project_id, ref_id)
+
+
+@app.get("/api/projects/{project_id}/references/{ref_id}/profiles/{profile_kind}")
+def api_get_reference_profile(project_id: str, ref_id: str, profile_kind: str) -> dict[str, Any]:
+    from engine.intelligence.service import get_reference_profile_service
+
+    return get_reference_profile_service(project_id, ref_id, profile_kind)
+
+
+@app.post("/api/projects/{project_id}/references/compare-multi")
+def api_compare_references(project_id: str, body: MultiReferenceCompareBody) -> dict[str, Any]:
+    from engine.intelligence.service import compare_references_service
+
+    return compare_references_service(
+        project_id,
+        reference_ids=body.referenceIds,
+        feature_source_map=body.featureSourceMap,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/production-plan")
+def api_create_reference_production_plan(project_id: str, ref_id: str, body: ReferenceProductionPlanBody) -> dict[str, Any]:
+    from engine.intelligence.service import create_reference_production_plan_service
+
+    return create_reference_production_plan_service(
+        project_id,
+        ref_id,
+        instruction=body.instruction,
+        similarity_mode=body.similarityMode,  # type: ignore[arg-type]
+        feature_influences=body.featureInfluences,
+        duration_sec=body.durationSec,
+        seed=body.seed,
+        instrumental_only=body.instrumentalOnly,
+        secondary_reference_ids=body.secondaryReferenceIds,
+        feature_source_map=body.featureSourceMap,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/compile-yue2")
+def api_compile_reference_to_yue2(project_id: str, ref_id: str, body: ReferenceProductionPlanBody) -> dict[str, Any]:
+    from engine.intelligence.service import compile_reference_to_yue2_service
+
+    return compile_reference_to_yue2_service(
+        project_id,
+        ref_id,
+        instruction=body.instruction,
+        similarity_mode=body.similarityMode,  # type: ignore[arg-type]
+        feature_influences=body.featureInfluences,
+        duration_sec=body.durationSec,
+        seed=body.seed,
+        instrumental_only=body.instrumentalOnly,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/generate")
+def api_generate_reference_conditioned_music(project_id: str, ref_id: str, body: ReferenceProductionPlanBody) -> dict[str, Any]:
+    from engine.intelligence.service import generate_reference_conditioned_music_service
+
+    return generate_reference_conditioned_music_service(
+        project_id,
+        ref_id,
+        instruction=body.instruction,
+        similarity_mode=body.similarityMode,  # type: ignore[arg-type]
+        feature_influences=body.featureInfluences,
+        duration_sec=body.durationSec,
+        seed=body.seed,
+        instrumental_only=body.instrumentalOnly,
+        sync=body.sync,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/compare-generated")
+def api_compare_generated_audio_to_reference(project_id: str, ref_id: str, body: ReferenceCompareGeneratedBody) -> dict[str, Any]:
+    from engine.intelligence.service import compare_generated_audio_to_reference_service
+
+    return compare_generated_audio_to_reference_service(
+        project_id,
+        ref_id,
+        target_kind=body.targetKind,
+        target_id=body.targetId,
+        similarity_mode=body.similarityMode,  # type: ignore[arg-type]
+        feature_influences=body.featureInfluences,
+    )
+
+
+@app.post("/api/projects/{project_id}/references/{ref_id}/refine")
+def api_refine_reference_conditioned_music(project_id: str, ref_id: str, body: ReferenceRefineBody) -> dict[str, Any]:
+    from engine.intelligence.service import refine_reference_conditioned_music_service
+
+    return refine_reference_conditioned_music_service(
+        project_id,
+        ref_id,
+        user_feedback=body.userFeedback,
+        target_kind=body.targetKind,
+        target_id=body.targetId,
+        similarity_mode=body.similarityMode,  # type: ignore[arg-type]
+        execute=body.execute,
+        seed=body.seed,
+        sync=body.sync,
     )
 
 

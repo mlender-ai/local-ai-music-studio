@@ -616,8 +616,76 @@ def interpret_producer_instruction(
                     "messageEn": sd_plan.get("noOpExplanationEn") or sd_plan["noOpExplanationKo"],
                 }
 
-    # 0. Phase 03.2 Advanced Reference Intelligence routing (Transcription, Chords, Reconstruct, Feature-Locked Compose)
+    # 0. Phase 03.2 + 05.5-05.6 Advanced & Deep Reference Intelligence routing
     default_ref_id = active_reference_id or (project.references[0]["id"] if project.references else None)
+
+    # 0.0A Phase 05.5-05.6 URL detection & timestamp range extraction (Section 46)
+    url_match = re.search(r"https?://[^\s<>\"']+", text)
+    if url_match and any(k in low for k in ("분석", "참고", "비슷한", "레퍼런스", "유튜브", "youtube", "analyze", "reference")):
+        return {
+            "supported": True,
+            "action": "register_and_analyze_reference_url",
+            "url": url_match.group(0).rstrip(".,)"),
+            "instruction": text,
+            "messageKo": "전달된 URL을 레퍼런스로 등록하고 실제 오디오 확보 가능 여부를 확인합니다(제목만으로 가짜 분석을 수행하지 않습니다).",
+            "messageEn": "Registering reference URL and verifying analyzable audio availability (never faking analysis from title alone).",
+        }
+
+    # 0.0B Timestamped range reference analysis (e.g. "1분 20초부터 나오는 기타 리프를 참고해줘", "0:40~1:15 분석해줘")
+    min_sec_m = re.search(r"(\d+)\s*분\s*(\d+)\s*초", text)
+    colon_range_m = re.search(r"(\d+):(\d{2})\s*[~\-–]\s*(\d+):(\d{2})", text)
+    if default_ref_id and (min_sec_m or colon_range_m) and any(k in low for k in ("참고", "분석", "리프", "구간", "멜로디", "드럼", "기타", "피아노", "analyze", "range", "riff")):
+        if colon_range_m:
+            s0 = int(colon_range_m.group(1)) * 60 + int(colon_range_m.group(2))
+            s1 = int(colon_range_m.group(3)) * 60 + int(colon_range_m.group(4))
+        else:
+            s0 = int(min_sec_m.group(1)) * 60 + int(min_sec_m.group(2))  # type: ignore[union-attr]
+            s1 = s0 + 20
+        return {
+            "supported": True,
+            "action": "analyze_reference_range",
+            "referenceId": default_ref_id,
+            "startSec": float(s0),
+            "endSec": float(max(s0 + 4, s1)),
+            "instruction": text,
+            "messageKo": f"레퍼런스의 {s0}초~{max(s0 + 4, s1)}초 구간을 심층 음악 분석합니다(원본 오디오 변경 없음).",
+            "messageEn": f"Running range-bounded deep music analysis on {s0}s–{max(s0 + 4, s1)}s.",
+        }
+
+    # 0.0C Reference-vs-Generated 6-axis diagnostic / refinement request
+    if default_ref_id and any(
+        k in low
+        for k in (
+            "원곡보다",
+            "레퍼런스보다",
+            "레퍼런스와 비교",
+            "원곡과 비교",
+            "레퍼런스에 더 가깝",
+            "레퍼런스에 좀 더 가깝",
+            "레퍼런스에 더 가까워",
+            "레퍼런스에 좀 더 가까워",
+            "레퍼런스에 가까워",
+            "compare to reference",
+            "closer to reference",
+        )
+    ):
+        if any(k in low for k in ("가깝게", "가까워", "디벨롭", "개선", "refine", "closer")):
+            return {
+                "supported": True,
+                "action": "refine_reference_conditioned_music",
+                "referenceId": default_ref_id,
+                "instruction": text,
+                "messageKo": "6축 레퍼런스 유사도 분석 차이를 기반으로 Continuity 기반 개선 계획을 수립합니다.",
+                "messageEn": "Planning analysis-driven Continuity refinement from 6-axis reference similarity gaps.",
+            }
+        return {
+            "supported": True,
+            "action": "compare_generated_to_reference",
+            "referenceId": default_ref_id,
+            "instruction": text,
+            "messageKo": "생성된 음악과 레퍼런스를 6축(리듬·화성·멜로디·편곡·사운드·PANNs 임베딩)으로 비교 분석합니다.",
+            "messageEn": "Comparing generated audio against reference across 6 musical axes and PANNs embeddings.",
+        }
 
     # 0.1 Precision Transcription request
     if any(k in low for k in ("정밀 채보", "채보", "어떤 악기", "악기 분석", "스템 분석", "transcribe", "transcription")):

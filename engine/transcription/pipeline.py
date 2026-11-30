@@ -25,11 +25,9 @@ import numpy as np
 import soundfile as sf
 from scipy import signal
 
-from engine.composition.midi_composer import notes_to_midi_bytes
 from engine.daw_workspace import analysis, blueprint, commands, proposals, store
 from engine.daw_workspace.schema import Clip, MidiNote, SectionMarker, make_id, utc_now_iso
 from engine.daw_workspace.session import event_bus
-from engine.generation.adapters.stem_separator import probe_demucs, separate_stems_demucs
 
 from .basic_pitch_transcriber import extract_melody_topline, transcribe_audio_basic_pitch
 from .chord_tracker import extract_chord_timeline
@@ -514,6 +512,8 @@ def transcribe_reference_audio(
     ]
 
     # Step 2: Optional Demucs 4-stem separation (cached per audio sha256!)
+    from engine.generation.adapters.stem_separator import probe_demucs, separate_stems_demucs
+
     stem_paths: dict[str, Path] = {}
     stem_refs: list[dict[str, Any]] = []
     stem_analyses: dict[str, dict[str, Any]] = {}

@@ -308,6 +308,58 @@ export const dawApi = {
     return `/api/projects/${encodeURIComponent(projectId)}/references/${encodeURIComponent(refId)}/stems/${encodeURIComponent(role)}/audio`;
   },
 
+  // Phase 05.5-05.6 Deep Music Intelligence APIs
+  getModelCapabilityRegistry(): Promise<Record<string, any>> {
+    return apiFetch("/api/intelligence/models");
+  },
+
+  analyzeReferenceDeep(
+    projectId: string,
+    refId: string,
+    opts?: { useDemucs?: boolean; demucsModel?: string; useBasicPitch?: boolean; forceRecompute?: boolean }
+  ): Promise<{ projectId: string; referenceId: string; revision: number; fromCache: boolean; accessStatus: string; referenceDna: Record<string, any> }> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/references/${encodeURIComponent(refId)}/analyze-deep`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(opts ?? {}),
+      }
+    );
+  },
+
+  analyzeReferenceRange(
+    projectId: string,
+    refId: string,
+    startSec: number,
+    endSec: number,
+    opts?: { useDemucs?: boolean; useBasicPitch?: boolean }
+  ): Promise<{ projectId: string; referenceId: string; revision: number; referenceDna: Record<string, any> }> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/references/${encodeURIComponent(refId)}/analyze-range`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ startSec, endSec, ...(opts ?? {}) }),
+      }
+    );
+  },
+
+  compareGeneratedToReference(
+    projectId: string,
+    refId: string,
+    body?: { targetKind?: string; targetId?: string; similarityMode?: string }
+  ): Promise<Record<string, any>> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/references/${encodeURIComponent(refId)}/compare-generated`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body ?? {}),
+      }
+    );
+  },
+
   updateReferenceLocks(
     projectId: string,
     refId: string,
