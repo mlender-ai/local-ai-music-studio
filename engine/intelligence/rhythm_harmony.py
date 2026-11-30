@@ -165,6 +165,30 @@ def analyze_deep_rhythm(
     global_bpm = float(np.atleast_1d(tempo_arr)[0])
     if not math.isfinite(global_bpm) or global_bpm < 35.0:
         global_bpm = 100.0
+
+    # Octave-tempo (double-time) disambiguation: prevent mid-tempo 70-105 BPM rock/pop tracks from falsely doubling to 145-190 BPM!
+    if global_bpm > 142.0 and len(onset_env) > 40:
+        half_bpm = global_bpm * 0.5
+        if 65.0 <= half_bpm <= 108.0:
+            max_lag = min(len(onset_env) - 1, int(round((sr / hop) * 2.5)))
+            ac = librosa.autocorrelate(onset_env, max_size=max_lag)
+            lag_fast = int(round((60.0 / global_bpm) * (sr / hop)))
+            lag_half = int(round((60.0 / half_bpm) * (sr / hop)))
+            if 1 <= lag_fast < len(ac) and 1 <= lag_half < len(ac):
+                fast_val = float(np.max(ac[max(1, lag_fast - 2) : min(len(ac), lag_fast + 3)]))
+                half_val = float(np.max(ac[max(1, lag_half - 2) : min(len(ac), lag_half + 3)]))
+                if half_val >= 0.85 * fast_val:
+                    t2, bf2 = librosa.beat.beat_track(
+                        onset_envelope=onset_env, sr=sr, hop_length=hop, start_bpm=half_bpm, tightness=120.0, trim=False
+                    )
+                    b2 = float(np.atleast_1d(t2)[0])
+                    if 62.0 <= b2 <= 112.0:
+                        global_bpm = b2
+                        beat_frames = bf2
+                    else:
+                        global_bpm = half_bpm
+                        beat_frames = beat_frames[::2]
+
     beat_times_local = librosa.frames_to_time(beat_frames, sr=sr, hop_length=hop)
     beat_times = beat_times_local + s0
 
