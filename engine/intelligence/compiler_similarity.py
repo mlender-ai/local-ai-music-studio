@@ -129,7 +129,7 @@ def _build_inspired_original_abc(
     motif_degrees = motif_degrees[shift:] + motif_degrees[:shift]
 
     # Instrumental YuE2-safe section markers (Phase 05.3 finding: % intro / % instrumental / % interlude / % outro!)
-    n_bars = max(8, min(24, int(bars)))
+    n_bars = max(8, min(48, int(bars)))
     lines = [
         "X:1",
         "T:",
@@ -282,11 +282,11 @@ def compile_reference_to_yue2(
     if len(effective_style_prompt) > 680:
         effective_style_prompt = effective_style_prompt[:676].rsplit(" ", 1)[0].rstrip(".,; ") + "."
 
-    # Compile validated ABC score aligned to requested duration
+    # Compile validated ABC score aligned to requested duration (up to 48 bars for high-BPM single-chunk Verse 1)
     bpb_n = {"4/4": 4, "3/4": 3, "6/8": 6, "5/4": 5}.get(meter, 4)
     bar_sec = bpb_n * (60.0 / max(45.0, bpm))
-    est_bars = max(8, min(20, int(round(duration_sec / bar_sec))))
-    est_bars = max(8, ((est_bars + 3) // 4) * 4)
+    est_bars = max(8, min(48, int(round(duration_sec / bar_sec))))
+    est_bars = max(8, min(48, ((est_bars + 3) // 4) * 4))
     abc_bundle = _build_inspired_original_abc(
         dna,
         bars=est_bars,

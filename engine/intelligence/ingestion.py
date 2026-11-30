@@ -191,7 +191,12 @@ def resolve_reference_audio_v2(
     # 5. YouTube / YouTube Music URL — check strictly whether platform-permitted public non-DRM download via installed yt-dlp succeeds
     # NEVER bypass login, cookies, DRM, geo-blocks, or CAPTCHAs!
     if url and src_type in ("youtube_url", "youtube_music_url"):
-        ytdlp_bin = shutil.which("yt-dlp")
+        import sys
+
+        venv_ytdlp = Path(sys.executable).parent / "yt-dlp"
+        ytdlp_bin = (
+            shutil.which("yt-dlp") or (str(venv_ytdlp) if venv_ytdlp.is_file() else None)
+        ) if allow_direct_url_fetch else None
         if ytdlp_bin:
             pdir = store.project_dir(project_id)
             tmp_dir = pdir / "cache" / "yt_resolve"
