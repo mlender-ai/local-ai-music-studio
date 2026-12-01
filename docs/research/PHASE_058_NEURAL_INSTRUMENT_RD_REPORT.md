@@ -1,7 +1,7 @@
 # Phase 05.8 — Neural Instrument Generation R&D Benchmark Report
 
-> **Subjective Listening Status:** `MUSICAL_QUALITY_UNVERIFIED`
-> All objective signal, isolation, bleed, harmonic/rhythmic alignment, and immutability gates below are empirically verified. Final musicality, feel, tone, and YuE2 parity MUST be judged by human listening of the exported WAV bundle (`00_`–`10_`).
+> **Subjective Listening Status:** **`FAILED_LISTENING_AUDIT` (User + Direct Audio Inspection Confirmed)**  
+> **CRITICAL CORRECTION (2026-12-02):** Direct listening of `03_`–`10_` and `extract` confirmed severe audio quality breakdown in `acestep-v15-base` `lego`/`extract` guitar outputs (underwater warbling, metallic/kazoo distortion, garbled digital artifacts, and near-total high-frequency loss `HF > 8 kHz = 0.00–0.03%`). Objective `htdemucs_6s` bucket share (`80–97%`) and chroma cosine (`0.84–0.97`) failed to catch perceptual audio corruption. See **Section 9 (Root-Cause Audio Diagnostics)** below.
 
 - **Repository:** `https://github.com/mlender-ai/local-ai-music-studio`
 - **Branch:** `experiment/neural-instrument-generation`
@@ -129,7 +129,25 @@ All 11 required comparison files are exported as 48 kHz Stereo PCM_24 WAVs (exce
 
 ---
 
-## 9. Recommendation & Next Gate
+## 9. Root-Cause Audio Quality Diagnostics (`FAILED_LISTENING_AUDIT`)
 
-- **Recommended Architecture for Phase 06:** Adopt the **YuE2 + `htdemucs_6s` + ACE-Step 1.5 Base (`lego`) Hybrid Neural Performance Pipeline** behind `engine/neural_performance/adapter.py` (`NeuralPerformanceEngine`), backed by mandatory Section 11 `htdemucs_6s` bleed validation and full-context + stem-only bar-range splicing.
-- **Immediate Human Listening Gate:** Please audition `00_`, `01_`, `06_`–`10_` directly. If the tone/expressiveness of `acestep-v15-base` approaches YuE2 parity, proceed to expose `NeuralPerformanceEngine` in DAW API/MCP; if higher fidelity is needed, next step is benchmarking `acestep.cpp` with `acestep-v15-xl-base-Q6_K.gguf` (`4.10 GB`).
+Following user feedback that every non-original output sounded severely broken/distorted, direct audio listening and a 6-way diagnostic ablation (`outputs/exports/Neural_Instrument_Generation_RD/diagnostics/`) were executed:
+
+| Diagnostic Test | Backend / Settings | Direct Listening Result | Objective Proof |
+|---|---|---|---|
+| `02_Fixed_Backing_Track.wav` (`htdemucs_6s` drums+bass) | CPU Demucs 6s | **CLEAN** — natural rock drums + bass | `HF > 8 kHz = 3.50%`, `peak = -4.25 dBFS` |
+| `vae_roundtrip_pytorch.wav` & `vae_roundtrip_mlx_decode_only.wav` | PyTorch VAE & MLX VAE | **CLEAN** — studio-grade transparent roundtrip | MLX vs PyTorch decode `50.86 dB` SNR; encode `40.2 dB` SNR |
+| `F_base_text2music_8s.wav` (`acestep-v15-base` `text2music`) | MLX-DiT, `shift=3.0`, `cfg=7.0` | **CLEAN** — coherent studio rock band guitar+drums+bass | Proves Base weights + MLX-DiT + MLX-VAE are healthy for full-mix `text2music` |
+| `step2_ace_lego_bass_on_yue2_drums.wav` (`lego` `track=bass`) | MLX-DiT | **USABLE / CLEAN** — recognizable groovy bassline (mild band-limit) | `bass 99.98%` |
+| `A/B/C` (`lego` `track=guitar`, MLX-DiT, `shift=1.0`, `cfg=7.0/1.0/3.0`, `auto/explicit`) | MLX-DiT | **FAILED** — severe digital static, beeping/garbled distortion | Not caused by `shift=3.0`, `cfg=7.0`, or `chunk_mask_mode` |
+| `D/E` (`lego` `track=guitar`, **PyTorch MPS DiT**, `shift=1.0`, `cfg=7.0/3.0`) | **PyTorch MPS (`use_mlx_dit=False`)** | **FAILED** — identical garbled electronic/static corruption | Not caused by MLX-DiT backend |
+| `ace_base_extracted_guitar.wav` (`extract` `track=guitar` from clean YuE2) | MLX-DiT | **FAILED** — underwater metallic accordion/warble | Even with real guitar in `src_audio`, `acestep-v15-base` degrades guitar texture severely |
+
+### Honest Conclusion & Revised Recommendation
+- **DO NOT integrate `acestep-v15-base` `lego`/`extract` for electric guitar into production DAW.** While `acestep-v15-base` works cleanly for `text2music` (and passably for `lego` `bass`), its 2B base checkpoint **fails severely** on solo electric guitar `lego`/`extract` across both MLX and PyTorch MPS backends and across `shift=1.0/3.0`, `cfg=1.0/3.0/7.0`, and `auto/explicit` masks.
+- **Validation Blind Spot Caught:** `htdemucs_6s` bucket share (`guitar 80–97%`) + chroma cosine (`0.84–0.97`) gave false confidence because Demucs still labels garbled mid-band noise as "guitar". Perceptual listening and spectral fidelity checks are mandatory.
+- **Concrete Next Options:**
+  1. Benchmark **`acestep-v15-xl-base` (4B XL Base, GGUF Q6_K/Q8_0 via `acestep.cpp`)** on a single 8-second test first and listen immediately before running any batch.
+  2. Explore **YuE2 continuation/inpainting + `htdemucs_6s` stem surgical workflow** (keeping YuE2's proven natural full-band acoustic fidelity).
+  3. Investigate dedicated commercial-grade **neural guitar/amp-modeled multi-sampled or diffusion stem models** (never committing to an engine before direct listening passes).
+
