@@ -2476,6 +2476,168 @@ def import_from_library(project_id: str, body: ImportLibraryBody) -> dict[str, A
     return {"asset": asset.model_dump(), **extra}
 
 
+from engine import layer_first as lf
+
+
+class LayerFirstProjectBody(BaseModel):
+    name: str = Field(min_length=1, max_length=120)
+    bpm: float = Field(default=128.0, ge=40.0, le=240.0)
+    key: str = "E minor"
+    genre: str = "alternative_rock"
+    bars: int = Field(default=8, ge=4, le=32)
+    chords: list[dict[str, Any]] | None = None
+
+
+class LayerFirstSessionBody(BaseModel):
+    role: str
+    style: str = ""
+    engineId: str = "real_sampled_session"
+    startBar: int = Field(default=1, ge=1)
+    endBar: int = Field(default=8, ge=1)
+    trackId: str | None = None
+    takeLabel: str = "Take 1"
+    requestedArticulations: list[str] = Field(default_factory=list)
+    strictArticulations: bool = False
+    applyToTimeline: bool = True
+    respectRestraint: bool = True
+    requestedChanges: str = ""
+
+
+class LayerFirstApprovalBody(BaseModel):
+    approvalState: str | None = None
+    lockState: str | None = None
+    musicalQualityStatus: str | None = None
+    feedbackNote: str = ""
+
+
+class LayerFirstFxBody(BaseModel):
+    fxChain: list[dict[str, Any]] = Field(default_factory=list)
+
+
+class LayerFirstRegenBarsBody(BaseModel):
+    startBar: int = Field(ge=1)
+    endBar: int = Field(ge=1)
+    style: str = "selective_bar_variation"
+    takeLabel: str = "Selective Regen"
+
+
+class LayerFirstExtendBody(BaseModel):
+    fromEndBar: int = Field(default=8, ge=4)
+    toEndBar: int = Field(default=16, ge=8)
+    sectionName: str = "Developed Section B (Bars 9-16)"
+
+
+@app.get("/api/layer-first/capabilities")
+def api_layer_first_capabilities() -> dict[str, Any]:
+    return lf.get_layer_first_capability_registry()
+
+
+@app.post("/api/layer-first/projects")
+def api_layer_first_init_project(body: LayerFirstProjectBody) -> dict[str, Any]:
+    return lf.init_layer_first_project(
+        body.name, bpm=body.bpm, key=body.key, genre=body.genre, chords=body.chords, bars=body.bars
+    )
+
+
+@app.get("/api/projects/{project_id}/layer-first/state")
+def api_layer_first_recover_state(project_id: str) -> dict[str, Any]:
+    return lf.recover_cross_agent_project(project_id)
+
+
+@app.get("/api/projects/{project_id}/layer-first/context")
+def api_layer_first_context(project_id: str) -> dict[str, Any]:
+    proj = store.load_project(project_id)
+    state = lf.load_layer_first_state(proj)
+    return lf.build_shared_musical_context(proj, state).model_dump()
+
+
+@app.post("/api/projects/{project_id}/layer-first/sessions")
+def api_layer_first_create_session(project_id: str, body: LayerFirstSessionBody) -> dict[str, Any]:
+    try:
+        return lf.create_independent_session(
+            project_id,
+            body.role,  # type: ignore[arg-type]
+            style=body.style,
+            engine_id=body.engineId,
+            start_bar=body.startBar,
+            end_bar=body.endBar,
+            track_id=body.trackId,
+            take_label=body.takeLabel,
+            requested_articulations=body.requestedArticulations,
+            strict_articulations=body.strictArticulations,
+            apply_to_timeline=body.applyToTimeline,
+            respect_restraint=body.respectRestraint,
+            requested_changes=body.requestedChanges,
+        )
+    except lf.SessionProtectionViolationError as exc:
+        raise HTTPException(status_code=409, detail={"error": str(exc), "violations": exc.violations})
+    except lf.UnsupportedCapabilityError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"error": str(exc), "capability": exc.capability, "status": exc.status, "alternatives": exc.alternatives},
+        )
+
+
+@app.post("/api/projects/{project_id}/layer-first/sessions/{session_id}/approval")
+def api_layer_first_session_approval(project_id: str, session_id: str, body: LayerFirstApprovalBody) -> dict[str, Any]:
+    return lf.set_session_approval_and_lock(
+        project_id,
+        session_id,
+        approval_state=body.approvalState,  # type: ignore[arg-type]
+        lock_state=body.lockState,  # type: ignore[arg-type]
+        musical_quality_status=body.musicalQualityStatus,
+        feedback_note=body.feedbackNote,
+    )
+
+
+@app.post("/api/projects/{project_id}/layer-first/sessions/{session_id}/activate")
+def api_layer_first_activate_session(project_id: str, session_id: str) -> dict[str, Any]:
+    try:
+        return lf.switch_or_restore_session_take(project_id, session_id)
+    except lf.SessionProtectionViolationError as exc:
+        raise HTTPException(status_code=409, detail={"error": str(exc), "violations": exc.violations})
+
+
+@app.post("/api/projects/{project_id}/layer-first/sessions/{session_id}/fx")
+def api_layer_first_fx_only(project_id: str, session_id: str, body: LayerFirstFxBody) -> dict[str, Any]:
+    return lf.update_session_fx_only(project_id, session_id, body.fxChain)
+
+
+@app.post("/api/projects/{project_id}/layer-first/tracks/{track_id}/regenerate-bars")
+def api_layer_first_regen_bars(project_id: str, track_id: str, body: LayerFirstRegenBarsBody) -> dict[str, Any]:
+    try:
+        return lf.regenerate_session_bars(
+            project_id,
+            track_id,
+            regen_start_bar=body.startBar,
+            regen_end_bar=body.endBar,
+            style=body.style,
+            take_label=body.takeLabel,
+        )
+    except lf.SessionProtectionViolationError as exc:
+        raise HTTPException(status_code=409, detail={"error": str(exc), "violations": exc.violations})
+
+
+@app.post("/api/projects/{project_id}/layer-first/arrangement/variations")
+def api_layer_first_arrangement_variations(project_id: str) -> dict[str, Any]:
+    return lf.build_arrangement_variations(project_id)
+
+
+@app.post("/api/projects/{project_id}/layer-first/arrangement/extend")
+def api_layer_first_extend_section(project_id: str, body: LayerFirstExtendBody) -> dict[str, Any]:
+    return lf.extend_session_section(
+        project_id,
+        from_end_bar=body.fromEndBar,
+        to_end_bar=body.toEndBar,
+        section_name=body.sectionName,
+    )
+
+
+@app.post("/api/projects/{project_id}/layer-first/snapshots/{snapshot_id}/rollback")
+def api_layer_first_rollback(project_id: str, snapshot_id: str) -> dict[str, Any]:
+    return lf.rollback_project_to_snapshot(project_id, snapshot_id)
+
+
 # Serve built frontend assets when apps/daw/dist exists
 if (DIST_DIR / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=str(DIST_DIR / "assets")), name="daw-assets")

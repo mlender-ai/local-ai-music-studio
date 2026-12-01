@@ -21,6 +21,7 @@ import { useDaw } from "../commands/store";
 import { isImeComposing, useI18n } from "../i18n";
 import { beatsToSeconds, formatBarRange } from "../project/time";
 import { dawApi } from "../project/api";
+import { LayerFirstPanel } from "./LayerFirstPanel";
 import type { ArrangementEditPlan, ChangePreview, CompositionPlan, MusicalVersionItem } from "../project/types";
 
 interface AIProducerPanelProps {
@@ -83,7 +84,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
     showToast,
   } = useDaw();
 
-  const [subTab, setSubTab] = useState<"chat" | "takes" | "engines">("chat");
+  const [subTab, setSubTab] = useState<"chat" | "layers" | "takes" | "engines">("chat");
   const [composeMode, setComposeMode] = useState<"auto" | "full_music" | "instrument_session" | "loop_midi">("auto");
   const [prodMode, setProdMode] = useState<"editable_midi" | "neural_audio" | "hybrid">("neural_audio");
   const [studioPreviewStatus, setStudioPreviewStatus] = useState<{
@@ -372,7 +373,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr 1fr",
+          gridTemplateColumns: "1fr 1fr 1fr 1fr",
           borderBottom: "1px solid var(--border-subtle)",
           background: "#16181c",
         }}
@@ -380,6 +381,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
         {(
           [
             { id: "chat", label: t("producer.tabChat") },
+            { id: "layers", label: locale === "ko" ? "레이어" : "Layers" },
             { id: "takes", label: t("producer.tabTakes", { count: readyTakesCount }) },
             { id: "engines", label: t("producer.tabEngines") },
           ] as const
@@ -496,6 +498,9 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
             </div>
           </div>
         )}
+
+        {/* TAB 1B: LAYER-FIRST INDEPENDENT SESSIONS */}
+        {subTab === "layers" && <LayerFirstPanel />}
 
         {/* TAB 1: CONVERSATIONAL COMPOSE & DIRECT */}
         {subTab === "chat" && (

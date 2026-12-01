@@ -939,4 +939,86 @@ export const dawApi = {
       }
     );
   },
+
+  // --- Layer-First Production Architecture (Phase 02–09) ---
+
+  getLayerFirstCapabilities(): Promise<Record<string, unknown>> {
+    return apiFetch("/api/layer-first/capabilities");
+  },
+
+  getLayerFirstState(projectId: string): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/projects/${encodeURIComponent(projectId)}/layer-first/state`);
+  },
+
+  getLayerFirstContext(projectId: string): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/projects/${encodeURIComponent(projectId)}/layer-first/context`);
+  },
+
+  createLayerFirstSession(
+    projectId: string,
+    body: {
+      role: string;
+      style?: string;
+      engineId?: string;
+      startBar?: number;
+      endBar?: number;
+      trackId?: string | null;
+      takeLabel?: string;
+      applyToTimeline?: boolean;
+    }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/projects/${encodeURIComponent(projectId)}/layer-first/sessions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
+
+  setLayerFirstApproval(
+    projectId: string,
+    sessionId: string,
+    body: { approvalState?: string; lockState?: string; musicalQualityStatus?: string; feedbackNote?: string }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/layer-first/sessions/${encodeURIComponent(sessionId)}/approval`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }
+    );
+  },
+
+  activateLayerFirstSession(projectId: string, sessionId: string): Promise<Record<string, unknown>> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/layer-first/sessions/${encodeURIComponent(sessionId)}/activate`,
+      { method: "POST" }
+    );
+  },
+
+  regenerateLayerFirstBars(
+    projectId: string,
+    trackId: string,
+    body: { startBar: number; endBar: number; style?: string; takeLabel?: string }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(
+      `/api/projects/${encodeURIComponent(projectId)}/layer-first/tracks/${encodeURIComponent(trackId)}/regenerate-bars`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      }
+    );
+  },
+
+  extendLayerFirstSection(
+    projectId: string,
+    body: { fromEndBar?: number; toEndBar?: number; sectionName?: string }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/projects/${encodeURIComponent(projectId)}/layer-first/arrangement/extend`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
 };

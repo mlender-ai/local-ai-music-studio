@@ -9,7 +9,8 @@
   16. `feat/daw-ai-session-loop-production` (`PR #30` @ `2999bdf`) — Phase 05.2 Session/Layer/Library infrastructure (SF3 audio output rejected on user listening; technical infrastructure retained)
   17. `experiment/yue2-native-performance-lab` (`PR #31` @ `6695c4a`) — Phase 05.3 Native Musical Performance Lab, Permanent Native Performance Mode Routing, Demucs+PANNs Vocal QA & 8 YuE2 Listening Experiments (A–H)
   18. `feat/daw-music-continuity` (`PR #32` @ `64e839b`) — Phase 05.4 Music Continuity & Iterative Production (`engine/continuity/`, Music DNA, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)
-  19. **`feat/daw-deep-music-intelligence` (HEAD → `feat/daw-music-continuity`) — Phase 05.5–05.6 Deep Music Intelligence & Reference-Conditioned Production (`engine/intelligence/`, 8-State Ingestion Lifecycle, 19-Quality Sub-Bar Harmony, Multi-Meter Rhythm, Full-Length Instrument Performance, Genre-Agnostic Arrangement, Sound/FX/Vocal Foundation, PANNs 1024-d Embeddings, YuE2 Reference Compiler, 6-Axis Similarity Engine, 136 MCP Tools & `Reference Intelligence Validation 001`)**
+  19. `feat/daw-deep-music-intelligence` (`PR #33` @ `96e784e`) — Phase 05.5–05.6 Deep Music Intelligence & Reference-Conditioned Production (`engine/intelligence/`, 136 MCP Tools)
+  20. **`feat/daw-layer-first-production-engine` (HEAD → `feat/daw-deep-music-intelligence`) — AI-Native DAW Layer-First Architecture (`engine/layer_first/`, Audio-First `SessionAsset` + 9-Axis Protection, Real Multi-Sampled CC0/CC-BY Session Engine [239 local recordings], Honest Capability Registry, Instrument Performance Intelligence, `SharedMusicalContextV2` + Conflict Detector + Restraint, Selective Bar Regen, Arrangement V2 & 8→16 Bar Extension, Cross-Agent Persistence, 148 Total MCP Tools, `LayerFirstPanel.tsx`, Gates 01–10 Validated on `proj_6230472e91`)**
 
 ## Run Commands
 
@@ -17,13 +18,22 @@
 # Single-command launch (starts http://127.0.0.1:8796)
 ./scripts/start_daw.sh
 
-# Verification suites (43 backend + 14 frontend)
-.venv/bin/python -m pytest -v tests/test_phase055_deep_music_intelligence.py tests/test_phase054_music_continuity.py tests/test_phase052_session_loop.py tests/test_phase051_native_production.py tests/test_phase04_arrangement.py tests/test_phase03_composition.py tests/test_agent_bridge.py tests/test_reference_intelligence.py
+# Layer-First live Gates 01-10 + Phase 03 Multi-Engine Benchmark
+.venv/bin/python -u scripts/run_layer_first_validation.py
+
+# Verification suites (46 backend + 14 frontend)
+.venv/bin/python -m pytest -v tests/test_layer_first_architecture.py tests/test_phase055_deep_music_intelligence.py tests/test_phase054_music_continuity.py tests/test_phase052_session_loop.py tests/test_phase051_native_production.py tests/test_phase04_arrangement.py tests/test_phase03_composition.py tests/test_agent_bridge.py tests/test_reference_intelligence.py
 cd apps/daw && npm test && npm run build
 
-# MCP STDIO server (exposes 9 music.* + 127 daw.* = 136 tools)
+# MCP STDIO server (exposes 9 music.* + 139 daw.* = 148 tools)
 .venv/bin/python -m app.mcp_server
 ```
+
+## Layer-First Architecture Summary (`feat/daw-layer-first-production-engine`)
+
+- **Core Package (`engine/layer_first/`):** `schema.py`, `session_store.py`, `capability_registry.py`, `sample_bank.py`, `sample_banks_manifest.json`, `renderers.py`, `performers.py`, `context_v2.py`, `conflict.py`, `audio_gate.py`, `orchestrator.py`, `arrangement_v2.py`.
+- **Docs & Evidence:** `docs/LAYER_FIRST_ARCHITECTURE.md`, `docs/INSTRUMENT_GENERATION_BENCHMARK.md`, `docs/HARMONIC_LAYERING_ENGINE_V2.md`, `docs/production-tests/LAYER_FIRST_VALIDATION_REPORT.md`, `docs/screenshots/layer-first-workspace-1440.png`, `outputs/exports/Layer_First_AltRock_Validation_001/`.
+- **Honest Limits:** `acestep-v15-base` (`Extract/Lego/Complete`) is `UNAVAILABLE` locally (only `acestep-v15-turbo` checkpoint installed); `guitar.pinch_harmonics`, `guitar.natural_harmonics`, `bass.slap_pop`, `splice_sample_api`, and `isolated_vocal_engine` (P4) are explicitly marked `UNSUPPORTED`/`UNAVAILABLE` and never faked. Subjective musical listening across all 10 Gates remains **`MUSICAL_QUALITY_UNVERIFIED`** until direct user audition.
 
 ## Phase 05.5–05.6 Architecture & Validation Summary
 

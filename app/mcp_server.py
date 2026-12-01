@@ -1343,6 +1343,147 @@ def daw_refine_reference_conditioned_music(
     )
 
 
+from engine import layer_first as _lf
+from engine.daw_workspace import store as daw_store
+
+
+@server.tool(name="daw.layer_first_capabilities", annotations=READ)
+def daw_layer_first_capabilities() -> dict:
+    """Inspect honest Layer-First engine & articulation Capability Registry (VERIFIED / PARTIALLY_SUPPORTED / UNSUPPORTED / UNAVAILABLE)."""
+    return _lf.get_layer_first_capability_registry()
+
+
+@server.tool(name="daw.layer_first_init_project", annotations=WRITE)
+def daw_layer_first_init_project(
+    name: str,
+    bpm: float = 128.0,
+    key: str = "E minor",
+    genre: str = "alternative_rock",
+    bars: int = 8,
+    chords: list[dict] | None = None,
+) -> dict:
+    """Create a Layer-First DAW project with locked Chord Timeline and Audio-First session persistence."""
+    return _lf.init_layer_first_project(name, bpm=bpm, key=key, genre=genre, chords=chords, bars=bars)
+
+
+@server.tool(name="daw.layer_first_recover_state", annotations=READ)
+def daw_layer_first_recover_state(project_id: str) -> dict:
+    """Cross-agent persistence recovery: reload approved/candidate/locked independent sessions, feedback, snapshots & context with zero chat history."""
+    return _lf.recover_cross_agent_project(project_id)
+
+
+@server.tool(name="daw.layer_first_context", annotations=READ)
+def daw_layer_first_context(project_id: str) -> dict:
+    """Compute SharedMusicalContextV2 (Timing/Groove, Harmony, Occupied Registers, Breathing Space Windows, Activity Matrix)."""
+    proj = daw_store.load_project(project_id)
+    state = _lf.load_layer_first_state(proj)
+    return _lf.build_shared_musical_context(proj, state).model_dump()
+
+
+@server.tool(name="daw.layer_first_create_session", annotations=WRITE)
+def daw_layer_first_create_session(
+    project_id: str,
+    role: str,
+    style: str = "",
+    engine_id: str = "real_sampled_session",
+    start_bar: int = 1,
+    end_bar: int = 8,
+    track_id: str | None = None,
+    take_label: str = "Take 1",
+    requested_articulations: list[str] | None = None,
+    strict_articulations: bool = False,
+    apply_to_timeline: bool = True,
+    respect_restraint: bool = True,
+    requested_changes: str = "",
+) -> dict:
+    """Generate an independent instrument session (or candidate take) with 9-axis protection, conflict detection, and Solo/In-Context/Before previews."""
+    return _lf.create_independent_session(
+        project_id,
+        role,  # type: ignore[arg-type]
+        style=style,
+        engine_id=engine_id,
+        start_bar=start_bar,
+        end_bar=end_bar,
+        track_id=track_id,
+        take_label=take_label,
+        requested_articulations=requested_articulations,
+        strict_articulations=strict_articulations,
+        apply_to_timeline=apply_to_timeline,
+        respect_restraint=respect_restraint,
+        requested_changes=requested_changes,
+    )
+
+
+@server.tool(name="daw.layer_first_set_approval", annotations=WRITE)
+def daw_layer_first_set_approval(
+    project_id: str,
+    session_id: str,
+    approval_state: str | None = None,
+    lock_state: str | None = None,
+    musical_quality_status: str | None = None,
+    feedback_note: str = "",
+) -> dict:
+    """Update session Approval/Lock state (`Approved`, `Locked`, `Rejected`, etc.) and record human listening feedback."""
+    return _lf.set_session_approval_and_lock(
+        project_id,
+        session_id,
+        approval_state=approval_state,  # type: ignore[arg-type]
+        lock_state=lock_state,  # type: ignore[arg-type]
+        musical_quality_status=musical_quality_status,
+        feedback_note=feedback_note,
+    )
+
+
+@server.tool(name="daw.layer_first_switch_take", annotations=WRITE)
+def daw_layer_first_switch_take(project_id: str, session_id: str) -> dict:
+    """Switch or restore any previous session Take on its track without touching any other track."""
+    return _lf.switch_or_restore_session_take(project_id, session_id)
+
+
+@server.tool(name="daw.layer_first_update_fx", annotations=WRITE)
+def daw_layer_first_update_fx(project_id: str, session_id: str, fx_chain: list[dict]) -> dict:
+    """Re-render session FX non-destructively from immutable DRY audio asset (zero performance regeneration)."""
+    return _lf.update_session_fx_only(project_id, session_id, fx_chain)
+
+
+@server.tool(name="daw.layer_first_regenerate_bars", annotations=WRITE)
+def daw_layer_first_regenerate_bars(
+    project_id: str,
+    track_id: str,
+    start_bar: int,
+    end_bar: int,
+    style: str = "selective_bar_variation",
+    take_label: str = "Selective Regen",
+) -> dict:
+    """Selectively regenerate ONLY `[start_bar..end_bar]` on `track_id`, preserving untouched bars and other tracks bit-exact."""
+    return _lf.regenerate_session_bars(
+        project_id, track_id, regen_start_bar=start_bar, regen_end_bar=end_bar, style=style, take_label=take_label
+    )
+
+
+@server.tool(name="daw.layer_first_arrangement_variations", annotations=WRITE)
+def daw_layer_first_arrangement_variations(project_id: str) -> dict:
+    """Render 4 independent-session arrangement variations (Full Ensemble, Drums+Bass, Guitar Dropout, Guitar Re-Entry) with 0 full-song regen."""
+    return _lf.build_arrangement_variations(project_id)
+
+
+@server.tool(name="daw.layer_first_extend_section", annotations=WRITE)
+def daw_layer_first_extend_section(
+    project_id: str,
+    from_end_bar: int = 8,
+    to_end_bar: int = 16,
+    section_name: str = "Developed Section B (Bars 9-16)",
+) -> dict:
+    """Extend an 8-bar project to 16 bars with independent motif development while protecting Bars 1-8 bit-exact."""
+    return _lf.extend_session_section(project_id, from_end_bar=from_end_bar, to_end_bar=to_end_bar, section_name=section_name)
+
+
+@server.tool(name="daw.layer_first_rollback_snapshot", annotations=WRITE)
+def daw_layer_first_rollback_snapshot(project_id: str, snapshot_id: str) -> dict:
+    """Non-destructively rollback project tracks, sections, chords, and active sessions to a saved snapshot."""
+    return _lf.rollback_project_to_snapshot(project_id, snapshot_id)
+
+
 def main():
     server.run(transport="stdio")
 
