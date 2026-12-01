@@ -1,7 +1,7 @@
 # STATUS.md — Current Development Status
 
-**Last Updated:** 2026-12-01  
-**Active Phase:** **Layer-First Architecture (`Independent Session Generation · Harmonic Layering Engine V2 · Selective Regeneration · Arrangement V2 · Gates 01–10`)** — **All 10 Production Gates Technically Verified (`46/46` backend pytest, `14/14` Vitest, Live Browser QA `0` errors; Subjective Listening `MUSICAL_QUALITY_UNVERIFIED`)**  
+**Last Updated:** 2026-12-02  
+**Active Phase:** **Phase 05.8 — Neural Instrument Generation R&D (`experiment/neural-instrument-generation` · `acestep-v15-base` MLX-DiT `lego`/`extract`/`complete` + `htdemucs_6s` YuE2 Stem Hybrid + Selective Bar Recomposition & Rollback)** — **Objective Gates 1–4 Technically Verified (`53/53` backend pytest; Subjective Listening `MUSICAL_QUALITY_UNVERIFIED`)**  
 **Integration Branch:** `develop/ai-native-daw` (unmerged pending user review)  
 **Stacked Task Branches (all pushed, open & unmerged pending user review):**
 1. `feat/daw-workspace-phase-01` (PR #15 → `develop/ai-native-daw`)
@@ -23,7 +23,8 @@
 17. `experiment/yue2-native-performance-lab` (PR #31 → `feat/daw-ai-session-loop-production`) — Phase 05.3 Native Musical Performance Lab, Native Performance Mode Policy, Demucs+PANNs Dual Vocal QA & 8 YuE2 Performance Experiments (A–H)
 18. `feat/daw-music-continuity` (PR #32 → `experiment/yue2-native-performance-lab`) — Phase 05.4 Music Continuity & Iterative Production (`Music DNA`, Prompt Versioning & Diff Guard, Context-First Intent Routing, Semantic Token Assets, Verified `source_tokens` Continuation, Musical Version Tree, Continuity Gates A–F, 117 MCP Tools & `Music Continuity Validation 001`)
 19. `feat/daw-deep-music-intelligence` (PR #33 → `feat/daw-music-continuity`) — Phase 05.5–05.6 Deep Music Intelligence & Reference-Conditioned Production (`engine/intelligence/`, 136 Total MCP Tools)
-20. **`feat/daw-layer-first-production-engine` (HEAD → `feat/daw-deep-music-intelligence`) — AI-Native DAW Layer-First Architecture (`engine/layer_first/`, Audio-First `SessionAsset` + 9-Axis Protection, Real Multi-Sampled Session Engine [239 local CC0/CC-BY recordings: Virtuosity Drums, Karoryfer Fashionbass, Karoryfer Emilyguitar + Tube Amp/Cab IR, Wurlitzer EP200/CP80], Honest Capability Registry, Instrument Performance Intelligence, `SharedMusicalContextV2` + Conflict Detector + Musical Restraint, Selective Bar Regeneration, Arrangement V2 & 8→16 Bar Extension, Cross-Agent Persistence, 148 Total MCP Tools, `LayerFirstPanel.tsx`, and Live Gates 01–10 Validation on `proj_6230472e91`)**
+20. `feat/daw-layer-first-production-engine` → `feat/daw-deep-music-intelligence` — AI-Native DAW Layer-First Architecture (`engine/layer_first/`, 148 MCP Tools, Gates 01–10 Validated on `proj_6230472e91`)
+21. **`experiment/neural-instrument-generation` (HEAD → `feat/daw-layer-first-production-engine`) — Phase 05.8 Neural Instrument Generation R&D (`ACE-Music/acestep-v15-base` installed separately via Native MLX-DiT + MLX-VAE @ `4.1–4.5 GB` RSS, `src_audio` Conditioning Proof A vs B, `htdemucs` vs `htdemucs_6s` YuE2 6-stem separation, 3 Guitar Variations A/B/C, `extract` & `complete` benchmarks, Neural Layering Steps 2–3, Gate 4 Selective Bars 5–8 Recomposition + Bit-Exact Untouched Preservation + Rollback, `engine/generation/adapters/acestep_base_adapter.py`, `engine/neural_performance/`, `outputs/exports/Neural_Instrument_Generation_RD/` [`00_`–`10_` WAVs + `experiment_manifest.json` + `benchmark_report.md`], and `docs/research/PHASE_058_NEURAL_INSTRUMENT_RD_REPORT.md`)**
 
 ## Completed in Layer-First Architecture (`feat/daw-layer-first-production-engine`)
 
