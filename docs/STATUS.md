@@ -1,7 +1,7 @@
 # STATUS.md — Current Development Status
 
 **Last Updated:** 2026-12-02  
-**Active Phase:** **Phase 05.8.1 — Neural Performance Engine Recovery (`experiment/neural-instrument-generation`)** — **Exp A (C++ Metal 2B Base) & Exp B (C++ Metal 4B XL Base Q6_K) `FAILED` (ACE-Step 1.5 Base family disqualified for solo guitar `lego`); Exp C (`facebook/musicgen-stem-6cb` on `simonrouard/audiocraft@multistem`) PASSED initial direct-listening audit across 3 tests (10s YuE2, 10s 128 BPM Em, 8-bar 21s YuE2; honest limits: `32 kHz mono`, `other` 3-stem, `cc-by-nc-4.0` non-commercial); Exp D (YuE2 Harvesting) & Exp E (DI+NAM/VST) audited; Final User Approval `MUSICAL_QUALITY_UNVERIFIED`**  
+**Active Phase:** **Phase 05.9 — High-Fidelity Performance Reconstruction R&D (`experiment/neural-instrument-generation`)** — **Sec 02 (`MusicGen-Stem 6cb` riff variation + bit-exact Bars 5–8 edit + 4th-layer keys limit), Sec 03 (`GuitarPerformanceIR` Basic Pitch ONNX 310 notes + `DrumPerformanceIR` 260 hits / 53 ghost notes / `+7.54 ms` layback), Sec 04 (`6505+` real `.nam` WaveNet PyTorch amp vs baseline waveshaper), Sec 05 (`Performance Development Engine`), Sec 06 (`Real Audio Phrase Assembly`, zero stretch/pitch-warp), and all 7 Solo+In-Context bundles (`00_`–`06_`) completed & directly auditioned (`11/11` R&D pytest passed; Final User Approval `MUSICAL_QUALITY_UNVERIFIED`)**  
 **Integration Branch:** `develop/ai-native-daw` (unmerged pending user review)  
 **Stacked Task Branches (all pushed, open & unmerged pending user review):**
 1. `feat/daw-workspace-phase-01` (PR #15 → `develop/ai-native-daw`)
