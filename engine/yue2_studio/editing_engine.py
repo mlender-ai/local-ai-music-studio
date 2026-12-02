@@ -29,6 +29,7 @@ from .assets import (
     sha256_file,
 )
 from .bar_alignment import FRAME_RATE, FRAME_SECONDS, BarAlignmentEngine, BarAlignmentMap
+from .edit_compiler import CompiledEditPlan, compile_expressive_edit, compute_edit_delta_metrics
 from .protection import (
     DEFAULT_FADE_SAMPLES,
     DEFAULT_VAE_HALO_FRAMES,
@@ -669,6 +670,12 @@ class YuE2EditingEngine:
                 "clippingSamples": prot.clipping_samples,
                 "interiorSilenceDetected": prot.interior_silence_detected,
                 "duplicateBlockDetected": prot.duplicate_block_detected,
+                "editDelta": compute_edit_delta_metrics(
+                    parent.master_wav_path,
+                    new_song.master_wav_path,
+                    start_sec=round(start_frame * FRAME_SECONDS, 4),
+                    stop_sec=round(stop_frame * FRAME_SECONDS, 4),
+                ),
             },
             take_version=take_version,
             approval_state=ApprovalState.MUSICAL_QUALITY_UNVERIFIED.value,
@@ -676,6 +683,97 @@ class YuE2EditingEngine:
         )
         self.store.register_edit(edit_asset, group_key=group_key)
         return new_song, edit_asset, prot
+
+    def compile_expressive_plan(
+        self,
+        parent_song_id: str | None = None,
+        *,
+        prompt: str,
+        start_bar: int,
+        end_bar: int,
+        preset: str | None = None,
+        chords_override: list[str] | None = None,
+        melody_shift_semitones: int | None = None,
+        ins_mode_override: str | None = None,
+        cfg_scale_override: float | None = None,
+        lyrics_override: str | None = None,
+    ) -> CompiledEditPlan:
+        """Dry-run Phase 06.1 Expressive Edit Compiler on a SongAsset, returning ABC bar diffs and levers."""
+        parent = self.store.get_song(parent_song_id)
+        abc_text = Path(parent.abc_score_path).read_text(encoding="utf-8") if parent.abc_score_path else ""
+        return compile_expressive_edit(
+            prompt=prompt,
+            abc_text=abc_text,
+            style_prompt=parent.style_prompt,
+            lyrics=parent.lyrics,
+            start_bar=start_bar,
+            end_bar=end_bar,
+            preset=preset,
+            chords_override=chords_override,
+            melody_shift_semitones=melody_shift_semitones,
+            ins_mode_override=ins_mode_override,
+            cfg_scale_override=cfg_scale_override,
+            lyrics_override=lyrics_override,
+        )
+
+    def expressive_edit(
+        self,
+        parent_song_id: str | None = None,
+        *,
+        prompt: str,
+        start_bar: int,
+        end_bar: int,
+        preset: str | None = None,
+        chords_override: list[str] | None = None,
+        melody_shift_semitones: int | None = None,
+        ins_mode_override: str | None = None,
+        cfg_scale_override: float | None = None,
+        lyrics_override: str | None = None,
+        lm_seed: int = 750101,
+        take_version: str | None = None,
+        set_active: bool = False,
+        allow_low_confidence: bool = False,
+        match_legacy_window_gain: bool = False,
+    ) -> tuple[SongAsset, SelectiveEditAsset, OriginalProtectionReport, CompiledEditPlan]:
+        """Compile natural-language intent into ABC + Style + CFG levers and execute YuE2 native edit."""
+        plan = self.compile_expressive_plan(
+            parent_song_id,
+            prompt=prompt,
+            start_bar=start_bar,
+            end_bar=end_bar,
+            preset=preset,
+            chords_override=chords_override,
+            melody_shift_semitones=melody_shift_semitones,
+            ins_mode_override=ins_mode_override,
+            cfg_scale_override=cfg_scale_override,
+            lyrics_override=lyrics_override,
+        )
+        song, edit, prot = self.retake_section(
+            parent_song_id,
+            start_bar=plan.target_bars[0],
+            end_bar=plan.target_bars[1],
+            lm_seed=lm_seed,
+            style_override=plan.style_override,
+            lyrics_override=plan.lyrics_override,
+            abc_override=plan.abc_override,
+            temperature=plan.temperature,
+            cfg_scale=plan.cfg_scale,
+            op_name=plan.op_name,
+            edit_scope_label=plan.edit_scope_label,
+            take_version=take_version or f"Expressive_{plan.mode}_{plan.target_bars[0]}_{plan.target_bars[1]}",
+            requested_changes={
+                "prompt": plan.prompt,
+                "mode": plan.mode,
+                "modeLabel": plan.mode_label,
+                "expectedChangeSummary": plan.expected_change_summary,
+                "appliedLevers": plan.applied_levers,
+                "barDiffs": [b.to_dict() for b in plan.bar_diffs],
+            },
+            set_active=set_active,
+            allow_low_confidence=allow_low_confidence,
+            match_legacy_window_gain=match_legacy_window_gain,
+        )
+        return song, edit, prot, plan
 
     def replace_instrument_stem(
         self,

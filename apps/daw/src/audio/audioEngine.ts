@@ -53,6 +53,17 @@ export class RealtimeAudioEngine {
   private refStartOffsetSec = 0;
   private refDurationSec = 0;
 
+  // Phase 06.1: Sample-synchronized dual-buffer A/B loop audition
+  private abSourceA: AudioBufferSourceNode | null = null;
+  private abSourceB: AudioBufferSourceNode | null = null;
+  private abGainA: GainNode | null = null;
+  private abGainB: GainNode | null = null;
+  private abActive = false;
+  private abSide: "A" | "B" = "A";
+  private abStartAudioTime = 0;
+  private abLoopStartSec = 0;
+  private abLoopEndSec = 0;
+
   private project: Project | null = null;
   private playing = false;
   private playheadBeats = 0;
@@ -331,6 +342,7 @@ export class RealtimeAudioEngine {
   async play(fromBeats?: number): Promise<void> {
     if (!this.project) return;
     this.stopReferencePreview();
+    this.stopABLoop();
     const myToken = ++this.playToken;
     const targetProject = this.project;
 
@@ -407,6 +419,7 @@ export class RealtimeAudioEngine {
   async playReferencePreview(url: string, startSec = 0, gainDb = 0): Promise<void> {
     this.pause();
     this.stopReferencePreview();
+    this.stopABLoop();
     const ctx = this.ensureContext();
     if (ctx.state === "suspended") await ctx.resume();
 
@@ -462,6 +475,137 @@ export class RealtimeAudioEngine {
       playingUrl: this.refPlayingKey,
       positionSec: Math.min(this.refDurationSec, this.refStartOffsetSec + elapsed),
       durationSec: this.refDurationSec,
+    };
+  }
+
+  // Phase 06.1: Sample-Synchronized Dual-Buffer A/B Loop Audition (Original vs Edited Take)
+  private async loadUrlBuffer(url: string): Promise<AudioBuffer> {
+    const cached = this.refBufferCache.get(url);
+    if (cached) return cached;
+    const ctx = this.ensureContext();
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} loading A/B audio`);
+    const buf = await ctx.decodeAudioData(await resp.arrayBuffer());
+    this.refBufferCache.set(url, buf);
+    return buf;
+  }
+
+  async startABLoop(
+    urlA: string,
+    urlB: string,
+    loopStartSec: number,
+    loopEndSec: number,
+    initialSide: "A" | "B" = "A"
+  ): Promise<void> {
+    this.pause();
+    this.stopReferencePreview();
+    this.stopABLoop();
+
+    const ctx = this.ensureContext();
+    if (ctx.state === "suspended") await ctx.resume();
+
+    const [bufA, bufB] = await Promise.all([this.loadUrlBuffer(urlA), this.loadUrlBuffer(urlB)]);
+    const minDur = Math.min(bufA.duration, bufB.duration);
+    const start = Math.max(0, Math.min(minDur - 0.2, loopStartSec));
+    const end = Math.max(start + 0.25, Math.min(minDur, loopEndSec));
+
+    const srcA = ctx.createBufferSource();
+    const srcB = ctx.createBufferSource();
+    srcA.buffer = bufA;
+    srcB.buffer = bufB;
+    srcA.loop = true;
+    srcB.loop = true;
+    srcA.loopStart = start;
+    srcA.loopEnd = end;
+    srcB.loopStart = start;
+    srcB.loopEnd = end;
+
+    const gainA = ctx.createGain();
+    const gainB = ctx.createGain();
+    gainA.gain.value = initialSide === "A" ? 1.0 : 0.0;
+    gainB.gain.value = initialSide === "B" ? 1.0 : 0.0;
+
+    srcA.connect(gainA);
+    srcB.connect(gainB);
+    gainA.connect(this.masterGain!);
+    gainB.connect(this.masterGain!);
+
+    const when = ctx.currentTime + 0.02;
+    srcA.start(when, start);
+    srcB.start(when, start);
+
+    this.abSourceA = srcA;
+    this.abSourceB = srcB;
+    this.abGainA = gainA;
+    this.abGainB = gainB;
+    this.abActive = true;
+    this.abSide = initialSide;
+    this.abStartAudioTime = when;
+    this.abLoopStartSec = start;
+    this.abLoopEndSec = end;
+  }
+
+  switchABChannel(side: "A" | "B"): void {
+    this.abSide = side;
+    if (!this.ctx || !this.abGainA || !this.abGainB) return;
+    const now = this.ctx.currentTime;
+    const tc = 0.015; // 15ms click-free instant crossfade without restarting loop
+    this.abGainA.gain.setTargetAtTime(side === "A" ? 1.0 : 0.0, now, tc);
+    this.abGainB.gain.setTargetAtTime(side === "B" ? 1.0 : 0.0, now, tc);
+  }
+
+  stopABLoop(): void {
+    for (const src of [this.abSourceA, this.abSourceB]) {
+      if (src) {
+        try {
+          src.stop();
+          src.disconnect();
+        } catch {
+          // already stopped
+        }
+      }
+    }
+    for (const g of [this.abGainA, this.abGainB]) {
+      if (g) {
+        try {
+          g.disconnect();
+        } catch {
+          // already disconnected
+        }
+      }
+    }
+    this.abSourceA = null;
+    this.abSourceB = null;
+    this.abGainA = null;
+    this.abGainB = null;
+    this.abActive = false;
+  }
+
+  getABLoopState(): {
+    active: boolean;
+    side: "A" | "B";
+    positionSec: number;
+    loopStartSec: number;
+    loopEndSec: number;
+  } {
+    if (!this.abActive || !this.ctx) {
+      return {
+        active: false,
+        side: this.abSide,
+        positionSec: this.abLoopStartSec,
+        loopStartSec: this.abLoopStartSec,
+        loopEndSec: this.abLoopEndSec,
+      };
+    }
+    const len = Math.max(0.1, this.abLoopEndSec - this.abLoopStartSec);
+    const elapsed = Math.max(0, this.ctx.currentTime - this.abStartAudioTime);
+    const pos = this.abLoopStartSec + (elapsed % len);
+    return {
+      active: true,
+      side: this.abSide,
+      positionSec: pos,
+      loopStartSec: this.abLoopStartSec,
+      loopEndSec: this.abLoopEndSec,
     };
   }
 

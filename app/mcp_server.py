@@ -1579,6 +1579,74 @@ def daw_yue2_studio_restore_version(studio_dir: str, song_id: str) -> dict:
     return {"activeSong": restored.to_dict(), "integrity": studio.verify_integrity()}
 
 
+@server.tool(name="daw.yue2_studio_compile_edit", annotations=READ)
+def daw_yue2_studio_compile_edit(
+    studio_dir: str,
+    prompt: str,
+    start_bar: int,
+    end_bar: int,
+    parent_song_id: str | None = None,
+    preset: str | None = None,
+    chords_override: list[str] | None = None,
+    melody_shift_semitones: int | None = None,
+    ins_mode_override: str | None = None,
+) -> dict:
+    """Compile a natural-language Korean/English edit instruction into explicit ABC bar diffs, style cues, and CFG levers (dry-run)."""
+    studio = _y2s.YuE2StudioStore.open(studio_dir)
+    engine = _y2s.YuE2EditingEngine(studio)
+    plan = engine.compile_expressive_plan(
+        parent_song_id,
+        prompt=prompt,
+        start_bar=start_bar,
+        end_bar=end_bar,
+        preset=preset,
+        chords_override=chords_override,
+        melody_shift_semitones=melody_shift_semitones,
+        ins_mode_override=ins_mode_override,
+    )
+    return plan.to_dict()
+
+
+@server.tool(name="daw.yue2_studio_expressive_edit", annotations=WRITE)
+def daw_yue2_studio_expressive_edit(
+    studio_dir: str,
+    prompt: str,
+    start_bar: int,
+    end_bar: int,
+    parent_song_id: str | None = None,
+    preset: str | None = None,
+    chords_override: list[str] | None = None,
+    melody_shift_semitones: int | None = None,
+    ins_mode_override: str | None = None,
+    lm_seed: int = 750101,
+    take_version: str | None = None,
+    set_active: bool = False,
+) -> dict:
+    """Compile natural-language edit into ABC score + style + CFG levers and execute YuE2 native Metal edit with audibility delta verification."""
+    studio = _y2s.YuE2StudioStore.open(studio_dir)
+    engine = _y2s.YuE2EditingEngine(studio)
+    song, edit, prot, plan = engine.expressive_edit(
+        parent_song_id,
+        prompt=prompt,
+        start_bar=start_bar,
+        end_bar=end_bar,
+        preset=preset,
+        chords_override=chords_override,
+        melody_shift_semitones=melody_shift_semitones,
+        ins_mode_override=ins_mode_override,
+        lm_seed=lm_seed,
+        take_version=take_version,
+        set_active=set_active,
+    )
+    return {
+        "song": song.to_dict(),
+        "edit": edit.to_dict(),
+        "protection": prot.to_dict(),
+        "plan": plan.to_dict(),
+        "editDelta": edit.metrics.get("editDelta"),
+    }
+
+
 def main():
     server.run(transport="stdio")
 

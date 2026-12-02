@@ -389,3 +389,162 @@ def test_daw_rest_api_and_mcp_yue2_studio_integration(tmp_path: Path, monkeypatc
     assert mcp_restore["activeSong"]["song_id"] == "song_take1"
     assert mcp_restore["integrity"]["allValid"] is True
 
+
+def test_phase061_expressive_abc_compiler_and_delta_metrics_and_api(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """Phase 06.1: Verify natural-language Korean/English -> ABC/CFG compiler, tick conservation, audio delta, REST & MCP."""
+    from fastapi.testclient import TestClient
+
+    import app.daw_server as daw_server
+    import app.mcp_server as mcp_server
+    from engine.yue2_studio import (
+        classify_expressive_intent,
+        compile_expressive_edit,
+        compute_edit_delta_metrics,
+    )
+
+    sample_abc = (
+        "X:1\nT:\nM:4/4\nL:1/16\nQ:1/4=124\n"
+        'V: Vocal clef=treble name="Vocal Melody" snm="Vocal"\n'
+        'V: Ins clef=treble name="Ins Melody" snm="Inst."\n'
+        "K:Dm\n"
+        "% intro\n"
+        'V: Vocal\n"Dm"z16|"Dm"z16|"Bb"z16|"Gm"z16|\n'
+        "V: Ins\nD,2A,2F2D,2E2D2D,2C2|D2D,2C2D,2C2D2D4|B,,2F,2F2B,2E2D2B,,2C2|G,,2G,2F2G,2E2D2G,2C2|\n"
+        "% verse\n"
+        'V: Vocal\n"Dm"z4c2d4d2c2A2|"Dm"c4d4c4A4|"Bb"z4c2d4d2c2A2|"Gm"d4c4A2G2z4|\n'
+        "V: Ins\nD,2A,2F2D,2E2D2D,2C2|D2D,2C2D,2C2D2D4|B,,2F,2F2B,2E2D2B,,2C2|G,,2G,2F2G,2E2D2G,2C2|\n"
+    )
+    style = "British alt rock, 124 BPM, D minor"
+
+    # 1. Classification across all 5 Korean expressive prompts
+    assert classify_expressive_intent("5~8마디 기타 빼고 보컬이랑 드럼만 남겨줘") == "strip_vocal_drums"
+    assert classify_expressive_intent("5~8마디 더 높고 격하게 폭발시켜줘") == "lift_explosive"
+    assert classify_expressive_intent("5~8마디 기타 리프 화려하게 변주해줘") == "riff_variation"
+    assert classify_expressive_intent("5~8마디 코드 진행 바꿔서 분위기 전환해줘") == "reharmonize_lift"
+    assert classify_expressive_intent("5~8마디 쉬었다가 터뜨려줘") == "stop_and_drop"
+
+    # 2. Strip vocal+drums compiles V:Ins to exact z16 rests & preserves untouched bars 1-4 verbatim
+    p_strip = compile_expressive_edit(
+        prompt="5~8마디 기타 빼고 보컬+드럼만 남겨줘",
+        abc_text=sample_abc,
+        style_prompt=style,
+        lyrics="[Verse]\nTest",
+        start_bar=5,
+        end_bar=8,
+    )
+    assert p_strip.mode == "strip_vocal_drums"
+    assert p_strip.cfg_scale >= 1.6
+    assert len(p_strip.bar_diffs) == 4
+    assert all(d.after_ins == "z16" for d in p_strip.bar_diffs)
+    tl_strip = parse_abc_timeline(p_strip.abc_override)
+    assert tl_strip["n_bars"] == 8
+
+    # 3. Lift explosive reharmonizes Dm -> F-C-Bb-A7, lifts vocal melody, injects driving power riff
+    p_lift = compile_expressive_edit(
+        prompt="5~8마디 더 높고 격하게 폭발시켜줘",
+        abc_text=sample_abc,
+        style_prompt=style,
+        lyrics="[Verse]\nTest",
+        start_bar=5,
+        end_bar=8,
+    )
+    assert p_lift.mode == "lift_explosive"
+    assert p_lift.applied_levers["chords"] == ["F", "C", "Bb", "A7"]
+    assert '"F"' in p_lift.bar_diffs[0].after_vocal
+    assert '"A7"' in p_lift.bar_diffs[3].after_vocal
+    assert p_lift.bar_diffs[0].after_ins != p_lift.bar_diffs[0].before_ins
+    assert parse_abc_timeline(p_lift.abc_override)["n_bars"] == 8
+
+    # 4. Riff variation keeps original chords while injecting syncopated lead riff
+    p_riff = compile_expressive_edit(
+        prompt="5~8마디 기타 리프 변주해줘",
+        abc_text=sample_abc,
+        style_prompt=style,
+        lyrics="[Verse]\nTest",
+        start_bar=5,
+        end_bar=8,
+    )
+    assert p_riff.mode == "riff_variation"
+    assert all(d.after_ins != d.before_ins for d in p_riff.bar_diffs)
+    assert parse_abc_timeline(p_riff.abc_override)["n_bars"] == 8
+
+    # 5. Audibility delta metrics distinguish identical audio vs clearly changed audio
+    w_a = _make_sine_wav(tmp_path / "a.wav", duration_sec=4.0, freq=220.0)
+    w_b = _make_sine_wav(tmp_path / "b.wav", duration_sec=4.0, freq=330.0)
+    d_same = compute_edit_delta_metrics(w_a, w_a, start_sec=1.0, stop_sec=3.0)
+    d_diff = compute_edit_delta_metrics(w_a, w_b, start_sec=1.0, stop_sec=3.0)
+    assert d_same["chromaDistance"] < 0.01
+    assert d_same["audibilityVerdict"] == "SUBTLE_WARNING"
+    assert d_diff["chromaDistance"] > 0.5
+    assert d_diff["audibilityVerdict"] == "CLEARLY_AUDIBLE"
+
+    # 6. REST /compile-edit, /songs/{id}/audio, and MCP daw.yue2_studio_compile_edit
+    proj_id = "phase061_test_proj"
+    studio_dir = tmp_path / proj_id / "yue2_studio"
+    monkeypatch.setattr(daw_server.store, "project_dir", lambda pid: tmp_path / pid)
+    abc_path = tmp_path / "score.abc"
+    abc_path.write_text(sample_abc, encoding="utf-8")
+    tok = tmp_path / "tok.csv"
+    tok.write_text("1,2,3,4\n", encoding="utf-8")
+    lat = tmp_path / "lat.vae"
+    np.zeros((4, 64), dtype=np.float32).tofile(lat)
+
+    st = YuE2StudioStore(studio_dir, project_id=proj_id)
+    st.register_song(
+        SongAsset(
+            song_id="song_root",
+            root_song_id="song_root",
+            parent_version_id=None,
+            version_number=1,
+            title="Root",
+            created_at=1000.0,
+            original_master_path=str(w_a),
+            original_master_sha256=sha256_file(w_a),
+            master_wav_path=str(w_a),
+            master_wav_sha256=sha256_file(w_a),
+            abc_score_path=str(abc_path),
+            semantic_tokens_path=str(tok),
+            acoustic_latents_path=str(lat),
+            noise_runs=[[42, 0, 4]],
+            frame_count=4,
+            sample_rate=48000,
+            channels=2,
+            duration_sec=4.0,
+            lyrics="[Verse]\nTest",
+            style_prompt=style,
+            cot="full",
+            lm_seed=42,
+            noise_seed=42,
+            steps=32,
+            cfg_scale=1.0,
+            model_version="YuE2-3B-Q8_0",
+            sampling_config={"temperature": 1.0},
+            generation_lineage=["song_root"],
+        ),
+        set_active=True,
+    )
+
+    client = TestClient(daw_server.app)
+    r_presets = client.get("/api/yue2-studio/presets")
+    assert r_presets.status_code == 200
+    assert "strip_vocal_drums" in r_presets.json()["presets"]
+
+    r_comp = client.post(
+        f"/api/yue2-studio/projects/{proj_id}/compile-edit",
+        json={"prompt": "5~8마디 기타 빼고 보컬+드럼만 남겨줘", "startBar": 5, "endBar": 8},
+    )
+    assert r_comp.status_code == 200
+    assert r_comp.json()["mode"] == "strip_vocal_drums"
+    assert len(r_comp.json()["bar_diffs"]) == 4
+
+    r_wav = client.get(f"/api/yue2-studio/projects/{proj_id}/songs/song_root/audio")
+    assert r_wav.status_code == 200
+    assert r_wav.headers["content-type"].startswith("audio/wav")
+
+    mcp_plan = mcp_server.daw_yue2_studio_compile_edit(
+        str(studio_dir), "5~8마디 더 높고 격하게 폭발시켜줘", 5, 8
+    )
+    assert mcp_plan["mode"] == "lift_explosive"
+    assert mcp_plan["applied_levers"]["chords"] == ["F", "C", "Bb", "A7"]
+
+

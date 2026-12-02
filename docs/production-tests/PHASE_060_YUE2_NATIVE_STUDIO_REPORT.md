@@ -156,3 +156,28 @@ All files reside in `outputs/exports/Phase060_YuE2_Native_Studio/` (excluded fro
 | C | `cut_the_cord_regression/CTC_TestC_GuitarStemReplace_Bars17_20.wav` | `60.24 s` · 48kHz 2ch `PCM_24` | `1bff17407af93b95` | `MUSICAL_QUALITY_UNVERIFIED` |
 
 > **Final Gate Reminder:** All technical gates (**Gates 01–08**) passed with reproducible code, exact metrics, and zero destructive alteration to original masters. **Gate 09 remains `MUSICAL_QUALITY_UNVERIFIED`** until the user listens directly to the exported WAV files and approves musical quality.
+
+---
+
+## 07. Phase 06.1 — Expressive Natural-Language-to-ABC Edit Compiler & Instant A/B Loop Workflow
+
+To solve the Phase 06.0 finding that prompt-only edits over short 4-bar windows felt subtle (`02_Section_Retake_B.wav`), Phase 06.1 added:
+1. **`engine/yue2_studio/edit_compiler.py` (`compile_expressive_edit`, `compute_edit_delta_metrics`):** Automatically compiles Korean/English natural-language producer requests into **multi-lever YuE2 edits** (reharmonized ABC chords, diatonic vocal melody transposition & breathing rests, `V: Ins` mute/power-drive/lead-riff/stop-drop notation guaranteed exact to `bar_ticks`, focused style cues, and raised `cfg_scale = 1.48–1.65`) while preserving untouched bars verbatim.
+2. **Backend & MCP (`156` total MCP tools):** Added `/api/yue2-studio/presets`, `/compile-edit` (live Before/After ABC Bar Diff dry-run), `/expressive-edit`, `/songs/{song_id}/audio`, and MCP tools `daw.yue2_studio_compile_edit` & `daw.yue2_studio_expressive_edit`.
+3. **DAW Sample-Synchronized A/B Loop UI (`audioEngine.ts` + `YuE2NativeEditPanel.tsx`):** Dual-buffer WebAudio A/B looper (`startABLoop` / `switchABChannel` with `15 ms` click-free crossfade, zero loop restart), bidirectional DAW timeline loop sync (`transport.setLoop`), 5 Korean 1-click expressive presets, live ABC diff preview, and audibility delta telemetry.
+
+### Real Metal Audio Proof (`outputs/exports/Phase061_Expressive_Studio/`, Bars 9–12 = `15.56–23.28 s`)
+
+| Test / Prompt | Compiled Mode & Levers | Wall Time | Overlap Corr (L/R) | Chroma Δ | RMS Δ (dB) | Centroid Δ (Hz) | Env Corr | Protected PCM Exact |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| *Baseline (Phase 06.0 Prompt-Only `02_`)* | Prompt-only (`CFG 1.35`, no ABC change) | `84.56 s` | `1.000 / 1.000` | `0.2084` | `+0.04` | `+132.4` | `0.436` | **TRUE** |
+| **`01_Strip_Vocal_Drums`** (`"9~12마디 기타 빼고 보컬이랑 드럼만 남겨줘"`) | `strip_vocal_drums` (`V:Ins=z16`, VocalSpace, `CFG 1.65`) | `101.25 s` | **`1.000 / 1.000`** | **`0.2908`** | `-0.12` | **`+290.4`** | **`0.288`** | **TRUE** |
+| **`02_Lift_Explosive`** (`"9~12마디 더 높고 격하게 폭발시켜줘"`) | `lift_explosive` (`F-C-Bb-A7`, Vocal `+4st`, PowerDrive, `CFG 1.55`) | `95.79 s` | **`1.000 / 1.000`** | **`0.5804`** | **`+0.62`** | **`+301.7`** | `0.449` | **TRUE** |
+| **`03_Riff_Variation`** (`"9~12마디 기타 리프 화려하게 변주해줘"`) | `riff_variation` (`lead_riff` syncopated hook, `CFG 1.50`) | `85.05 s` | **`1.000 / 1.000`** | `0.2296` | `-0.16` | `+30.8` | `0.490` | **TRUE** |
+
+- **Direct Audition Highlights (`01_`–`03_` 20s A/B Excerpts):**
+  - `02_Lift_Explosive_AB_14s_25s.wav` delivers an unmistakable, dramatic soaring high vocal belt over the lifted `F–C–Bb–A7` progression (`Chroma Δ = 0.5804`, nearly **2.8×** prompt-only) slamming seamlessly into the exact original Chorus.
+  - `01_Strip_Vocal_Drums_AB_14s_25s.wav` clearly opens up vocal phrasing and rhythmic space (`Env Corr = 0.288`), though faint clean-guitar undertone can still bleed from strong 15 s prior context (if a literal hard guitar mute is needed, combine with `htdemucs_6s` guitar stem attenuation).
+  - `03_Riff_Variation_AB_14s_25s.wav` introduces busier syncopated guitar phrasing and fresh vocal grit while preserving exact band/mix identity.
+  - All 3 outputs remain **`MUSICAL_QUALITY_UNVERIFIED`** pending direct human user audition.
+

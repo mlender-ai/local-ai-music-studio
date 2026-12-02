@@ -2681,9 +2681,31 @@ class YuE2StemReplaceBody(BaseModel):
     takeVersion: str = "StemTake"
 
 
+class YuE2ExpressiveEditBody(BaseModel):
+    prompt: str = ""
+    parentSongId: str | None = None
+    startBar: int = Field(ge=1)
+    endBar: int = Field(ge=1)
+    preset: str | None = None
+    chordsOverride: list[str] | None = None
+    melodyShiftSemitones: int | None = None
+    insModeOverride: str | None = None
+    cfgScaleOverride: float | None = None
+    lyricsOverride: str | None = None
+    lmSeed: int = Field(default=750101)
+    takeVersion: str | None = None
+    setActive: bool = False
+    allowLowConfidence: bool = False
+
+
 @app.get("/api/yue2-studio/capabilities")
 def api_yue2_studio_capabilities() -> dict[str, Any]:
     return y2s.probe_studio_runtime()
+
+
+@app.get("/api/yue2-studio/presets")
+def api_yue2_studio_presets() -> dict[str, Any]:
+    return {"presets": y2s.EXPRESSIVE_PRESETS}
 
 
 @app.get("/api/yue2-studio/projects/{project_id}/state")
@@ -2694,6 +2716,7 @@ def api_yue2_studio_state(project_id: str) -> dict[str, Any]:
             "initialized": False,
             "projectId": project_id,
             "capabilities": y2s.probe_studio_runtime(),
+            "presets": y2s.EXPRESSIVE_PRESETS,
             "songs": [],
             "edits": [],
         }
@@ -2704,10 +2727,87 @@ def api_yue2_studio_state(project_id: str) -> dict[str, Any]:
         "rootSongId": studio.root_song_id,
         "activeSongId": studio.active_song_id,
         "capabilities": y2s.probe_studio_runtime(),
+        "presets": y2s.EXPRESSIVE_PRESETS,
         "integrity": studio.verify_integrity(),
         "songs": [s.to_dict() for s in studio.list_songs()],
         "edits": [e.to_dict() for e in studio.list_edits()],
     }
+
+
+@app.get("/api/yue2-studio/projects/{project_id}/songs/{song_id}/audio")
+def api_yue2_studio_song_audio(project_id: str, song_id: str):
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        raise HTTPException(status_code=404, detail="YuE2 Studio manifest not initialized for this project")
+    studio = y2s.YuE2StudioStore.open(sdir)
+    try:
+        song = studio.get_song(song_id)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    wav_path = Path(song.master_wav_path)
+    if not wav_path.is_file():
+        raise HTTPException(status_code=404, detail=f"Master WAV not found for song {song_id}")
+    return FileResponse(str(wav_path), media_type="audio/wav", filename=f"{song_id}.wav")
+
+
+@app.post("/api/yue2-studio/projects/{project_id}/compile-edit")
+def api_yue2_studio_compile_edit(project_id: str, body: YuE2ExpressiveEditBody) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        raise HTTPException(status_code=404, detail="YuE2 Studio manifest not initialized for this project")
+    studio = y2s.YuE2StudioStore.open(sdir)
+    engine = y2s.YuE2EditingEngine(studio)
+    try:
+        plan = engine.compile_expressive_plan(
+            body.parentSongId,
+            prompt=body.prompt,
+            start_bar=body.startBar,
+            end_bar=body.endBar,
+            preset=body.preset,
+            chords_override=body.chordsOverride,
+            melody_shift_semitones=body.melodyShiftSemitones,
+            ins_mode_override=body.insModeOverride,
+            cfg_scale_override=body.cfgScaleOverride,
+            lyrics_override=body.lyricsOverride,
+        )
+        return plan.to_dict()
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+
+@app.post("/api/yue2-studio/projects/{project_id}/expressive-edit")
+def api_yue2_studio_expressive_edit(project_id: str, body: YuE2ExpressiveEditBody) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        raise HTTPException(status_code=404, detail="YuE2 Studio manifest not initialized for this project")
+    studio = y2s.YuE2StudioStore.open(sdir)
+    engine = y2s.YuE2EditingEngine(studio)
+    try:
+        song, edit, prot, plan = engine.expressive_edit(
+            body.parentSongId,
+            prompt=body.prompt,
+            start_bar=body.startBar,
+            end_bar=body.endBar,
+            preset=body.preset,
+            chords_override=body.chordsOverride,
+            melody_shift_semitones=body.melodyShiftSemitones,
+            ins_mode_override=body.insModeOverride,
+            cfg_scale_override=body.cfgScaleOverride,
+            lyrics_override=body.lyricsOverride,
+            lm_seed=body.lmSeed,
+            take_version=body.takeVersion,
+            set_active=body.setActive,
+            allow_low_confidence=body.allowLowConfidence,
+        )
+        return {
+            "song": song.to_dict(),
+            "edit": edit.to_dict(),
+            "protection": prot.to_dict(),
+            "plan": plan.to_dict(),
+            "editDelta": edit.metrics.get("editDelta"),
+        }
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
 
 
 @app.post("/api/yue2-studio/projects/{project_id}/parse-contract")

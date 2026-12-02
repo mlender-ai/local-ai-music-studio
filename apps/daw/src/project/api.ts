@@ -1088,4 +1088,56 @@ export const dawApi = {
       { method: "POST" }
     );
   },
+
+  // Phase 06.1: Expressive ABC-Compiled Edit & Song Audio Streaming for Instant A/B Looping
+  yue2SongAudioUrl(projectId: string, songId: string): string {
+    return `/api/yue2-studio/projects/${encodeURIComponent(projectId)}/songs/${encodeURIComponent(songId)}/audio`;
+  },
+
+  compileYuE2ExpressiveEdit(
+    projectId: string,
+    body: {
+      prompt: string;
+      parentSongId?: string | null;
+      startBar: number;
+      endBar: number;
+      preset?: string | null;
+      chordsOverride?: string[] | null;
+      melodyShiftSemitones?: number | null;
+      insModeOverride?: string | null;
+      cfgScaleOverride?: number | null;
+      lyricsOverride?: string | null;
+    }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/yue2-studio/projects/${encodeURIComponent(projectId)}/compile-edit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
+
+  runYuE2ExpressiveEdit(
+    projectId: string,
+    body: {
+      prompt: string;
+      parentSongId?: string | null;
+      startBar: number;
+      endBar: number;
+      preset?: string | null;
+      chordsOverride?: string[] | null;
+      melodyShiftSemitones?: number | null;
+      insModeOverride?: string | null;
+      cfgScaleOverride?: number | null;
+      lyricsOverride?: string | null;
+      lmSeed?: number;
+      takeVersion?: string | null;
+      setActive?: boolean;
+    }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/yue2-studio/projects/${encodeURIComponent(projectId)}/expressive-edit`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
 };
