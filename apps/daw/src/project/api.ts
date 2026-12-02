@@ -1021,4 +1021,71 @@ export const dawApi = {
       body: JSON.stringify(body),
     });
   },
+
+  // Phase 06.0: YuE2 Native Studio & Selective Music Editing APIs
+  getYuE2StudioCapabilities(): Promise<Record<string, unknown>> {
+    return apiFetch("/api/yue2-studio/capabilities");
+  },
+
+  getYuE2StudioState(projectId: string): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/yue2-studio/projects/${encodeURIComponent(projectId)}/state`);
+  },
+
+  parseYuE2EditContract(
+    projectId: string,
+    body: { prompt: string; parentSongId?: string | null }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/yue2-studio/projects/${encodeURIComponent(projectId)}/parse-contract`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
+
+  retakeYuE2Section(
+    projectId: string,
+    body: {
+      parentSongId?: string | null;
+      startBar: number;
+      endBar: number;
+      lmSeed?: number;
+      styleOverride?: string | null;
+      abcOverride?: string | null;
+      opName?: string;
+      takeVersion?: string;
+      setActive?: boolean;
+    }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/yue2-studio/projects/${encodeURIComponent(projectId)}/retake`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
+
+  replaceYuE2Stem(
+    projectId: string,
+    body: {
+      parentSongId?: string | null;
+      targetStem?: string;
+      startBar: number;
+      endBar: number;
+      lmSeed?: number;
+      styleOverride?: string | null;
+      takeVersion?: string;
+    }
+  ): Promise<Record<string, unknown>> {
+    return apiFetch(`/api/yue2-studio/projects/${encodeURIComponent(projectId)}/replace-stem`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  },
+
+  restoreYuE2Version(projectId: string, songId: string): Promise<Record<string, unknown>> {
+    return apiFetch(
+      `/api/yue2-studio/projects/${encodeURIComponent(projectId)}/restore/${encodeURIComponent(songId)}`,
+      { method: "POST" }
+    );
+  },
 };

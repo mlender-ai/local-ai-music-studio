@@ -22,6 +22,7 @@ import { isImeComposing, useI18n } from "../i18n";
 import { beatsToSeconds, formatBarRange } from "../project/time";
 import { dawApi } from "../project/api";
 import { LayerFirstPanel } from "./LayerFirstPanel";
+import { YuE2NativeEditPanel } from "./YuE2NativeEditPanel";
 import type { ArrangementEditPlan, ChangePreview, CompositionPlan, MusicalVersionItem } from "../project/types";
 
 interface AIProducerPanelProps {
@@ -84,7 +85,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
     showToast,
   } = useDaw();
 
-  const [subTab, setSubTab] = useState<"chat" | "layers" | "takes" | "engines">("chat");
+  const [subTab, setSubTab] = useState<"chat" | "layers" | "yue2" | "takes" | "engines">("chat");
   const [composeMode, setComposeMode] = useState<"auto" | "full_music" | "instrument_session" | "loop_midi">("auto");
   const [prodMode, setProdMode] = useState<"editable_midi" | "neural_audio" | "hybrid">("neural_audio");
   const [studioPreviewStatus, setStudioPreviewStatus] = useState<{
@@ -373,7 +374,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
       <div
         style={{
           display: "grid",
-          gridTemplateColumns: "1fr 1fr 1fr 1fr",
+          gridTemplateColumns: "1fr 1fr 1fr 1fr 1fr",
           borderBottom: "1px solid var(--border-subtle)",
           background: "#16181c",
         }}
@@ -382,6 +383,7 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
           [
             { id: "chat", label: t("producer.tabChat") },
             { id: "layers", label: locale === "ko" ? "레이어" : "Layers" },
+            { id: "yue2", label: locale === "ko" ? "구간편집" : "YuE2 Edit" },
             { id: "takes", label: t("producer.tabTakes", { count: readyTakesCount }) },
             { id: "engines", label: t("producer.tabEngines") },
           ] as const
@@ -501,6 +503,9 @@ export function AIProducerPanel({ width, onCollapse, onOpenReferenceTab }: AIPro
 
         {/* TAB 1B: LAYER-FIRST INDEPENDENT SESSIONS */}
         {subTab === "layers" && <LayerFirstPanel />}
+
+        {/* TAB 1C: YUE2 NATIVE SELECTIVE EDITING (PHASE 06.0) */}
+        {subTab === "yue2" && <YuE2NativeEditPanel />}
 
         {/* TAB 1: CONVERSATIONAL COMPOSE & DIRECT */}
         {subTab === "chat" && (

@@ -2638,6 +2638,152 @@ def api_layer_first_rollback(project_id: str, snapshot_id: str) -> dict[str, Any
     return lf.rollback_project_to_snapshot(project_id, snapshot_id)
 
 
+# ---------------------------------------------------------------------------
+# Phase 06.0: YuE2 Native Studio & Selective Music Editing REST Endpoints
+# ---------------------------------------------------------------------------
+from engine import yue2_studio as y2s
+
+
+def _yue2_studio_dir(project_id: str) -> Path:
+    proj_dir = store.project_dir(project_id)
+    return proj_dir / "yue2_studio"
+
+
+class YuE2ContractBody(BaseModel):
+    prompt: str
+    parentSongId: str | None = None
+
+
+class YuE2RetakeBody(BaseModel):
+    parentSongId: str | None = None
+    startBar: int = Field(ge=1)
+    endBar: int = Field(ge=1)
+    lmSeed: int = Field(default=700001)
+    styleOverride: str | None = None
+    lyricsOverride: str | None = None
+    abcOverride: str | None = None
+    temperature: float | None = None
+    cfgScale: float | None = None
+    opName: str = "retake"
+    takeVersion: str = "Take"
+    setActive: bool = False
+
+
+class YuE2StemReplaceBody(BaseModel):
+    parentSongId: str | None = None
+    targetStem: str = "guitar"
+    startBar: int = Field(ge=1)
+    endBar: int = Field(ge=1)
+    lmSeed: int = Field(default=701101)
+    styleOverride: str | None = None
+    abcOverride: str | None = None
+    cfgScale: float | None = None
+    takeVersion: str = "StemTake"
+
+
+@app.get("/api/yue2-studio/capabilities")
+def api_yue2_studio_capabilities() -> dict[str, Any]:
+    return y2s.probe_studio_runtime()
+
+
+@app.get("/api/yue2-studio/projects/{project_id}/state")
+def api_yue2_studio_state(project_id: str) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        return {
+            "initialized": False,
+            "projectId": project_id,
+            "capabilities": y2s.probe_studio_runtime(),
+            "songs": [],
+            "edits": [],
+        }
+    studio = y2s.YuE2StudioStore.open(sdir)
+    return {
+        "initialized": True,
+        "projectId": studio.project_id,
+        "rootSongId": studio.root_song_id,
+        "activeSongId": studio.active_song_id,
+        "capabilities": y2s.probe_studio_runtime(),
+        "integrity": studio.verify_integrity(),
+        "songs": [s.to_dict() for s in studio.list_songs()],
+        "edits": [e.to_dict() for e in studio.list_edits()],
+    }
+
+
+@app.post("/api/yue2-studio/projects/{project_id}/parse-contract")
+def api_yue2_studio_parse_contract(project_id: str, body: YuE2ContractBody) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    parent_id = body.parentSongId or "active"
+    if (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        studio = y2s.YuE2StudioStore.open(sdir)
+        parent_id = body.parentSongId or studio.active_song_id or "none"
+    contract = y2s.parse_edit_contract(body.prompt, project_id=project_id, parent_song_id=parent_id)
+    return contract.to_dict()
+
+
+@app.post("/api/yue2-studio/projects/{project_id}/retake")
+def api_yue2_studio_retake(project_id: str, body: YuE2RetakeBody) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        raise HTTPException(status_code=404, detail="YuE2 Studio manifest not initialized for this project")
+    studio = y2s.YuE2StudioStore.open(sdir)
+    engine = y2s.YuE2EditingEngine(studio)
+    try:
+        song, edit, prot = engine.retake_section(
+            body.parentSongId,
+            start_bar=body.startBar,
+            end_bar=body.endBar,
+            lm_seed=body.lmSeed,
+            style_override=body.styleOverride,
+            lyrics_override=body.lyricsOverride,
+            abc_override=body.abcOverride,
+            temperature=body.temperature,
+            cfg_scale=body.cfgScale,
+            op_name=body.opName,
+            take_version=body.takeVersion,
+            set_active=body.setActive,
+        )
+        return {"song": song.to_dict(), "edit": edit.to_dict(), "protection": prot.to_dict()}
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+
+@app.post("/api/yue2-studio/projects/{project_id}/replace-stem")
+def api_yue2_studio_replace_stem(project_id: str, body: YuE2StemReplaceBody) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        raise HTTPException(status_code=404, detail="YuE2 Studio manifest not initialized for this project")
+    studio = y2s.YuE2StudioStore.open(sdir)
+    engine = y2s.YuE2EditingEngine(studio)
+    try:
+        return engine.replace_instrument_stem(
+            body.parentSongId,
+            target_stem=body.targetStem,
+            start_bar=body.startBar,
+            end_bar=body.endBar,
+            lm_seed=body.lmSeed,
+            style_override=body.styleOverride,
+            abc_override=body.abcOverride,
+            cfg_scale=body.cfgScale,
+            take_version=body.takeVersion,
+        )
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc))
+
+
+@app.post("/api/yue2-studio/projects/{project_id}/restore/{song_id}")
+def api_yue2_studio_restore(project_id: str, song_id: str) -> dict[str, Any]:
+    sdir = _yue2_studio_dir(project_id)
+    if not (sdir / y2s.YuE2StudioStore.MANIFEST_NAME).is_file():
+        raise HTTPException(status_code=404, detail="YuE2 Studio manifest not initialized for this project")
+    studio = y2s.YuE2StudioStore.open(sdir)
+    try:
+        restored = studio.set_active_song(song_id)
+        return {"activeSong": restored.to_dict(), "integrity": studio.verify_integrity()}
+    except (ValueError, KeyError) as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+
+
 # Serve built frontend assets when apps/daw/dist exists
 if (DIST_DIR / "assets").is_dir():
     app.mount("/assets", StaticFiles(directory=str(DIST_DIR / "assets")), name="daw-assets")

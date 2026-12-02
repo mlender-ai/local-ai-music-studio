@@ -1,0 +1,303 @@
+--- /Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/yue2cpp/src/qwen3-lm.h	2026-11-20 01:29:37
++++ /Users/cocteau/.gemini/antigravity/scratch/yue2cpp_edit/src/qwen3-lm.h	2026-12-02 23:14:16
+@@ -611,7 +611,130 @@
+     // into the next forward.
+     kv->pos[kv_set] += n_tokens;
+ }
++
++// Prefill forward returning logits [keep_count * rows] for tokens
++// [keep_offset, keep_offset + keep_count) within the submitted chunk.
++// Used by native section-editing join scoring (YuE2-ComfyUI joins() port).
++static void qw3lm_forward_span(Qwen3LM *      m,
++                               Qw3lmKvCache * kv,
++                               const int *    token_ids,
++                               int            n_tokens,
++                               int            kv_set,
++                               float *        logits,
++                               int            row0,
++                               int            rows,
++                               int            keep_offset,
++                               int            keep_count) {
++    if (m->batch_graph.graph.sched_allocated) {
++        static_graph_release(&m->batch_graph.graph, m->sched);
++        m->batch_graph.built = false;
++    }
+ 
++    const Qwen3LMConfig & c      = m->cfg;
++    int                   H      = c.hidden_size;
++    int                   kv_pos = kv->pos[kv_set];
++    int                   kv_len = kv_pos + n_tokens;
++
++    const int max_seq = kv->cfg.max_seq_len;
++    if (kv_len > max_seq) {
++        fprintf(stderr, "[LM-ForwardSpan] FATAL: kv_len %d > max_seq %d\n", kv_len, max_seq);
++        return;
++    }
++    if (keep_offset < 0 || keep_count < 1 || keep_offset + keep_count > n_tokens) {
++        fprintf(stderr, "[LM-ForwardSpan] FATAL: invalid span [%d, %d) in n_tokens=%d\n", keep_offset,
++                keep_offset + keep_count, n_tokens);
++        return;
++    }
++
++    const int kv_pad_raw = (int) GGML_PAD(kv_len, 256);
++    const int n_kv_pad   = kv_pad_raw < max_seq ? kv_pad_raw : max_seq;
++
++    struct ggml_context * ctx = graph_arena_begin(&m->arena_prefill);
++    struct ggml_cgraph *  gf  = ggml_new_graph_custom(ctx, QW3LM_GRAPH_NODES, false);
++
++    struct ggml_tensor * positions = ggml_new_tensor_1d(ctx, GGML_TYPE_I32, n_tokens);
++    ggml_set_name(positions, "positions");
++    ggml_set_input(positions);
++
++    struct ggml_tensor * mask = ggml_new_tensor_2d(ctx, GGML_TYPE_F16, n_kv_pad, n_tokens);
++    ggml_set_name(mask, "causal_mask");
++    ggml_set_input(mask);
++
++    struct ggml_tensor * token_ids_t = ggml_new_tensor_1d(ctx, GGML_TYPE_I32, n_tokens);
++    ggml_set_name(token_ids_t, "token_ids");
++    ggml_set_input(token_ids_t);
++    struct ggml_tensor * hidden = ggml_get_rows(ctx, m->embed_tokens, token_ids_t);
++
++    struct ggml_tensor * kv_rows = ggml_new_tensor_1d(ctx, GGML_TYPE_I64, n_tokens);
++    ggml_set_name(kv_rows, "kv_rows");
++    ggml_set_input(kv_rows);
++
++    for (int l = 0; l < c.n_layers; l++) {
++        Qwen3Layer * ly   = &m->layers[l];
++        struct ggml_tensor * norm = qwen3_rms_norm(ctx, hidden, ly->input_layernorm, c.rms_norm_eps);
++        struct ggml_tensor * attn =
++            qw3lm_build_attn(ctx, gf, c, ly, norm, positions, mask, kv_rows, kv->k[kv_set][l], kv->v[kv_set][l],
++                             n_kv_pad, n_tokens, m->use_flash_attn, m->clamp_fp16);
++        hidden = ggml_add(ctx, hidden, attn);
++        if (m->clamp_fp16) {
++            hidden = ggml_clamp(ctx, hidden, -65504.0f, 65504.0f);
++        }
++        norm                     = qwen3_rms_norm(ctx, hidden, ly->post_attn_layernorm, c.rms_norm_eps);
++        struct ggml_tensor * mlp = qwen3_build_mlp(ctx, ly, norm, n_tokens);
++        hidden                   = ggml_add(ctx, hidden, mlp);
++        if (m->clamp_fp16) {
++            hidden = ggml_clamp(ctx, hidden, -65504.0f, 65504.0f);
++        }
++    }
++
++    hidden = qwen3_rms_norm(ctx, hidden, m->final_norm, c.rms_norm_eps);
++
++    struct ggml_tensor * span_h =
++        ggml_view_2d(ctx, hidden, H, keep_count, (size_t) H * sizeof(float),
++                     (size_t) keep_offset * (size_t) H * sizeof(float));
++    struct ggml_tensor * lgt = ggml_mul_mat(ctx, qw3lm_head_rows(ctx, m, row0, rows), ggml_cont(ctx, span_h));
++    ggml_set_name(lgt, "logits_span");
++    ggml_set_output(lgt);
++    ggml_build_forward_expand(gf, lgt);
++
++    ggml_backend_sched_reset(m->sched);
++    if (!ggml_backend_sched_alloc_graph(m->sched, gf)) {
++        fprintf(stderr, "[LM-ForwardSpan] FATAL: failed to allocate graph (%d tokens, keep %d)\n", n_tokens,
++                keep_count);
++        exit(1);
++    }
++
++    ggml_backend_tensor_set(token_ids_t, token_ids, 0, n_tokens * sizeof(int));
++    {
++        std::vector<int> pos_data(n_tokens);
++        for (int i = 0; i < n_tokens; i++) {
++            pos_data[i] = kv_pos + i;
++        }
++        ggml_backend_tensor_set(positions, pos_data.data(), 0, n_tokens * sizeof(int));
++
++        std::vector<int64_t> rows_data(n_tokens);
++        for (int i = 0; i < n_tokens; i++) {
++            rows_data[i] = (int64_t) (kv_pos + i);
++        }
++        ggml_backend_tensor_set(kv_rows, rows_data.data(), 0, n_tokens * sizeof(int64_t));
++    }
++    {
++        std::vector<uint16_t> mask_data((size_t) n_kv_pad * n_tokens);
++        for (int i = 0; i < n_tokens; i++) {
++            int query_abs_pos = kv_pos + i;
++            for (int j = 0; j < n_kv_pad; j++) {
++                float v                              = (j <= query_abs_pos) ? 0.0f : -INFINITY;
++                mask_data[(size_t) i * n_kv_pad + j] = ggml_fp32_to_fp16(v);
++            }
++        }
++        ggml_backend_tensor_set(mask, mask_data.data(), 0, (size_t) n_kv_pad * n_tokens * sizeof(uint16_t));
++    }
++
++    ggml_backend_sched_graph_compute(m->sched, gf);
++    ggml_backend_tensor_get(lgt, logits, 0, (size_t) rows * (size_t) keep_count * sizeof(float));
++    kv->pos[kv_set] += n_tokens;
++}
++
+ // Decode forward: N tokens (1 per sequence), batched weight matmuls, the one
+ // decode path of every sequence count including N=1. The static graph replays
+ // across the token loop.
+--- /Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/yue2cpp/src/generate.h	2026-11-20 01:29:37
++++ /Users/cocteau/.gemini/antigravity/scratch/yue2cpp_edit/src/generate.h	2026-12-02 23:14:19
+@@ -65,8 +65,9 @@
+                           int64_t                               seed,
+                           Yue2Phase                             phase,
+                           std::vector<Yue2Generation> *         out,
+-                          bool (*cancelled)(void *) = nullptr,
+-                          void * cancel_data        = nullptr) {
++                          bool (*cancelled)(void *)             = nullptr,
++                          void * cancel_data                    = nullptr,
++                          const std::vector<int> * prior_history = nullptr) {
+     const int B       = (int) prefixes.size();
+     const int context = kv->cfg.max_seq_len;
+     bool      guided  = cfg_scale != 1.0f;
+@@ -121,11 +122,19 @@
+     // Forwards a sequence still owes once it stops drawing: one for its end
+     // token, two when the budget cut it on a content token. Negative while
+     // it draws, zero once sealed.
+-    std::vector<int>           owed(B, -1);
+-    std::vector<int>           tokens(N);
+-    std::vector<float>         mixed(guided ? (size_t) rows : 0);
+-    std::vector<Yue2Candidate> candidates;
+-    int                        step = 0;
++    std::vector<int>               owed(B, -1);
++    std::vector<int>               tokens(N);
++    std::vector<float>             mixed(guided ? (size_t) rows : 0);
++    std::vector<Yue2Candidate>     candidates;
++    std::vector<std::vector<int>>  eff_histories(B);
++    if (prior_history && !prior_history->empty()) {
++        size_t keep_n = std::min(prior_history->size(), (size_t) s.penalty_window);
++        size_t start_i = prior_history->size() - keep_n;
++        for (int i = 0; i < B; i++) {
++            eff_histories[i].assign(prior_history->begin() + (ptrdiff_t) start_i, prior_history->end());
++        }
++    }
++    int step = 0;
+     for (;; step++) {
+         if (cancelled && cancelled(cancel_data)) {
+             fprintf(stderr, "[AR] Cancelled at step %d\n", step);
+@@ -144,7 +153,8 @@
+                     }
+                     logits = mixed.data();
+                 }
+-                yue2_distribution(logits, s, g.tokens, step, phase, candidates);
++                const std::vector<int> & hist = prior_history ? eff_histories[i] : g.tokens;
++                yue2_distribution(logits, s, hist, step, phase, candidates);
+                 int token = yue2_draw(candidates, seed + i, step);
+                 tokens[i] = token;
+                 if (token == end) {
+@@ -153,6 +163,9 @@
+                     fprintf(stderr, "[AR] %s song %d: end token at step %d\n", label, i, step);
+                 } else {
+                     g.tokens.push_back(token);
++                    if (prior_history) {
++                        eff_histories[i].push_back(token);
++                    }
+                     if ((int) g.tokens.size() >= s.max_tokens) {
+                         owed[i] = 2;
+                     }
+--- /Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/yue2cpp/src/nar.h	2026-11-20 01:29:37
++++ /Users/cocteau/.gemini/antigravity/scratch/yue2cpp_edit/src/nar.h	2026-12-02 23:14:21
+@@ -565,6 +565,108 @@
+     debug_dump_2d(dbg, "nar_x0", state, T_lat, n->latent_dim);
+ 
+     fprintf(stderr, "[NAR] Solved: T_lat=%d, %d variations, %d steps, %.0f ms (%.1f ms/step)\n", T_lat, M, steps,
++            solve_timer.ms(), solve_timer.ms() / steps);
++    return true;
++}
++
++// RePaint midpoint flow matching solver (exact port of YuE2-ComfyUI inpaint/core.py:_solved).
++// Every frame with held[f] != 0 is clamped after each half-step and full-step onto
++// the straight flow trajectory from its original noise eps[f] (t=1) to its known latent
++// known_z0[f] (t=0), ending bit-identical to known_z0[f].
++static bool nar_solve_repaint(Yue2NAR *            n,
++                              const Qw3lmKvCache * kv,
++                              float *              state,     // [T_lat, D] in=eps, out=z0
++                              const float *        eps,       // [T_lat, D] initial noise
++                              const float *        known_z0,  // [T_lat, D] known latents
++                              const uint8_t *      held,      // [T_lat] 1=held, 0=free
++                              int                  T_lat,
++                              int                  ar_len,
++                              int                  kv_set,
++                              int                  steps,
++                              bool (*cancelled)(void *) = nullptr,
++                              void * cancel_data        = nullptr) {
++    const int          D     = n->latent_dim;
++    const size_t       count = (size_t) D * (size_t) T_lat;
++    std::vector<float> first(count), mid(count), second(count);
++    const double       dt = 1.0 / (double) steps;
++
++    auto logit_d = [](double t) -> float {
++        if (t >= 1.0) {
++            return 20.0f;
++        }
++        if (t <= 0.0) {
++            return -20.0f;
++        }
++        double v = log(t / (1.0 - t));
++        if (v > 20.0) {
++            v = 20.0;
++        }
++        if (v < -20.0) {
++            v = -20.0;
++        }
++        return (float) v;
++    };
++
++    Timer solve_timer;
++    for (int step = 0; step < steps; step++) {
++        Timer step_timer;
++        if (cancelled && cancelled(cancel_data)) {
++            fprintf(stderr, "[NAR-RePaint] Cancelled at step %d\n", step);
++            return false;
++        }
++        double t = 1.0 - (double) step * dt;
++        if (!nar_velocity(n, kv, state, T_lat, 1, ar_len, kv_set, logit_d(t), first.data())) {
++            return false;
++        }
++        double middle = t - dt * 0.5;
++        float  w_mid  = (float) middle;
++        float  w_mid0 = (float) (1.0 - middle);
++        float  halfdt = (float) (dt * 0.5);
++        for (int f = 0; f < T_lat; f++) {
++            size_t base = (size_t) f * (size_t) D;
++            if (held[f]) {
++                for (int d = 0; d < D; d++) {
++                    mid[base + d] = w_mid * eps[base + d] + w_mid0 * known_z0[base + d];
++                }
++            } else {
++                for (int d = 0; d < D; d++) {
++                    mid[base + d] = state[base + d] - first[base + d] * halfdt;
++                }
++            }
++        }
++        if (!nar_velocity(n, kv, mid.data(), T_lat, 1, ar_len, kv_set, logit_d(middle), second.data())) {
++            return false;
++        }
++        double after  = t - dt;
++        float  w_aft  = (float) after;
++        float  w_aft0 = (float) (1.0 - after);
++        float  fulldt = (float) dt;
++        for (int f = 0; f < T_lat; f++) {
++            size_t base = (size_t) f * (size_t) D;
++            if (held[f]) {
++                for (int d = 0; d < D; d++) {
++                    state[base + d] = w_aft * eps[base + d] + w_aft0 * known_z0[base + d];
++                }
++            } else {
++                for (int d = 0; d < D; d++) {
++                    state[base + d] -= second[base + d] * fulldt;
++                }
++            }
++        }
++        fprintf(stderr, "[NAR-RePaint] Step %d/%d, %.0f ms\n", step + 1, steps, step_timer.ms());
++    }
++    for (int f = 0; f < T_lat; f++) {
++        if (held[f]) {
++            memcpy(state + (size_t) f * (size_t) D, known_z0 + (size_t) f * (size_t) D, (size_t) D * sizeof(float));
++        }
++    }
++    for (size_t i = 0; i < count; i++) {
++        if (!std::isfinite(state[i])) {
++            fprintf(stderr, "[NAR-RePaint] FATAL: non-finite latent at index %zu\n", i);
++            return false;
++        }
++    }
++    fprintf(stderr, "[NAR-RePaint] Solved: T_lat=%d, %d steps, %.0f ms (%.1f ms/step)\n", T_lat, steps,
+             solve_timer.ms(), solve_timer.ms() / steps);
+     return true;
+ }

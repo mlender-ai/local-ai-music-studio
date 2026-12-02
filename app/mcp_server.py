@@ -1484,6 +1484,101 @@ def daw_layer_first_rollback_snapshot(project_id: str, snapshot_id: str) -> dict
     return _lf.rollback_project_to_snapshot(project_id, snapshot_id)
 
 
+# ---------------------------------------------------------------------------
+# Phase 06.0: YuE2 Native Studio & Selective Music Editing MCP Tools
+# ---------------------------------------------------------------------------
+from engine import yue2_studio as _y2s
+
+
+@server.tool(name="daw.yue2_studio_capabilities", annotations=READ)
+def daw_yue2_studio_capabilities() -> dict:
+    """Inspect YuE2 Native Metal editing runtime capabilities and explicit supported/unsupported actions."""
+    return _y2s.probe_studio_runtime()
+
+
+@server.tool(name="daw.yue2_studio_state", annotations=READ)
+def daw_yue2_studio_state(studio_dir: str) -> dict:
+    """Cross-agent reopen of a YuE2 Native Studio project directory with version tree, edit assets, and SHA-256 integrity audit."""
+    studio = _y2s.YuE2StudioStore.open(studio_dir)
+    return {
+        "projectId": studio.project_id,
+        "rootSongId": studio.root_song_id,
+        "activeSongId": studio.active_song_id,
+        "integrity": studio.verify_integrity(),
+        "songs": [s.to_dict() for s in studio.list_songs()],
+        "edits": [e.to_dict() for e in studio.list_edits()],
+    }
+
+
+@server.tool(name="daw.yue2_studio_parse_contract", annotations=READ)
+def daw_yue2_studio_parse_contract(prompt: str, project_id: str, parent_song_id: str) -> dict:
+    """Convert natural-language producer request into an explicit validated YuE2 EditContract."""
+    return _y2s.parse_edit_contract(prompt, project_id=project_id, parent_song_id=parent_song_id).to_dict()
+
+
+@server.tool(name="daw.yue2_studio_retake_section", annotations=WRITE)
+def daw_yue2_studio_retake_section(
+    studio_dir: str,
+    start_bar: int,
+    end_bar: int,
+    parent_song_id: str | None = None,
+    lm_seed: int = 700001,
+    style_override: str | None = None,
+    abc_override: str | None = None,
+    take_version: str = "MCP_Take",
+    set_active: bool = False,
+) -> dict:
+    """Execute true YuE2 Native Section Editing (AR perform + join + NAR RePaint + sample-exact original PCM splice)."""
+    studio = _y2s.YuE2StudioStore.open(studio_dir)
+    engine = _y2s.YuE2EditingEngine(studio)
+    song, edit, prot = engine.retake_section(
+        parent_song_id,
+        start_bar=start_bar,
+        end_bar=end_bar,
+        lm_seed=lm_seed,
+        style_override=style_override,
+        abc_override=abc_override,
+        take_version=take_version,
+        set_active=set_active,
+    )
+    return {"song": song.to_dict(), "edit": edit.to_dict(), "protection": prot.to_dict()}
+
+
+@server.tool(name="daw.yue2_studio_replace_stem", annotations=WRITE)
+def daw_yue2_studio_replace_stem(
+    studio_dir: str,
+    start_bar: int,
+    end_bar: int,
+    target_stem: str = "guitar",
+    parent_song_id: str | None = None,
+    lm_seed: int = 701101,
+    style_override: str | None = None,
+    abc_override: str | None = None,
+    take_version: str = "MCP_StemTake",
+) -> dict:
+    """Replace target instrument bars via YuE2 Native Section Editing + CPU htdemucs_6s extraction + compatibility gate."""
+    studio = _y2s.YuE2StudioStore.open(studio_dir)
+    engine = _y2s.YuE2EditingEngine(studio)
+    return engine.replace_instrument_stem(
+        parent_song_id,
+        target_stem=target_stem,
+        start_bar=start_bar,
+        end_bar=end_bar,
+        lm_seed=lm_seed,
+        style_override=style_override,
+        abc_override=abc_override,
+        take_version=take_version,
+    )
+
+
+@server.tool(name="daw.yue2_studio_restore_version", annotations=WRITE)
+def daw_yue2_studio_restore_version(studio_dir: str, song_id: str) -> dict:
+    """Non-destructively switch or restore any prior YuE2 SongAsset version while verifying immutable original master hash."""
+    studio = _y2s.YuE2StudioStore.open(studio_dir)
+    restored = studio.set_active_song(song_id)
+    return {"activeSong": restored.to_dict(), "integrity": studio.verify_integrity()}
+
+
 def main():
     server.run(transport="stdio")
 
