@@ -468,7 +468,7 @@ class YuE2EditingEngine:
             "style": use_style,
             "lyrics": use_lyrics,
             "abc": use_abc,
-            "cot": parent.cot if use_abc else "off",
+            "cot": ("full" if (parent.cot == "off" and use_abc) else parent.cot) if use_abc else "off",
             "orig_style": parent.style_prompt,
             "orig_lyrics": parent.lyrics,
             "orig_abc": orig_abc,
