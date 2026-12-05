@@ -56,6 +56,23 @@ All 3 candidates were generated natively with `yue-synth` (`YuE2-3B-Q8_0.gguf` +
 
 ---
 
-## 5. Next Action Required
+## 5. STEP 01 Round 2 — Candidate B × Dabeull 98 BPM Sticky Dreamy Boogie
 
-**User Approval Gate (STEP 01 → STEP 02):** Please audition `00_Core_Groove_A.wav`, `01_Core_Groove_B.wav`, and `02_Core_Groove_C.wav` and confirm which Core Groove (`A`, `B`, or `C`, or any adjustment direction) should be locked as `03_Approved_Core_Groove.wav` to proceed into STEP 02–07 full arrangement (`AFTER HOURS`, ~3 min).
+Following user direction (*"Candidate B feel, different chords, sticky & dreamy like Dabeull, slower around 98 BPM"*), generated 3 new strictly-instrumental `~30s` (12-bar @ `98 BPM`, `4/4`) Core Groove candidates (`scripts/production/phase062_after_hours_step1_b_dabeull.py`) with 3 completely fresh jazz-boogie chord progressions (moving away from `Am9–D9–Fmaj7–G13`), native `.wav32`/`.abc`/`semantic_tokens.csv`/`acoustic_latents.vae` preservation in `YuE2StudioStore`, and DAW import into `proj_phase062_after_hours` (`11` tracks, `21` assets).
+
+| Candidate | File (`outputs/exports/Phase062_After_Hours/`) | Key & Fresh Progression | Seed | Detected BPM | Vocals Stem RMS (Vocal-to-Mix) | PANNs Max Vocal Prob | `mir_eval` Beat CMLc / AMLc | `mir_eval` Chord Root / Triads | Status |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **B1** | `01b_Core_Groove_B1_Dabeull_Fm_98bpm.wav` | **Fm / Ab maj** (`Dbmaj7-Cm7-Bbm7-Eb7 → Dbmaj7-C7-Fm7-Bb7 → Bbm7-Eb7-Abmaj7-C7`) | `629801` | `99.38 BPM` | **`-90.90 dBFS`** (`-74.15 dB`) | `0.0258` | `0.000 / 0.708` | `0.5639 / 0.3657` | `MUSICAL_QUALITY_UNVERIFIED` |
+| **B2** | `01c_Core_Groove_B2_Dabeull_Cm_98bpm.wav` | **Cm / Eb maj** (`Cm7-Fm7-Abmaj7-G7 → Abmaj7-Gm7-Fm7-Bb7 → Ebmaj7-Dm7b5-G7-Cm7`) | `629807` | `99.38 BPM` | **`-85.80 dBFS`** (`-70.39 dB`) | `0.0242` | `0.000 / 0.960` | **`0.8290` / `0.5332`** | `MUSICAL_QUALITY_UNVERIFIED` |
+| **B3** | `01d_Core_Groove_B3_Dabeull_Gm_98bpm.wav` | **Gm / G Dorian** (`Ebmaj7-D7-Gm7-C7 → Cm7-F7-Bbmaj7-A7 → Ebmaj7-Dm7-Cm7-D7`) | `629813` | `99.38 BPM` | **`-87.56 dBFS`** (`-70.38 dB`) | `0.0259` | **`0.980 / 0.980`** | `0.7624 / 0.5603` | `MUSICAL_QUALITY_UNVERIFIED` |
+
+### Direct Ear-Audition Notes (Round 2)
+- **B1 (`01b_Core_Groove_B1_Dabeull_Fm_98bpm.wav`):** Zero vocals (`-90.9 dBFS`). Closest structural heir to Round-1 Candidate B: opens with 9 seconds of dreamy nocturnal Fender Rhodes voicings, then drops cleanly at `9.5s` into a super sticky, bouncy 98 BPM Dabeull Minimoog + LinnDrum boogie pocket with warm brass-synth chords opening in Bars 9–12.
+- **B2 (`01c_Core_Groove_B2_Dabeull_Cm_98bpm.wav`):** Zero vocals (`-85.8 dBFS`). Most dreamy & cinematic: opens right into a swooning vintage analog synth lead over lush `Cm9–Fm9–Abmaj9–G13` chords and lazy 98 BPM claps, then drops at `20s` into a syrupy midnight Rhodes + gliding Moog bass pocket (`Ebmaj7–Dm7b5–G7–Cm7`). Highest chord accuracy (`mir_eval Chord Root = 0.829`).
+- **B3 (`01d_Core_Groove_B3_Dabeull_Gm_98bpm.wav`):** Zero vocals (`-87.6 dBFS`). Most hypnotic & lushly harmonized: wide Oberheim/Prophet-5 velvet pads + expressive slow-jam synth lead over Dorian `Ebmaj9–D7–Gm9–C13 → Cm9–F13–Bbmaj9–A7`, dropping at `20s` into a thick head-nodding Minimoog + dry snare groove (`CMLc = 0.980`, `AMLc = 0.980`, `Chord Root = 0.762`).
+
+---
+
+## 6. Next Action Required
+
+**User Approval Gate (STEP 01 → STEP 02):** Please audition `B1`, `B2`, and `B3` (or Round-1 `A`/`B`/`C`) and confirm which Core Groove should be locked as `03_Approved_Core_Groove.wav` to proceed into STEP 02–07 full arrangement (`AFTER HOURS`, ~3 min).
