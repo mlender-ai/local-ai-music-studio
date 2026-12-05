@@ -73,6 +73,18 @@ Following user direction (*"Candidate B feel, different chords, sticky & dreamy 
 
 ---
 
-## 6. Next Action Required
+## 6. STEP 01 Round 3 — B2 Session × B1 Fm Chords × B3 Groove + 3D Studio Space (`97 BPM`, 16 Bars)
 
-**User Approval Gate (STEP 01 → STEP 02):** Please audition `B1`, `B2`, and `B3` (or Round-1 `A`/`B`/`C`) and confirm which Core Groove should be locked as `03_Approved_Core_Groove.wav` to proceed into STEP 02–07 full arrangement (`AFTER HOURS`, ~3 min).
+Following user direction (*"Session from B2, Chord progression from B1, Groove feel from B3, more unhurried session pacing, plus subtle drum reverb & genuine spatial depth"*), generated 3 new `40s` (16-bar @ `97 BPM` -> measured `95.7 BPM`, `K:Fm`) strictly-instrumental hybrid candidates (`scripts/production/phase062_after_hours_step1_b_hybrid.py`) with spacious ABC phrasing (long sustained tones + `z4` breathing rests), native 3D studio acoustics prompting (removing `"dry"`), and non-destructive stem-aware EMT-140 drum plate (`>240 Hz`) + Lexicon hall melodic reverb send (`>260 Hz`, sub bass untouched). Raw pre-reverb `.wav32`/`.abc`/`tokens`/`.vae` are preserved cleanly in `YuE2StudioStore`, and all 3 derived spatial mixes are imported into DAW project `proj_phase062_after_hours` (`14` tracks, `24` assets).
+
+| Candidate | File (`outputs/exports/Phase062_After_Hours/`) | Seed | Detected BPM / Key | Vocals Stem RMS (Vocal-to-Mix) | Stereo Side/Mid (Native → Space) | Direct Ear-Audition Summary | Status |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
+| **H1** | `01e_Core_Groove_Hybrid1_B2xB1xB3_97bpm.wav` | `629701` | `95.7 BPM` / `F minor` | **`-90.02 dBFS`** (`-74.80 dB`) | `0.205 → 0.229` | Lush string/Rhodes intro into brassy, wide-room 96 BPM funk-boogie groove (`Dbmaj7–Cm7–Bbm7–Eb7`) with punchy reverbed snare | `MUSICAL_QUALITY_UNVERIFIED` |
+| **H2** | `01f_Core_Groove_Hybrid2_B2xB1xB3_97bpm.wav` | `629719` | `95.7 BPM` / `Ab major` | **`-89.71 dBFS`** (`-73.04 dB`) | `0.300 → 0.318` | **Top Recommendation (Dreamiest & Most Spacious):** 10.5s unhurried midnight Rhodes/Oberheim/slow-lead intro → huge 80s plate snare drop into sticky B3 groove + glistening wide Rhodes & gliding Moog pocket | `MUSICAL_QUALITY_UNVERIFIED` |
+| **H3** | `01g_Core_Groove_Hybrid3_B2xB1xB3_97bpm.wav` | `629743` | `95.7 BPM` / `F minor` | **`-86.94 dBFS`** (`-70.79 dB`) | **`0.345 → 0.359`** | **Top Recommendation (Most Soulful Live-Band Feel):** Widest 3D stereo space (`0.359`); floating Rhodes/Oberheim intro into sticky 96 BPM boogie groove with expressive clean electric guitar/synth lead & warm plate snare tail | `MUSICAL_QUALITY_UNVERIFIED` |
+
+---
+
+## 7. Next Action Required
+
+**User Approval Gate (STEP 01 → STEP 02):** Please audition `H1`, `H2`, and `H3` and confirm which Core Groove should be locked as `03_Approved_Core_Groove.wav` to proceed into STEP 02–07 full arrangement (`AFTER HOURS`, ~3 min).
