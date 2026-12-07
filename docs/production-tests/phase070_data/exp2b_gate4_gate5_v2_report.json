@@ -1,0 +1,226 @@
+{
+  "gate4v2": {
+    "artifact": {
+      "run_id": "gate4_A_v2_clean_cogenerated",
+      "mode": "sequential_continuation",
+      "parent_run_id": "F2_song_89826d564e",
+      "wav_path": "outputs/exports/Phase070_Quality_Recovery/03_gate4_vocal_cohesion/gate4_A_v2_clean_cogenerated.wav",
+      "wav_sha256": "42ffbdc6a7d8cbe33d90a1c99a9c4c65932151a667514f490be0e542da3f1f2f",
+      "score_path": "outputs/exports/Phase070_Quality_Recovery/03_gate4_vocal_cohesion/gate4_A_v2_clean_cogenerated_score.abc",
+      "tokens_path": "outputs/exports/Phase070_Quality_Recovery/03_gate4_vocal_cohesion/gate4_A_v2_clean_cogenerated_tokens.csv",
+      "latents_path": "outputs/exports/Phase070_Quality_Recovery/03_gate4_vocal_cohesion/gate4_A_v2_clean_cogenerated_latents.vae",
+      "request_path": "outputs/exports/Phase070_Quality_Recovery/03_gate4_vocal_cohesion/gate4_A_v2_clean_cogenerated_request.json",
+      "duration_sec": 26.999,
+      "token_count": 675,
+      "prefix_preserved_sec": 8.839,
+      "prefix_pcm_exact": true,
+      "parent_sha256_unchanged": true,
+      "elapsed_sec": 36.5,
+      "peak_rss_mb": 5589.1,
+      "truncated_or_capped": true,
+      "stop_reason": "duration_budget_cap",
+      "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              597483  page reclaims\n               90287  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  20  voluntary context switches\n               50040  involuntary context switches\n         17766555352  instructions retired\n          6887091967  cycles elapsed\n          5261709632  peak memory footprint"
+    },
+    "compliance": {
+      "verdict": "FAIL",
+      "plannedBpm": 108.0,
+      "measuredBpm": 54.09,
+      "bpmError": 0.18,
+      "plannedDurationSec": null,
+      "actualDurationSec": 26.999,
+      "durationErrorSec": 0.0,
+      "harmonicContext": {
+        "verdict": "FAIL",
+        "meanChordTonePct": 70.1,
+        "meanChordPlusTensionPct": 81.0,
+        "meanAvoidClashPct": 19.0
+      },
+      "mirEvalChordScores": {
+        "mirEvalVersion": "0.8.2",
+        "root": 0.6667,
+        "thirds": 0.5,
+        "triads": 0.5,
+        "tetrads": 0.3333,
+        "majmin": 0.5,
+        "sevenths": 0.3333,
+        "mirex": 0.8333,
+        "overseg": 1.0,
+        "underseg": 1.0,
+        "seg": 1.0,
+        "unsupportedSymbols": [],
+        "refCount": 12,
+        "estCount": 12
+      },
+      "observedPannsTags": {
+        "Music": 0.8683,
+        "Funk": 0.2582,
+        "Rhythm and blues": 0.2258,
+        "Soul music": 0.072
+      },
+      "observedVocalProb": 0.0978,
+      "forbiddenTimbreHits": {},
+      "requestedInstruments": [],
+      "issues": [
+        "UNRESOLVED_HARMONIC_CLASH: 2/12 bars (16.7%) exceed 22.0% avoid-tone energy (mean avoid=19.0%)."
+      ],
+      "warnings": []
+    }
+  },
+  "gate5v2": {
+    "artifact": {
+      "run_id": "gate5_v2_cand_drfonk_solo",
+      "mode": "sequential_continuation",
+      "parent_run_id": "C_f2_semantic_cont_ref_v2_s7101",
+      "wav_path": "outputs/exports/Phase070_Quality_Recovery/04_gate5_selective_improvement/gate5_v2_cand_drfonk_solo.wav",
+      "wav_sha256": "cd2ea4f953145b0eece67391511470701fa281b763870b7ddc7a519f0ce1d95f",
+      "score_path": "outputs/exports/Phase070_Quality_Recovery/04_gate5_selective_improvement/gate5_v2_cand_drfonk_solo_score.abc",
+      "tokens_path": "outputs/exports/Phase070_Quality_Recovery/04_gate5_selective_improvement/gate5_v2_cand_drfonk_solo_tokens.csv",
+      "latents_path": "outputs/exports/Phase070_Quality_Recovery/04_gate5_selective_improvement/gate5_v2_cand_drfonk_solo_latents.vae",
+      "request_path": "outputs/exports/Phase070_Quality_Recovery/04_gate5_selective_improvement/gate5_v2_cand_drfonk_solo_request.json",
+      "duration_sec": 35.999,
+      "token_count": 900,
+      "prefix_preserved_sec": 17.728,
+      "prefix_pcm_exact": true,
+      "parent_sha256_unchanged": true,
+      "elapsed_sec": 54.33,
+      "peak_rss_mb": 5637.9,
+      "truncated_or_capped": true,
+      "stop_reason": "duration_budget_cap",
+      "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              531618  page reclaims\n              153598  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  20  voluntary context switches\n               63578  involuntary context switches\n         18766798952  instructions retired\n          7496873908  cycles elapsed\n          5260939584  peak memory footprint"
+    },
+    "comparison": {
+      "verdict": "REJECT",
+      "autoApplyAllowed": false,
+      "recommendedAction": "ROLLBACK_TO_LAST_APPROVED_PARENT",
+      "condition1ImprovementVerified": null,
+      "condition1Notes": "",
+      "condition2StrengthsPreserved": false,
+      "preservationIssues": [
+        "CANDIDATE_INTEGRITY: UNINTENTIONAL_CLIPPING: maxConsecutiveClips=2, clippedSamples=2, truePeak=1.11 dBTP."
+      ],
+      "changeBudget": {
+        "verdict": "PASS",
+        "allowed": true,
+        "variableCount": 1,
+        "maxVariables": 1,
+        "variables": [
+          "solo_expression"
+        ],
+        "issues": []
+      },
+      "candidateIntegrity": {
+        "verdict": "FAIL",
+        "issues": [
+          "UNINTENTIONAL_CLIPPING: maxConsecutiveClips=2, clippedSamples=2, truePeak=1.11 dBTP."
+        ],
+        "warnings": [],
+        "metrics": {
+          "sampleRate": 48000,
+          "durationSec": 35.999,
+          "peakDbfs": 1.03,
+          "integratedLufs": -14.98,
+          "truePeakDbtp": 1.11,
+          "clippedSamples": 2,
+          "maxConsecutiveClips": 2,
+          "interiorSilenceDetected": false,
+          "glitchCount": 0,
+          "frameRepeatDetected": false,
+          "digitalNoiseFrames": 0,
+          "wobbleFlutterRatio": 0.0304,
+          "metallicCombRatio": 6.03,
+          "stereoPhaseCorr": 0.9444,
+          "invertedPhaseBlocks": 0
+        }
+      },
+      "audioContinuity": {
+        "measured": true,
+        "status": "FAIL",
+        "parentDurationSec": 26.999,
+        "candidateDurationSec": 35.999,
+        "chromaSimilarity": 0.9837,
+        "harmonicSequenceSimilarity": 0.9411,
+        "energyCurveCorrelation": -0.0254,
+        "onsetPatternCorrelation": -0.1445,
+        "parentSpectralProfile": {
+          "centroidHz": 352.8,
+          "rolloff85Hz": 175.8,
+          "lowRatio": 0.9029,
+          "midRatio": 0.0609,
+          "highRatio": 0.0348
+        },
+        "candidateSpectralProfile": {
+          "centroidHz": 368.3,
+          "rolloff85Hz": 175.8,
+          "lowRatio": 0.879,
+          "midRatio": 0.0807,
+          "highRatio": 0.0389
+        },
+        "spectralCentroidDeltaHz": 15.5,
+        "parentStereoWidth": 0.1888,
+        "candidateStereoWidth": 0.1693,
+        "stereoWidthDelta": -0.0195,
+        "pannsTagCosine": 0.9921,
+        "pannsParentTopTags": {
+          "Music": 0.8732,
+          "Funk": 0.0523
+        },
+        "pannsCandidateTopTags": {
+          "Music": 0.8877,
+          "Funk": 0.1304,
+          "Guitar": 0.0638,
+          "Drum kit": 0.0522
+        },
+        "protectedPrefixPcmExact": true,
+        "protectedPrefixMaxDiff": 0.0,
+        "candidatePeakDbfs": 1.03,
+        "clippingSamples": 4,
+        "expectedTimbreShiftFromRequest": false,
+        "observedAudioDriftStatus": "PASS",
+        "observedAudioDriftReasons": []
+      },
+      "rmsDeltaVsParentDb": -0.2
+    },
+    "compliance": {
+      "verdict": "PASS",
+      "plannedBpm": 108.0,
+      "measuredBpm": 54.09,
+      "bpmError": 0.18,
+      "plannedDurationSec": null,
+      "actualDurationSec": 35.999,
+      "durationErrorSec": 0.0,
+      "harmonicContext": {
+        "verdict": "PASS",
+        "meanChordTonePct": 73.4,
+        "meanChordPlusTensionPct": 83.7,
+        "meanAvoidClashPct": 16.3
+      },
+      "mirEvalChordScores": {
+        "mirEvalVersion": "0.8.2",
+        "root": 0.75,
+        "thirds": 0.625,
+        "triads": 0.625,
+        "tetrads": 0.4375,
+        "majmin": 0.625,
+        "sevenths": 0.4375,
+        "mirex": 0.8125,
+        "overseg": 1.0,
+        "underseg": 1.0,
+        "seg": 1.0,
+        "unsupportedSymbols": [],
+        "refCount": 16,
+        "estCount": 16
+      },
+      "observedPannsTags": {
+        "Music": 0.8877,
+        "Funk": 0.1304,
+        "Guitar": 0.0638,
+        "Drum kit": 0.0522
+      },
+      "observedVocalProb": 0.0298,
+      "forbiddenTimbreHits": {},
+      "requestedInstruments": [],
+      "issues": [],
+      "warnings": []
+    }
+  }
+}

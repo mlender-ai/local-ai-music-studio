@@ -1,7 +1,26 @@
 # STATUS.md — Current Development Status
 
-**Last Updated:** 2026-12-03  
-**Active Phase:** **Phase 06.0 — YuE2 Native Studio & Selective Music Editing (`experiment/yue2-native-studio-editing`)** — **Upstream `YuE2-ComfyUI @ 97fb0cbf` audited & ported to isolated Apple Silicon Metal `yue-edit`/`neural-codec` (`engine/yue2_studio/`), 4-stage internal-representation editing (AR Perform + Bidirectional KV-Rewind Join Scoring + Windowed NAR RePaint + Local Haloed VAE Decode & Sample-Exact Splice), Multi-Cue `BarAlignmentEngine` (half-time + vocal-onset drift catch), Cross-Agent `YuE2StudioStore.open()`, 6 REST endpoints + 6 MCP tools (`154` total) + `YuE2NativeEditPanel.tsx`, all 11 studio WAVs (`00_`–`10_`) + Cut The Cord legacy WAV regression (`CTC_TestA..C`) verified `100%` `protectedPcmExact=True` (`15/15` pytest + `14/14` Vitest + `vite build` clean; Gate 09 User Approval `MUSICAL_QUALITY_UNVERIFIED`)**  
+> **⚠️ STRATEGIC PIVOT — DAW DEVELOPMENT ON HOLD (Phase 07 · 2026-12-08)**  
+> **현재 DAW 개발(UI/타임라인 확장, 독립 세션 시스템 확장, MCP 도구 추가, 신규 VST/모델 설치, 아키텍처 재설계)은 전면 HOLD 상태입니다.**  
+> 좋은 곡 하나를 처음부터 끝까지 높은 음악적 완성도로 제작·수정할 수 있다는 사용자 청취 검증이 완료되기 전까지 DAW 개발을 재개하지 않습니다.
+
+**Last Updated:** 2026-12-08  
+**Active Phase:** **Phase 07 — Music Production Intelligence & Quality Recovery (`feat/music-production-intelligence-recovery`, branched from `handoff/phase062-after-hours-gaps` @ `7ff7d70`)**
+- **Common Production Engine (`engine/production_intelligence/`, 11 genre-agnostic modules):** `time_alignment.py` (`±1%` guard + Signalsmith Stretch / bans `np.interp`), `crossfade_guard.py` (blocks empty-timeline crossfades & Beat-1 attack dips), `rhythm_collision.py` (single-percussion vs full-drum-break classifier & fill muffling/timbre audit), `instrument_tuning.py` (live Surge XT/VST3 F0/octave/fine-tune/PB/wobble probe), `harmonic_context.py` (per-bar chord-aware harmony + reverb-bleed audit calibrated on `F2`), `audio_integrity.py`, `reference_v2.py` (provenance-separated per-section analysis + `ReferenceFeatureMap` + honest YuE2 conditioning audit), `composition_plan.py` (2-voice native ABC compiler + actual-audio compliance audit), `continuation_engine.py` (YuE2 `24,576`-context runtime probe + sample-exact sequential token continuation), `vocal_intelligence.py` (`VocalCompatibilityGate` + honest separated-vocal labeling), `revision_guard.py` (Change Budget = 1 variable, Parent-vs-Candidate dual-condition gate, Rollback to last user-approved parent), `quality_gate_v2.py`.
+- **Verification (`pytest` + `Hypothesis`):** **`22/22 PASSED`** (`tests/test_phase070_gate1_failure_detection.py` `14/14` reproducing real `v8`/`v9`/`v10` + live Surge XT failures while passing `F2`; `tests/test_phase070_production_intelligence.py` `8/8`).
+- **Staged Real-Audio Validation (Gates 1–7, `outputs/exports/Phase070_Quality_Recovery/`):**
+  - Gate 1 (Failure Reproduction): **TECHNICAL PASS (`14/14`)**
+  - Gate 2 (Native Baseline `F2` + `s2`): **LOCKED**
+  - Phase 03.5 Multi-Seed Reference Benchmark: Generic text `4.2%` chord root acc → Ref V2 DNA+ABC `33.3%` → `F2` Semantic Cont. + Ref V2 **`70.8%`** (`prefixExact=True`).
+  - Gate 3 (Groove/Ref Fidelity), Gate 4 (Co-generated Vocal A > Separated Recombine B), Gate 5 (1-variable DR. Fonk Solo A/B), Gate 6 (90s 3-Hop Sequential Continuation `PANNsCos=1.000`, `AudioInt=PASS`), Gate 7 (`AFTER_HOURS_Phase07_Gate7_FullSong_v2.wav`, `3:09`, `AudioInt=PASS`, `VocalGate=PASS` `fit=85.6%`, `timbreCos=0.9946`, `PANNsCos=0.9998`, `prefixExact=True` across all 6 hops): **`AGENT_AUDITED_USER_UNVERIFIED`** (awaiting user listening!).
+- **Full Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
+
+---
+
+## Previous Phase History (DAW Frozen / On Hold)
+
+**Prior Date:** 2026-12-03  
+**Prior Active Phase:** **Phase 06.0 — YuE2 Native Studio & Selective Music Editing (`experiment/yue2-native-studio-editing`)** — **Upstream `YuE2-ComfyUI @ 97fb0cbf` audited & ported to isolated Apple Silicon Metal `yue-edit`/`neural-codec` (`engine/yue2_studio/`), 4-stage internal-representation editing (AR Perform + Bidirectional KV-Rewind Join Scoring + Windowed NAR RePaint + Local Haloed VAE Decode & Sample-Exact Splice), Multi-Cue `BarAlignmentEngine` (half-time + vocal-onset drift catch), Cross-Agent `YuE2StudioStore.open()`, 6 REST endpoints + 6 MCP tools (`154` total) + `YuE2NativeEditPanel.tsx`, all 11 studio WAVs (`00_`–`10_`) + Cut The Cord legacy WAV regression (`CTC_TestA..C`) verified `100%` `protectedPcmExact=True` (`15/15` pytest + `14/14` Vitest + `vite build` clean; Gate 09 User Approval `MUSICAL_QUALITY_UNVERIFIED`)**  
 **Integration Branch:** `develop/ai-native-daw` (unmerged pending user review)  
 **Stacked Task Branches (all pushed, open & unmerged pending user review):**
 1. `feat/daw-workspace-phase-01` (PR #15 → `develop/ai-native-daw`)

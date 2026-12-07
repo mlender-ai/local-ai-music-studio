@@ -1,0 +1,501 @@
+{
+  "experiment": "Phase 03.5 Reference-to-Generation Multi-Seed Benchmark & Gate 3",
+  "compiledRefV2Style": "1980s french boogie funk, modern disco soul, warm analog studio, 108 bpm, E minor, instrumental, no vocals, tight analog linn-style drum pocket, deep punchy analog synth bass, deep sub-bass pocket, syncopated funk clavinet and analog synth, sticky wah-funk rhythm guitar, light conga shaker percussion, rhodes electric piano, tight pocket, zero strings, zero violin",
+  "genericStyle": "1980s french boogie funk, 108 bpm, E minor, instrumental",
+  "gate3SelectedCandidates": [],
+  "runs": [
+    {
+      "runId": "A_generic_text_s7101",
+      "condition": "A_generic_text",
+      "seed": 7101,
+      "conditioningHonesty": "generic_text_only",
+      "artifact": {
+        "run_id": "A_generic_text_s7101",
+        "mode": "single_native",
+        "parent_run_id": null,
+        "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7101.wav",
+        "wav_sha256": "fcf6d683c7fb8bcb51929cfd4aba2f705e9756a87cee22a2a2e42ebb47cecb35",
+        "score_path": null,
+        "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7101_tokens.csv",
+        "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7101_latents.vae",
+        "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7101_request.json",
+        "duration_sec": 26.999,
+        "token_count": 675,
+        "prefix_preserved_sec": 0.0,
+        "prefix_pcm_exact": null,
+        "parent_sha256_unchanged": null,
+        "elapsed_sec": 43.87,
+        "peak_rss_mb": 8309.8,
+        "truncated_or_capped": true,
+        "stop_reason": "duration_budget_cap",
+        "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              609889  page reclaims\n              250773  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  41  voluntary context switches\n              135133  involuntary context switches\n         25375065373  instructions retired\n         10775154208  cycles elapsed\n          8075860232  peak memory footprint"
+      },
+      "scoreCompliance": {
+        "verdict": "FAIL",
+        "plannedBpm": 108.0,
+        "measuredBpm": 104.17,
+        "bpmError": 3.83,
+        "plannedDurationSec": 26.67,
+        "actualDurationSec": 26.999,
+        "durationErrorSec": 0.33,
+        "harmonicContext": {
+          "verdict": "FAIL",
+          "meanChordTonePct": 53.6,
+          "meanChordPlusTensionPct": 76.8,
+          "meanAvoidClashPct": 23.2
+        },
+        "mirEvalChordScores": {
+          "mirEvalVersion": "0.8.2",
+          "root": 0.0833,
+          "thirds": 0.0833,
+          "triads": 0.0833,
+          "tetrads": 0.0,
+          "majmin": 0.0833,
+          "sevenths": 0.0,
+          "mirex": 0.0833,
+          "overseg": 1.0,
+          "underseg": 0.9167,
+          "seg": 0.9167,
+          "unsupportedSymbols": [],
+          "refCount": 12,
+          "estCount": 12
+        },
+        "observedPannsTags": {
+          "Music": 0.9026
+        },
+        "observedVocalProb": 0.0315,
+        "forbiddenTimbreHits": {},
+        "requestedInstruments": [
+          "drums",
+          "bass",
+          "guitar",
+          "rhodes",
+          "percussion"
+        ],
+        "issues": [
+          "UNRESOLVED_HARMONIC_CLASH: 3/12 bars (25.0%) exceed 22.0% avoid-tone energy (mean avoid=23.2%)."
+        ],
+        "warnings": []
+      },
+      "qualityGateV2": {
+        "overallStatus": "FAIL",
+        "technicalGatesPassed": false,
+        "audioIntegrity": "FAIL",
+        "harmonicIntegrity": "FAIL"
+      }
+    },
+    {
+      "runId": "A_generic_text_s7102",
+      "condition": "A_generic_text",
+      "seed": 7102,
+      "conditioningHonesty": "generic_text_only",
+      "artifact": {
+        "run_id": "A_generic_text_s7102",
+        "mode": "single_native",
+        "parent_run_id": null,
+        "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7102.wav",
+        "wav_sha256": "009609f5e9623c3334c4ee16bd7ba3cd959f60ff43312ef9de0bcd2366169d1c",
+        "score_path": null,
+        "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7102_tokens.csv",
+        "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7102_latents.vae",
+        "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/A_generic_text_s7102_request.json",
+        "duration_sec": 26.999,
+        "token_count": 675,
+        "prefix_preserved_sec": 0.0,
+        "prefix_pcm_exact": null,
+        "parent_sha256_unchanged": null,
+        "elapsed_sec": 43.18,
+        "peak_rss_mb": 8308.9,
+        "truncated_or_capped": true,
+        "stop_reason": "duration_budget_cap",
+        "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              608987  page reclaims\n              250703  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  57  voluntary context switches\n               92818  involuntary context switches\n         23813903362  instructions retired\n          9017974475  cycles elapsed\n          8076957984  peak memory footprint"
+      },
+      "scoreCompliance": {
+        "verdict": "FAIL",
+        "plannedBpm": 108.0,
+        "measuredBpm": 108.17,
+        "bpmError": 0.17,
+        "plannedDurationSec": 26.67,
+        "actualDurationSec": 26.999,
+        "durationErrorSec": 0.33,
+        "harmonicContext": {
+          "verdict": "FAIL",
+          "meanChordTonePct": 44.8,
+          "meanChordPlusTensionPct": 68.6,
+          "meanAvoidClashPct": 31.4
+        },
+        "mirEvalChordScores": {
+          "mirEvalVersion": "0.8.2",
+          "root": 0.0,
+          "thirds": 0.0,
+          "triads": 0.0,
+          "tetrads": 0.0,
+          "majmin": 0.0,
+          "sevenths": 0.0,
+          "mirex": 0.0,
+          "overseg": 1.0,
+          "underseg": 0.8333,
+          "seg": 0.8333,
+          "unsupportedSymbols": [],
+          "refCount": 12,
+          "estCount": 12
+        },
+        "observedPannsTags": {
+          "Music": 0.8571,
+          "Funk": 0.2376,
+          "Drum kit": 0.1041,
+          "Bass drum": 0.0792,
+          "Rhythm and blues": 0.073,
+          "Soul music": 0.0511
+        },
+        "observedVocalProb": 0.0602,
+        "forbiddenTimbreHits": {},
+        "requestedInstruments": [
+          "drums",
+          "bass",
+          "guitar",
+          "rhodes",
+          "percussion"
+        ],
+        "issues": [
+          "UNRESOLVED_HARMONIC_CLASH: 8/12 bars (66.7%) exceed 22.0% avoid-tone energy (mean avoid=31.4%)."
+        ],
+        "warnings": []
+      },
+      "qualityGateV2": {
+        "overallStatus": "FAIL",
+        "technicalGatesPassed": false,
+        "audioIntegrity": "FAIL",
+        "harmonicIntegrity": "FAIL"
+      }
+    },
+    {
+      "runId": "B_ref_v2_dna_abc_s7101",
+      "condition": "B_ref_v2_dna_abc",
+      "seed": 7101,
+      "conditioningHonesty": "structured_ref_v2_dna_plus_abc",
+      "artifact": {
+        "run_id": "B_ref_v2_dna_abc_s7101",
+        "mode": "single_native",
+        "parent_run_id": null,
+        "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7101.wav",
+        "wav_sha256": "a7bb2890f1facf3a832ac8f3e6fbf775585457c83c6952c74381eabad16e0071",
+        "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7101_score.abc",
+        "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7101_tokens.csv",
+        "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7101_latents.vae",
+        "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7101_request.json",
+        "duration_sec": 26.999,
+        "token_count": 675,
+        "prefix_preserved_sec": 0.0,
+        "prefix_pcm_exact": null,
+        "parent_sha256_unchanged": null,
+        "elapsed_sec": 45.11,
+        "peak_rss_mb": 5643.1,
+        "truncated_or_capped": true,
+        "stop_reason": "duration_budget_cap",
+        "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              436920  page reclaims\n              248457  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  17  voluntary context switches\n               76818  involuntary context switches\n         21876520799  instructions retired\n          8039800212  cycles elapsed\n          5257695552  peak memory footprint"
+      },
+      "scoreCompliance": {
+        "verdict": "FAIL",
+        "plannedBpm": 108.0,
+        "measuredBpm": 106.13,
+        "bpmError": 1.87,
+        "plannedDurationSec": 26.67,
+        "actualDurationSec": 26.999,
+        "durationErrorSec": 0.33,
+        "harmonicContext": {
+          "verdict": "FAIL",
+          "meanChordTonePct": 61.4,
+          "meanChordPlusTensionPct": 75.5,
+          "meanAvoidClashPct": 24.5
+        },
+        "mirEvalChordScores": {
+          "mirEvalVersion": "0.8.2",
+          "root": 0.1667,
+          "thirds": 0.1667,
+          "triads": 0.1667,
+          "tetrads": 0.0833,
+          "majmin": 0.1667,
+          "sevenths": 0.0833,
+          "mirex": 0.3333,
+          "overseg": 1.0,
+          "underseg": 0.6667,
+          "seg": 0.6667,
+          "unsupportedSymbols": [],
+          "refCount": 12,
+          "estCount": 12
+        },
+        "observedPannsTags": {
+          "Music": 0.8944,
+          "Funk": 0.1084,
+          "Guitar": 0.0553
+        },
+        "observedVocalProb": 0.0328,
+        "forbiddenTimbreHits": {},
+        "requestedInstruments": [
+          "drums",
+          "bass",
+          "guitar",
+          "rhodes",
+          "percussion"
+        ],
+        "issues": [
+          "UNRESOLVED_HARMONIC_CLASH: 4/12 bars (33.3%) exceed 22.0% avoid-tone energy (mean avoid=24.5%)."
+        ],
+        "warnings": []
+      },
+      "qualityGateV2": {
+        "overallStatus": "FAIL",
+        "technicalGatesPassed": false,
+        "audioIntegrity": "FAIL",
+        "harmonicIntegrity": "FAIL"
+      }
+    },
+    {
+      "runId": "B_ref_v2_dna_abc_s7102",
+      "condition": "B_ref_v2_dna_abc",
+      "seed": 7102,
+      "conditioningHonesty": "structured_ref_v2_dna_plus_abc",
+      "artifact": {
+        "run_id": "B_ref_v2_dna_abc_s7102",
+        "mode": "single_native",
+        "parent_run_id": null,
+        "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7102.wav",
+        "wav_sha256": "cb257ae2fd2a9dfe3afbb0a4b432f1df68f61b6647800b62fb1dc577765874e9",
+        "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7102_score.abc",
+        "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7102_tokens.csv",
+        "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7102_latents.vae",
+        "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/B_ref_v2_dna_abc_s7102_request.json",
+        "duration_sec": 26.999,
+        "token_count": 675,
+        "prefix_preserved_sec": 0.0,
+        "prefix_pcm_exact": null,
+        "parent_sha256_unchanged": null,
+        "elapsed_sec": 43.03,
+        "peak_rss_mb": 5630.9,
+        "truncated_or_capped": true,
+        "stop_reason": "duration_budget_cap",
+        "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              633054  page reclaims\n               52673  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  14  voluntary context switches\n               33735  involuntary context switches\n         18602273371  instructions retired\n          6643195440  cycles elapsed\n          5258006848  peak memory footprint"
+      },
+      "scoreCompliance": {
+        "verdict": "FAIL",
+        "plannedBpm": 108.0,
+        "measuredBpm": 106.13,
+        "bpmError": 1.87,
+        "plannedDurationSec": 26.67,
+        "actualDurationSec": 26.999,
+        "durationErrorSec": 0.33,
+        "harmonicContext": {
+          "verdict": "FAIL",
+          "meanChordTonePct": 71.9,
+          "meanChordPlusTensionPct": 83.3,
+          "meanAvoidClashPct": 16.7
+        },
+        "mirEvalChordScores": {
+          "mirEvalVersion": "0.8.2",
+          "root": 0.5,
+          "thirds": 0.5,
+          "triads": 0.5,
+          "tetrads": 0.25,
+          "majmin": 0.5,
+          "sevenths": 0.25,
+          "mirex": 0.5,
+          "overseg": 1.0,
+          "underseg": 1.0,
+          "seg": 1.0,
+          "unsupportedSymbols": [],
+          "refCount": 12,
+          "estCount": 12
+        },
+        "observedPannsTags": {
+          "Music": 0.8972,
+          "Funk": 0.2074,
+          "Guitar": 0.135,
+          "Drum kit": 0.0589
+        },
+        "observedVocalProb": 0.0333,
+        "forbiddenTimbreHits": {},
+        "requestedInstruments": [
+          "drums",
+          "bass",
+          "guitar",
+          "rhodes",
+          "percussion"
+        ],
+        "issues": [
+          "UNRESOLVED_HARMONIC_CLASH: 3/12 bars (25.0%) exceed 22.0% avoid-tone energy (mean avoid=16.7%)."
+        ],
+        "warnings": []
+      },
+      "qualityGateV2": {
+        "overallStatus": "FAIL",
+        "technicalGatesPassed": false,
+        "audioIntegrity": "FAIL",
+        "harmonicIntegrity": "FAIL"
+      }
+    },
+    {
+      "runId": "C_f2_semantic_cont_ref_v2_s7101",
+      "condition": "C_f2_semantic_cont_ref_v2",
+      "seed": 7101,
+      "conditioningHonesty": "yue2_native_semantic_token_continuation_from_F2_NOT_external_ref_audio",
+      "artifact": {
+        "run_id": "C_f2_semantic_cont_ref_v2_s7101",
+        "mode": "sequential_continuation",
+        "parent_run_id": "F2_song_89826d564e",
+        "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7101.wav",
+        "wav_sha256": "4a4d4ff272f6194931c196b2d77918bde9cf7c18dd596e575702c0f215be76d3",
+        "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7101_score.abc",
+        "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7101_tokens.csv",
+        "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7101_latents.vae",
+        "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7101_request.json",
+        "duration_sec": 26.999,
+        "token_count": 675,
+        "prefix_preserved_sec": 8.839,
+        "prefix_pcm_exact": true,
+        "parent_sha256_unchanged": true,
+        "elapsed_sec": 40.97,
+        "peak_rss_mb": 5637.8,
+        "truncated_or_capped": true,
+        "stop_reason": "duration_budget_cap",
+        "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              484334  page reclaims\n              201315  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  19  voluntary context switches\n               61786  involuntary context switches\n         19129832417  instructions retired\n          7033972197  cycles elapsed\n          5260579112  peak memory footprint"
+      },
+      "scoreCompliance": {
+        "verdict": "FAIL",
+        "plannedBpm": 108.0,
+        "measuredBpm": 54.09,
+        "bpmError": 0.18,
+        "plannedDurationSec": 26.67,
+        "actualDurationSec": 26.999,
+        "durationErrorSec": 0.33,
+        "harmonicContext": {
+          "verdict": "FAIL",
+          "meanChordTonePct": 72.4,
+          "meanChordPlusTensionPct": 82.8,
+          "meanAvoidClashPct": 17.2
+        },
+        "mirEvalChordScores": {
+          "mirEvalVersion": "0.8.2",
+          "root": 0.75,
+          "thirds": 0.6667,
+          "triads": 0.6667,
+          "tetrads": 0.5,
+          "majmin": 0.6667,
+          "sevenths": 0.5,
+          "mirex": 0.9167,
+          "overseg": 1.0,
+          "underseg": 1.0,
+          "seg": 1.0,
+          "unsupportedSymbols": [],
+          "refCount": 12,
+          "estCount": 12
+        },
+        "observedPannsTags": {
+          "Music": 0.8732,
+          "Funk": 0.0523
+        },
+        "observedVocalProb": 0.0298,
+        "forbiddenTimbreHits": {},
+        "requestedInstruments": [
+          "drums",
+          "bass",
+          "guitar",
+          "rhodes",
+          "percussion"
+        ],
+        "issues": [
+          "UNRESOLVED_HARMONIC_CLASH: 2/12 bars (16.7%) exceed 22.0% avoid-tone energy (mean avoid=17.2%)."
+        ],
+        "warnings": []
+      },
+      "qualityGateV2": {
+        "overallStatus": "FAIL",
+        "technicalGatesPassed": false,
+        "audioIntegrity": "PASS",
+        "harmonicIntegrity": "FAIL"
+      }
+    },
+    {
+      "runId": "C_f2_semantic_cont_ref_v2_s7102",
+      "condition": "C_f2_semantic_cont_ref_v2",
+      "seed": 7102,
+      "conditioningHonesty": "yue2_native_semantic_token_continuation_from_F2_NOT_external_ref_audio",
+      "artifact": {
+        "run_id": "C_f2_semantic_cont_ref_v2_s7102",
+        "mode": "sequential_continuation",
+        "parent_run_id": "F2_song_89826d564e",
+        "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7102.wav",
+        "wav_sha256": "fddb0dc1ea315181698506dacc8d0e2997876a93e0e6a09c22dc5bd791f0628a",
+        "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7102_score.abc",
+        "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7102_tokens.csv",
+        "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7102_latents.vae",
+        "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/01_ref_benchmark_phase035/C_f2_semantic_cont_ref_v2_s7102_request.json",
+        "duration_sec": 26.999,
+        "token_count": 675,
+        "prefix_preserved_sec": 8.839,
+        "prefix_pcm_exact": true,
+        "parent_sha256_unchanged": true,
+        "elapsed_sec": 40.02,
+        "peak_rss_mb": 5612.8,
+        "truncated_or_capped": true,
+        "stop_reason": "duration_budget_cap",
+        "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              659528  page reclaims\n               25614  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  12  voluntary context switches\n               21373  involuntary context switches\n         16149646749  instructions retired\n          5957898592  cycles elapsed\n          5262725440  peak memory footprint"
+      },
+      "scoreCompliance": {
+        "verdict": "FAIL",
+        "plannedBpm": 108.0,
+        "measuredBpm": 104.17,
+        "bpmError": 3.83,
+        "plannedDurationSec": 26.67,
+        "actualDurationSec": 26.999,
+        "durationErrorSec": 0.33,
+        "harmonicContext": {
+          "verdict": "FAIL",
+          "meanChordTonePct": 71.5,
+          "meanChordPlusTensionPct": 81.3,
+          "meanAvoidClashPct": 18.7
+        },
+        "mirEvalChordScores": {
+          "mirEvalVersion": "0.8.2",
+          "root": 0.6667,
+          "thirds": 0.5833,
+          "triads": 0.5833,
+          "tetrads": 0.25,
+          "majmin": 0.5833,
+          "sevenths": 0.25,
+          "mirex": 0.6667,
+          "overseg": 1.0,
+          "underseg": 1.0,
+          "seg": 1.0,
+          "unsupportedSymbols": [],
+          "refCount": 12,
+          "estCount": 12
+        },
+        "observedPannsTags": {
+          "Music": 0.8793,
+          "Funk": 0.0948,
+          "Guitar": 0.0942
+        },
+        "observedVocalProb": 0.0298,
+        "forbiddenTimbreHits": {},
+        "requestedInstruments": [
+          "drums",
+          "bass",
+          "guitar",
+          "rhodes",
+          "percussion"
+        ],
+        "issues": [
+          "UNRESOLVED_HARMONIC_CLASH: 2/12 bars (16.7%) exceed 22.0% avoid-tone energy (mean avoid=18.7%)."
+        ],
+        "warnings": []
+      },
+      "qualityGateV2": {
+        "overallStatus": "FAIL",
+        "technicalGatesPassed": false,
+        "audioIntegrity": "PASS",
+        "harmonicIntegrity": "FAIL"
+      }
+    }
+  ]
+}

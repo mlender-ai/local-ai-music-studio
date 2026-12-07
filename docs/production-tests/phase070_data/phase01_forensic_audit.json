@@ -1,0 +1,853 @@
+{
+  "versions": {
+    "F2": {
+      "path": "outputs/exports/Phase062_After_Hours/03_Approved_Core_Groove.wav",
+      "sha256_16": "901e78e711ce94a4",
+      "sr": 48000,
+      "durationSec": 36.594,
+      "rmsDbfs": -16.18,
+      "peakDbfs": -1.0,
+      "centroidHz": 245.5,
+      "bandPct": {
+        "sub": 59.9,
+        "low": 33.5,
+        "mid": 4.5,
+        "hi": 2.0
+      },
+      "stereoCorr": 0.9475
+    },
+    "v6": {
+      "path": "outputs/exports/Phase062_After_Hours/07_Final_Master_AFTER_HOURS_F2_DrFonk.wav",
+      "sha256_16": "c09827025ef0f28e",
+      "sr": 48000,
+      "durationSec": 182.089,
+      "rmsDbfs": -12.68,
+      "peakDbfs": -1.0,
+      "centroidHz": 333.1,
+      "bandPct": {
+        "sub": 51.7,
+        "low": 24.3,
+        "mid": 21.8,
+        "hi": 2.1
+      },
+      "stereoCorr": 0.8994
+    },
+    "v8_master": {
+      "path": "outputs/exports/Phase062_After_Hours/08d_AFTER_HOURS_F2_With_Dreamy_Vocal_Master.wav",
+      "sha256_16": "0646bf4a5b69b840",
+      "sr": 48000,
+      "durationSec": 182.089,
+      "rmsDbfs": -11.87,
+      "peakDbfs": -1.0,
+      "centroidHz": 311.9,
+      "bandPct": {
+        "sub": 61.0,
+        "low": 26.3,
+        "mid": 9.7,
+        "hi": 2.9
+      },
+      "stereoCorr": 0.8852
+    },
+    "v8_bed": {
+      "path": "outputs/exports/Phase062_After_Hours/08e_Instrumental_VocalReady_Bed.wav",
+      "sha256_16": "ea09ed8b0fc984c8",
+      "sr": 48000,
+      "durationSec": 182.089,
+      "rmsDbfs": -17.6,
+      "peakDbfs": -1.0,
+      "centroidHz": 242.9,
+      "bandPct": {
+        "sub": 69.4,
+        "low": 24.8,
+        "mid": 3.5,
+        "hi": 2.3
+      },
+      "stereoCorr": 0.9505
+    },
+    "v9": {
+      "path": "outputs/exports/Phase062_After_Hours/09_Instrumental_AFTER_HOURS_FabulousFonk_Master.wav",
+      "sha256_16": "bf488fced8c65b99",
+      "sr": 48000,
+      "durationSec": 182.089,
+      "rmsDbfs": -11.86,
+      "peakDbfs": -1.0,
+      "centroidHz": 647.4,
+      "bandPct": {
+        "sub": 44.9,
+        "low": 19.5,
+        "mid": 30.0,
+        "hi": 5.6
+      },
+      "stereoCorr": 0.8233
+    },
+    "v10": {
+      "path": "outputs/exports/Phase062_After_Hours/10_Instrumental_AFTER_HOURS_CleanStudio_Master.wav",
+      "sha256_16": "e5a214db8d580b0c",
+      "sr": 48000,
+      "durationSec": 182.089,
+      "rmsDbfs": -12.09,
+      "peakDbfs": -1.0,
+      "centroidHz": 622.4,
+      "bandPct": {
+        "sub": 47.5,
+        "low": 19.5,
+        "mid": 27.1,
+        "hi": 6.0
+      },
+      "stereoCorr": 0.8882
+    }
+  },
+  "conformAudit": {
+    "v7_pluck_solo_s2": {
+      "nBlocks": 10,
+      "maxAbsPctChange": 0.176,
+      "maxAbsPitchCents": 3.05,
+      "maxBlockBoundaryJumpPct": 0.196,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9046,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00176,
+          "pctChange": 0.176,
+          "pitchShiftCents": 3.05,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8913,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00027,
+          "pctChange": 0.027,
+          "pitchShiftCents": 0.46,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.889,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00001,
+          "pctChange": 0.001,
+          "pitchShiftCents": 0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.8887,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99998,
+          "pctChange": -0.002,
+          "pitchShiftCents": -0.04,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 4,
+          "srcDurSec": 8.886,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99967,
+          "pctChange": -0.033,
+          "pitchShiftCents": -0.57,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 5,
+          "srcDurSec": 8.889,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00001,
+          "pctChange": 0.001,
+          "pitchShiftCents": 0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 6,
+          "srcDurSec": 8.8874,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99983,
+          "pctChange": -0.017,
+          "pitchShiftCents": -0.29,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 7,
+          "srcDurSec": 8.8867,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99975,
+          "pctChange": -0.025,
+          "pitchShiftCents": -0.43,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 8,
+          "srcDurSec": 8.8872,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.9998,
+          "pctChange": -0.02,
+          "pitchShiftCents": -0.34,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 9,
+          "srcDurSec": 8.9046,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00176,
+          "pctChange": 0.176,
+          "pitchShiftCents": 3.05,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v7_relaxed_v2_s2": {
+      "nBlocks": 6,
+      "maxAbsPctChange": 0.154,
+      "maxAbsPitchCents": 2.67,
+      "maxBlockBoundaryJumpPct": 0.208,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9026,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00154,
+          "pctChange": 0.154,
+          "pitchShiftCents": 2.67,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8841,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99946,
+          "pctChange": -0.054,
+          "pitchShiftCents": -0.94,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.8876,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99985,
+          "pctChange": -0.015,
+          "pitchShiftCents": -0.26,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.8909,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00022,
+          "pctChange": 0.022,
+          "pitchShiftCents": 0.38,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 4,
+          "srcDurSec": 8.8899,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00011,
+          "pctChange": 0.011,
+          "pitchShiftCents": 0.18,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 5,
+          "srcDurSec": 8.9026,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00154,
+          "pctChange": 0.154,
+          "pitchShiftCents": 2.67,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v7_f2_pluck_a": {
+      "nBlocks": 4,
+      "maxAbsPctChange": 0.196,
+      "maxAbsPitchCents": 3.39,
+      "maxBlockBoundaryJumpPct": 0.148,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9063,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00196,
+          "pctChange": 0.196,
+          "pitchShiftCents": 3.39,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8955,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00074,
+          "pctChange": 0.074,
+          "pitchShiftCents": 1.29,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.8932,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00048,
+          "pctChange": 0.048,
+          "pitchShiftCents": 0.83,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.9063,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00196,
+          "pctChange": 0.196,
+          "pitchShiftCents": 3.39,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v7_f2_pluck_b": {
+      "nBlocks": 4,
+      "maxAbsPctChange": 0.171,
+      "maxAbsPitchCents": 2.96,
+      "maxBlockBoundaryJumpPct": 0.058,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9041,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00171,
+          "pctChange": 0.171,
+          "pitchShiftCents": 2.96,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.9022,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00149,
+          "pctChange": 0.149,
+          "pitchShiftCents": 2.58,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.8989,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00113,
+          "pctChange": 0.113,
+          "pitchShiftCents": 1.95,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.9041,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00171,
+          "pctChange": 0.171,
+          "pitchShiftCents": 2.96,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v8_evolved_v2ch2_s1": {
+      "nBlocks": 6,
+      "maxAbsPctChange": 0.143,
+      "maxAbsPitchCents": 2.48,
+      "maxBlockBoundaryJumpPct": 0.151,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9016,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00143,
+          "pctChange": 0.143,
+          "pitchShiftCents": 2.48,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8915,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00029,
+          "pctChange": 0.029,
+          "pitchShiftCents": 0.5,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.8888,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99999,
+          "pctChange": -0.001,
+          "pitchShiftCents": -0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.8893,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00004,
+          "pctChange": 0.004,
+          "pitchShiftCents": 0.06,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 4,
+          "srcDurSec": 8.8882,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99992,
+          "pctChange": -0.008,
+          "pitchShiftCents": -0.13,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 5,
+          "srcDurSec": 8.9016,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00143,
+          "pctChange": 0.143,
+          "pitchShiftCents": 2.48,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v8_bridge_climax_s1": {
+      "nBlocks": 11,
+      "maxAbsPctChange": 0.176,
+      "maxAbsPitchCents": 3.05,
+      "maxBlockBoundaryJumpPct": 0.261,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9046,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00176,
+          "pctChange": 0.176,
+          "pitchShiftCents": 3.05,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8913,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00027,
+          "pctChange": 0.027,
+          "pitchShiftCents": 0.46,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.889,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00001,
+          "pctChange": 0.001,
+          "pitchShiftCents": 0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.8887,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99998,
+          "pctChange": -0.002,
+          "pitchShiftCents": -0.04,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 4,
+          "srcDurSec": 8.886,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99967,
+          "pctChange": -0.033,
+          "pitchShiftCents": -0.57,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 5,
+          "srcDurSec": 8.889,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00001,
+          "pctChange": 0.001,
+          "pitchShiftCents": 0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 6,
+          "srcDurSec": 8.8869,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99977,
+          "pctChange": -0.023,
+          "pitchShiftCents": -0.39,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 7,
+          "srcDurSec": 8.8819,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99921,
+          "pctChange": -0.079,
+          "pitchShiftCents": -1.38,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 8,
+          "srcDurSec": 8.8816,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99918,
+          "pctChange": -0.082,
+          "pitchShiftCents": -1.42,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 9,
+          "srcDurSec": 8.8814,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99915,
+          "pctChange": -0.085,
+          "pitchShiftCents": -1.47,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 10,
+          "srcDurSec": 8.9046,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00176,
+          "pctChange": 0.176,
+          "pitchShiftCents": 3.05,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v8_f2_bridge_s1": {
+      "nBlocks": 4,
+      "maxAbsPctChange": 0.213,
+      "maxAbsPitchCents": 3.68,
+      "maxBlockBoundaryJumpPct": 0.093,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9079,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00213,
+          "pctChange": 0.213,
+          "pitchShiftCents": 3.68,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8996,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.0012,
+          "pctChange": 0.12,
+          "pitchShiftCents": 2.08,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.9002,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00127,
+          "pctChange": 0.127,
+          "pitchShiftCents": 2.2,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.9079,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00213,
+          "pctChange": 0.213,
+          "pitchShiftCents": 3.68,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v8_f2_velvet_solo_s2": {
+      "nBlocks": 4,
+      "maxAbsPctChange": 0.184,
+      "maxAbsPitchCents": 3.18,
+      "maxBlockBoundaryJumpPct": 0.029,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9053,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00184,
+          "pctChange": 0.184,
+          "pitchShiftCents": 3.18,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.9027,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00155,
+          "pctChange": 0.155,
+          "pitchShiftCents": 2.68,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.9039,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00168,
+          "pctChange": 0.168,
+          "pitchShiftCents": 2.91,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.9053,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00184,
+          "pctChange": 0.184,
+          "pitchShiftCents": 3.18,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v8_f2_velvet_solo_s1": {
+      "nBlocks": 4,
+      "maxAbsPctChange": 0.167,
+      "maxAbsPitchCents": 2.89,
+      "maxBlockBoundaryJumpPct": 0.115,
+      "blocksExceeding1Pct": 0,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9038,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00167,
+          "pctChange": 0.167,
+          "pitchShiftCents": 2.89,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8973,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00094,
+          "pctChange": 0.094,
+          "pitchShiftCents": 1.63,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.8936,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00052,
+          "pctChange": 0.052,
+          "pitchShiftCents": 0.91,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.9038,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00167,
+          "pctChange": 0.167,
+          "pitchShiftCents": 2.89,
+          "exceeds1Pct": false
+        }
+      ]
+    },
+    "v8_bridge_climax_s2": {
+      "nBlocks": 11,
+      "maxAbsPctChange": 1.865,
+      "maxAbsPitchCents": 32.6,
+      "maxBlockBoundaryJumpPct": 2.041,
+      "blocksExceeding1Pct": 1,
+      "blocks": [
+        {
+          "block4": 0,
+          "srcDurSec": 8.9046,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00176,
+          "pctChange": 0.176,
+          "pitchShiftCents": 3.05,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 1,
+          "srcDurSec": 8.8913,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00027,
+          "pctChange": 0.027,
+          "pitchShiftCents": 0.46,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 2,
+          "srcDurSec": 8.889,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00001,
+          "pctChange": 0.001,
+          "pitchShiftCents": 0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 3,
+          "srcDurSec": 8.8887,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99998,
+          "pctChange": -0.002,
+          "pitchShiftCents": -0.04,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 4,
+          "srcDurSec": 8.886,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99967,
+          "pctChange": -0.033,
+          "pitchShiftCents": -0.57,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 5,
+          "srcDurSec": 8.889,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00001,
+          "pctChange": 0.001,
+          "pitchShiftCents": 0.02,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 6,
+          "srcDurSec": 8.8842,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99947,
+          "pctChange": -0.053,
+          "pitchShiftCents": -0.92,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 7,
+          "srcDurSec": 8.8848,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99954,
+          "pctChange": -0.046,
+          "pitchShiftCents": -0.8,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 8,
+          "srcDurSec": 8.8834,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.99938,
+          "pctChange": -0.062,
+          "pitchShiftCents": -1.08,
+          "exceeds1Pct": false
+        },
+        {
+          "block4": 9,
+          "srcDurSec": 8.7231,
+          "targetDurSec": 8.8889,
+          "speedRatio": 0.98135,
+          "pctChange": -1.865,
+          "pitchShiftCents": -32.6,
+          "exceeds1Pct": true
+        },
+        {
+          "block4": 10,
+          "srcDurSec": 8.9046,
+          "targetDurSec": 8.8889,
+          "speedRatio": 1.00176,
+          "pctChange": 0.176,
+          "pitchShiftCents": 3.05,
+          "exceeds1Pct": false
+        }
+      ]
+    }
+  },
+  "v8BoundaryAudit": {
+    "bar_32": {
+      "downbeat0_15ms_db": -28.7,
+      "post60_180ms_db": -13.6,
+      "pre60ms_db": -18.78,
+      "downbeatAttackDipDb": -15.09
+    },
+    "bar_44": {
+      "downbeat0_15ms_db": -33.56,
+      "post60_180ms_db": -14.64,
+      "pre60ms_db": -26.61,
+      "downbeatAttackDipDb": -18.91
+    },
+    "bar_52": {
+      "downbeat0_15ms_db": -28.7,
+      "post60_180ms_db": -14.62,
+      "pre60ms_db": -18.77,
+      "downbeatAttackDipDb": -14.08
+    },
+    "bar_60": {
+      "downbeat0_15ms_db": -33.56,
+      "post60_180ms_db": -12.62,
+      "pre60ms_db": -38.68,
+      "downbeatAttackDipDb": -20.94
+    },
+    "bar_64": {
+      "downbeat0_15ms_db": -28.84,
+      "post60_180ms_db": -13.76,
+      "pre60ms_db": -21.92,
+      "downbeatAttackDipDb": -15.08
+    },
+    "bar_68": {
+      "downbeat0_15ms_db": -29.08,
+      "post60_180ms_db": -13.97,
+      "pre60ms_db": -23.32,
+      "downbeatAttackDipDb": -15.12
+    },
+    "bar_76": {
+      "downbeat0_15ms_db": -28.51,
+      "post60_180ms_db": -20.9,
+      "pre60ms_db": -17.3,
+      "downbeatAttackDipDb": -7.61
+    }
+  },
+  "v8NaturalDownbeatAttackRatiosDb": [
+    -0.81,
+    -0.16,
+    0.37,
+    -1.85,
+    0.08
+  ],
+  "v9Stems": [
+    "01_Drums_LinnDrum_RealStudioFills.wav",
+    "02_Minimoog_SubBass.wav",
+    "03_Sticky_Wah_Funk_Guitars.wav",
+    "04_Studio_Percussion_WindChimes.wav",
+    "05_Rhodes_Clavinet_TapedPlucks.wav",
+    "06_Analog_80sBrass_Juno60_Pads.wav",
+    "07_Hero_Analog_Synth_Talkbox_Solos.wav"
+  ],
+  "v10Stems": [
+    "01_Drums_F2_Clean_StudioFills.wav",
+    "02_Minimoog_SubBass_F2.wav",
+    "03_VintageStrat_MutronWah_Guitars.wav",
+    "04_Surgical_Studio_Percussion.wav",
+    "05_Rhodes_Clavinet_Sparkles.wav",
+    "06_Analog_80sBrass_Juno60_Pads.wav",
+    "07_Velvet_Analog_Synth_Solos.wav"
+  ],
+  "v9DrumCollision": {
+    "addedVsBaseFullDb": -3.81,
+    "addedVsBaseKickBandDb": -30.58,
+    "addedVsBaseSnareBandDb": 4.46,
+    "addedKickEnergyFraction": 0.0015,
+    "baseKickOnsetCount": 84,
+    "addedKickOnsetCount": 284
+  },
+  "v10DrumCollision": {
+    "addedVsBaseFullDb": -14.12,
+    "addedVsBaseKickBandDb": -49.39,
+    "addedVsBaseSnareBandDb": -12.31,
+    "addedKickEnergyFraction": 0.0002,
+    "baseKickOnsetCount": 85,
+    "addedKickOnsetCount": 69
+  }
+}

@@ -1,0 +1,109 @@
+# Phase 07 — Music Production Intelligence & Quality Recovery Report
+
+**Date:** 2026-12-08  
+**Branch:** `feat/music-production-intelligence-recovery` (branched from `handoff/phase062-after-hours-gaps` @ `7ff7d704ea1beae9a5de4b8a60afaacc58d96cd3`)  
+**Strategic Direction:** **DAW DEVELOPMENT ON HOLD** (Zero edits to `apps/daw/`, zero new MCP tools, zero new VST installs, zero new model downloads).  
+**Core Principle:** *Music first. Quality before features. Every revision must justify itself.*
+
+---
+
+## 01. Phase 01 — Complete Forensic Failure Audit (`AFTER HOURS`: `F2`, `v6`, `v7`, `v8`, `v9`, `v10`)
+
+Latest user feedback takes strict precedence over filenames (`Final`, `Master`) or prior reports. Only **`F2`** (`03_Approved_Core_Groove.wav`) holds confirmed core-groove user approval; all subsequent full-track revisions (`v6`–`v10`) remained unapproved/rejected on listening.
+
+| Version | File / Asset | User Positives | User Rejections / Open Gaps | Changed Musical Elements | Model / Source | Added Instruments | Replaced Sections | Stem Sep | DSP Processing | Time-Stretch / Pitch Shift | Diff vs Original (`F2`) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| **`F2` (Core Groove)** | `03_Approved_Core_Groove.wav` (`song_89826d564e`, `35.56s`) | Tight 108 BPM Linn-style groove, deep Em9→A13→Cmaj9→B9 bass pocket, cohesive studio room (**ONLY user-approved core groove**) | Only 35.6s (`0:20–0:35` has subtle vocoder whisper in raw take); needs full 3-min arrangement, vocal, solo | Baseline core groove (`108 BPM`, `E minor`) | YuE2-3B-Q8_0 Native | None | None | No | None (raw float32 native) | None (`0.0%`) | Baseline (`SHA256: 001...`) |
+| **`v6` (Pure Instrumental)** | `07_Final_Master_AFTER_HOURS_F2_DrFonk.wav` (`182.09s`, `SHA256: c0982702...`) | Preserved `F2` low end & pocket cleanly | Stiff/monotonous raw NumPy sawtooth solos, thin GM FluidSynth guitar, no vocals | 80-bar instrumental arrangement built around `F2` | YuE2 `F2` + retakes + NumPy sawtooth + FluidSynth SF3 | NumPy sawtooth lead, SF3 guitar/keys | Full 80-bar assembly | Yes (`htdemucs_6s`) | Low-end EQ, reverb, limiter | `4-bar` grid conform (`np.interp`) | Kept `F2` drums/bass; synthetic lead/guitar weakened vibe |
+| **`v7` (YuE2 Band + Vocal)** | Built by `step8_dreamy_vocals.py` from `v7_pluck_solo_s2` (`song_771fd2a329`) + `v7_relaxed_v2_s2` + `pa`/`pb` | Cohesive 1985 band glue & relaxed male vocal in V1/Ch1 (user preferred returning to this over `v9`/`v10`: *"그냥 보컬 입혔을때로 되돌려"*) | (1) Muffled `-12 dB` (`* 0.25`) band-ducked sine drum fills; (2) weird choppy `pa`/`pb` solo sessions right after Ch1 highlight; (3) 2nd half repeated 1st half like a "loop song" (*"루프노래"*) | Added relaxed male vocal + pluck solos on YuE2 band | YuE2-3B-Q8_0 (`s2`, `v2_s2`, `pa`, `pb`) | Synthetic Python sine toms | Bars 0–80 spliced from 4 YuE2 takes | Yes (`htdemucs_6s`) | `-12 dB` band ducking on fills, Lexicon hall + tape echo | `_conform_range()` `np.interp` (`±0.20%`, `±3.4 cents`) | Replaced `v6` bed with YuE2 vocal takes; broken fills & looped 2nd half |
+| **`v8` (Release Master Attempt)** | `08d_AFTER_HOURS_F2_With_Dreamy_Vocal_Master.wav` / `08e_Instrumental_VocalReady_Bed.wav` (`182.09s`) | Removed `-12 dB` band ducking and removed choppy `pa`/`pb` post-chorus plucks | **User rejected (requirements unmet):** (1) `place_section()` crossfaded into **empty zero timeline**, chopping **`-7.6` to `-20.9 dB`** off Beat-1 attacks at ALL 7 splice boundaries (Bars 32, 44, 52, 60, 64, 68, 76); (2) `_conform_range()` `np.interp` warped `v8_bridge_climax_s2` by **`+1.865%` (`+32.6 cents` pitch shift, `2.04%` jump)**; (3) external Logic snares jumped **`+2.6` to `+5.1 dB`** brighter in 2.5–10 kHz (kit mismatch); (4) spliced 7 separate YuE2 takes | Separate YuE2 sections spliced onto 80-bar timeline + external snare fills | 7 separate YuE2 takes + Logic `fill_snare_01..03` | External Logic Pro snares & chimes | Bars 32–79 replaced with 6 separate YuE2 takes | Yes (`htdemucs_6s`) | Pedalboard fill EQ, analog master chain | **`np.interp` non-pitch-preserving** (`+1.865%`, **`+32.6 cents`** on Final Chorus!) | Fragmented multi-take splice with severed downbeats & pitch warp |
+| **`v9` (Apple Loops + Surge XT Failure)** | `09_Instrumental_AFTER_HOURS_FabulousFonk_Master.wav` + `stems_final_v9_instrumental/` | None | **Catastrophic rejection (*"퍼커션 추가해서 비트 기존꺼를 다 잡아먹었잖아 불협화음 개쩔어"*):** (1) `10 Vintage Breaks` drum-kit loops masked `F2` drums (`full -3.81 dB`, **snare band `+4.46 dB` louder than `F2`**, `284` vs `84` onsets); (2) `09 Disco Funk` Apple Loop guitars clashed **`31.2%` avoid-tone energy** (`bodyAvoid 41–47%`); (3) unverified Surge XT patches (`Warm One.fxp`: `-12st` octave + **`-23.94st` PB down**; `Taped Plucks.fxp`: **`-90.9c`** detune + wobble; `Rundfunk Funk`/`Vocal Lead`: `-12st`); (4) `B9→Em9` reverb bleed | Stacked external Apple Loops + Surge XT synths over `F2` | Logic `10 Vintage Breaks`, `09 Disco Funk`, Surge XT VST3 | Replaced upper layers across 80 bars | Yes | HPF, Pedalboard wah/chorus/reverb, master limiter | Signalsmith Stretch on external loops | Destroyed `F2` drum pocket & introduced severe harmonic clashes |
+| **`v10` (EXS24 + One-Shot Perc + Surge XT Failure)** | `10_Instrumental_AFTER_HOURS_CleanStudio_Master.wav` + `stems_final_v10_instrumental/` | Fixed numeric percussion masking (`-14.12 dB`) and chord-aware guitar clash (`9.9%` avoid) | **User rejected immediately (*"장난해 아 그냥 보컬 입혔을때로 되돌려"*):** stitched MIDI + EXS24 + Surge XT layers felt robotic/separated without YuE2's cohesive live analog band glue; brass/pad `B9→Em9` reverb bleed remained on Bars 28/40/52 | Replaced Apple Loops with MIDI-programmed EXS24 Vintage Strat + one-shot percussion + fixed Surge XT | `F2` drums/bass + EXS24 + Surge XT VST3 | EXS24 Vintage Strat, one-shot perc, Surge XT | Replaced guitars, perc, keys, solos | Yes | Pedalboard amp/wah/reverb | Signalsmith Stretch (`F2` base) | Technically cleaner than `v9`, but lost natural band cohesion |
+
+---
+
+## 02. Phase 02 & Gate 1 — Pipeline Defect Fixes & Automated Failure Reproduction
+
+All pipeline-integrity fixes were built as reusable, genre-agnostic modules inside `engine/production_intelligence/` and verified **BEFORE** generating any new music (`tests/test_phase070_gate1_failure_detection.py`: **`14/14 PASSED`**, `tests/test_phase070_production_intelligence.py`: **`8/8 PASSED`**, total **`22/22 PASSED`** including Hypothesis property tests):
+
+1. **Time Alignment (`time_alignment.py`):** Explicitly rejects `np.interp` / `linear_resample`; enforces initial `±1.0%` stretch guard (`REJECT_REGENERATE` above `±1.0%` unless audited exception); delegates safe stretching to existing `engine/dsp/signalsmith_stretch.py`. **Gate 1 Proof:** Caught `v8_bridge_climax_s2`'s `+1.865%` / `+32.6c` warp (`FAIL`) while proving Signalsmith Stretch holds pitch within `< 8 cents` vs `np.interp`'s `> 25 cents` drift.
+2. **Crossfade Guard (`crossfade_guard.py`):** Blocks `EMPTY_TIMELINE_CROSSFADE` when existing overlap RMS `< -60 dBFS`; places micro-crossfades strictly inside real overlapping pre-roll BEFORE Beat 1; Hypothesis verified arbitrary downbeat placements retain `>= 90%` Beat-1 amplitude. **Gate 1 Proof:** Caught `v8`'s empty-timeline downbeat attack cuts across all 7 splice boundaries (`-7.6` to `-20.9 dB` vs unbroken `-1.85` to `+0.37 dB`).
+3. **Duplicate Rhythm Blocking (`rhythm_collision.py`):** Classifies `SINGLE_PERCUSSION` vs `HYBRID_PERC_WITH_SNARE_BODY` vs `FULL_DRUM_BREAK`; blocks duplicate kick/snare overlays and catches both `v7` `-12 dB` band-ducked fills and `v8` `+5.1 dB` external bright snare timbre jumps. **Gate 1 Proof:** Failed `v9` (`+4.46 dB` snare masking, `-3.81 dB` full level) while passing clean `v10` surgical percussion (`-14.12 dB`).
+4. **Instrument & VST3 Tuning Gate (`instrument_tuning.py`):** Live Surge XT VST3 JUCE FXP loader + dynamic bass-accurate YIN F0 / octave / fine-tuning / pitch-bend ±1.0 / sustain-wobble probe. **Gate 1 Proof (Live Surge XT VST3):** Automatically caught `Warm One.fxp` (`oct=-1`, `pbDn=-23.94st`, `wobble=489c`), `Taped Plucks.fxp` (`oct=+1`, `fine=-90.9c`, `wobble=1350c`), `Rundfunk Funk.fxp` (`oct=-1`), `Vocal Lead.fxp` (`oct=-1`), while passing in-tune `Funky Sine.fxp` (`oct=0, fine=+0.6c, pb=+2.0/-1.92st`).
+5. **Context-Aware Harmonic Validation (`harmonic_context.py`):** Replaces naive E-natural-minor chroma clash (which falsely penalized `A13`'s `C#` and `B9`'s `D#`!) with bar-by-bar chord-tone + valid-extension + passing-note + chromatic-approach + resolved-dissonance + reverb-bleed analysis calibrated on human-approved `F2` (`fmin=130.81 Hz` avoiding LinnDrum 58 Hz `A#` kick bleed!). **Gate 1 Proof:** Approved `F2` passed (`meanAvoid=21.4%`, sustained `bodyAvoid <= 22.4%`); `v10` Strat guitar dropped from naive `27.1%` false clash to `9.9%` real avoid; `v9` Apple-loop guitar failed (`meanAvoid=31.2%`, `bodyAvoid=41–47%`); `v10` brass `B9→Em9` reverb bleed caught.
+6. **Audio Integrity (`audio_integrity.py`):** Detects NaN/Inf, clipping/True Peak `> 0.3 dBTP`, interior silence, discontinuity clicks, 250 ms frame repetition stutters, digital noise bursts, severe AM wobble, metallic comb distortion, and stereo phase inversion.
+
+---
+
+## 03. Phase 03 — Reference Intelligence V2 & Phase 03.5 Multi-Seed Benchmark
+
+### 3.1 Real Per-Section Audio Measurements (Authorized Downloaded WAVs + Direct Ear Listening)
+Both references were analyzed per structural section (NEVER collapsed to one flat global average) with strict provenance separation (`measured`, `estimated`, `user_described`, `musical_interpretation`, `model_instructions`, `uncontrollable`) via `engine/production_intelligence/reference_v2.py`:
+
+- **Dabeull & Rude Jude feat. Rush Davis — *"DR. Fonk"*** (`255.58s`, measured `112.5 BPM`, `globalRms -15.3 dB`, `stereoWidth 0.51`):
+  - Dynamic arc: Intro (`-15.7 dB`, sub `27.6%`) → Verse (`-15.9 dB`, sub pulled back to `19.7%` for vocal space) → Chorus (`-14.2 dB`, width widens `0.41→0.53`) → **2:00+ Instrumental Solo (`120–141s`):** punchy, squelchy, syncopated pitch-bent analog synth lead (`gtrOns 5.0/s, percOns 5.1/s, sub 27.0%, cent 791 Hz` — warm punch, zero violin) → **Breakdown (`141–168s`):** sub drops `27.0%→7.1%`, stripped claps + chant → **Climax (`168–224s`):** `-14.3 dB`, width `0.54` → **Outro (`224–255s`):** `-20.4 dB` stripped bass/Rhodes fade.
+- **Dabeull feat. Jordan Lee & Rude Jude — *"Fabulous Kisses"*** (`310.95s`, feel `~104.2 BPM` [librosa tracked 3/2 harmonic `156.25 BPM`], `globalRms -14.55 dB`, warm intimate `stereoWidth 0.29`):
+  - Massive sub-bass warmth (`34–40%` in 30–90 Hz), rich dark-velvet centroid (`526–771 Hz`), dense sticky funk guitar + subtle percussion (`5.0–5.5 onsets/s`), generous relaxed male vocal breathing room, Breakdown dip (`-17.2 dB`) before Solo peak (`-13.6 dB`).
+
+### 3.2 Honest YuE2 Audio Conditioning Capability Audit (`check_yue2_audio_conditioning_capability`)
+- Locally installed GGUFs: **`YuE2-3B-Q8_0.gguf` (3.5 GB)** and **`YuE2-Vae-F32.gguf` (506 MB)** ONLY.
+- **Supported natively:** (1) Text style/lyrics, (2) 2-voice symbolic ABC score (`cot="full"|"melody"`), (3) **YuE2-native semantic-token continuation (`source_tokens`)** from previously generated YuE2 songs (e.g. `F2`).
+- **NOT installed locally:** External arbitrary-WAV audio-prompt conditioning (`AudioTokenizer/MERT` GGUF and `SheetSage2` GGUF are absent). We NEVER claim external reference-WAV audio conditioning.
+
+### 3.3 Phase 03.5 Multi-Seed Reference-to-Generation Benchmark (`scripts/production/phase070_exp1_ref_and_gate3.py`)
+Controlled 27s (12-bar, `108 BPM`, `Em9→A13→Cmaj9→B9`) comparison across 2 independent seeds (`7101`, `7102`):
+
+| Condition | Description | Seed 7101 `mir_eval` Root | Seed 7102 `mir_eval` Root | Mean Chord Root Acc | Mean Avoid Clash | Peak RSS (MB) | Ear Audit Verdict |
+|---|---|---|---|---|---|---|---|
+| **A (`generic_text`)** | Plain text (`cot=off`, no DNA, no ABC) | `0.0833` | `0.0000` | **`4.2%`** | `27.3%` | `8,309` | **REJECTED** — cheesy random chords, zero Dabeull/F2 pocket |
+| **B (`ref_v2_dna_abc`)** | Reference V2 DNA + 2-voice ABC (`cot=full`) | `0.1667` | `0.5000` | **`33.3%`** (`8× A`) | `20.6%` | `5,637` | `s7102` **PASS** (genuine warm velvet groove + synth lead); `s7101` rejected |
+| **C (`f2_semantic_cont_ref_v2`)** | `F2` 4-bar `source_tokens` + Ref V2 DNA + ABC (`cot=full`, **YuE2-native semantic cont.**) | **`0.7500`** | **`0.6667`** | **`70.8%`** (`17× A`) | **`18.0%`** | `5,625` | **BOTH PASS (`prefixExact=True`, `vocProb=0.03`)** — `s7101` blooms into sticky guitar+Rhodes; `s7102` blooms into pitch-bent analog solo! |
+
+---
+
+## 04. Phase 05.2 — YuE2 Native Runtime Limit Discovery & Long-Form Benchmark (A vs B vs C)
+
+Inspection of compiled C++ source (`prompt.h`, `sampling.h`, `pipeline.h`) **refuted the Phase 06.2 myth** that YuE2 is limited to 16–44 bars per call:
+- **Actual Compiled Limits:** `YUE2_CONTEXT = 24,576` tokens, `YUE2_ABC_SAMPLING.max_tokens = 4,096`, `YUE2_SEMANTIC_SAMPLING.max_tokens = 9,000` (**`360.0s` = 6 full minutes at 25 Hz!**), single-chunk NAR capacity `= (24576 - prefix - 3) / 2 ≈ 11,286 frames` (**`451s` at 2k prefix!**).
+- **Critical Prompting Discovery (Gate 4A v1 → v2):** Including negative timbre phrases like `"zero violin"` or `"zero strings"` in YuE2's `style` text **ACTIVATES violin/strings** in attention! Switching strictly to **positive-only timbre descriptors** completely eliminated violin contamination (`forbidden={}`).
+
+### Long-Form 90-Second Benchmark (`scripts/production/phase070_exp3_longform_and_gate6.py`)
+
+| Strategy | Duration / Tokens | Elapsed / Peak RSS | Prefix Sample-Exact | Harmonic Avoid | Band Continuity (`PANNs Cos`) | Ear Audit & Verdict |
+|---|---|---|---|---|---|---|
+| **A: Single Unbroken 90s Native** (`longform_A_single_native_90s.wav`) | `90.0s` (`2,250 tok`) | `195.3s` / `5,590 MB` | N/A (new song) | `14.6%` | Single take | Smooth, cohesive vocal+band (`0` seams), proves native long-form works; does not preserve `F2` groove |
+| **B: 3-Hop Sequential Continuation** (`F2 8.9s → Gate4A_v2 26.7s → Hop2 62.2s → Hop3 90.0s`) | `90.0s` (`2,250 tok`) | `170.7s` / `5,659 MB` | **`True` (every hop!)** | `18.7%` | **`1.0000`** | **WINNER (Gate 6 PASS):** 100% sample-exact `F2` core groove + ONE singer + ONE band + funky wah-clav/clap Post-Chorus + seamless native fill into Verse 2! |
+| **C: Negative Control — `v8` Spliced Multi-Take** (`08e` first 90s) | `90.0s` | N/A | Broken (`np.interp`) | N/A | Disjoint takes | **FAIL (Control):** Bar 32 splice chopped `-15.09 dB` off Beat-1 attack + bright external snare mismatch |
+
+---
+
+## 05. Phase 10 — Staged Real-Audio Validation Summary (Gates 1 → 7)
+
+| Gate | Objective | Key Deliverable (`outputs/exports/Phase070_Quality_Recovery/`) | Objective Metrics | Direct Ear Audit | Final User Status |
+|---|---|---|---|---|---|
+| **Gate 1** | Reproduce `v8`/`v9`/`v10` failures before new gen | `tests/test_phase070_gate1_failure_detection.py` | **`14/14 PASSED`** (+ `8/8` unit = `22/22`) | Automated + real audio verified | **TECHNICAL PASS** |
+| **Gate 2** | Native quality baseline (zero extra clutter) | `00_approved_baselines/{F2_core_groove,s2_native_vocal_band}.wav` | `F2` `AudioInt=PASS`, `HarmAvoid=21.4%` | Ear-confirmed `F2` 8-bar pocket & `s2` vocal cohesion | **BASELINE LOCKED** |
+| **Gate 3** | Groove & Reference Fidelity (`≤3` 20–30s takes) | `02_gate3_groove_ref_candidates/gate3_{C_s7101,C_s7102,B_s7102}.wav` | `C_s7101/s7102`: `prefixExact=True`, `HarmAvoid=17.2–18.7%`, `vocProb=0.03` | Ear-confirmed sticky guitar/Rhodes (`s7101`) & funky solo (`s7102`) stronger than bare `F2` | **AGENT_AUDITED / USER_UNVERIFIED** |
+| **Gate 4** | Vocal + Instrumental Cohesion (A Co-gen vs B Sep-recombine) | `03_gate4_vocal_cohesion/gate4_A_v2_clean_cogenerated.wav` vs `gate4_B_separated_vocal_on_f2_bed.wav` | 4A: `VocalGate=PASS` (`fit=88.1%`, `rest=44.9%`, `forbidden={}`); 4B: `VocalGate=FAIL` (`timbreCos=0.842`) | Proved co-generated native full mix beats Demucs separated-vocal recombine; v1 violin take archived to `99_rejected_research/` | **AGENT_AUDITED / USER_UNVERIFIED** |
+| **Gate 5** | Selective 1-Variable Improvement (`solo_expression`) | `04_gate5_selective_improvement/{gate5_parent_before,gate5_v2_cand_drfonk_solo}.wav` | `prefixExact=True` (Bars 1–8 exact), `HarmAvoid=16.3%`, `forbidden={}`, `vocProb=0.03` | Ear-confirmed genuine pitch-bent DR. Fonk analog synth solo in Bars 9–16 preserving Bars 1–8 untouched (weak v1 rolled back & archived) | **AGENT_AUDITED / USER_UNVERIFIED** |
+| **Gate 6** | Sequential Arrangement (60–90s single context) | `05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s.wav` | `90.0s`, `AudioInt=PASS`, `prefixExact=True`, `HarmAvoid=18.7%`, `PANNsCos=1.000` | Ear-confirmed 0:00–1:30 seamless unified band, relaxed V1+Ch1 + funky wah-clav/clap Post-Ch! | **AGENT_AUDITED / USER_UNVERIFIED** |
+| **Gate 7** | Full Song Production (~3 min, full start-to-finish audit) | `06_gate7_full_song_candidate/AFTER_HOURS_Phase07_Gate7_FullSong_v2.wav` (`189.0s` = `3:09`) + honest `Separated_Vocal_NOT_TRUE_DRY.wav` + `Instrumental_Bed.wav` | **`AudioInt=PASS`**, `prefixExact=True` (all 6 hops!), `HarmAvoid=20.0%`, **`VocalGate=PASS` (`fit=85.6%`, `timbreCos=0.9946`)**, **`PANNsCos=0.9998`** | Full 0:00–3:09 ear audit across 6 slices: crisp evolved V2 (*"City lights / Shine so slow"*), lifted Ch2, modulated dreamy Bridge (*"Time stands still..."*), stripped snap/Rhodes twilight fadeout, ZERO splice cuts/muffled fills/violin/looping! (v1 archived to `99_rejected_research/`) | **AGENT_AUDITED / USER_UNVERIFIED** |
+
+### Honest Remaining Limitation Noted for User Review
+1. **Dedicated Standalone Synth Solo Placement inside Gate 7 v2:** While our common engine proved a punchy pitch-bent DR. Fonk analog synth solo cleanly in **Gate 5 v2** (`gate5_v2_cand_drfonk_solo.wav`), in Gate 7 v2's `3:09` sequential arc the relaxed turnaround at `1:28–1:38` pushed Lifted Chorus 2 + Modulated Dreamy Bridge + Stripped Twilight Outro cleanly to `3:09` — leaving a standalone 8-bar synth solo section as an optional 1-variable follow-up hop once the user audits `v2`.
+2. **Separated Vocal Honesty:** `AFTER_HOURS_Gate7_v2_Separated_Vocal_NOT_TRUE_DRY.wav` is separated via `htdemucs_6s` and retains baked-in studio room ambience from the native YuE2 mix — it is NOT a 100% True Dry microphone stem.
+3. **Final Approval:** Subjective musical quality across Gates 3–7 remains **`AGENT_AUDITED_USER_UNVERIFIED`** until direct user listening. **DAW development remains ON HOLD** until the user approves full-song quality.
+
+---
+
+## 06. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
+
+All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (kept local per `.gitignore` policy):
+- `00_approved_baselines/`: `F2_core_groove_song_89826d564e.wav`, `s2_native_vocal_band_song_771fd2a329.wav`
+- `01_ref_benchmark_phase035/`: Multi-seed A/B/C WAVs + `phase035_benchmark_report.json`
+- `02_gate3_groove_ref_candidates/`: 3 ear-verified 27s groove/reference candidates
+- `03_gate4_vocal_cohesion/`: `gate4_A_v2_clean_cogenerated.wav` (winner) vs `gate4_B_separated_vocal_on_f2_bed.wav`
+- `04_gate5_selective_improvement/`: `gate5_parent_before.wav` vs `gate5_v2_cand_drfonk_solo.wav` (1-variable A/B)
+- `05_gate6_sequential_continuation_and_longform_bench/`: `longform_A_single_native_90s.wav`, `gate6_B_hop2_62s.wav`, `gate6_B_hop3_sequential_90s.wav`, `phase052_and_gate6_report.json`
+- `06_gate7_full_song_candidate/`: **`AFTER_HOURS_Phase07_Gate7_FullSong_v2.wav`** (full 3:09 candidate), `AFTER_HOURS_Gate7_v2_Instrumental_Bed.wav`, `AFTER_HOURS_Gate7_v2_Separated_Vocal_NOT_TRUE_DRY.wav`, `gate7_v2_full_song_report.json`
+- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`)

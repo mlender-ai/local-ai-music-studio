@@ -1,0 +1,705 @@
+{
+  "experiment": "Phase 05.2 Long-Form Native Benchmark (A vs B vs C) & Gate 6 (90s Sequential Arrangement)",
+  "runtimeLimits": {
+    "synthBin": "/Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/yue2cpp/build/yue-synth",
+    "synthAvailable": true,
+    "editBin": "/Users/cocteau/.gemini/antigravity/scratch/yue2cpp_edit/build/yue-edit",
+    "editAvailable": true,
+    "modelPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/models/YuE2-3B-Q8_0.gguf",
+    "modelAvailable": true,
+    "modelSizeGb": 3.55,
+    "vaePath": "/Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/models/YuE2-Vae-F32.gguf",
+    "vaeAvailable": true,
+    "hostRamGb": 24.0,
+    "compiledLimits": {
+      "arContextTokens": 24576,
+      "abcMaxTokens": 4096,
+      "semanticMaxTokens": 9000,
+      "semanticMaxDurationSec": 360.0,
+      "frameRateHz": 25,
+      "sampleRateHz": 48000,
+      "hopSamples": 1920,
+      "narSingleChunkFramesAt2kPrefix": 11286,
+      "narSingleChunkSecAt2kPrefix": 451.4,
+      "defaultVaeTileCoreFrames": 512,
+      "defaultVaeTileHaloFrames": 16,
+      "yueEditDefaultMaxSeq": 16384
+    },
+    "handoffMythCorrected": "Earlier Phase 06.2 notes assumed a 16-44 bar single-call limit. Compiled YuE2 source (prompt.h / sampling.h / pipeline.h) actually allows YUE2_CONTEXT=24576, ABC up to 4096 tokens, semantic tokens up to 9000 frames (360s), and single-chunk NAR up to ~440s at 2k prefix."
+  },
+  "methodA_singleNative90s": {
+    "artifact": {
+      "run_id": "longform_A_single_native_90s",
+      "mode": "single_native",
+      "parent_run_id": null,
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/longform_A_single_native_90s.wav",
+      "wav_sha256": "735217aca023e0b0745a61ea3e53f9f82b8d9416653e1cd7272658874f48ada4",
+      "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/longform_A_single_native_90s_score.abc",
+      "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/longform_A_single_native_90s_tokens.csv",
+      "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/longform_A_single_native_90s_latents.vae",
+      "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/longform_A_single_native_90s_request.json",
+      "duration_sec": 89.999,
+      "token_count": 2250,
+      "prefix_preserved_sec": 0.0,
+      "prefix_pcm_exact": null,
+      "parent_sha256_unchanged": null,
+      "elapsed_sec": 195.29,
+      "peak_rss_mb": 5590.3,
+      "truncated_or_capped": true,
+      "stop_reason": "duration_budget_cap",
+      "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              447700  page reclaims\n              246937  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  44  voluntary context switches\n              120125  involuntary context switches\n         37063153891  instructions retired\n         11770296877  cycles elapsed\n          5275095360  peak memory footprint"
+    },
+    "qualityGateV2": {
+      "schemaVersion": 2,
+      "audioPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/longform_A_single_native_90s.wav",
+      "overallStatus": "FAIL",
+      "technicalGatesPassed": false,
+      "pillars": {
+        "audioIntegrity": {
+          "status": "FAIL",
+          "detail": {
+            "verdict": "FAIL",
+            "issues": [
+              "UNINTENTIONAL_CLIPPING: maxConsecutiveClips=2, clippedSamples=7, truePeak=1.0 dBTP."
+            ],
+            "warnings": [],
+            "metrics": {
+              "sampleRate": 48000,
+              "durationSec": 89.999,
+              "peakDbfs": 0.99,
+              "integratedLufs": -14.09,
+              "truePeakDbtp": 1.0,
+              "clippedSamples": 7,
+              "maxConsecutiveClips": 2,
+              "interiorSilenceDetected": false,
+              "glitchCount": 0,
+              "frameRepeatDetected": false,
+              "digitalNoiseFrames": 0,
+              "wobbleFlutterRatio": 0.1175,
+              "metallicCombRatio": 6.26,
+              "stereoPhaseCorr": 0.9131,
+              "invertedPhaseBlocks": 0
+            }
+          }
+        },
+        "rhythmIntegrity": {
+          "status": "PASS",
+          "issues": [],
+          "spliceAudit": null,
+          "rhythmCollision": null
+        },
+        "harmonicIntegrity": {
+          "status": "FAIL",
+          "detail": {
+            "verdict": "FAIL",
+            "barsAudited": 40,
+            "meanChordTonePct": 74.3,
+            "meanTensionPct": 11.1,
+            "meanChordPlusTensionPct": 85.4,
+            "meanAvoidClashPct": 14.6,
+            "unresolvedClashBarCount": 7,
+            "unresolvedClashBarRatio": 0.175,
+            "reverbBleedBarCount": 0,
+            "worstBars": [
+              {
+                "bar": 34,
+                "chord": "Cmaj9",
+                "chordTonePct": 52.1,
+                "tensionPct": 3.8,
+                "avoidClashPct": 44.1,
+                "beat1AvoidPct": 23.9,
+                "bodyAvoidPct": 51.0,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C#",
+                  "C",
+                  "G"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    41.7
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 38,
+                "chord": "Cmaj9",
+                "chordTonePct": 54.6,
+                "tensionPct": 2.7,
+                "avoidClashPct": 42.7,
+                "beat1AvoidPct": 19.6,
+                "bodyAvoidPct": 53.0,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C#",
+                  "C",
+                  "E"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    40.5
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 10,
+                "chord": "Cmaj9",
+                "chordTonePct": 69.1,
+                "tensionPct": 0.9,
+                "avoidClashPct": 30.0,
+                "beat1AvoidPct": 8.0,
+                "bodyAvoidPct": 37.6,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C#",
+                  "G",
+                  "C"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    28.8
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 2,
+                "chord": "Cmaj9",
+                "chordTonePct": 69.9,
+                "tensionPct": 0.9,
+                "avoidClashPct": 29.1,
+                "beat1AvoidPct": 6.6,
+                "bodyAvoidPct": 37.4,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C#",
+                  "C",
+                  "G"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    27.8
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 30,
+                "chord": "Cmaj9",
+                "chordTonePct": 66.2,
+                "tensionPct": 4.9,
+                "avoidClashPct": 28.9,
+                "beat1AvoidPct": 16.3,
+                "bodyAvoidPct": 33.9,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C#",
+                  "E",
+                  "D"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    22.4
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 6,
+                "chord": "Cmaj9",
+                "chordTonePct": 72.5,
+                "tensionPct": 1.4,
+                "avoidClashPct": 26.0,
+                "beat1AvoidPct": 5.3,
+                "bodyAvoidPct": 33.5,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "G",
+                  "C#",
+                  "C"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    23.7
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 18,
+                "chord": "Cmaj9",
+                "chordTonePct": 68.0,
+                "tensionPct": 9.4,
+                "avoidClashPct": 22.6,
+                "beat1AvoidPct": 9.0,
+                "bodyAvoidPct": 28.1,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "G",
+                  "E",
+                  "B"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    11.5
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 16,
+                "chord": "Em9",
+                "chordTonePct": 72.1,
+                "tensionPct": 7.4,
+                "avoidClashPct": 20.4,
+                "beat1AvoidPct": 8.8,
+                "bodyAvoidPct": 24.8,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "B",
+                  "E",
+                  "D"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "A#",
+                    11.3
+                  ],
+                  [
+                    "C",
+                    4.0
+                  ]
+                ],
+                "unresolvedClash": false
+              }
+            ],
+            "issues": [
+              "UNRESOLVED_HARMONIC_CLASH: 7/40 bars (17.5%) exceed 22.0% avoid-tone energy (mean avoid=14.6%)."
+            ]
+          }
+        },
+        "musicalQuality": {
+          "status": "MUSICAL_QUALITY_UNVERIFIED",
+          "agentEarAudited": false,
+          "agentEarNotes": "",
+          "userApproved": null,
+          "honestyNote": "Musical quality (hook catchiness, groove feel, vocal-band chemistry, emotional flow) CANNOT be auto-passed by LUFS/BPM/Chroma/PANNs alone; final approval remains UNVERIFIED until the user listens."
+        }
+      }
+    }
+  },
+  "methodB_sequentialContinuation90s": {
+    "chain": [
+      "F2 (8.9s)",
+      "Gate4A_v2 (26.7s)",
+      "Hop2 (62.5s)",
+      "Hop3 (90s)"
+    ],
+    "hop2Artifact": {
+      "run_id": "gate6_B_hop2_62s",
+      "mode": "sequential_continuation",
+      "parent_run_id": "gate4_A_v2_clean_cogenerated",
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop2_62s.wav",
+      "wav_sha256": "2b68196bc42a44193ae63465aed74835c745eb2e3779bd2cef574d750f1551a1",
+      "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop2_62s_score.abc",
+      "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop2_62s_tokens.csv",
+      "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop2_62s_latents.vae",
+      "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop2_62s_request.json",
+      "duration_sec": 62.999,
+      "token_count": 1575,
+      "prefix_preserved_sec": 26.617,
+      "prefix_pcm_exact": true,
+      "parent_sha256_unchanged": true,
+      "elapsed_sec": 107.87,
+      "peak_rss_mb": 5655.7,
+      "truncated_or_capped": true,
+      "stop_reason": "duration_budget_cap",
+      "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              470392  page reclaims\n              221292  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  92  voluntary context switches\n               86031  involuntary context switches\n         24565846661  instructions retired\n          8640495888  cycles elapsed\n          5279699264  peak memory footprint"
+    },
+    "hop3Artifact": {
+      "run_id": "gate6_B_hop3_sequential_90s",
+      "mode": "sequential_continuation",
+      "parent_run_id": "gate6_B_hop2_62s",
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s.wav",
+      "wav_sha256": "c584191cc116e7b40acaac265450db679824f6989c688ee70b46b53dc0af2872",
+      "score_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s_score.abc",
+      "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s_tokens.csv",
+      "latents_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s_latents.vae",
+      "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s_request.json",
+      "duration_sec": 89.999,
+      "token_count": 2250,
+      "prefix_preserved_sec": 62.172,
+      "prefix_pcm_exact": true,
+      "parent_sha256_unchanged": true,
+      "elapsed_sec": 170.67,
+      "peak_rss_mb": 5659.1,
+      "truncated_or_capped": true,
+      "stop_reason": "duration_budget_cap",
+      "stderr_tail": "                   0  average unshared data size\n                   0  average unshared stack size\n              505428  page reclaims\n              189339  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                  69  voluntary context switches\n               85982  involuntary context switches\n         22996139722  instructions retired\n          8259336335  cycles elapsed\n          5320855920  peak memory footprint"
+    },
+    "qualityGateV2": {
+      "schemaVersion": 2,
+      "audioPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/05_gate6_sequential_continuation_and_longform_bench/gate6_B_hop3_sequential_90s.wav",
+      "overallStatus": "TECHNICAL_PASS_MUSICAL_UNVERIFIED",
+      "technicalGatesPassed": true,
+      "pillars": {
+        "audioIntegrity": {
+          "status": "PASS",
+          "detail": {
+            "verdict": "PASS",
+            "issues": [],
+            "warnings": [],
+            "metrics": {
+              "sampleRate": 48000,
+              "durationSec": 89.999,
+              "peakDbfs": -0.87,
+              "integratedLufs": -14.41,
+              "truePeakDbtp": -0.8,
+              "clippedSamples": 0,
+              "maxConsecutiveClips": 0,
+              "interiorSilenceDetected": false,
+              "glitchCount": 0,
+              "frameRepeatDetected": false,
+              "digitalNoiseFrames": 0,
+              "wobbleFlutterRatio": 0.0351,
+              "metallicCombRatio": 6.36,
+              "stereoPhaseCorr": 0.8723,
+              "invertedPhaseBlocks": 0
+            }
+          }
+        },
+        "rhythmIntegrity": {
+          "status": "PASS",
+          "issues": [],
+          "spliceAudit": null,
+          "rhythmCollision": null
+        },
+        "harmonicIntegrity": {
+          "status": "PASS",
+          "detail": {
+            "verdict": "PASS",
+            "barsAudited": 40,
+            "meanChordTonePct": 71.1,
+            "meanTensionPct": 10.2,
+            "meanChordPlusTensionPct": 81.3,
+            "meanAvoidClashPct": 18.7,
+            "unresolvedClashBarCount": 5,
+            "unresolvedClashBarRatio": 0.125,
+            "reverbBleedBarCount": 0,
+            "worstBars": [
+              {
+                "bar": 36,
+                "chord": "Em9",
+                "chordTonePct": 58.1,
+                "tensionPct": 8.7,
+                "avoidClashPct": 33.2,
+                "beat1AvoidPct": 23.8,
+                "bodyAvoidPct": 34.9,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "E",
+                  "D#",
+                  "F"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D#",
+                    16.2
+                  ],
+                  [
+                    "F",
+                    10.6
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 29,
+                "chord": "A13",
+                "chordTonePct": 64.6,
+                "tensionPct": 4.7,
+                "avoidClashPct": 30.6,
+                "beat1AvoidPct": 73.4,
+                "bodyAvoidPct": 19.0,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "E",
+                  "A",
+                  "D"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D",
+                    19.3
+                  ],
+                  [
+                    "D#",
+                    10.8
+                  ]
+                ],
+                "unresolvedClash": false
+              },
+              {
+                "bar": 38,
+                "chord": "Cmaj9",
+                "chordTonePct": 56.9,
+                "tensionPct": 14.1,
+                "avoidClashPct": 29.0,
+                "beat1AvoidPct": 30.7,
+                "bodyAvoidPct": 29.8,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C",
+                  "B",
+                  "D#"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D#",
+                    11.8
+                  ],
+                  [
+                    "C#",
+                    6.9
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 2,
+                "chord": "Cmaj9",
+                "chordTonePct": 68.6,
+                "tensionPct": 3.3,
+                "avoidClashPct": 28.2,
+                "beat1AvoidPct": 16.3,
+                "bodyAvoidPct": 32.9,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C",
+                  "G",
+                  "D#"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D#",
+                    13.2
+                  ],
+                  [
+                    "C#",
+                    11.8
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 0,
+                "chord": "Em9",
+                "chordTonePct": 64.9,
+                "tensionPct": 8.6,
+                "avoidClashPct": 26.5,
+                "beat1AvoidPct": 22.9,
+                "bodyAvoidPct": 26.6,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "D",
+                  "E",
+                  "D#"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D#",
+                    17.0
+                  ],
+                  [
+                    "C",
+                    5.4
+                  ]
+                ],
+                "unresolvedClash": true
+              },
+              {
+                "bar": 37,
+                "chord": "A13",
+                "chordTonePct": 58.9,
+                "tensionPct": 17.9,
+                "avoidClashPct": 23.3,
+                "beat1AvoidPct": 23.2,
+                "bodyAvoidPct": 20.0,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "E",
+                  "C#",
+                  "D#"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D#",
+                    12.0
+                  ],
+                  [
+                    "D",
+                    8.7
+                  ]
+                ],
+                "unresolvedClash": false
+              },
+              {
+                "bar": 5,
+                "chord": "A13",
+                "chordTonePct": 69.8,
+                "tensionPct": 7.6,
+                "avoidClashPct": 22.6,
+                "beat1AvoidPct": 14.2,
+                "bodyAvoidPct": 23.1,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "E",
+                  "D#",
+                  "F#"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "D#",
+                    14.3
+                  ],
+                  [
+                    "D",
+                    7.4
+                  ]
+                ],
+                "unresolvedClash": false
+              },
+              {
+                "bar": 10,
+                "chord": "Cmaj9",
+                "chordTonePct": 70.1,
+                "tensionPct": 7.2,
+                "avoidClashPct": 22.6,
+                "beat1AvoidPct": 19.1,
+                "bodyAvoidPct": 23.8,
+                "reverbBleedDetected": false,
+                "topPitchClasses": [
+                  "C",
+                  "G",
+                  "B"
+                ],
+                "clashPitchClasses": [
+                  [
+                    "C#",
+                    7.2
+                  ],
+                  [
+                    "D#",
+                    5.9
+                  ],
+                  [
+                    "A#",
+                    5.0
+                  ]
+                ],
+                "unresolvedClash": false
+              }
+            ],
+            "issues": []
+          }
+        },
+        "musicalQuality": {
+          "status": "MUSICAL_QUALITY_UNVERIFIED",
+          "agentEarAudited": false,
+          "agentEarNotes": "",
+          "userApproved": null,
+          "honestyNote": "Musical quality (hook catchiness, groove feel, vocal-band chemistry, emotional flow) CANNOT be auto-passed by LUFS/BPM/Chroma/PANNs alone; final approval remains UNVERIFIED until the user listens."
+        }
+      }
+    },
+    "continuityHop2ToHop3": {
+      "measured": true,
+      "status": "PASS",
+      "parentDurationSec": 62.999,
+      "candidateDurationSec": 89.999,
+      "chromaSimilarity": 0.9916,
+      "harmonicSequenceSimilarity": 0.82,
+      "energyCurveCorrelation": -0.0334,
+      "onsetPatternCorrelation": -0.0823,
+      "parentSpectralProfile": {
+        "centroidHz": 457.6,
+        "rolloff85Hz": 246.1,
+        "lowRatio": 0.8536,
+        "midRatio": 0.0955,
+        "highRatio": 0.0496
+      },
+      "candidateSpectralProfile": {
+        "centroidHz": 580.2,
+        "rolloff85Hz": 293.0,
+        "lowRatio": 0.8141,
+        "midRatio": 0.1149,
+        "highRatio": 0.0697
+      },
+      "spectralCentroidDeltaHz": 122.6,
+      "parentStereoWidth": 0.2674,
+      "candidateStereoWidth": 0.2613,
+      "stereoWidthDelta": -0.0061,
+      "pannsTagCosine": 1.0,
+      "pannsParentTopTags": {
+        "Music": 0.8683,
+        "Funk": 0.2701,
+        "Rhythm and blues": 0.2258,
+        "Soul music": 0.1039
+      },
+      "pannsCandidateTopTags": {
+        "Music": 0.8683,
+        "Funk": 0.2701,
+        "Rhythm and blues": 0.2258,
+        "Soul music": 0.1039
+      },
+      "protectedPrefixPcmExact": true,
+      "protectedPrefixMaxDiff": 0.0,
+      "candidatePeakDbfs": -0.87,
+      "clippingSamples": 0,
+      "expectedTimbreShiftFromRequest": false,
+      "observedAudioDriftStatus": "PASS",
+      "observedAudioDriftReasons": []
+    }
+  },
+  "methodC_splicedNegativeControl": {
+    "available": true,
+    "role": "NEGATIVE_CONTROL_DO_NOT_USE_AS_MAIN_PATH",
+    "spliceBoundaryAudit90s": {
+      "boundariesAudited": 1,
+      "baselineNaturalDownbeatDb": -0.16,
+      "failingBoundaryCount": 1,
+      "verdict": "FAIL",
+      "boundaries": [
+        {
+          "sample": 3466677,
+          "timeSec": 72.222,
+          "attackVsPostDb": -15.07,
+          "dipVsBaselineDb": -14.91,
+          "preDb": -18.63,
+          "postDb": -13.63,
+          "silenceGap": false,
+          "doubleAttack": false,
+          "vocalCut": false,
+          "passed": false,
+          "issues": [
+            "Downbeat attack dip (-15.07 dB vs baseline -0.16 dB) — indicates empty-timeline crossfade chopping beat-1 attack."
+          ]
+        }
+      ]
+    },
+    "knownDefects": [
+      "Empty-timeline crossfade cuts -15.1 dB off Bar 32 downbeat attack",
+      "Uses np.interp non-pitch-preserving resampling across 4-bar blocks",
+      "Stitches unrelated YuE2 takes (s2 + v8_evolved_v2ch2_s1) with external Logic snare fill"
+    ]
+  }
+}

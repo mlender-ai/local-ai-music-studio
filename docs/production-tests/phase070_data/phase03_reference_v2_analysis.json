@@ -1,0 +1,1442 @@
+{
+  "yue2AudioConditioningCapability": {
+    "modelsDir": "/Users/cocteau/Documents/ChatGPT/ai music studio/.runtime/v4/models",
+    "installedGgufs": [
+      "YuE2-3B-Q8_0.gguf",
+      "YuE2-Vae-F32.gguf"
+    ],
+    "textAndStyleConditioning": true,
+    "symbolicAbcScoreConditioning": true,
+    "nativeSemanticTokenContinuation": true,
+    "externalWavAudioPromptConditioning": false,
+    "builtInSheetsageTranscription": false,
+    "honestSummary": "Local YuE2 supports (1) text style/lyrics, (2) symbolic ABC score (`cot=full/melody`), and (3) semantic-token continuation (`source_tokens`) from existing YuE2-generated songs. External arbitrary-WAV audio-prompt conditioning is NOT available locally because AudioTokenizer/MERT GGUF weights are not installed."
+  },
+  "drFonk": {
+    "schemaVersion": 2,
+    "referenceId": "ref_dr_fonk",
+    "title": "Dabeull & Rude Jude feat. Rush Davis — DR. Fonk",
+    "sourceUrl": "https://www.youtube.com/watch?v=ZA7smVEGokk",
+    "audioPath": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_dr_fonk/dr_fonk.wav",
+    "status": "ANALYZED",
+    "analysisComplete": true,
+    "provenance": {
+      "measured": {
+        "sampleRate": 48000,
+        "durationSec": 255.579,
+        "globalBpm": 112.5,
+        "tempoStabilityStdBpm": 5.96,
+        "totalBeatsDetected": 456,
+        "globalRmsDbfs": -15.3,
+        "globalStereoWidth": 0.5107,
+        "sectionCount": 10
+      },
+      "estimated": {
+        "hardwareOrSynthNote": "Exact hardware synths, plugins, and mixer settings CANNOT be proven from a stereo mix alone; any instrument/gear resemblance is strictly an estimate."
+      },
+      "userDescribed": [
+        "2분 이후 아날로그 신스 솔로의 힘과 연주 변주",
+        "깊이 있는 베이스와 쫀득한 리듬 포켓"
+      ],
+      "musicalInterpretation": [
+        "Ultra-tight dry/punchy LinnDrum-style pocket paired with squelchy, syncopated, pitch-bent analog synth lead (2:00+).",
+        "Strong dynamic contrast via stripped clap/chant breakdown before final chorus climax."
+      ],
+      "modelInstructions": [
+        "Keep sub-bass tight and punchy with syncopated octave pops.",
+        "Analog synth solo must feature punchy attack, rhythmic syncopation, vocal-like bends/portamento, and stacked keys/brass support — never violin/strings."
+      ],
+      "uncontrollable": [
+        "Exact vintage hardware circuit/preset settings",
+        "External reference-WAV audio-prompt conditioning (AudioTokenizer/MERT GGUF not installed locally)",
+        "Exact DAW mix stems of copyrighted stereo reference mixes"
+      ]
+    },
+    "sections": [
+      {
+        "role": "Intro",
+        "startSec": 0.0,
+        "endSec": 16.0,
+        "durationSec": 16.0,
+        "measured": {
+          "localBpm": 108.17,
+          "beatCount": 30,
+          "rmsDbfs": -15.68,
+          "crestFactorDb": 15.68,
+          "stereoWidth": 0.4049,
+          "spectralCentroidHz": 619.5,
+          "rolloff85Hz": 1171.9,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2762,
+            "bass90_240": 0.3798,
+            "mid240_2800": 0.2917,
+            "high2800_14k": 0.0499
+          },
+          "midGuitarOnsetsPerSec": 4.44,
+          "highPercOnsetsPerSec": 4.56,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9988
+        },
+        "estimated": {
+          "chordSequence": [
+            "Am7",
+            "G",
+            "Dm7",
+            "Dm7",
+            "Dm7",
+            "Dm7",
+            "Am7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 98.7,
+            "estimatedF0MedianHz": 147.4,
+            "estimatedF0P90Hz": 222.6,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.062
+          },
+          "pannsTopTags": {
+            "Music": 0.8742,
+            "Funk": 0.1757,
+            "Rhythm and blues": 0.0531
+          },
+          "instrumentEntries": [
+            "Funk",
+            "Music"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Tight LinnDrum fill -> punchy Minimoog bass + muted funk guitar skank + dry studio pocket."
+      },
+      {
+        "role": "Verse",
+        "startSec": 16.0,
+        "endSec": 36.0,
+        "durationSec": 20.0,
+        "measured": {
+          "localBpm": 112.5,
+          "beatCount": 35,
+          "rmsDbfs": -15.88,
+          "crestFactorDb": 15.88,
+          "stereoWidth": 0.407,
+          "spectralCentroidHz": 892.3,
+          "rolloff85Hz": 1628.9,
+          "bandEnergyRatio": {
+            "sub30_90": 0.1965,
+            "bass90_240": 0.3328,
+            "mid240_2800": 0.3814,
+            "high2800_14k": 0.0878
+          },
+          "midGuitarOnsetsPerSec": 4.35,
+          "highPercOnsetsPerSec": 4.45,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9946
+        },
+        "estimated": {
+          "chordSequence": [
+            "Em7",
+            "F",
+            "G",
+            "F",
+            "Bm7",
+            "Am7",
+            "Em7",
+            "Am7",
+            "Em7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 108.4,
+            "estimatedF0MedianHz": 176.3,
+            "estimatedF0P90Hz": 324.9,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.05
+          },
+          "pannsTopTags": {
+            "Music": 0.8524,
+            "Rhythm and blues": 0.2653,
+            "Funk": 0.2064,
+            "Soul music": 0.0697
+          },
+          "instrumentEntries": [
+            "Rhythm and blues",
+            "Soul music"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Spacious groovy male vocal with sparse funk guitar answers and Rhodes comps."
+      },
+      {
+        "role": "Chorus",
+        "startSec": 36.0,
+        "endSec": 56.0,
+        "durationSec": 20.0,
+        "measured": {
+          "localBpm": 112.5,
+          "beatCount": 36,
+          "rmsDbfs": -14.15,
+          "crestFactorDb": 14.15,
+          "stereoWidth": 0.5273,
+          "spectralCentroidHz": 801.5,
+          "rolloff85Hz": 1429.7,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2666,
+            "bass90_240": 0.275,
+            "mid240_2800": 0.3778,
+            "high2800_14k": 0.0776
+          },
+          "midGuitarOnsetsPerSec": 5.05,
+          "highPercOnsetsPerSec": 5.1,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9966
+        },
+        "estimated": {
+          "chordSequence": [
+            "Dm7",
+            "A7",
+            "Dm7",
+            "G7",
+            "Dm7",
+            "A7",
+            "Dm7",
+            "Dm7",
+            "Dm7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 111.0,
+            "estimatedF0MedianHz": 171.1,
+            "estimatedF0P90Hz": 385.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.8
+          },
+          "pannsTopTags": {
+            "Music": 0.8568,
+            "Funk": 0.2422,
+            "Rhythm and blues": 0.2001,
+            "Soul music": 0.1302
+          },
+          "instrumentEntries": [],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Stacked soul harmonies + bright synth-brass/clavinet stabs lifting hook."
+      },
+      {
+        "role": "Instrumental Solo",
+        "startSec": 56.0,
+        "endSec": 74.0,
+        "durationSec": 18.0,
+        "measured": {
+          "localBpm": 110.29,
+          "beatCount": 32,
+          "rmsDbfs": -15.49,
+          "crestFactorDb": 15.49,
+          "stereoWidth": 0.5028,
+          "spectralCentroidHz": 834.4,
+          "rolloff85Hz": 1582.0,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2629,
+            "bass90_240": 0.2968,
+            "mid240_2800": 0.3555,
+            "high2800_14k": 0.0802
+          },
+          "midGuitarOnsetsPerSec": 5.67,
+          "highPercOnsetsPerSec": 5.22,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9885
+        },
+        "estimated": {
+          "chordSequence": [
+            "Am7",
+            "Dm7",
+            "Dm7",
+            "Dm",
+            "A7",
+            "Dm7",
+            "Am7",
+            "Am7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 105.5,
+            "estimatedF0MedianHz": 163.9,
+            "estimatedF0P90Hz": 232.7,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.556
+          },
+          "pannsTopTags": {
+            "Music": 0.8797,
+            "Funk": 0.1518,
+            "Drum kit": 0.0793,
+            "Rhythm and blues": 0.0726,
+            "Bass drum": 0.0537,
+            "Soul music": 0.0509
+          },
+          "instrumentEntries": [
+            "Drum kit"
+          ],
+          "instrumentExits": [
+            "Soul music"
+          ]
+        },
+        "musicalInterpretation": "Post-Chorus #1 squelchy pitch-bent analog synth lead trading phrases over funk groove."
+      },
+      {
+        "role": "Verse",
+        "startSec": 74.0,
+        "endSec": 94.0,
+        "durationSec": 20.0,
+        "measured": {
+          "localBpm": 112.5,
+          "beatCount": 37,
+          "rmsDbfs": -15.16,
+          "crestFactorDb": 15.16,
+          "stereoWidth": 0.4983,
+          "spectralCentroidHz": 903.3,
+          "rolloff85Hz": 1593.8,
+          "bandEnergyRatio": {
+            "sub30_90": 0.1982,
+            "bass90_240": 0.2595,
+            "mid240_2800": 0.461,
+            "high2800_14k": 0.0796
+          },
+          "midGuitarOnsetsPerSec": 4.1,
+          "highPercOnsetsPerSec": 4.35,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9821
+        },
+        "estimated": {
+          "chordSequence": [
+            "Am7",
+            "A7",
+            "Am7",
+            "Em7",
+            "Am7",
+            "Em7",
+            "Dm7",
+            "A7",
+            "Am"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 108.1,
+            "estimatedF0MedianHz": 169.7,
+            "estimatedF0P90Hz": 298.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.0
+          },
+          "pannsTopTags": {
+            "Music": 0.8676,
+            "Rhythm and blues": 0.2782,
+            "Funk": 0.1963,
+            "Soul music": 0.0864
+          },
+          "instrumentEntries": [
+            "Soul music"
+          ],
+          "instrumentExits": [
+            "Drum kit"
+          ]
+        },
+        "musicalInterpretation": "Verse 2 maintaining tight pocket with added subtle rhythmic fills."
+      },
+      {
+        "role": "Chorus",
+        "startSec": 94.0,
+        "endSec": 120.0,
+        "durationSec": 26.0,
+        "measured": {
+          "localBpm": 112.5,
+          "beatCount": 47,
+          "rmsDbfs": -13.93,
+          "crestFactorDb": 13.93,
+          "stereoWidth": 0.5432,
+          "spectralCentroidHz": 835.0,
+          "rolloff85Hz": 1476.6,
+          "bandEnergyRatio": {
+            "sub30_90": 0.249,
+            "bass90_240": 0.2621,
+            "mid240_2800": 0.4058,
+            "high2800_14k": 0.0803
+          },
+          "midGuitarOnsetsPerSec": 4.73,
+          "highPercOnsetsPerSec": 4.81,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9942
+        },
+        "estimated": {
+          "chordSequence": [
+            "G7",
+            "Dm7",
+            "A7",
+            "Am",
+            "Dm7",
+            "Dm7",
+            "A7",
+            "Am",
+            "Dm",
+            "Dm7",
+            "A7",
+            "Am7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 110.2,
+            "estimatedF0MedianHz": 171.6,
+            "estimatedF0P90Hz": 391.5,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.269
+          },
+          "pannsTopTags": {
+            "Music": 0.8868,
+            "Funk": 0.2619,
+            "Rhythm and blues": 0.1646,
+            "Soul music": 0.1053
+          },
+          "instrumentEntries": [],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Chorus 2 stacked harmonies into instrumental climax."
+      },
+      {
+        "role": "Instrumental Solo",
+        "startSec": 120.0,
+        "endSec": 141.0,
+        "durationSec": 21.0,
+        "measured": {
+          "localBpm": 112.5,
+          "beatCount": 35,
+          "rmsDbfs": -15.02,
+          "crestFactorDb": 15.02,
+          "stereoWidth": 0.4988,
+          "spectralCentroidHz": 791.2,
+          "rolloff85Hz": 1500.0,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2703,
+            "bass90_240": 0.308,
+            "mid240_2800": 0.3419,
+            "high2800_14k": 0.0753
+          },
+          "midGuitarOnsetsPerSec": 5.0,
+          "highPercOnsetsPerSec": 5.1,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9975
+        },
+        "estimated": {
+          "chordSequence": [
+            "C",
+            "Dm7",
+            "A7",
+            "Dm7",
+            "G7",
+            "Dm7",
+            "A7",
+            "Dm7",
+            "Gm7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 109.9,
+            "estimatedF0MedianHz": 165.7,
+            "estimatedF0P90Hz": 234.6,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 4.0
+          },
+          "pannsTopTags": {
+            "Music": 0.8899,
+            "Drum kit": 0.5382,
+            "Bass drum": 0.4147,
+            "Snare drum": 0.3351,
+            "Percussion": 0.254,
+            "Funk": 0.2121,
+            "Rhythm and blues": 0.0522
+          },
+          "instrumentEntries": [
+            "Bass drum",
+            "Drum kit",
+            "Percussion",
+            "Snare drum"
+          ],
+          "instrumentExits": [
+            "Rhythm and blues",
+            "Soul music"
+          ]
+        },
+        "musicalInterpretation": "ICONIC 2:00+ SOLO: expressive pitch-bent, talking analog synth lead with fast bends, staccato bites, stacked brass/keys underneath — zero violin/string tone."
+      },
+      {
+        "role": "Breakdown",
+        "startSec": 141.0,
+        "endSec": 168.0,
+        "durationSec": 27.0,
+        "measured": {
+          "localBpm": 55.69,
+          "beatCount": 25,
+          "rmsDbfs": -16.35,
+          "crestFactorDb": 16.35,
+          "stereoWidth": 0.5224,
+          "spectralCentroidHz": 1323.5,
+          "rolloff85Hz": 2097.7,
+          "bandEnergyRatio": {
+            "sub30_90": 0.0709,
+            "bass90_240": 0.0886,
+            "mid240_2800": 0.726,
+            "high2800_14k": 0.1138
+          },
+          "midGuitarOnsetsPerSec": 3.0,
+          "highPercOnsetsPerSec": 2.78,
+          "drumToBassPocketOffsetMs": 5.33,
+          "motifHalfSimilarity": 0.9873
+        },
+        "estimated": {
+          "chordSequence": [
+            "A7",
+            "A7",
+            "Dm",
+            "Dm7",
+            "A",
+            "Dm",
+            "Dm",
+            "Dm7",
+            "Em7",
+            "Dm",
+            "Dm7",
+            "Dm7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 135.8,
+            "estimatedF0MedianHz": 294.0,
+            "estimatedF0P90Hz": 419.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.481
+          },
+          "pannsTopTags": {
+            "Music": 0.8815,
+            "Rhythm and blues": 0.0877
+          },
+          "instrumentEntries": [
+            "Rhythm and blues"
+          ],
+          "instrumentExits": [
+            "Bass drum",
+            "Drum kit",
+            "Funk",
+            "Percussion",
+            "Snare drum"
+          ]
+        },
+        "musicalInterpretation": "Stripped drums + crisp claps + bass + call-and-response 'Dr. Fonk' chant creating huge dynamic contrast."
+      },
+      {
+        "role": "Climax",
+        "startSec": 168.0,
+        "endSec": 224.0,
+        "durationSec": 56.0,
+        "measured": {
+          "localBpm": 112.5,
+          "beatCount": 103,
+          "rmsDbfs": -14.3,
+          "crestFactorDb": 14.3,
+          "stereoWidth": 0.5439,
+          "spectralCentroidHz": 862.0,
+          "rolloff85Hz": 1628.9,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2496,
+            "bass90_240": 0.2736,
+            "mid240_2800": 0.3878,
+            "high2800_14k": 0.0859
+          },
+          "midGuitarOnsetsPerSec": 3.98,
+          "highPercOnsetsPerSec": 3.86,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9967
+        },
+        "estimated": {
+          "chordSequence": [
+            "A7",
+            "Am",
+            "G7",
+            "Dm",
+            "A7",
+            "Am7",
+            "Dm7",
+            "Dm7",
+            "A7",
+            "Am",
+            "Dm7",
+            "Dm7",
+            "A7",
+            "Am",
+            "Dm7",
+            "Dm7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 107.3,
+            "estimatedF0MedianHz": 168.1,
+            "estimatedF0P90Hz": 308.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.714
+          },
+          "pannsTopTags": {
+            "Music": 0.8918,
+            "Funk": 0.2297,
+            "Rhythm and blues": 0.1585,
+            "Guitar": 0.1032,
+            "Soul music": 0.0953
+          },
+          "instrumentEntries": [
+            "Funk",
+            "Guitar",
+            "Soul music"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Full-band final chorus explosion with soaring falsetto ad-libs trading licks with funk synth lead."
+      },
+      {
+        "role": "Outro",
+        "startSec": 224.0,
+        "endSec": 255.0,
+        "durationSec": 31.0,
+        "measured": {
+          "localBpm": 108.17,
+          "beatCount": 41,
+          "rmsDbfs": -20.41,
+          "crestFactorDb": 20.41,
+          "stereoWidth": 0.4398,
+          "spectralCentroidHz": 756.6,
+          "rolloff85Hz": 1371.1,
+          "bandEnergyRatio": {
+            "sub30_90": 0.1706,
+            "bass90_240": 0.3142,
+            "mid240_2800": 0.4572,
+            "high2800_14k": 0.0558
+          },
+          "midGuitarOnsetsPerSec": 3.55,
+          "highPercOnsetsPerSec": 3.84,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9919
+        },
+        "estimated": {
+          "chordSequence": [
+            "G7",
+            "Dm7",
+            "A7",
+            "Dm7",
+            "Dm7",
+            "Dm7",
+            "A7",
+            "Dm7",
+            "G7",
+            "Dm7",
+            "C#m7",
+            "Am",
+            "N",
+            "N"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 98.6,
+            "estimatedF0MedianHz": 132.1,
+            "estimatedF0P90Hz": 278.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 1.032
+          },
+          "pannsTopTags": {
+            "Music": 0.9063,
+            "Guitar": 0.2604,
+            "Funk": 0.1107,
+            "Piano": 0.0779,
+            "Electric guitar": 0.0669,
+            "Bass guitar": 0.0559,
+            "Drum kit": 0.0529
+          },
+          "instrumentEntries": [
+            "Electric guitar",
+            "Piano"
+          ],
+          "instrumentExits": [
+            "Rhythm and blues",
+            "Soul music"
+          ]
+        },
+        "musicalInterpretation": "Stripped half-time/funk bass + Rhodes filter-sweep jam fading smoothly."
+      }
+    ]
+  },
+  "fabulousKisses": {
+    "schemaVersion": 2,
+    "referenceId": "ref_fabulous_kisses",
+    "title": "Dabeull feat. Jordan Lee & Rude Jude — Fabulous Kisses",
+    "sourceUrl": "https://www.youtube.com/watch?v=zEXhMjcRqVA",
+    "audioPath": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_fabulous_kisses/fabulous_kisses.wav",
+    "status": "ANALYZED",
+    "analysisComplete": true,
+    "provenance": {
+      "measured": {
+        "sampleRate": 48000,
+        "durationSec": 310.947,
+        "globalBpm": 156.25,
+        "tempoStabilityStdBpm": 6.06,
+        "totalBeatsDetected": 802,
+        "globalRmsDbfs": -14.55,
+        "globalStereoWidth": 0.2876,
+        "sectionCount": 8
+      },
+      "estimated": {
+        "hardwareOrSynthNote": "Exact hardware synths, plugins, and mixer settings CANNOT be proven from a stereo mix alone; any instrument/gear resemblance is strictly an estimate."
+      },
+      "userDescribed": [
+        "기타도 끈적하게 들어가고 퍼커션도 소스로 다양하게 들어가고",
+        "남자 보컬이 빡빡하지 않고 여유롭게 자연스럽게 부름",
+        "보컬과 반주 세션의 자연스러운 상호작용과 스튜디오 공간감"
+      ],
+      "musicalInterpretation": [
+        "Laid-back, unhurried male vocal phrasing leaving 30-45% breathing space per bar for sticky funk guitar licks & Rhodes answers.",
+        "Subtle, varied percussion (shakers, congas, snaps, tambourine) sitting cleanly BELOW the main kick/snare without ever masking the beat."
+      ],
+      "modelInstructions": [
+        "Use short, spacious lyric phrases (4-6 syllables per 2 bars) for relaxed laid-back male vocal delivery.",
+        "Feature sticky syncopated rhythm guitar licks and tasteful light percussion interacting with Rhodes/keys in natural studio room ambience."
+      ],
+      "uncontrollable": [
+        "Exact vintage hardware circuit/preset settings",
+        "External reference-WAV audio-prompt conditioning (AudioTokenizer/MERT GGUF not installed locally)",
+        "Exact DAW mix stems of copyrighted stereo reference mixes"
+      ]
+    },
+    "sections": [
+      {
+        "role": "Intro",
+        "startSec": 0.0,
+        "endSec": 32.0,
+        "durationSec": 32.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 75,
+          "rmsDbfs": -15.45,
+          "crestFactorDb": 15.45,
+          "stereoWidth": 0.2616,
+          "spectralCentroidHz": 525.7,
+          "rolloff85Hz": 550.8,
+          "bandEnergyRatio": {
+            "sub30_90": 0.3974,
+            "bass90_240": 0.335,
+            "mid240_2800": 0.2135,
+            "high2800_14k": 0.0518
+          },
+          "midGuitarOnsetsPerSec": 4.09,
+          "highPercOnsetsPerSec": 4.41,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9738
+        },
+        "estimated": {
+          "chordSequence": [
+            "G",
+            "G7",
+            "Cm7",
+            "A#m",
+            "A#m7",
+            "A#",
+            "D#m",
+            "D7",
+            "D#m",
+            "F7",
+            "Fm",
+            "A#m",
+            "A#m",
+            "A#m",
+            "C#",
+            "A#m"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 111.0,
+            "estimatedF0MedianHz": 155.0,
+            "estimatedF0P90Hz": 465.0,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.125
+          },
+          "pannsTopTags": {
+            "Music": 0.9014,
+            "Drum kit": 0.415,
+            "Bass drum": 0.2979,
+            "Snare drum": 0.2301,
+            "Guitar": 0.2258,
+            "Percussion": 0.2018,
+            "Rhythm and blues": 0.1855,
+            "Funk": 0.1042
+          },
+          "instrumentEntries": [
+            "Bass drum",
+            "Drum kit",
+            "Funk",
+            "Guitar",
+            "Music",
+            "Percussion",
+            "Rhythm and blues",
+            "Snare drum"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Lush atmospheric studio groove building with sticky wah/muted funk guitar, warm electric piano, congas/shakers, deep bass."
+      },
+      {
+        "role": "Main Groove",
+        "startSec": 32.0,
+        "endSec": 62.0,
+        "durationSec": 30.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 78,
+          "rmsDbfs": -14.83,
+          "crestFactorDb": 14.83,
+          "stereoWidth": 0.2229,
+          "spectralCentroidHz": 601.7,
+          "rolloff85Hz": 644.5,
+          "bandEnergyRatio": {
+            "sub30_90": 0.402,
+            "bass90_240": 0.3176,
+            "mid240_2800": 0.2132,
+            "high2800_14k": 0.0646
+          },
+          "midGuitarOnsetsPerSec": 5.4,
+          "highPercOnsetsPerSec": 5.43,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9745
+        },
+        "estimated": {
+          "chordSequence": [
+            "D#m7",
+            "Fm",
+            "Fm",
+            "A#m",
+            "A#",
+            "Fm",
+            "Fm7",
+            "A#7",
+            "D#m",
+            "F7",
+            "Fm7",
+            "Fm7",
+            "D#m7",
+            "Cm7",
+            "D#m",
+            "F7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 104.4,
+            "estimatedF0MedianHz": 156.5,
+            "estimatedF0P90Hz": 320.2,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.2
+          },
+          "pannsTopTags": {
+            "Music": 0.8702,
+            "Rhythm and blues": 0.2898,
+            "Funk": 0.1054,
+            "Soul music": 0.0523
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Bass drum",
+            "Drum kit",
+            "Guitar",
+            "Percussion",
+            "Snare drum"
+          ]
+        },
+        "musicalInterpretation": "Sticky syncopated funk guitar + layered Latin/disco percussion (conga, shaker, tambourine, claps) locking effortlessly."
+      },
+      {
+        "role": "Verse",
+        "startSec": 62.0,
+        "endSec": 108.0,
+        "durationSec": 46.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 116,
+          "rmsDbfs": -14.07,
+          "crestFactorDb": 14.07,
+          "stereoWidth": 0.2828,
+          "spectralCentroidHz": 616.9,
+          "rolloff85Hz": 714.8,
+          "bandEnergyRatio": {
+            "sub30_90": 0.3482,
+            "bass90_240": 0.3026,
+            "mid240_2800": 0.2871,
+            "high2800_14k": 0.059
+          },
+          "midGuitarOnsetsPerSec": 4.91,
+          "highPercOnsetsPerSec": 5.0,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9888
+        },
+        "estimated": {
+          "chordSequence": [
+            "A#",
+            "Dm7",
+            "Cm7",
+            "F7",
+            "A#m7",
+            "Cm7",
+            "Cm7",
+            "F7",
+            "Fm7",
+            "Cm7",
+            "Cm7",
+            "F7",
+            "Fm7",
+            "F#",
+            "Cm7",
+            "F7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 103.9,
+            "estimatedF0MedianHz": 144.5,
+            "estimatedF0P90Hz": 311.7,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.587
+          },
+          "pannsTopTags": {
+            "Music": 0.8702,
+            "Rhythm and blues": 0.3004,
+            "Funk": 0.1837,
+            "Soul music": 0.0957,
+            "Guitar": 0.067
+          },
+          "instrumentEntries": [
+            "Guitar",
+            "Soul music"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Ultra-relaxed, breathy, laid-back male vocal sitting unhurried inside the groove with generous breathing space."
+      },
+      {
+        "role": "Chorus",
+        "startSec": 108.0,
+        "endSec": 152.0,
+        "durationSec": 44.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 114,
+          "rmsDbfs": -14.14,
+          "crestFactorDb": 14.14,
+          "stereoWidth": 0.2688,
+          "spectralCentroidHz": 703.5,
+          "rolloff85Hz": 914.1,
+          "bandEnergyRatio": {
+            "sub30_90": 0.3512,
+            "bass90_240": 0.2966,
+            "mid240_2800": 0.2749,
+            "high2800_14k": 0.0742
+          },
+          "midGuitarOnsetsPerSec": 5.45,
+          "highPercOnsetsPerSec": 5.5,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9921
+        },
+        "estimated": {
+          "chordSequence": [
+            "Fm",
+            "A#m",
+            "A#m",
+            "C#",
+            "Fm7",
+            "A#",
+            "A#",
+            "A#m",
+            "D#m7",
+            "Fm7",
+            "Cm7",
+            "D#m7",
+            "D#m",
+            "A#m",
+            "Fm7",
+            "Fm7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 104.5,
+            "estimatedF0MedianHz": 153.8,
+            "estimatedF0P90Hz": 326.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.023
+          },
+          "pannsTopTags": {
+            "Music": 0.873,
+            "Rhythm and blues": 0.3413,
+            "Funk": 0.0816,
+            "Soul music": 0.0649
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Guitar"
+          ]
+        },
+        "musicalInterpretation": "Warm velvet stacked vocal harmonies floating in natural analog studio space with interactive guitar & keys."
+      },
+      {
+        "role": "Breakdown",
+        "startSec": 152.0,
+        "endSec": 195.0,
+        "durationSec": 43.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 111,
+          "rmsDbfs": -17.16,
+          "crestFactorDb": 17.16,
+          "stereoWidth": 0.315,
+          "spectralCentroidHz": 753.7,
+          "rolloff85Hz": 1054.7,
+          "bandEnergyRatio": {
+            "sub30_90": 0.3122,
+            "bass90_240": 0.252,
+            "mid240_2800": 0.3711,
+            "high2800_14k": 0.0611
+          },
+          "midGuitarOnsetsPerSec": 4.65,
+          "highPercOnsetsPerSec": 4.21,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9692
+        },
+        "estimated": {
+          "chordSequence": [
+            "F7",
+            "Fm7",
+            "Cm7",
+            "Cm7",
+            "F7",
+            "Cm7",
+            "D#7",
+            "A#m",
+            "A#m",
+            "D#m7",
+            "Fm7",
+            "A#m",
+            "A#m",
+            "D#m7",
+            "F7",
+            "A#m"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 109.8,
+            "estimatedF0MedianHz": 156.9,
+            "estimatedF0P90Hz": 363.2,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 1.047
+          },
+          "pannsTopTags": {
+            "Music": 0.8504,
+            "Rhythm and blues": 0.1461,
+            "Percussion": 0.1022,
+            "Drum kit": 0.0838,
+            "Soul music": 0.0772,
+            "Funk": 0.0694,
+            "Bass drum": 0.0584
+          },
+          "instrumentEntries": [
+            "Drum kit",
+            "Percussion"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Airy Rhodes/pad spacious breather letting percussion and vocal phrasing breathe."
+      },
+      {
+        "role": "Instrumental Solo",
+        "startSec": 195.0,
+        "endSec": 245.0,
+        "durationSec": 50.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 129,
+          "rmsDbfs": -13.59,
+          "crestFactorDb": 13.59,
+          "stereoWidth": 0.3128,
+          "spectralCentroidHz": 771.4,
+          "rolloff85Hz": 949.2,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2909,
+            "bass90_240": 0.2731,
+            "mid240_2800": 0.3569,
+            "high2800_14k": 0.0753
+          },
+          "midGuitarOnsetsPerSec": 5.18,
+          "highPercOnsetsPerSec": 5.28,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9958
+        },
+        "estimated": {
+          "chordSequence": [
+            "A#m",
+            "F7",
+            "D#",
+            "D#m",
+            "B7",
+            "F7",
+            "F7",
+            "Fm",
+            "A#",
+            "A#",
+            "Dm7",
+            "Cm7",
+            "F7",
+            "Fm7",
+            "C7",
+            "Cm7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 105.3,
+            "estimatedF0MedianHz": 155.6,
+            "estimatedF0P90Hz": 316.1,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.04
+          },
+          "pannsTopTags": {
+            "Music": 0.8666,
+            "Rhythm and blues": 0.3079,
+            "Soul music": 0.1043,
+            "Funk": 0.085
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Drum kit",
+            "Percussion"
+          ]
+        },
+        "musicalInterpretation": "Expressive singing analog lead with vocal-like bends/ad-libs layered over interactive funk guitar & keys."
+      },
+      {
+        "role": "Climax",
+        "startSec": 245.0,
+        "endSec": 285.0,
+        "durationSec": 40.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 102,
+          "rmsDbfs": -14.35,
+          "crestFactorDb": 14.35,
+          "stereoWidth": 0.2955,
+          "spectralCentroidHz": 639.4,
+          "rolloff85Hz": 703.1,
+          "bandEnergyRatio": {
+            "sub30_90": 0.3526,
+            "bass90_240": 0.3127,
+            "mid240_2800": 0.2704,
+            "high2800_14k": 0.0608
+          },
+          "midGuitarOnsetsPerSec": 4.45,
+          "highPercOnsetsPerSec": 4.8,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9963
+        },
+        "estimated": {
+          "chordSequence": [
+            "Fm7",
+            "D#m",
+            "C7",
+            "F7",
+            "Fm",
+            "D#m7",
+            "F#",
+            "F7",
+            "D#m",
+            "Fm7",
+            "Fm",
+            "A#m",
+            "A#",
+            "A#m",
+            "A#m",
+            "A#m"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 104.0,
+            "estimatedF0MedianHz": 154.1,
+            "estimatedF0P90Hz": 313.7,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.7
+          },
+          "pannsTopTags": {
+            "Music": 0.9058,
+            "Rhythm and blues": 0.1779,
+            "Funk": 0.1161,
+            "Drum kit": 0.0904,
+            "Soul music": 0.0706,
+            "Bass drum": 0.0629
+          },
+          "instrumentEntries": [
+            "Bass drum",
+            "Drum kit"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Rich full-ensemble groove with all percussion, sticky guitar, warm keys, and ad-libs conversing."
+      },
+      {
+        "role": "Outro",
+        "startSec": 285.0,
+        "endSec": 310.0,
+        "durationSec": 25.0,
+        "measured": {
+          "localBpm": 156.25,
+          "beatCount": 59,
+          "rmsDbfs": -13.83,
+          "crestFactorDb": 13.83,
+          "stereoWidth": 0.3112,
+          "spectralCentroidHz": 631.3,
+          "rolloff85Hz": 691.4,
+          "bandEnergyRatio": {
+            "sub30_90": 0.3255,
+            "bass90_240": 0.2834,
+            "mid240_2800": 0.3376,
+            "high2800_14k": 0.0495
+          },
+          "midGuitarOnsetsPerSec": 5.08,
+          "highPercOnsetsPerSec": 5.04,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9953
+        },
+        "estimated": {
+          "chordSequence": [
+            "D#m7",
+            "F7",
+            "C#",
+            "D#m7",
+            "D#m",
+            "F7",
+            "C#",
+            "A#m7",
+            "A#m",
+            "F7",
+            "Fm7",
+            "D#m7",
+            "A#m",
+            "A#m",
+            "D#m",
+            "F7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 107.0,
+            "estimatedF0MedianHz": 156.0,
+            "estimatedF0P90Hz": 347.9,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.32
+          },
+          "pannsTopTags": {
+            "Music": 0.8711,
+            "Funk": 0.1306,
+            "Rhythm and blues": 0.0857,
+            "Soul music": 0.0686
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Bass drum",
+            "Drum kit"
+          ]
+        },
+        "musicalInterpretation": "Unrushed studio vamp fading naturally into warm analog room tail."
+      }
+    ]
+  },
+  "afterHoursFeatureMap": {
+    "project_name": "AFTER HOURS",
+    "target_bpm": 108.0,
+    "target_key": "E minor",
+    "chord_progression": [
+      "Em9",
+      "A13",
+      "Cmaj9",
+      "B9"
+    ],
+    "sources": [
+      {
+        "source_id": "core_f2",
+        "title": "AFTER HOURS F2 Approved Core Groove (song_89826d564e)",
+        "role": "core_identity",
+        "adopt_features": [
+          "108 bpm tight linn-style funk drum pocket",
+          "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+          "analog warmth"
+        ],
+        "exclude_features": [
+          "looping identical 2nd half",
+          "muffled ducked fills"
+        ],
+        "target_sections": [
+          "ALL"
+        ],
+        "priority": 1
+      },
+      {
+        "source_id": "ref_dr_fonk",
+        "title": "DR. Fonk",
+        "role": "groove_solo_reference",
+        "adopt_features": [
+          "punchy syncopated pitch-bent analog synth solo",
+          "deep sub-bass pocket",
+          "dynamic breakdown-to-climax contrast"
+        ],
+        "exclude_features": [
+          "crowded chant vocals overwriting relaxed mood",
+          "fast aggressive vocal rap"
+        ],
+        "target_sections": [
+          "Intro",
+          "Instrumental Solo",
+          "Breakdown",
+          "Climax"
+        ],
+        "priority": 2
+      },
+      {
+        "source_id": "ref_fabulous_kisses",
+        "title": "Fabulous Kisses",
+        "role": "vocal_texture_reference",
+        "adopt_features": [
+          "sticky syncopated wah-funk rhythm guitar",
+          "relaxed airy male soul vocal phrasing",
+          "light diverse percussion & warm studio space"
+        ],
+        "exclude_features": [
+          "full competing drum breaks",
+          "dense crowded verse lyrics"
+        ],
+        "target_sections": [
+          "Intro",
+          "Main Groove",
+          "Verse",
+          "Chorus",
+          "Post-Chorus",
+          "Outro"
+        ],
+        "priority": 2
+      }
+    ],
+    "conflict_resolution_rules": [
+      "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+      "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+      "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+    ]
+  },
+  "compiledSectionPrompts": {
+    "Intro": {
+      "sectionRole": "Intro",
+      "activeSources": [
+        "core_f2",
+        "ref_dr_fonk",
+        "ref_fabulous_kisses"
+      ],
+      "styleTags": "1980s french boogie funk, modern disco soul, 108 bpm, E minor, instrumental, 108 bpm tight linn-style funk drum pocket, deep punchy Em9-A13-Cmaj9-B9 bassline motif, analog warmth, punchy syncopated pitch-bent analog synth solo, deep sub-bass pocket, dynamic breakdown-to-climax contrast",
+      "adoptedFeatures": [
+        "108 bpm tight linn-style funk drum pocket",
+        "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+        "analog warmth",
+        "punchy syncopated pitch-bent analog synth solo",
+        "deep sub-bass pocket",
+        "dynamic breakdown-to-climax contrast"
+      ],
+      "conflictRulesApplied": [
+        "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+        "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+        "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+      ]
+    },
+    "Verse": {
+      "sectionRole": "Verse",
+      "activeSources": [
+        "core_f2",
+        "ref_fabulous_kisses"
+      ],
+      "styleTags": "1980s french boogie funk, modern disco soul, 108 bpm, E minor, smooth male vocal, 108 bpm tight linn-style funk drum pocket, deep punchy Em9-A13-Cmaj9-B9 bassline motif, analog warmth, sticky syncopated wah-funk rhythm guitar, relaxed airy male soul vocal phrasing, light diverse percussion & warm studio space",
+      "adoptedFeatures": [
+        "108 bpm tight linn-style funk drum pocket",
+        "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+        "analog warmth",
+        "sticky syncopated wah-funk rhythm guitar",
+        "relaxed airy male soul vocal phrasing",
+        "light diverse percussion & warm studio space"
+      ],
+      "conflictRulesApplied": [
+        "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+        "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+        "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+      ]
+    },
+    "Chorus": {
+      "sectionRole": "Chorus",
+      "activeSources": [
+        "core_f2",
+        "ref_fabulous_kisses"
+      ],
+      "styleTags": "1980s french boogie funk, modern disco soul, 108 bpm, E minor, smooth male vocal, 108 bpm tight linn-style funk drum pocket, deep punchy Em9-A13-Cmaj9-B9 bassline motif, analog warmth, sticky syncopated wah-funk rhythm guitar, relaxed airy male soul vocal phrasing, light diverse percussion & warm studio space",
+      "adoptedFeatures": [
+        "108 bpm tight linn-style funk drum pocket",
+        "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+        "analog warmth",
+        "sticky syncopated wah-funk rhythm guitar",
+        "relaxed airy male soul vocal phrasing",
+        "light diverse percussion & warm studio space"
+      ],
+      "conflictRulesApplied": [
+        "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+        "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+        "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+      ]
+    },
+    "Instrumental Solo": {
+      "sectionRole": "Instrumental Solo",
+      "activeSources": [
+        "core_f2",
+        "ref_dr_fonk"
+      ],
+      "styleTags": "1980s french boogie funk, modern disco soul, 108 bpm, E minor, instrumental, 108 bpm tight linn-style funk drum pocket, deep punchy Em9-A13-Cmaj9-B9 bassline motif, analog warmth, punchy syncopated pitch-bent analog synth solo, deep sub-bass pocket, dynamic breakdown-to-climax contrast",
+      "adoptedFeatures": [
+        "108 bpm tight linn-style funk drum pocket",
+        "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+        "analog warmth",
+        "punchy syncopated pitch-bent analog synth solo",
+        "deep sub-bass pocket",
+        "dynamic breakdown-to-climax contrast"
+      ],
+      "conflictRulesApplied": [
+        "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+        "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+        "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+      ]
+    },
+    "Breakdown": {
+      "sectionRole": "Breakdown",
+      "activeSources": [
+        "core_f2",
+        "ref_dr_fonk"
+      ],
+      "styleTags": "1980s french boogie funk, modern disco soul, 108 bpm, E minor, instrumental, 108 bpm tight linn-style funk drum pocket, deep punchy Em9-A13-Cmaj9-B9 bassline motif, analog warmth, punchy syncopated pitch-bent analog synth solo, deep sub-bass pocket, dynamic breakdown-to-climax contrast",
+      "adoptedFeatures": [
+        "108 bpm tight linn-style funk drum pocket",
+        "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+        "analog warmth",
+        "punchy syncopated pitch-bent analog synth solo",
+        "deep sub-bass pocket",
+        "dynamic breakdown-to-climax contrast"
+      ],
+      "conflictRulesApplied": [
+        "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+        "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+        "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+      ]
+    },
+    "Climax": {
+      "sectionRole": "Climax",
+      "activeSources": [
+        "core_f2",
+        "ref_dr_fonk"
+      ],
+      "styleTags": "1980s french boogie funk, modern disco soul, 108 bpm, E minor, smooth male vocal, 108 bpm tight linn-style funk drum pocket, deep punchy Em9-A13-Cmaj9-B9 bassline motif, analog warmth, punchy syncopated pitch-bent analog synth solo, deep sub-bass pocket, dynamic breakdown-to-climax contrast",
+      "adoptedFeatures": [
+        "108 bpm tight linn-style funk drum pocket",
+        "deep punchy Em9-A13-Cmaj9-B9 bassline motif",
+        "analog warmth",
+        "punchy syncopated pitch-bent analog synth solo",
+        "deep sub-bass pocket",
+        "dynamic breakdown-to-climax contrast"
+      ],
+      "conflictRulesApplied": [
+        "Never mix DR. Fonk's energetic solo synth lead over lead vocal phrases; synth lead enters ONLY in Instrumental Solo or brief vocal-rest call-and-response.",
+        "Preserve F2's 108 BPM E minor Em9->A13->Cmaj9->B9 identity across Verse/Chorus; borrow harmonic shift ONLY in Bridge.",
+        "Borrow Fabulous Kisses' relaxed vocal pacing and sticky guitar texture without reducing F2's sub-bass punch."
+      ]
+    }
+  }
+}

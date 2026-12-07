@@ -57,3 +57,40 @@
 - **`PRODUCTION_CANDIDATE`**: FluidSynth SF3 multi-sampled instruments (`sf-*`), `pro-drum-rack`, `pro-synth-analog`, `pro-synth-fm`, `pro-sampler` (`autoSelectInProduction: true` when runtime ready; honest realism limitations reported, e.g. SF3 clean guitar vs real R&B guitar).
 - **`USER_APPROVED`**: Instruments or external AU/VST3 plugins explicitly approved by the user after listening.
 - **`UNAVAILABLE`**: Missing local runtime/SoundFont or unverified host plugins.
+
+---
+
+## 4. Phase 07 Quality Recovery & Musical Integrity Amendments (Permanent · 2026-12-08)
+
+Enforced programmatically via `engine/production_intelligence/`:
+
+1. **DAW Hold Until Song-Level Musical Quality Proven:** No DAW UI/timeline expansion, MCP tool growth, new VST installation, or reckless model hunting while full-song musical quality is unverified.
+2. **Main Production Path vs Excluded Paths:**
+   - **Main Path:** **YuE2 Native Full-Mix Generation + Sequential Musical Continuation** (`source_tokens` chaining from the latest approved parent, NEVER re-branching every section from the initial seed!).
+   - **Permanently Excluded from Main Path:** Splicing unrelated separately generated YuE2 takes together, layering external Apple Loops/drum breaks on top of native drums, raw NumPy synth hero solos, replacing an entire cohesive band with rule-based MIDI/EXS24 playback, and regenerating a whole new song from scratch on every edit.
+3. **Time Alignment & Stretch Guard (`time_alignment.py`):**
+   - Non-pitch-preserving `np.interp` / linear resampling of musical audio is **FORBIDDEN**.
+   - Initial stretch guard is **`±1.0%`**; candidates requiring `> ±1.0%` are rejected/regenerated rather than forcibly warped (pitch-preserving `Signalsmith Stretch` is used only within safe bounds or audited exceptions).
+4. **Crossfade Context Guard (`crossfade_guard.py`):**
+   - Crossfading incoming audio into empty/silent timeline samples (`< -60 dBFS`) is **FORBIDDEN** (eliminates downbeat kick/chord attack cuts). Crossfades require genuine overlapping tail/pre-roll context placed strictly before Beat 1.
+5. **Duplicate Rhythm & Drum Fill Guard (`rhythm_collision.py`):**
+   - Full drum breaks (`FULL_DRUM_BREAK`) or snare-body masking layers are automatically blocked from overlaying existing base drums.
+   - Drum fills default to **YuE2-native generation**; band-wide ducking (`-12 dB`) and timbrally mismatched bright external snare swaps are forbidden.
+6. **Pre-Production VST/Sample Tuning Gate (`instrument_tuning.py`):**
+   - Any VST3 (`Surge XT`/`Dexed`) or sample preset MUST pass automated F0, octave-offset, fine-tuning (`±18c`), pitch-bend up/down range, and sustain-wobble probing BEFORE production use.
+7. **Context-Aware Harmonic Verification (`harmonic_context.py`):**
+   - Harmony MUST be evaluated against per-bar chord context (crediting chord tones like `A13`'s `C#` and `B9`/`B7`'s `D#`, valid tensions, passing notes, chromatic approaches, and resolved cadences) rather than naive global key-scale clash percentages.
+8. **Honest Reference & Positive-Only YuE2 Prompting (`reference_v2.py`):**
+   - Reference analysis MUST separate `measured`, `estimated`, `user_described`, `musical_interpretation`, `model_instructions`, and `uncontrollable`, and refuses to claim completion when only a URL is provided without accessible audio.
+   - Never claim unsupported external-WAV audio conditioning when `AudioTokenizer/MERT` weights are absent.
+   - Never include negative timbre tokens (`"zero violin"`, `"no strings"`) in YuE2 `style` prompts (they activate those timbres in attention); use **positive-only timbre descriptions**.
+9. **Vocal Integrity & Dryness Honesty (`vocal_intelligence.py`):**
+   - Co-generated native vocal+band mixes take priority over pasting Demucs-separated vocals onto separate beds.
+   - Lyrics must pass relaxed syllable spacing validation BEFORE generation; layback and syncopation are never penalized as timing errors.
+   - Demucs-separated vocals MUST be explicitly labeled `SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY` (never falsely called 100% True Dry).
+10. **Revision Change Budget, Dual-Condition Gate & Rollback (`revision_guard.py`):**
+    - Default **Change Budget = 1 musical variable per revision** (no shotgun multi-variable edits).
+    - Every revision requires BOTH (1) verified improvement on the requested element AND (2) zero regression on preserved strengths (`prefixExact`, audio/rhythm/harmonic integrity).
+    - Rejected revisions are NEVER patched on top of; always roll back to the **last user-approved parent** and separate rejected takes under `99_rejected_research/`.
+11. **Subjective Musical Quality Honesty (`quality_gate_v2.py`):**
+    - Automated metrics (LUFS, BPM, Chroma, PANNs) NEVER grant subjective musical `PASS`. Final approval strictly remains `AGENT_AUDITED_USER_UNVERIFIED` / `MUSICAL_QUALITY_UNVERIFIED` until the user listens and approves.

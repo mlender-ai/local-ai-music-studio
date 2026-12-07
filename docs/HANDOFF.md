@@ -1,6 +1,40 @@
 # HANDOFF.md — Multi-Agent Handoff
 
-## Snapshot
+> **⚠️ DAW DEVELOPMENT ON HOLD (Phase 07 · 2026-12-08)**  
+> **현재 DAW UI/타임라인, 독립 세션 확장, MCP 도구 추가, 신규 VST/모델 설치, 프로젝트 아키텍처 재설계는 전면 HOLD 상태입니다.**  
+> Phase 07에서는 오직 공통 음악 제작 지능(`engine/production_intelligence/`)과 실제 음원 완성도 회복(Gates 1–7)에만 집중했습니다.
+
+## Phase 07 Snapshot (`feat/music-production-intelligence-recovery`)
+
+- **Base Branch / Commit:** `handoff/phase062-after-hours-gaps` @ `7ff7d704ea1beae9a5de4b8a60afaacc58d96cd3`
+- **Active Working Branch:** `feat/music-production-intelligence-recovery`
+- **New Genre-Agnostic Production Engine (`engine/production_intelligence/`):**
+  - `time_alignment.py` · `crossfade_guard.py` · `rhythm_collision.py` · `instrument_tuning.py` · `harmonic_context.py` · `audio_integrity.py` · `reference_v2.py` · `composition_plan.py` · `continuation_engine.py` · `vocal_intelligence.py` · `revision_guard.py` · `quality_gate_v2.py`
+- **Key Technical Discoveries Corrected vs Prior Handoff:**
+  1. **YuE2 Long-Form Capacity (Refuted 16–44 Bar Myth):** Compiled `yue-synth` (`prompt.h`/`sampling.h`/`pipeline.h`) supports `YUE2_CONTEXT = 24,576`, `ABC <= 4,096` tokens, `semantic <= 9,000` frames (**`360.0s`**), and single-chunk NAR up to **`~451s`** using only **`~5.6–5.7 GB` RAM** on 24 GiB Apple Silicon.
+  2. **YuE2 Audio Conditioning Honesty:** Only `YuE2-3B-Q8_0.gguf` and `YuE2-Vae-F32.gguf` are installed locally. External reference-WAV audio-prompt conditioning (`AudioTokenizer/MERT` GGUF) is **NOT** installed; native `source_tokens` continuation works strictly on YuE2-generated semantic tokens (such as `F2`).
+  3. **YuE2 Negative-Prompt Trap:** Including negative timbre words (`"zero violin"`, `"zero strings"`) in `style` triggers those instruments in attention! Always use **positive-only timbre prompts**.
+  4. **Sequential Continuation > Multi-Take Splicing:** Chaining approved parent tokens (`F2 → Gate 4 → Gate 6 → Gate 7 v2`) eliminated `v8`'s `-7.6` to `-20.9 dB` empty-timeline downbeat cuts, `np.interp` `+32.6c` pitch warp, `v7`'s `-12 dB` ducked fills, and `v9`'s drum-break collisions while achieving `timbreCos = 0.9946`, `PANNsCos = 0.9998`, and `100%` `prefixExact=True`.
+- **Reproducible Phase 07 Commands:**
+  ```bash
+  # Gate 1 failure reproduction + Phase 03-09 intelligence unit/Hypothesis tests (22 tests)
+  .venv/bin/pytest -v tests/test_phase070_gate1_failure_detection.py tests/test_phase070_production_intelligence.py
+
+  # Staged real-audio Phase 07 scripts
+  .venv/bin/python scripts/production/phase070_exp1_ref_and_gate3.py
+  .venv/bin/python scripts/production/phase070_exp2_gate4_and_gate5.py
+  .venv/bin/python scripts/production/phase070_exp3_longform_and_gate6.py
+  .venv/bin/python scripts/production/phase070_gate7_v2_section_targeted.py
+  ```
+- **Local Audio Deliverables (`outputs/exports/Phase070_Quality_Recovery/` — gitignored WAVs):**
+  - Validated full-song candidate (3:09): `06_gate7_full_song_candidate/AFTER_HOURS_Phase07_Gate7_FullSong_v2.wav` (`AGENT_AUDITED_USER_UNVERIFIED`) + `Instrumental_Bed.wav` + `Separated_Vocal_NOT_TRUE_DRY.wav`
+  - Staged Gate 2–6 artifacts: `00_approved_baselines/` … `05_gate6_sequential_continuation_and_longform_bench/`
+  - Isolated rejected research takes: `99_rejected_research/`
+- **Full Audit & Evidence Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
+
+---
+
+## Previous DAW Snapshot (On Hold)
 
 - **Base Commit:** `a5085de` (`main`)
 - **Integration Branch:** `develop/ai-native-daw`
