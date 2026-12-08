@@ -7,3 +7,4 @@
 | 2026-11-27 | [Signalsmith Stretch](https://github.com/Signalsmith-Audio/signalsmith-stretch) | 오디오 클립의 독립적 템포·피치 변환 | ADOPTED | [상세](candidates/signalsmith-audio--signalsmith-stretch.md) |
 | 2026-12-01 | [mir_eval](https://github.com/mir-evaluation/mir_eval) | 음악 분석 독립 정답 벤치마크 | NOMINATED | [상세](candidates/mir-evaluation--mir_eval.md) |
 | 2026-12-03 | [Hypothesis](https://github.com/HypothesisWorks/hypothesis) | 부분 음원 편집 PCM 보존 경계 조건 자동 검증 | ADOPTED | [상세](candidates/hypothesisworks--hypothesis.md) |
+| 2026-12-09 | [pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | 기존 LUFS/LRA 측정기의 독립 검증 및 레벨 매칭 청취 비교 | NOMINATED | [상세](candidates/csteinmetz1--pyloudnorm.md) |
