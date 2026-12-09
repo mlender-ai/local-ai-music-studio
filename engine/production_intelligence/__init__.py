@@ -68,6 +68,8 @@ from .time_alignment import (
     compare_time_alignment_quality,
 )
 from .vocal_intelligence import (
+    audit_instrumental_session_pocket,
+    audit_vocal_melodic_contour,
     describe_vocal_asset_honesty,
     evaluate_vocal_compatibility_gate,
     validate_vocal_lyric_spacing,
@@ -116,6 +118,8 @@ __all__ = [
     "validate_vocal_lyric_spacing",
     "evaluate_vocal_compatibility_gate",
     "describe_vocal_asset_honesty",
+    "audit_vocal_melodic_contour",
+    "audit_instrumental_session_pocket",
     "RevisionRequest",
     "enforce_change_budget",
     "compare_parent_vs_candidate",

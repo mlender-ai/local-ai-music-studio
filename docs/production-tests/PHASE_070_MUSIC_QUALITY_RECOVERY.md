@@ -115,19 +115,48 @@ Following direct user listening critique of Gate 7 v2 (*"기타 개이상하고 
      - `1:54–2:15`: **Clean Singing Analog Synth Solo** (`"Woo!"` funk drop — zero wah/creak/violin)
      - `2:15–2:32`: **Earned Explosive Final Chorus Climax** (returns to the exact `AFTER HOURS` hook + `F2` groove at full band power)
      - `2:32–2:42.5`: **Natural Vocoder + Rhodes Studio Outro** (`natural_eos_stop_token`)
-   - **Verified Objective Metrics (`gate7_v3_dynamic_full_song_report.json`):** `AudioInt=PASS`, `HarmAvoid=16.7%`, `VocalGate=PASS` (`fit=86.9%`, `timbreCos=0.9985`), `DynRange=14.84 dB`, `PANNsCos=0.9936`, `prefixExact=True`. Final subjective verdict remains **`AGENT_AUDITED_USER_UNVERIFIED`** until user listening.
+   - **Verified Objective Metrics (`gate7_v3_dynamic_full_song_report.json`):** `AudioInt=PASS`, `HarmAvoid=16.7%`, `VocalGate=PASS` (`fit=86.9%`, `timbreCos=0.9985`), `DynRange=14.84 dB`, `PANNsCos=0.9936`, `prefixExact=True`. **User Listening Outcome: REJECTED** (*"음율이 없어"*, *"1분 56초 솔로도 아니야"*) — archived cleanly to `99_rejected_research/rejected_v3_user_critique_no_melody_bad_156_solo.wav`.
 
 ---
 
-## 07. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
+## 07. Phase 07 v4 Revision — Deep *You & I* Vocal & `2:24+` Session Recovery (`YOU_AND_I_Phase07_v4_*`)
+
+Following user rejection of `v3` and provision of the full lyrics plus **Dabeull — *"You & I"*** (`https://www.youtube.com/watch?v=2e8x3fFZP3Q`), we conducted a full 6-stem CPU `htdemucs_6s` analysis (`docs/production-tests/phase070_data/ref_you_and_i_deep_analysis.json`) and upgraded `engine/production_intelligence/vocal_intelligence.py` with two permanent reusable gates: `audit_vocal_melodic_contour()` and `audit_instrumental_session_pocket()`.
+
+### 7.1 Deep Reference Findings (*You & I* vs Rejected `v3`)
+1. **Vocal Expressiveness (`음율`):**
+   - *You & I* (`114.84 BPM`, `C#m/E` soulful boogie): Chorus keeps **`rest=0.48–0.55`** breathing space, wide lush stereo harmony stacks (`width=0.70–0.72`, Bridge `1.021`), smooth contour turns (`3–7` vs `v3`'s jagged `19–22`), and dramatic contrast between soaring sustained `"You~~~ and I~~~"` hook notes and tight syncopated answer lines.
+   - `v3` failed because hand-typed stiff ABC blocks (`z4 B4 d4 B4`, `g4 e2d2 B2d2 e2g2`) overrode YuE2's own songwriting model, collapsing Chorus breathing space to `rest=0.06–0.11`.
+2. **`2:24+` Band Session vs `v3`'s Rejected `1:56` Classical-Arpeggio Solo:**
+   - *You & I* `2:24–3:29`: Center-locked slapping Minimoog synth bass is king (`-14.2 dB`, `width=0.145`) locked to dry 80s LinnDrum (`-17.5 dB`), with `2:24–2:38` slow sensual pitch-bent analog synth lead (`other: rest=0.64`) → `2:38–2:42` bass/drum turnaround → `2:42–3:04` clean funk guitar stepping up `+7.5 dB` (`-26.4 dB`, `rest=0.78`, `2.84 onsets/s`) trading with wide stereo 1980s FM bell-Rhodes riffs (`width=0.831`).
+   - `v3` `1:56` solo collapsed bass (`-35.5 dB`) & drums (`-36.9 dB`) while dense hand-typed 8th-note ABC scale runs drove `other` to `6.14 onsets/s` (`rest=0.44`).
+
+### 7.2 Three-Stage Ear-Verified Production Lineage (YuE2 Autonomous CoT → Pure-Token Continuation)
+1. **Proof 1 (`08_v4_you_and_i_proof1/`, 3 candidates × 78s):** Tested YuE2 autonomous `cot="full"`, `abc=""` songwriting (Cand A `s9101`, Cand B `s9102`) vs hand-crafted sustained-hook ABC (Cand C `s9103`). All 3 passed `audit_vocal_melodic_contour()`. **Winner by direct ear audition:** `v4_proof1_B_yue2_cot_112_s9102` — YuE2 composed its own `110 BPM / Em` (`Am7–Em7`) Parisian boogie-funk intro, silky smooth male R&B Verse 1, and an unforgettable octave-up soaring vocoder/falsetto `"You~~~ and I~~~"` Chorus 1 hook (`"Am7"A4b8g3g-`, `V: Ins = Z4|` during vocals, `maxSust=0.91s`). Headroom-trimmed `-1.35 dB` (`peak=0.885`) and anchored cleanly at `53.48s` (exact end of Chorus 1 Cycle 1).
+2. **Hop 1 (`09_v4_you_and_i_hop1_vocal_body/`, `53.48s → 150.0s`):** Compared extended-ABC (`s9201`) vs pure semantic-token continuation (`s9202`, `cot="off"`, `abc=""`). **Winner:** `v4_hop1_B_pure_tokens_s9202` (`prefixExact=True`, `AudioInt=PASS`, `HarmAvoid=16.5%`, `DynRange=5.72 dB`) — 100% verbatim Verse 2 lyrics with rhythmic `"Hey!"` bounce (`1:09–1:26`), ad-lib-lifted Chorus 2 (`1:26–1:44`), breathtaking drums-dropped gospel-soul Rhodes Bridge (`1:44–2:20`), and explosive Final Chorus entry (`2:20`). Anchored cleanly at `149.12s` (`3728` frames, exact breath after *"No love or tenderness"*).
+3. **Hop 2 (`10_v4_you_and_i_full_song_224_session/`, `149.12s → natural EOS`):** Generated two verified, natural-ending 24-bit PCM masters (`docs/production-tests/phase070_data/phase070_v4_full_song_audit.json`):
+   - **Primary Master — `YOU_AND_I_Phase07_v4_Master_FullLyrics_FunkSession.wav` (`2:57.8`, `s9301`):**
+     - `0:00–2:29.12`: Sample-exact Hop 1 B (`prefDiff=1e-7`, `prefixSampleExact=True`)
+     - `2:29.12–2:44`: Finishes Final Chorus + soaring *"You know there's nothing I could do"* harmony
+     - `2:44–2:54`: Bouncy talkbox/synth/bass/clean-guitar funk closing session
+     - `2:55–2:57.8`: Band stops cleanly on the beat for an intimate closing line: *"You know there's nothing I could do."* (`natural_eos_stop_token`)
+     - **Metrics:** `peak=-1.01 dBFS`, `AudioInt=PASS`, `HarmAvoid=16.8%`, `VocalGate=PASS` (`fit=88.3%`, `timbreCos=0.9922`, `rest=0.386`), Chorus 1 `PASS` (`span=21.0st`, `maxSust=0.92s`, `width=0.534`), Bridge `maxSust=1.16s`. Full `0:00–2:57.8` ear-audited across 4 slices (`AGENT_AUDITED_USER_UNVERIFIED`).
+   - **Extended `2:24`-Style Instrumental Session Edition — `YOU_AND_I_Phase07_v4_ExtendedSession_224Style.wav` (`3:11.1`, `s9302`):**
+     - `0:00–2:29.12`: Identical sample-exact Hop 1 B (`prefDiff=1e-7`, `prefixSampleExact=True`)
+     - `2:29.12–2:55`: Finishes Final Chorus + stacked `"Ahhhh yeah~~"` choir build into crisp drum-fill break (`2:55`)
+     - `2:55–3:11.1`: **16-second pure instrumental (`vocals=-86.75 dB`) Dabeull `2:24`-style band session** — slapping Minimoog bass (`-20.36 dB`) + dry drums (`-21.86 dB`) + slow expressive pitch-bent analog synth lead (`-28.99 dB`, **`SessionOtherPocket=PASS`: `3.03 onsets/s`, `rest=0.556`**) + clean funk guitar (`-36.67 dB`, **`SessionGuitarPocket=PASS`: `1.10 onsets/s`, `rest=0.926`**) (`natural_eos_stop_token`)
+     - **Metrics:** `peak=-1.05 dBFS`, `AudioInt=PASS`, `HarmAvoid=16.5%`, `VocalGate=PASS` (`fit=87.8%`, `timbreCos=0.9963`, `rest=0.426`). Honest note: closes purely instrumentally without singing the final lyric line *"You know there's nothing I could do"*. Status: **`AGENT_AUDITED_USER_UNVERIFIED`**.
+
+---
+
+## 08. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
 
 All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (kept local per `.gitignore` policy):
 - `00_approved_baselines/`: `F2_core_groove_song_89826d564e.wav`, `s2_native_vocal_band_song_771fd2a329.wav`
-- `01_ref_benchmark_phase035/`: Multi-seed A/B/C WAVs + `phase035_benchmark_report.json`
-- `02_gate3_groove_ref_candidates/`: 3 ear-verified 27s groove/reference candidates
-- `03_gate4_vocal_cohesion/`: `gate4_A_v2_clean_cogenerated.wav` (winner) vs `gate4_B_separated_vocal_on_f2_bed.wav`
-- `04_gate5_selective_improvement/`: `gate5_parent_before.wav` vs `gate5_v2_cand_drfonk_solo.wav` (1-variable A/B)
-- `05_gate6_sequential_continuation_and_longform_bench/`: `longform_A_single_native_90s.wav`, `gate6_B_hop2_62s.wav`, `gate6_B_hop3_sequential_90s.wav`, `phase052_and_gate6_report.json`
-- `07_v3_revision_proof1_vocoder_rapv2/`: `proof1_clean_vocoder_rapv2_s7902.wav` (clean guitar + vocoder chorus + rap V2 proof)
-- `06_gate7_full_song_candidate/`: **`AFTER_HOURS_Phase07_v3_DynamicFullSong.wav`** (latest 2:42.5 dynamic full-song candidate), `AFTER_HOURS_v3_Instrumental_Bed.wav`, `AFTER_HOURS_v3_Separated_Vocal_NOT_TRUE_DRY.wav`, `gate7_v3_dynamic_full_song_report.json`
-- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`, `rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav`, `rejected_v3_proof1_s7901_garbled_diction.wav`)
+- `01_ref_benchmark_phase035/` … `07_v3_revision_proof1_vocoder_rapv2/`: Staged Gates 3–6 & v3 Proof 1 evidence
+- `08_v4_you_and_i_proof1/`: `v4_proof1_B_yue2_cot_112_s9102.wav` (CoT melodic winner) + A/C comparison takes
+- `09_v4_you_and_i_hop1_vocal_body/`: `v4_hop1_B_pure_tokens_s9202.wav` (2:30 full vocal body winner) + `v4_hop1_A_extended_abc_s9201.wav`
+- `10_v4_you_and_i_full_song_224_session/`:
+  - **`YOU_AND_I_Phase07_v4_Master_FullLyrics_FunkSession.wav`** (`2:57.8`, Primary Master — 100% verbatim lyrics + funk session + mic-drop outro) + `_Instrumental_Bed.wav` + `_Separated_Vocal_NOT_TRUE_DRY.wav`
+  - **`YOU_AND_I_Phase07_v4_ExtendedSession_224Style.wav`** (`3:11.1`, Extended `2:24`-Style Pure Instrumental Session Edition) + `_Instrumental_Bed.wav` + `_Separated_Vocal_NOT_TRUE_DRY.wav`
+- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`, `rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav`, `rejected_v3_proof1_s7901_garbled_diction.wav`, **`rejected_v3_user_critique_no_melody_bad_156_solo.wav`**)

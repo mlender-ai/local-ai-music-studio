@@ -286,3 +286,180 @@ def describe_vocal_asset_honesty(
             else "Vocals and accompaniment were co-generated natively inside YuE2."
         ),
     }
+
+
+def audit_vocal_melodic_contour(
+    vocal_audio: np.ndarray,
+    sr: int,
+    *,
+    fmin: float = 95.0,
+    fmax: float = 820.0,
+    expect_singing_melody: bool = True,
+) -> dict[str, Any]:
+    """Audit isolated vocal melodic expressiveness ('음율') and phrasing space.
+
+    Detects two common AI-vocal failure modes revealed by reference benchmarking:
+    1. MONOTONE_FLAT_VOCAL: pitch span (P90-P10) < 3.0 semitones or single-note dominance > 0.65.
+    2. BREATHLESS_CHOPPY_DELIVERY: rest space < 0.22 combined with frantic short direction turns
+       (> 11 turns / 10s without sustained melodic hook notes >= 0.35s) — sounds robotic rather
+       than emotionally sung.
+    """
+    arr = np.asarray(vocal_audio, dtype=np.float64)
+    if arr.ndim == 2 and arr.shape[1] >= 2:
+        mid = 0.5 * (arr[:, 0] + arr[:, 1])
+        side = 0.5 * (arr[:, 0] - arr[:, 1])
+        st_width = round(min(2.0, _rms(side) / max(_rms(mid), 1e-12)), 4)
+        mono_full = mid.astype(np.float32)
+    else:
+        st_width = 0.0
+        mono_full = arr.reshape(-1).astype(np.float32)
+
+    dur_s = max(len(mono_full) / float(sr), 1e-6)
+    sr_a = 22050
+    mono = librosa.resample(mono_full, orig_sr=sr, target_sr=sr_a) if sr != sr_a else mono_full
+    hop = 256
+    frame_sec = hop / float(sr_a)
+
+    rms_f = librosa.feature.rms(y=mono, frame_length=2048, hop_length=hop)[0]
+    thr = max(0.015, float(np.max(rms_f)) * 0.14) if len(rms_f) else 0.015
+    active = rms_f > thr
+    rest_ratio = round(1.0 - float(np.mean(active)), 3) if len(active) else 1.0
+
+    f0, vflag, vprob = librosa.pyin(mono, fmin=fmin, fmax=fmax, sr=sr_a, frame_length=2048, hop_length=hop)
+    m = min(len(f0), len(active))
+    voiced = vflag[:m] & active[:m] & np.isfinite(f0[:m]) & (vprob[:m] > 0.35)
+    f0_v = f0[:m][voiced]
+    if len(f0_v) < 6:
+        return {
+            "verdict": "FAIL" if expect_singing_melody else "PASS",
+            "durationSec": round(dur_s, 2),
+            "stereoWidth": st_width,
+            "restSpaceRatio": rest_ratio,
+            "voicedFrames": int(len(f0_v)),
+            "issues": ["INSUFFICIENT_VOICED_MELODY: Too few voiced frames to evaluate melodic contour."] if expect_singing_melody else [],
+            "warnings": [],
+        }
+
+    midi_v = 69.0 + 12.0 * np.log2(f0_v / 440.0)
+    p10, p50, p90 = [float(x) for x in np.percentile(midi_v, [10, 50, 90])]
+    span_st = round(p90 - p10, 2)
+    q = np.round(midi_v).astype(int)
+    vals_u, counts_u = np.unique(q, return_counts=True)
+    held_notes = int(np.sum(counts_u >= 5))
+    top_dom = round(float(np.max(counts_u) / np.sum(counts_u)), 3)
+
+    # Sustained note durations (pitch stable within ±0.75 st)
+    midi_full = np.full(m, np.nan, dtype=np.float64)
+    midi_full[voiced] = midi_v
+    sustains: list[float] = []
+    idx = 0
+    while idx < m:
+        if np.isfinite(midi_full[idx]):
+            anchor = midi_full[idx]
+            j = idx + 1
+            while j < m and np.isfinite(midi_full[j]) and abs(midi_full[j] - anchor) <= 0.75:
+                anchor = 0.85 * anchor + 0.15 * midi_full[j]
+                j += 1
+            d = (j - idx) * frame_sec
+            if d >= 0.10:
+                sustains.append(d)
+            idx = j
+        else:
+            idx += 1
+
+    # Direction turns per 10 seconds
+    step = max(1, int(round(0.12 / frame_sec)))
+    win_p = [
+        float(np.median(midi_full[k : k + step][np.isfinite(midi_full[k : k + step])]))
+        for k in range(0, m - step, step)
+        if np.sum(np.isfinite(midi_full[k : k + step])) >= 2
+    ]
+    diffs = np.diff(win_p) if len(win_p) >= 2 else np.array([0.0])
+    sig = diffs[np.abs(diffs) >= 0.7]
+    turns = int(np.sum(np.diff(np.sign(sig)) != 0)) if len(sig) >= 2 else 0
+    turns_per_10s = round(turns / max(dur_s / 10.0, 1e-6), 2)
+    max_sust = round(max(sustains), 2) if sustains else 0.0
+    p90_sust = round(float(np.percentile(sustains, 90)), 2) if sustains else 0.0
+
+    issues: list[str] = []
+    warnings: list[str] = []
+    if expect_singing_melody:
+        if span_st < 3.0 or top_dom > 0.68:
+            issues.append(
+                f"MONOTONE_FLAT_VOCAL: Pitch span is {span_st:.1f}st (top-note dominance {top_dom:.2f}); "
+                "lacks expressive singing melodic contour ('음율')."
+            )
+        if rest_ratio < 0.22 and turns_per_10s > 10.5:
+            issues.append(
+                f"BREATHLESS_CHOPPY_DELIVERY: Rest ratio {rest_ratio:.2f} (< 0.22) with {turns_per_10s:.1f} turns/10s; "
+                "over-packed robotic delivery instead of breathing singing phrases."
+            )
+        elif rest_ratio < 0.28:
+            warnings.append(
+                f"LOW_BREATHING_SPACE: Vocal rest ratio is {rest_ratio:.2f} (reference soul/boogie chorus sits at 0.45-0.70)."
+            )
+        if max_sust < 0.30:
+            warnings.append(
+                f"SHORT_SUSTAINED_HOOK: Longest held vocal note is only {max_sust:.2f}s (< 0.30s); consider adding sustained melodic hook notes."
+            )
+
+    return {
+        "verdict": "FAIL" if issues else ("WARNING" if warnings else "PASS"),
+        "durationSec": round(dur_s, 2),
+        "stereoWidth": st_width,
+        "restSpaceRatio": rest_ratio,
+        "pitchSpanP90P10Semitones": span_st,
+        "distinctHeldNotes": held_notes,
+        "topNoteDominance": top_dom,
+        "maxSustainedNoteSec": max_sust,
+        "p90SustainedNoteSec": p90_sust,
+        "melodicTurnsPer10Sec": turns_per_10s,
+        "issues": issues,
+        "warnings": warnings,
+    }
+
+
+def audit_instrumental_session_pocket(
+    lead_stem_audio: np.ndarray,
+    sr: int,
+    *,
+    max_onset_rate_per_sec: float = 5.4,
+    min_rest_space_ratio: float = 0.45,
+) -> dict[str, Any]:
+    """Audit an instrumental solo/session lead stem for genuine groove pocket vs dense mechanical arpeggios.
+
+    Catches overly dense neoclassical/harpsichord-like constant 16th-note runs (like rejected v3 1:56:
+    onsetRate=6.14/s, rest=0.44, maxSust=0.16s) vs spacious funk/soul band sessions (onsetRate ~2.3-4.1/s,
+    rest >= 0.55, pitch-bent call-and-response phrases).
+    """
+    arr = np.asarray(lead_stem_audio, dtype=np.float64)
+    mono = arr.mean(axis=1).astype(np.float32) if arr.ndim == 2 else arr.astype(np.float32)
+    dur_s = max(len(mono) / float(sr), 1e-6)
+    rms_f = librosa.feature.rms(y=mono, frame_length=2048, hop_length=512)[0]
+    thr = max(0.012, float(np.max(rms_f)) * 0.18) if len(rms_f) else 0.012
+    active_ratio = float(np.mean(rms_f > thr)) if len(rms_f) else 0.0
+    rest_ratio = round(1.0 - active_ratio, 3)
+    onsets = librosa.onset.onset_detect(y=mono, sr=sr, units="time")
+    onset_rate = round(len(onsets) / dur_s, 2)
+
+    issues: list[str] = []
+    warnings: list[str] = []
+    if onset_rate > max_onset_rate_per_sec and rest_ratio < min_rest_space_ratio:
+        issues.append(
+            f"OVERLY_DENSE_MECHANICAL_SOLO: Lead onset density {onset_rate:.2f}/s (> {max_onset_rate_per_sec}/s) "
+            f"with low pocket rest ratio {rest_ratio:.2f} (< {min_rest_space_ratio}); risks sounding like a frantic "
+            "arpeggio run instead of a grooving funk/soul band session."
+        )
+    elif onset_rate > max_onset_rate_per_sec:
+        warnings.append(
+            f"HIGH_SOLO_NOTE_DENSITY: Onset rate {onset_rate:.2f}/s is busy; verify expressive bends and breathing space by ear."
+        )
+    return {
+        "verdict": "FAIL" if issues else ("WARNING" if warnings else "PASS"),
+        "durationSec": round(dur_s, 2),
+        "onsetRatePerSec": onset_rate,
+        "activeRatio": round(active_ratio, 3),
+        "restSpaceRatio": rest_ratio,
+        "issues": issues,
+        "warnings": warnings,
+    }

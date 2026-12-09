@@ -21,6 +21,8 @@ from engine.production_intelligence import (
     analyze_reference_audio_v2,
     audit_audio_dynamic_arc,
     audit_composition_variation,
+    audit_instrumental_session_pocket,
+    audit_vocal_melodic_contour,
     check_yue2_audio_conditioning_capability,
     compare_parent_vs_candidate,
     compile_yue2_abc_and_lyrics,
@@ -323,4 +325,48 @@ def test_yue2_prompt_hygiene_and_variation_guards_catch_v2_failures():
     flat_aud = _chord_audio([40, 52, 55, 59], 9.0, sr=SR, amp=0.14)
     dyn_flat = audit_audio_dynamic_arc(flat_aud, SR, {"v1": (0.0, 3.0), "br": (3.0, 6.0), "clx": (6.0, 9.0)})
     assert dyn_flat["verdict"] == "FAIL"
+
+
+def test_vocal_melodic_contour_and_session_pocket_detectors():
+    # 1) Monotone single-note vocal fails melodic contour ('음율' check)
+    mono_flat = _chord_audio([64], 4.0, sr=SR, amp=0.20)
+    res_flat = audit_vocal_melodic_contour(mono_flat, SR)
+    assert res_flat["verdict"] == "FAIL"
+    assert any("MONOTONE_FLAT_VOCAL" in i for i in res_flat["issues"])
+
+    # 2) Singing melody with sustained hook + melodic arch + breathing space PASSES
+    sr_t = SR
+    segs = []
+    # 0.9s sustained B4 -> 0.5s rest -> 0.5s G4 -> 0.4s A4 -> 0.6s E4 -> 0.7s rest -> 0.8s D4 -> 0.6s rest
+    for midi_n, dur_s in [(71, 0.9), (None, 0.5), (67, 0.5), (69, 0.4), (64, 0.6), (None, 0.7), (62, 0.8), (None, 0.6)]:
+        n = int(round(dur_s * sr_t))
+        if midi_n is None:
+            segs.append(np.zeros((n, 2), dtype=np.float64))
+        else:
+            segs.append(_chord_audio([midi_n], dur_s, sr=sr_t, amp=0.20))
+    melodic_voc = np.concatenate(segs, axis=0)
+    res_mel = audit_vocal_melodic_contour(melodic_voc, sr_t)
+    assert res_mel["verdict"] == "PASS", f"Expected expressive melodic contour PASS, got {res_mel}"
+    assert res_mel["pitchSpanP90P10Semitones"] >= 5.0
+    assert res_mel["maxSustainedNoteSec"] >= 0.7
+
+    # 3) Frantic dense 16th-note arpeggio solo fails session pocket check, while spacious funk solo passes
+    busy_parts = []
+    for i in range(48):  # 8 notes/sec for 6s with almost zero rests
+        midi_n = [64, 67, 71, 74, 76, 74, 71, 67][i % 8]
+        seg = _chord_audio([midi_n], 0.125, sr=sr_t, amp=0.22)
+        env = np.linspace(1.0, 0.15, len(seg))[:, None]
+        busy_parts.append(seg * env)
+    busy_solo = np.concatenate(busy_parts, axis=0)
+    res_busy = audit_instrumental_session_pocket(busy_solo, sr_t)
+    assert res_busy["verdict"] == "FAIL", f"Expected overly dense solo FAIL, got {res_busy}"
+
+    spacious_parts = []
+    for midi_n, dur_s in [(71, 0.6), (None, 0.9), (74, 0.35), (76, 0.55), (None, 1.1), (67, 0.45), (None, 1.0)]:
+        n = int(round(dur_s * sr_t))
+        spacious_parts.append(np.zeros((n, 2)) if midi_n is None else _chord_audio([midi_n], dur_s, sr=sr_t, amp=0.22))
+    spacious_solo = np.concatenate(spacious_parts, axis=0)
+    res_sp = audit_instrumental_session_pocket(spacious_solo, sr_t)
+    assert res_sp["verdict"] == "PASS", f"Expected spacious funk session PASS, got {res_sp}"
+
 

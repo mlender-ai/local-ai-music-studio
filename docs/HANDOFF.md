@@ -14,23 +14,27 @@
   1. **YuE2 Long-Form Capacity (Refuted 16–44 Bar Myth):** Compiled `yue-synth` (`prompt.h`/`sampling.h`/`pipeline.h`) supports `YUE2_CONTEXT = 24,576`, `ABC <= 4,096` tokens, `semantic <= 9,000` frames (**`360.0s`**), and single-chunk NAR up to **`~451s`** using only **`~5.6–5.7 GB` RAM** on 24 GiB Apple Silicon.
   2. **YuE2 Audio Conditioning Honesty:** Only `YuE2-3B-Q8_0.gguf` and `YuE2-Vae-F32.gguf` are installed locally. External reference-WAV audio-prompt conditioning (`AudioTokenizer/MERT` GGUF) is **NOT** installed; native `source_tokens` continuation works strictly on YuE2-generated semantic tokens (such as `F2`).
   3. **YuE2 Negative-Prompt Trap:** Including negative timbre words (`"zero violin"`, `"zero strings"`) in `style` triggers those instruments in attention! Always use **positive-only timbre prompts**.
-  4. **Sequential Continuation > Multi-Take Splicing:** Chaining approved parent tokens (`F2 → Gate 4 → Gate 6 → Gate 7 v2`) eliminated `v8`'s `-7.6` to `-20.9 dB` empty-timeline downbeat cuts, `np.interp` `+32.6c` pitch warp, `v7`'s `-12 dB` ducked fills, and `v9`'s drum-break collisions while achieving `timbreCos = 0.9946`, `PANNsCos = 0.9998`, and `100%` `prefixExact=True`.
+  4. **Sequential Continuation & YuE2 Autonomous CoT Songwriting > Stiff Hand-Typed ABC / Multi-Take Splicing:** Chaining approved parent tokens eliminated `v8`/`v9`/`v7` audio/rhythm defects while preserving `prefixExact=True`. Crucially, v4 proved that letting YuE2 compose its own `cot="full"` (`abc=""`) 2-voice score in Proof 1 (`V: Ins = Z4|` during vocals, soaring octave sustained `"Am7"A4b8g3g-` hook!) followed by pure semantic-token continuation (`cot="off"`, `abc=""`) unlocks genuine singing `'음율'`, natural rhythmic V2 variation, stripped gospel-soul bridges, and authentic `2:24`-style funk band sessions — eliminating both stiff hand-typed ABC flatness and frantic classical-arpeggio solos.
+  5. **macOS Demucs CPU Guard:** Running `htdemucs_6s -d mps` on Apple Silicon can produce silent/corrupted `bass`/`drums` stems (`<-45 dB`); always use `-d cpu` for accurate stem analysis and packaging.
 - **Reproducible Phase 07 Commands:**
   ```bash
-  # Gate 1 failure reproduction + Phase 03-09 intelligence unit/Hypothesis tests (22 tests)
+  # Gate 1 failure reproduction + Phase 03-09 intelligence unit/Hypothesis tests (24 tests)
   .venv/bin/pytest -v tests/test_phase070_gate1_failure_detection.py tests/test_phase070_production_intelligence.py
 
-  # Staged real-audio Phase 07 scripts
-  .venv/bin/python scripts/production/phase070_exp1_ref_and_gate3.py
-  .venv/bin/python scripts/production/phase070_exp2_gate4_and_gate5.py
-  .venv/bin/python scripts/production/phase070_exp3_longform_and_gate6.py
-  .venv/bin/python scripts/production/phase070_gate7_v2_section_targeted.py
+  # Phase 07 v4 You & I reference deep analysis + Proof 1 -> Hop 1 -> Hop 2 -> Final Audit
+  .venv/bin/python scripts/production/phase070_analyze_ref_you_and_i.py
+  .venv/bin/python scripts/production/phase070_v4_you_and_i_proof1.py
+  .venv/bin/python scripts/production/phase070_v4_hop1_vocal_body.py
+  .venv/bin/python scripts/production/phase070_v4_hop2_224_funk_session.py
+  .venv/bin/python scripts/production/phase070_v4_finalize_and_audit.py
   ```
 - **Local Audio Deliverables (`outputs/exports/Phase070_Quality_Recovery/` — gitignored WAVs):**
-  - Latest validated full-song candidate (2:42.5, dynamic v3): `06_gate7_full_song_candidate/AFTER_HOURS_Phase07_v3_DynamicFullSong.wav` (`AGENT_AUDITED_USER_UNVERIFIED`) + `AFTER_HOURS_v3_Instrumental_Bed.wav` + `AFTER_HOURS_v3_Separated_Vocal_NOT_TRUE_DRY.wav`
-  - Proof 1 clean guitar + vocoder + rap V2 anchor: `07_v3_revision_proof1_vocoder_rapv2/proof1_clean_vocoder_rapv2_s7902.wav`
-  - Staged Gate 2–6 artifacts: `00_approved_baselines/` … `05_gate6_sequential_continuation_and_longform_bench/`
-  - Isolated rejected research takes (including rejected `Gate 7 v2`): `99_rejected_research/`
+  - **Latest Validated v4 Full-Song Masters (`10_v4_you_and_i_full_song_224_session/`):**
+    - Primary Master (`2:57.8`, 100% verbatim lyrics + funk session + mic-drop outro): `YOU_AND_I_Phase07_v4_Master_FullLyrics_FunkSession.wav` (`AGENT_AUDITED_USER_UNVERIFIED`) + `_Instrumental_Bed.wav` + `_Separated_Vocal_NOT_TRUE_DRY.wav`
+    - Extended `2:24`-Style Instrumental Session Edition (`3:11.1`, 16s pure analog synth/slap-bass/guitar session): `YOU_AND_I_Phase07_v4_ExtendedSession_224Style.wav` (`AGENT_AUDITED_USER_UNVERIFIED`) + `_Instrumental_Bed.wav` + `_Separated_Vocal_NOT_TRUE_DRY.wav`
+  - v4 Proof 1 & Hop 1 parent anchors: `08_v4_you_and_i_proof1/v4_proof1_B_yue2_cot_112_s9102.wav`, `09_v4_you_and_i_hop1_vocal_body/v4_hop1_B_pure_tokens_s9202.wav`
+  - Staged Gate 2–6 artifacts: `00_approved_baselines/` … `07_v3_revision_proof1_vocoder_rapv2/`
+  - Isolated rejected research takes (including rejected `Gate 7 v2` and rejected `v3` `rejected_v3_user_critique_no_melody_bad_156_solo.wav`): `99_rejected_research/`
 - **Full Audit & Evidence Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
 
 ---
