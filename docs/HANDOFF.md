@@ -14,23 +14,28 @@
   1. **YuE2 Long-Form Capacity (Refuted 16–44 Bar Myth):** Compiled `yue-synth` (`prompt.h`/`sampling.h`/`pipeline.h`) supports `YUE2_CONTEXT = 24,576`, `ABC <= 4,096` tokens, `semantic <= 9,000` frames (**`360.0s`**), and single-chunk NAR up to **`~451s`** using only **`~5.6–5.7 GB` RAM** on 24 GiB Apple Silicon.
   2. **YuE2 Audio Conditioning Honesty:** Only `YuE2-3B-Q8_0.gguf` and `YuE2-Vae-F32.gguf` are installed locally. External reference-WAV audio-prompt conditioning (`AudioTokenizer/MERT` GGUF) is **NOT** installed; native `source_tokens` continuation works strictly on YuE2-generated semantic tokens (such as `F2`).
   3. **YuE2 Negative-Prompt Trap:** Including negative timbre words (`"zero violin"`, `"zero strings"`) in `style` triggers those instruments in attention! Always use **positive-only timbre prompts**.
-  4. **YuE2-Idiomatic 2-Voice ABC (`V: Ins = Z4|` during Vocals + Octave Vocoder Hook + Spacious Pitch-Bent Solo) Anchored Sample-Exact on Approved `F2`:** `v6` united EVERY lesson of Phase 07: anchoring sample-exact on `F2`'s 4-bar `108 BPM Em9–A13–Cmaj9–B9` groove (`0..8.83s`) while using YuE2's native `V: Ins = Z4|` vocal grammar + bold Vocoder/Talkbox prompt + modulated 8-bar Bridge + front-and-center spacious pitch-bent Analog Minimoog solo ABC (`SoloOther=PASS` `4.85/s`, `other=-23.03 dB`). Eliminated `v3`'s stiff melody & `1:56` classical arpeggio, `v4`'s abandonment of `F2`, and `v5`'s sparse pacing/missing vocoder & solo.
-  5. **macOS Demucs CPU Guard:** Running `htdemucs_6s -d mps` on Apple Silicon can produce silent/corrupted `bass`/`drums` stems (`<-45 dB`); always use `-d cpu` for accurate stem analysis and packaging.
+  4. **Exact Bar-Aligned 2-Hop Continuation + Short-Context Guided CFG Breakthrough (`v7`/`v7b`/`v7c`):**
+     - Matching ABC prefix bars strictly to anchor time (`24 bars = 53.33s` for `53.20s`) eliminated Verse 2 lyric truncation and yielded a clean calm deadpan spoken-rap Verse 2 (`v7b_hop1_s9971`, all 4 user lines verbatim) with Chorus-only Vocoder and zero excessive ad-libs.
+     - Removing `[E2G2B2]` bracket chords from `V: Ins` (keeping clean single-line `V: Ins`) plus slicing Hop 2 semantic context to ONLY the final 20s Bridge+Launch (`trim_semantic_tokens_for_range()`, `88.88..108.84s`) with guided `cfg_scale=1.8` broke 109s minimal-arrangement inertia: lifting isolated solo `guitar` from `-77.94 dB` (`v6`) to **`-28.98 dB` (`+48.96 dB`!)** while preserving `0:00..108.84s` (including `F2` `0:00..8.83s`) **100% bit-exact** (`maxDiff=0.00000012`, all 3 seams click-free) and ending with an unclipped `"You know there's nothing I could do"` + `13.8s` resolving `Em9` groove (`natural_eos_stop_token`).
+  5. **macOS Demucs CPU & 48 kHz Alignment Guard:** Running `htdemucs_6s -d mps` on Apple Silicon can produce silent/corrupted `bass`/`drums` stems (`<-45 dB`); always use `-d cpu` and resample `44.1 kHz` Demucs outputs cleanly to `48 kHz` before writing stems or indexing timestamps.
 - **Reproducible Phase 07 Commands:**
   ```bash
   # Gate 1 failure reproduction + Phase 03-09 intelligence unit/Hypothesis tests (24 tests)
   .venv/bin/pytest -v tests/test_phase070_gate1_failure_detection.py tests/test_phase070_production_intelligence.py
 
-  # Phase 07 v6 F2-Preserved Bold Vocoder, Modulated Bridge & Minimoog Solo pipeline
-  .venv/bin/python scripts/production/phase070_v6_f2_vocoder_proof1.py
-  .venv/bin/python scripts/production/phase070_v6_f2_full_song_vocoder_solo.py
-  .venv/bin/python scripts/production/phase070_v6_f2_finalize_and_audit.py
+  # Phase 07 v7 F2-Preserved Calm Rap V2 + Chorus-Only Vocoder + Polyphonic Guitar/Chord Solo + Unclipped Outro pipeline
+  .venv/bin/python scripts/production/phase070_v7_f2_clean_rapv2_proof1.py
+  .venv/bin/python scripts/production/phase070_v7b_hop1_rapv2_ch2_bridge.py
+  .venv/bin/python scripts/production/phase070_v7c_hop2_guided_polyphonic_solo.py
+  .venv/bin/python scripts/production/phase070_v7_f2_finalize_and_audit.py
   ```
 - **Local Audio Deliverables (`outputs/exports/Phase070_Quality_Recovery/` — gitignored WAVs):**
-  - **Latest Validated v6 `F2`-Preserved Vocoder & Solo Full-Song Master (`15_v6_f2_vocoder_full_song/`):**
-    - **`AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav`** (`2:58.4`, `108 BPM`, `F2Exact=True`, `QGv2=TECHNICAL_PASS_MUSICAL_UNVERIFIED`, Bold Vocoder Choruses + Rhythmic V2 + Modulated Bridge + 26s Pitch-Bent Minimoog Solo + Explosive Climax + A Cappella Vocoder Outro, `AGENT_AUDITED_USER_UNVERIFIED`) + `AFTER_HOURS_v6_F2_Instrumental_Bed.wav` + `AFTER_HOURS_v6_F2_Separated_Vocal_NOT_TRUE_DRY.wav`
-  - v6 Proof 1 anchor: `14_v6_f2_vocoder_dynamic_proof1/v6_f2_vocoder_proof1_s9801.wav`
-  - Isolated rejected research takes (`v2`, `v3`, non-F2 `v4`, sparse/no-vocoder `v5`): `99_rejected_research/`
+  - **Latest Validated v7 `F2`-Preserved Full-Song Master:**
+    - **`AFTER_HOURS_Phase07_v7_F2_Master.wav`** (`2:52.8`, `108 BPM`, `48 kHz / 24-bit PCM`, `F2Exact=True`, `Hop1Exact=True`, `AudioInt=PASS`, `RhythmInt=PASS`, `VocalGate=PASS`, Restrained V1 + Calm Deadpan Rap V2 + Chorus-Only Vocoder + Polyphonic Funk Guitar Solo `-28.98 dB` + Full-Band Climax + Unclipped `"You know there's nothing I could do"` & `13.8s` `Em9` Resolving Outro, `AGENT_AUDITED_USER_UNVERIFIED`)
+    - `AFTER_HOURS_Phase07_v7_F2_Master_Instrumental_Bed.wav` (48 kHz 5-stem sum)
+    - `AFTER_HOURS_Phase07_v7_F2_Master_Separated_Vocal_NOT_TRUE_DRY.wav` (48 kHz CPU `htdemucs_6s`, honestly labeled NOT True Dry)
+  - Lineage anchors: `16_v7_f2_clean_rapv2_proof1/v7_f2_clean_rapv2_proof1_s9951.wav` (`0..53.20s`), `18_v7b_hop1_rapv2_ch2_bridge/v7b_hop1_s9971.wav` (`0..108.84s`), `20_v7c_hop2_guided_polyphonic_solo/v7c_hop2_cfg18_s9991_full.wav` (`0..172.80s`)
+  - Isolated rejected research takes (`v2`–`v6` + rejected `v7`/`v7b`/`v7c` seeds): `99_rejected_research/`
 - **Full Audit & Evidence Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
 
 ---

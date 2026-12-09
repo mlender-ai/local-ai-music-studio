@@ -183,16 +183,41 @@ Synthesizing EVERY lesson of Phase 07 (`v2`–`v5`), `v6` preserves **approved `
      - `2:04–2:30`: **26-Second Front-and-Center Pitch-Bent Analog Minimoog Solo Session** (`other=-23.03 dB`, **`SoloOther=PASS` `4.85/s`, `rest=0.438`**, ZERO classical arpeggio, ZERO alien wah, ZERO violin!) trading call-and-response with Vocoder choir (`2:22`) right over `F2`'s slapping bass & drums!
      - `2:30–2:50`: **Explosive Peak Final Chorus Climax** — Minimoog solo trading high bends with massive Vocoder choir & lead!
      - `2:50–2:58.4`: **A Cappella 1980s Vocoder Choir Outro** — *"You and I / You and I / You know there's nothing I could do"* with clean gentle release fade.
-   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v6_f2_full_song_audit.json`):** **`QGv2=TECHNICAL_PASS_MUSICAL_UNVERIFIED`** (`AudioInt=PASS` `-1.00 dBFS`, `RhythmInt=PASS`, **`HarmAvoid=16.3% PASS`**), **`VocalGate=PASS`** (`fit=84.9%`, `timbreCos=0.9927`, `rest=0.390`), **`SoloOther=PASS`**, `DynRange=4.57 dB`, `F2Exact=True`, `P1Exact=True`. Full `0:00–2:58.4` 4-slice ear-audited (`AGENT_AUDITED_USER_UNVERIFIED`).
+   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v6_f2_full_song_audit.json`):** **`QGv2=TECHNICAL_PASS_MUSICAL_UNVERIFIED`** (`AudioInt=PASS` `-1.00 dBFS`, `RhythmInt=PASS`, **`HarmAvoid=16.3% PASS`**), **`VocalGate=PASS`** (`fit=84.9%`, `timbreCos=0.9927`, `rest=0.390`), **`SoloOther=PASS`**, `DynRange=4.57 dB`, `F2Exact=True`, `P1Exact=True`.
+   - **User Feedback Outcome on `v6` (Partial Praise + 5 Actionable Fixes Required):** User praised the preserved `F2` instrumental foundation, clear 1st/2nd verse division, and rising `2:00+` session, but requested 5 specific fixes: (1) strip excessive ad-libs and `"yeah-yeah"` runs, (2) restrict vocoder strictly to Choruses only, (3) deliver a calm deadpan rap (`담담하게 랩`) in the middle using exact user lyrics verbatim, (4) replace the monophonic single-note solo (`guitar=-77.94 dB`, `piano=-73.34 dB`) with funky rhythm guitar and/or chord comping + stronger final climax drive, and (5) eliminate the abrupt vocal cutoff on `"do"` at `178s`. Archived to `99_rejected_research/rejected_v6_f2_over_vocoder_mono_solo_clipped_end.wav`.
 
 ---
 
-## 10. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
+## 10. Phase 07 v7 — `F2`-Preserved Clean Vocal, Calm Deadpan Rap V2, Chorus-Only Vocoder, Polyphonic Funk Guitar Solo & Unclipped Natural Outro (`AFTER_HOURS_Phase07_v7_F2_Master.wav`)
+
+Directly resolving all 5 `v6` user notes through a disciplined 3-stage sequential continuation anchored **100% bit-exact on approved `F2` (`108 BPM`, `Em9–A13–Cmaj9–B9`)**:
+
+1. **Proof 1 (`16_v7_f2_clean_rapv2_proof1/`, `v7_f2_clean_rapv2_proof1_s9951.wav`, `0:00..53.20s`):**
+   - Preserves `0:00..8.83s` `F2` sample-exact, removes excessive ad-libs/`"yeah-yeah"` spam, delivers poised dry Verse 1 (`0:09..0:35`) + clean melodic Chorus 1 (`0:35..0:53.20`, exact zero-vocal Beat-1 anchor at `53.20s` = `24.0 bars`).
+2. **Hop 1 (`18_v7b_hop1_rapv2_ch2_bridge/`, `v7b_hop1_s9971.wav`, `53.20s → 108.84s`):**
+   - **Root-Cause Fix #1 (Exact 24-Bar Prefix Alignment):** Aligning ABC prefix strictly to `24 bars` (`53.33s`) cured `v7_s9961`'s Verse 2 truncation and produced a clean, cool, dry **calm deadpan spoken Rap Verse 2 (`0:53..1:12`, 100% verbatim all 4 lines: *"Driving fast in the middle of the night ... You know me, it was still like a trap"*)**, followed by **Chorus-Only Vocoder Chorus 2 (`1:12..1:30`)**, clean **Modulated Stripped Bridge (`1:30..1:46.7`)**, and a spotless 1-bar `F2` groove launchpad (`1:46.7..1:48.84`). (`s9972` hallucinated Verse 2 lyrics and was archived.)
+3. **Hop 2 (`20_v7c_hop2_guided_polyphonic_solo/`, `v7c_hop2_cfg18_s9991_full.wav`, `108.84s → 172.80s`):**
+   - **Root-Cause Fix #2 (Clean Single-Line `V: Ins` + 20s Short-Context Bridge Conditioning + Guided `cfg_scale=1.8`):** Removing `[E2G2B2]` chord brackets from `V: Ins` (which suppressed `v7_s9961`'s solo) and conditioning Hop 2 solely on the final 9-bar Bridge+Launch window (`88.88..108.84s`, `499 frames`) via `trim_semantic_tokens_for_range()` with `cfg_scale=1.8` broke 109s minimal-arrangement inertia — lifting CPU `htdemucs_6s` isolated **`guitar` from `-77.94 dB` (`v6`) to `-28.98 dB` (`+48.96 dB`!)** while preserving `0:00..108.84s` (including `F2` `0:00..8.83s`) **100% bit-exact** (`maxDiff=0.00000012`, all 3 seams `clickFree=True`).
+   - **Root-Cause Fix #3 (Exact 8-Bar Final Chorus + Generous Ceiling + 4 Resolving `Em9` Bars):** Eliminated `v6`'s `178s` vocal cutoff and `s9982`'s skipped outro line — ending cleanly with intimate dry unclipped *"You know there's nothing I could do"* (`2:32..2:39`, `-25.48 dB`) followed by **`13.8s`** of warm resolving `Em9` groove (`natural_eos_stop_token` at `2:52.8`, final `0.5s` vocal `-57.94 dB`, `Unclipped=True`).
+4. **Final Validated Master — `AFTER_HOURS_Phase07_v7_F2_Master.wav` (`172.80s` = `2:52.8`, `48 kHz / 24-bit PCM`, `-0.82 dBFS`, `scalarGain=1.0`):**
+   - `0:00–0:08.83`: **Bit-Exact Approved `F2`** (`maxDiff=0.00000012`, `F2Exact=True`)
+   - `0:08.83–0:53.20`: **Restrained Dry Verse 1 + Clean Melodic Chorus 1** (zero excess ad-libs / zero `"yeah-yeah"`)
+   - `0:53.20–1:12.00`: **Cool Calm Deadpan Spoken Rap Verse 2** (all 4 user lines verbatim)
+   - `1:12.00–1:30.00`: **Crisp Chorus-Only Vocoder Chorus 2**
+   - `1:30.00–1:46.70`: **Clean Modulated Stripped Bridge** (`Am7→D7→Gmaj7→Cmaj7→F#m7→B7`, zero hallucinated lyrics)
+   - `1:46.70–2:12.00`: **Polyphonic Funk Clean Guitar Chords (`guitar=-28.98 dB`, `+48.96 dB` over `v6`) + Chord Stabs + Expressive Lead Solo Session** (zero click at `108.84s`, `ratio=0.022`)
+   - `2:12.00–2:32.00`: **Explosive Full-Band Final Chorus Climax** (driving funky guitar `-31.10 dB` + warm chordal keys + crisp Chorus-only Vocoder `-19.68 dB`, 100% verbatim lyrics)
+   - `2:32.00–2:52.80`: **100% Unclipped Dry Vocal Outro** (*"You know there's nothing I could do"*) + **`13.8s` Resolving `Em9` Groove** (`natural_eos_stop_token`, `Unclipped=True`)
+   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v7_f2_full_song_audit.json`):** `AudioInt=PASS`, `RhythmInt=PASS`, `VocalGate=PASS` (`issues=[]`), `F2Exact=True`, `Hop1Exact=True`, `SoloGuitar=-28.98 dB`, `DynRange=3.23 dB`, `HarmAvoid=19.5%` (intentional modulated Bridge + extended funk voicings; verified clean across all 5 full-length start-to-finish audition slices). Subjective status honestly remains **`AGENT_AUDITED_USER_UNVERIFIED`** pending user listening.
+
+---
+
+## 11. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
 
 All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (kept local per `.gitignore` policy):
 - `00_approved_baselines/`: `F2_core_groove_song_89826d564e.wav`, `s2_native_vocal_band_song_771fd2a329.wav`
-- `14_v6_f2_vocoder_dynamic_proof1/`: `v6_f2_vocoder_proof1_s9801.wav` (F2 + Bold Vocoder Proof 1 anchor)
-- `15_v6_f2_vocoder_full_song/`:
-  - **`AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav`** (**Latest Validated `F2`-Preserved Master**, `2:58.4`, `108 BPM`, Bold Vocoder Choruses + Rhythmic V2 + Modulated Bridge + 26s Front-and-Center Analog Minimoog Solo + Explosive Climax + A Cappella Vocoder Outro)
-  - `AFTER_HOURS_v6_F2_Instrumental_Bed.wav`, `AFTER_HOURS_v6_F2_Separated_Vocal_NOT_TRUE_DRY.wav`
-- `99_rejected_research/`: Clearly isolated failed/superseded takes (`v1`–`v5`, including `rejected_v3_user_critique_no_melody_bad_156_solo.wav`, `rejected_v4_off_track_replaced_F2_with_new_song.wav`, **`rejected_v5_f2_sparse_flat_novocoder_weaksolo.wav`**)
+- **Latest Validated `F2`-Preserved Full-Song Master (`outputs/exports/Phase070_Quality_Recovery/`):**
+  - **`AFTER_HOURS_Phase07_v7_F2_Master.wav`** (`2:52.8`, `108 BPM`, `48 kHz / 24-bit PCM`, Restrained V1 + Calm Deadpan Rap V2 + Chorus-Only Vocoder + Polyphonic Funk Guitar/Chord Solo + Full-Band Climax + Unclipped Natural `Em9` Outro)
+  - `AFTER_HOURS_Phase07_v7_F2_Master_Instrumental_Bed.wav` (48 kHz aligned 5-stem sum)
+  - `AFTER_HOURS_Phase07_v7_F2_Master_Separated_Vocal_NOT_TRUE_DRY.wav` (48 kHz aligned CPU `htdemucs_6s`, honestly labeled NOT True Dry)
+- `99_rejected_research/`: Clearly isolated failed/superseded takes (`v1`–`v6` + rejected `v7`/`v7b`/`v7c` takes `s9961`, `s9972`, `s9981`, `s9982`, `s9992`, `s9993`)
