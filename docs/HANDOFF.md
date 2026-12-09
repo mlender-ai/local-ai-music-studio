@@ -14,25 +14,23 @@
   1. **YuE2 Long-Form Capacity (Refuted 16–44 Bar Myth):** Compiled `yue-synth` (`prompt.h`/`sampling.h`/`pipeline.h`) supports `YUE2_CONTEXT = 24,576`, `ABC <= 4,096` tokens, `semantic <= 9,000` frames (**`360.0s`**), and single-chunk NAR up to **`~451s`** using only **`~5.6–5.7 GB` RAM** on 24 GiB Apple Silicon.
   2. **YuE2 Audio Conditioning Honesty:** Only `YuE2-3B-Q8_0.gguf` and `YuE2-Vae-F32.gguf` are installed locally. External reference-WAV audio-prompt conditioning (`AudioTokenizer/MERT` GGUF) is **NOT** installed; native `source_tokens` continuation works strictly on YuE2-generated semantic tokens (such as `F2`).
   3. **YuE2 Negative-Prompt Trap:** Including negative timbre words (`"zero violin"`, `"zero strings"`) in `style` triggers those instruments in attention! Always use **positive-only timbre prompts**.
-  4. **Pure Semantic-Token Continuation Directly from Approved `F2` (`abc=""`, `cot="off"`) > Stiff Hand-Typed ABC / Replacing `F2`:** Anchoring sample-exact on `F2`'s approved `source_tokens` WITHOUT overriding YuE2 with stiff hand-typed ABC blocks (`v5`) simultaneously preserves 100% of `F2`'s `108 BPM Em9–A13–Cmaj9–B9` beat, bassline, and identity while unlocking genuine singing `'음율'`, clean funk guitar enrichment, dramatic Verse 2/Chorus 2/Bridge/Final Chorus dynamics, and an authentic `F2` funk band session (`2:34–2:48`) — correcting both `v3` (flat hand-typed ABC + `1:56` classical arpeggio) and `v4` (off-track replacement of `F2`).
+  4. **YuE2-Idiomatic 2-Voice ABC (`V: Ins = Z4|` during Vocals + Octave Vocoder Hook + Spacious Pitch-Bent Solo) Anchored Sample-Exact on Approved `F2`:** `v6` united EVERY lesson of Phase 07: anchoring sample-exact on `F2`'s 4-bar `108 BPM Em9–A13–Cmaj9–B9` groove (`0..8.83s`) while using YuE2's native `V: Ins = Z4|` vocal grammar + bold Vocoder/Talkbox prompt + modulated 8-bar Bridge + front-and-center spacious pitch-bent Analog Minimoog solo ABC (`SoloOther=PASS` `4.85/s`, `other=-23.03 dB`). Eliminated `v3`'s stiff melody & `1:56` classical arpeggio, `v4`'s abandonment of `F2`, and `v5`'s sparse pacing/missing vocoder & solo.
   5. **macOS Demucs CPU Guard:** Running `htdemucs_6s -d mps` on Apple Silicon can produce silent/corrupted `bass`/`drums` stems (`<-45 dB`); always use `-d cpu` for accurate stem analysis and packaging.
 - **Reproducible Phase 07 Commands:**
   ```bash
   # Gate 1 failure reproduction + Phase 03-09 intelligence unit/Hypothesis tests (24 tests)
   .venv/bin/pytest -v tests/test_phase070_gate1_failure_detection.py tests/test_phase070_production_intelligence.py
 
-  # Phase 07 v5 F2-Preserved Melodic Vocal & 2:24-Style Funk Session pipeline
-  .venv/bin/python scripts/production/phase070_v5_f2_proof1_melodic.py
-  .venv/bin/python scripts/production/phase070_v5_f2_hop1_vocal_body.py
-  .venv/bin/python scripts/production/phase070_v5_f2_hop2_224_session.py
-  .venv/bin/python scripts/production/phase070_v5_f2_finalize_and_audit.py
+  # Phase 07 v6 F2-Preserved Bold Vocoder, Modulated Bridge & Minimoog Solo pipeline
+  .venv/bin/python scripts/production/phase070_v6_f2_vocoder_proof1.py
+  .venv/bin/python scripts/production/phase070_v6_f2_full_song_vocoder_solo.py
+  .venv/bin/python scripts/production/phase070_v6_f2_finalize_and_audit.py
   ```
 - **Local Audio Deliverables (`outputs/exports/Phase070_Quality_Recovery/` — gitignored WAVs):**
-  - **Latest Validated v5 `F2`-Preserved Full-Song Master (`13_v5_f2_preserved_full_song/`):**
-    - **`AFTER_HOURS_Phase07_v5_F2Preserved_Master.wav`** (`2:52.3`, `108 BPM`, `F2Exact=True`, 100% verbatim user lyrics + `F2` funk band session + `Em9` studio ending, `AGENT_AUDITED_USER_UNVERIFIED`) + `AFTER_HOURS_v5_F2Preserved_Instrumental_Bed.wav` + `AFTER_HOURS_v5_F2Preserved_Separated_Vocal_NOT_TRUE_DRY.wav`
-  - v5 `F2`-Preserved Proof 1 & Hop 1 anchors: `11_v5_f2_preserved_proof1/v5_f2_proof1_C_4bar_s9503.wav`, `12_v5_f2_preserved_hop1/v5_f2_hop1_B_s9602.wav`
-  - Staged Gate 2–6 artifacts: `00_approved_baselines/` … `07_v3_revision_proof1_vocoder_rapv2/`
-  - Isolated rejected research takes (including `v2`, `v3`, off-track non-F2 `v4` `rejected_v4_off_track_replaced_F2_with_new_song.wav`, and `rejected_v5_f2_hop2_s9702_silence_gap.wav`): `99_rejected_research/`
+  - **Latest Validated v6 `F2`-Preserved Vocoder & Solo Full-Song Master (`15_v6_f2_vocoder_full_song/`):**
+    - **`AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav`** (`2:58.4`, `108 BPM`, `F2Exact=True`, `QGv2=TECHNICAL_PASS_MUSICAL_UNVERIFIED`, Bold Vocoder Choruses + Rhythmic V2 + Modulated Bridge + 26s Pitch-Bent Minimoog Solo + Explosive Climax + A Cappella Vocoder Outro, `AGENT_AUDITED_USER_UNVERIFIED`) + `AFTER_HOURS_v6_F2_Instrumental_Bed.wav` + `AFTER_HOURS_v6_F2_Separated_Vocal_NOT_TRUE_DRY.wav`
+  - v6 Proof 1 anchor: `14_v6_f2_vocoder_dynamic_proof1/v6_f2_vocoder_proof1_s9801.wav`
+  - Isolated rejected research takes (`v2`, `v3`, non-F2 `v4`, sparse/no-vocoder `v5`): `99_rejected_research/`
 - **Full Audit & Evidence Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
 
 ---

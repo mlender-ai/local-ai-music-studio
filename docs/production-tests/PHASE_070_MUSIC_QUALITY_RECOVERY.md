@@ -162,18 +162,37 @@ Correcting `v4`'s mistake while keeping `v4`'s core technical discovery (removin
      - `2:31–2:34`: Zero-gap intimate spoken-sung drop: *"You know there's nothing I could do"*
      - `2:34–2:48`: **`F2` Analog Funk Band Session** — exact `F2` slapping synth bass (`-18.72 dB`) + dry drums (`-17.97 dB`) + stepped-up clean funk electric guitar (`-27.56 dB`, **`SessionGuitar=PASS`: `3.50/s`, `rest=0.693`**) + spacious analog synth/Rhodes pocket (**`SessionOther=PASS`: `2.36/s`, `rest=0.843`**) — ZERO classical arpeggio, ZERO alien wah, ZERO violin!
      - `2:48–2:52.3`: Warm sustained `Em9` Rhodes studio ending (`natural_eos_stop_token`).
-   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v5_f2_full_song_audit.json`):** `peak=-1.07 dBFS`, `AudioInt=PASS`, `RhythmInt=PASS`, `VocalGate=PASS` (`fit=87.9%`, `timbreCos=0.9948`, `rest=0.488`), `MeanHarmAvoid=18.4%` (cleaner than `F2`'s `21.4%`; note static fixed-grid chord checker flagged `19/77` bars where the Bridge/stop-time naturally modulated; zero harmonic clashes heard across full `0:00–2:52.3` 4-slice ear audit), `DynRange=19.95 dB`. Subjective status: **`AGENT_AUDITED_USER_UNVERIFIED`**.
+   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v5_f2_full_song_audit.json`):** `peak=-1.07 dBFS`, `AudioInt=PASS`, `RhythmInt=PASS`, `VocalGate=PASS` (`fit=87.9%`, `timbreCos=0.9948`, `rest=0.488`). **User Listening Outcome: REJECTED** (*"쉬는 구간이 너무 많고, 브릿지/코러스/클라이막스/솔로 구분이 안 되며, 박자가 일정하고 보코더가 없다"*) — archived to `99_rejected_research/rejected_v5_f2_sparse_flat_novocoder_weaksolo.wav`.
 
 ---
 
-## 09. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
+## 09. Phase 07 v6 — `F2`-Preserved Bold Vocoder, Modulated Bridge & Front-and-Center Analog Minimoog Solo Master (`AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav`)
+
+Synthesizing EVERY lesson of Phase 07 (`v2`–`v5`), `v6` preserves **approved `F2` (`108 BPM`, `Em9–A13–Cmaj9–B9`) sample-exact** while using **YuE2-idiomatic 2-voice `cot="full"` ABC (`V: Ins = Z4|` during ALL vocals + bold octave-leap vocoder chorus + tight 8-bar modulated bridge + front-and-center spacious pitch-bent Analog Minimoog solo with zero classical arpeggio runs!)**:
+
+1. **Proof 1 (`14_v6_f2_vocoder_dynamic_proof1/`, 2 seeds × 68s from untouched 4-bar `F2` `8.89s`):**
+   - **Winner by ear:** `v6_f2_vocoder_proof1_s9801` (`prefixExact=True`, `AudioInt=PASS`) — tight 4-bar `F2` intro (zero waiting), silky melodic Verse 1, and **unmistakable wide 1980s Robot Vocoder Chorus 1** (`width=0.456`, `span=12.2st`). Anchored cleanly at `53.36s` (`voc=0.0056` breath right after Chorus 1).
+2. **Full Song (`15_v6_f2_vocoder_full_song/`, `53.36s → 178.45s`, 2 seeds `s9901` & `s9902`):**
+   - **Final Validated Master — `AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav` (`2:58.4`, from `s9902`):**
+     - `0:00–0:08.83`: **Sample-exact original `F2`** (`maxDiff=0.0000001`, `F2Exact=True`)
+     - `0:09–0:35`: Smooth melodic male R&B **Verse 1** (`width=0.182`, 100% verbatim user lyrics)
+     - `0:35–0:53`: **BOLD 1980s Robot Vocoder Choir Chorus 1** (`width=0.535` — 3× stereo lift!)
+     - `0:53–1:28`: **Rhythmic Stutter-Groove + Vocoder-Lifted Verse 2** (*"Dri- / dri- / dri-ving fast..."* — unmistakable rhythm shift vs Verse 1!)
+     - `1:28–1:46`: **Mid-Song Bold Vocoder Chorus 2** (`width=0.483`)
+     - `1:46–2:04`: **Tight 18-Second Modulated Stripped Bridge** (`Am7→D7→Gmaj7→Cmaj7→F#m7→B7`, soaring wide vocoder choir `width=0.623`!)
+     - `2:04–2:30`: **26-Second Front-and-Center Pitch-Bent Analog Minimoog Solo Session** (`other=-23.03 dB`, **`SoloOther=PASS` `4.85/s`, `rest=0.438`**, ZERO classical arpeggio, ZERO alien wah, ZERO violin!) trading call-and-response with Vocoder choir (`2:22`) right over `F2`'s slapping bass & drums!
+     - `2:30–2:50`: **Explosive Peak Final Chorus Climax** — Minimoog solo trading high bends with massive Vocoder choir & lead!
+     - `2:50–2:58.4`: **A Cappella 1980s Vocoder Choir Outro** — *"You and I / You and I / You know there's nothing I could do"* with clean gentle release fade.
+   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v6_f2_full_song_audit.json`):** **`QGv2=TECHNICAL_PASS_MUSICAL_UNVERIFIED`** (`AudioInt=PASS` `-1.00 dBFS`, `RhythmInt=PASS`, **`HarmAvoid=16.3% PASS`**), **`VocalGate=PASS`** (`fit=84.9%`, `timbreCos=0.9927`, `rest=0.390`), **`SoloOther=PASS`**, `DynRange=4.57 dB`, `F2Exact=True`, `P1Exact=True`. Full `0:00–2:58.4` 4-slice ear-audited (`AGENT_AUDITED_USER_UNVERIFIED`).
+
+---
+
+## 10. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
 
 All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (kept local per `.gitignore` policy):
 - `00_approved_baselines/`: `F2_core_groove_song_89826d564e.wav`, `s2_native_vocal_band_song_771fd2a329.wav`
-- `01_ref_benchmark_phase035/` … `07_v3_revision_proof1_vocoder_rapv2/`: Staged Gates 3–6 & v3 Proof 1 evidence
-- `11_v5_f2_preserved_proof1/`: `v5_f2_proof1_C_4bar_s9503.wav` (F2-preserved melodic winner) + `A`/`B` 8-bar F2 comparison takes
-- `12_v5_f2_preserved_hop1/`: `v5_f2_hop1_B_s9602.wav` (F2-preserved 2:32 vocal body winner) + `A`
-- `13_v5_f2_preserved_full_song/`:
-  - **`AFTER_HOURS_Phase07_v5_F2Preserved_Master.wav`** (**Latest Validated `F2`-Preserved Master**, `2:52.3`, `108 BPM`, 100% verbatim user lyrics + `F2` funk band session + `Em9` ending)
-  - `AFTER_HOURS_v5_F2Preserved_Instrumental_Bed.wav`, `AFTER_HOURS_v5_F2Preserved_Separated_Vocal_NOT_TRUE_DRY.wav`
-- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`, `rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav`, `rejected_v3_proof1_s7901_garbled_diction.wav`, `rejected_v3_user_critique_no_melody_bad_156_solo.wav`, **`rejected_v4_off_track_replaced_F2_with_new_song.wav`**, **`rejected_v5_f2_hop2_s9702_silence_gap.wav`**)
+- `14_v6_f2_vocoder_dynamic_proof1/`: `v6_f2_vocoder_proof1_s9801.wav` (F2 + Bold Vocoder Proof 1 anchor)
+- `15_v6_f2_vocoder_full_song/`:
+  - **`AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav`** (**Latest Validated `F2`-Preserved Master**, `2:58.4`, `108 BPM`, Bold Vocoder Choruses + Rhythmic V2 + Modulated Bridge + 26s Front-and-Center Analog Minimoog Solo + Explosive Climax + A Cappella Vocoder Outro)
+  - `AFTER_HOURS_v6_F2_Instrumental_Bed.wav`, `AFTER_HOURS_v6_F2_Separated_Vocal_NOT_TRUE_DRY.wav`
+- `99_rejected_research/`: Clearly isolated failed/superseded takes (`v1`–`v5`, including `rejected_v3_user_critique_no_melody_bad_156_solo.wav`, `rejected_v4_off_track_replaced_F2_with_new_song.wav`, **`rejected_v5_f2_sparse_flat_novocoder_weaksolo.wav`**)

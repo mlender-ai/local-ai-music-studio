@@ -1,0 +1,503 @@
+{
+  "phase": "Phase 07 v6 — F2-Preserved Bold Vocoder, Modulated Bridge & Front-and-Center Minimoog Solo Master",
+  "masterWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav",
+  "alternateClimaxTakeWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/v6_f2_full_vocoder_solo_s9901.wav",
+  "durationSec": 178.449,
+  "peakDbfs": -1.0,
+  "sha256": "029851e7863f5767e4e81c978fe3a8adc04a9dbc8622eb4cc321b7e49332d6e4",
+  "f2OriginalPrefixMaxDiff": 1e-07,
+  "f2OriginalPrefixSampleExact": true,
+  "proof1PrefixMaxDiff": 1e-07,
+  "proof1PrefixSampleExact": true,
+  "honestAssetManifest": {
+    "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav",
+    "instrumentalBed": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/AFTER_HOURS_v6_F2_Instrumental_Bed.wav",
+    "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/AFTER_HOURS_v6_F2_Separated_Vocal_NOT_TRUE_DRY.wav",
+    "addedVocalFxReturn": null,
+    "processedVocal": null,
+    "finalMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav",
+    "vocalDrynessStatus": "SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY",
+    "separationModel": "htdemucs_6s",
+    "honestLimitationNote": "Vocals separated by htdemucs_6s retain baked-in reverb/room ambience from the native YuE2 full mix and MUST NOT be misrepresented as 100% True Dry studio microphone recordings."
+  },
+  "qualityGateV2": {
+    "schemaVersion": 2,
+    "audioPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/15_v6_f2_vocoder_full_song/AFTER_HOURS_Phase07_v6_F2_Vocoder_Solo_Master.wav",
+    "overallStatus": "TECHNICAL_PASS_MUSICAL_UNVERIFIED",
+    "technicalGatesPassed": true,
+    "pillars": {
+      "audioIntegrity": {
+        "status": "PASS",
+        "detail": {
+          "verdict": "PASS",
+          "issues": [],
+          "warnings": [],
+          "metrics": {
+            "sampleRate": 48000,
+            "durationSec": 178.449,
+            "peakDbfs": -1.0,
+            "integratedLufs": -13.53,
+            "truePeakDbtp": -0.58,
+            "clippedSamples": 0,
+            "maxConsecutiveClips": 0,
+            "interiorSilenceDetected": false,
+            "glitchCount": 0,
+            "frameRepeatDetected": false,
+            "digitalNoiseFrames": 0,
+            "wobbleFlutterRatio": 0.0439,
+            "metallicCombRatio": 7.97,
+            "stereoPhaseCorr": 0.8266,
+            "invertedPhaseBlocks": 1
+          }
+        }
+      },
+      "rhythmIntegrity": {
+        "status": "PASS",
+        "issues": [],
+        "spliceAudit": null,
+        "rhythmCollision": null
+      },
+      "harmonicIntegrity": {
+        "status": "PASS",
+        "detail": {
+          "verdict": "PASS",
+          "barsAudited": 80,
+          "meanChordTonePct": 71.2,
+          "meanTensionPct": 12.5,
+          "meanChordPlusTensionPct": 83.7,
+          "meanAvoidClashPct": 16.3,
+          "unresolvedClashBarCount": 11,
+          "unresolvedClashBarRatio": 0.1375,
+          "reverbBleedBarCount": 0,
+          "worstBars": [
+            {
+              "bar": 27,
+              "chord": "B9",
+              "chordTonePct": 26.8,
+              "tensionPct": 16.6,
+              "avoidClashPct": 56.6,
+              "beat1AvoidPct": 56.5,
+              "bodyAvoidPct": 56.8,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "E",
+                "D",
+                "F#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "E",
+                  54.8
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 54,
+              "chord": "Cmaj9",
+              "chordTonePct": 21.7,
+              "tensionPct": 36.2,
+              "avoidClashPct": 42.1,
+              "beat1AvoidPct": 41.7,
+              "bodyAvoidPct": 42.6,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "F#",
+                "D#",
+                "C#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D#",
+                  21.3
+                ],
+                [
+                  "C#",
+                  9.0
+                ],
+                [
+                  "A#",
+                  7.1
+                ],
+                [
+                  "F",
+                  4.0
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 49,
+              "chord": "F#m7",
+              "chordTonePct": 63.4,
+              "tensionPct": 3.6,
+              "avoidClashPct": 33.0,
+              "beat1AvoidPct": 17.5,
+              "bodyAvoidPct": 38.4,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "D",
+                "F#",
+                "A"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D",
+                  29.5
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 45,
+              "chord": "D13",
+              "chordTonePct": 58.2,
+              "tensionPct": 10.5,
+              "avoidClashPct": 31.3,
+              "beat1AvoidPct": 29.5,
+              "bodyAvoidPct": 30.9,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "E",
+                "G",
+                "C#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "G",
+                  16.4
+                ],
+                [
+                  "C#",
+                  10.9
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 29,
+              "chord": "A13",
+              "chordTonePct": 61.8,
+              "tensionPct": 7.8,
+              "avoidClashPct": 30.4,
+              "beat1AvoidPct": 6.0,
+              "bodyAvoidPct": 33.5,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "G",
+                "E",
+                "D"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D",
+                  13.2
+                ],
+                [
+                  "D#",
+                  8.9
+                ],
+                [
+                  "G#",
+                  8.3
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 46,
+              "chord": "Gmaj9",
+              "chordTonePct": 45.4,
+              "tensionPct": 25.7,
+              "avoidClashPct": 28.9,
+              "beat1AvoidPct": 30.3,
+              "bodyAvoidPct": 31.2,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "D",
+                "C",
+                "E"
+              ],
+              "clashPitchClasses": [
+                [
+                  "C",
+                  15.4
+                ],
+                [
+                  "D#",
+                  9.0
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 37,
+              "chord": "A13",
+              "chordTonePct": 66.2,
+              "tensionPct": 5.2,
+              "avoidClashPct": 28.6,
+              "beat1AvoidPct": 51.6,
+              "bodyAvoidPct": 21.7,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "E",
+                "G",
+                "D"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D",
+                  19.2
+                ],
+                [
+                  "D#",
+                  8.8
+                ]
+              ],
+              "unresolvedClash": false
+            },
+            {
+              "bar": 2,
+              "chord": "Cmaj9",
+              "chordTonePct": 68.6,
+              "tensionPct": 3.3,
+              "avoidClashPct": 28.2,
+              "beat1AvoidPct": 16.3,
+              "bodyAvoidPct": 32.9,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "C",
+                "G",
+                "D#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D#",
+                  13.2
+                ],
+                [
+                  "C#",
+                  11.8
+                ]
+              ],
+              "unresolvedClash": true
+            }
+          ],
+          "issues": []
+        }
+      },
+      "musicalQuality": {
+        "status": "AGENT_AUDITED_USER_UNVERIFIED",
+        "agentEarAudited": true,
+        "agentEarNotes": "100% F2-preserved (108 BPM Em9-A13-Cmaj9-B9 sample-exact 0..8.83s + tight continuous pacing, zero dead gaps!). Smooth melodic Verse 1 -> BOLD 1980s Vocoder Chorus 1 -> rhythmic stutter-groove + vocoder Verse 2 -> Mid-Song Bold Vocoder Chorus 2 -> tight 18s modulated Bridge -> front-and-center 26s pitch-bent Analog Minimoog Solo Session (2:04-2:30, zero classical arpeggio!) -> Explosive Minimoog+Vocoder Final Chorus Climax (2:30-2:50) -> A cappella Vocoder Choir Outro ('You and I / You know there's nothing I could do', 2:50-2:58).",
+        "userApproved": null,
+        "honestyNote": "Musical quality (hook catchiness, groove feel, vocal-band chemistry, emotional flow) CANNOT be auto-passed by LUFS/BPM/Chroma/PANNs alone; final approval remains UNVERIFIED until the user listens."
+      }
+    }
+  },
+  "vocalCompatibilityGate": {
+    "verdict": "PASS",
+    "vocalHarmonyFitPct": 84.9,
+    "vocalAvoidPct": 15.1,
+    "vocalMedianF0Hz": 325.5,
+    "voicedRatio": 0.61,
+    "breathingRestRatio": 0.39,
+    "vocalOnsetsPerSec": 1.21,
+    "medianGridOffsetMs": -2.5,
+    "laybackAllowed": true,
+    "abruptPhraseCutCount": 0,
+    "leadSynthPresenceMaskingDb": -5.09,
+    "singerTimbreContinuityCosine": 0.9927,
+    "vocalVsBackingDb": -5.99,
+    "issues": [],
+    "warnings": []
+  },
+  "perSectionMelodicContour": {
+    "Verse1_015_035": {
+      "verdict": "WARNING",
+      "durationSec": 20.0,
+      "stereoWidth": 0.1824,
+      "restSpaceRatio": 0.238,
+      "pitchSpanP90P10Semitones": 11.66,
+      "distinctHeldNotes": 16,
+      "topNoteDominance": 0.141,
+      "maxSustainedNoteSec": 0.56,
+      "p90SustainedNoteSec": 0.38,
+      "melodicTurnsPer10Sec": 6.5,
+      "issues": [],
+      "warnings": [
+        "LOW_BREATHING_SPACE: Vocal rest ratio is 0.24 (reference soul/boogie chorus sits at 0.45-0.70)."
+      ]
+    },
+    "Chorus1_Vocoder_035_053": {
+      "verdict": "WARNING",
+      "durationSec": 18.3,
+      "stereoWidth": 0.5349,
+      "restSpaceRatio": 0.158,
+      "pitchSpanP90P10Semitones": 8.3,
+      "distinctHeldNotes": 12,
+      "topNoteDominance": 0.284,
+      "maxSustainedNoteSec": 0.44,
+      "p90SustainedNoteSec": 0.34,
+      "melodicTurnsPer10Sec": 8.74,
+      "issues": [],
+      "warnings": [
+        "LOW_BREATHING_SPACE: Vocal rest ratio is 0.16 (reference soul/boogie chorus sits at 0.45-0.70)."
+      ]
+    },
+    "Verse2_Groove_054_088": {
+      "verdict": "WARNING",
+      "durationSec": 34.0,
+      "stereoWidth": 0.2309,
+      "restSpaceRatio": 0.076,
+      "pitchSpanP90P10Semitones": 4.5,
+      "distinctHeldNotes": 10,
+      "topNoteDominance": 0.432,
+      "maxSustainedNoteSec": 3.74,
+      "p90SustainedNoteSec": 1.8,
+      "melodicTurnsPer10Sec": 8.53,
+      "issues": [],
+      "warnings": [
+        "LOW_BREATHING_SPACE: Vocal rest ratio is 0.08 (reference soul/boogie chorus sits at 0.45-0.70)."
+      ]
+    },
+    "Chorus2_Vocoder_088_106": {
+      "verdict": "FAIL",
+      "durationSec": 18.0,
+      "stereoWidth": 0.4833,
+      "restSpaceRatio": 0.128,
+      "pitchSpanP90P10Semitones": 8.0,
+      "distinctHeldNotes": 11,
+      "topNoteDominance": 0.181,
+      "maxSustainedNoteSec": 0.44,
+      "p90SustainedNoteSec": 0.26,
+      "melodicTurnsPer10Sec": 11.67,
+      "issues": [
+        "BREATHLESS_CHOPPY_DELIVERY: Rest ratio 0.13 (< 0.22) with 11.7 turns/10s; over-packed robotic delivery instead of breathing singing phrases."
+      ],
+      "warnings": []
+    },
+    "Bridge_Mod_106_124": {
+      "verdict": "WARNING",
+      "durationSec": 18.0,
+      "stereoWidth": 0.6225,
+      "restSpaceRatio": 0.059,
+      "pitchSpanP90P10Semitones": 26.0,
+      "distinctHeldNotes": 15,
+      "topNoteDominance": 0.182,
+      "maxSustainedNoteSec": 0.88,
+      "p90SustainedNoteSec": 0.78,
+      "melodicTurnsPer10Sec": 4.44,
+      "issues": [],
+      "warnings": [
+        "LOW_BREATHING_SPACE: Vocal rest ratio is 0.06 (reference soul/boogie chorus sits at 0.45-0.70)."
+      ]
+    },
+    "FinalCh_Climax_150_170": {
+      "verdict": "FAIL",
+      "durationSec": 20.0,
+      "stereoWidth": 0.4653,
+      "restSpaceRatio": 0.149,
+      "pitchSpanP90P10Semitones": 7.9,
+      "distinctHeldNotes": 13,
+      "topNoteDominance": 0.24,
+      "maxSustainedNoteSec": 0.48,
+      "p90SustainedNoteSec": 0.29,
+      "melodicTurnsPer10Sec": 11.5,
+      "issues": [
+        "BREATHLESS_CHOPPY_DELIVERY: Rest ratio 0.15 (< 0.22) with 11.5 turns/10s; over-packed robotic delivery instead of breathing singing phrases."
+      ],
+      "warnings": []
+    }
+  },
+  "soloWindowSec": [
+    124.0,
+    150.0
+  ],
+  "soloOtherPocket": {
+    "verdict": "PASS",
+    "durationSec": 26.0,
+    "onsetRatePerSec": 4.85,
+    "activeRatio": 0.562,
+    "restSpaceRatio": 0.438,
+    "issues": [],
+    "warnings": []
+  },
+  "soloGuitarPocket": {
+    "verdict": "WARNING",
+    "durationSec": 26.0,
+    "onsetRatePerSec": 8.38,
+    "activeRatio": 0.0,
+    "restSpaceRatio": 1.0,
+    "issues": [],
+    "warnings": [
+      "HIGH_SOLO_NOTE_DENSITY: Onset rate 8.38/s is busy; verify expressive bends and breathing space by ear."
+    ]
+  },
+  "soloStemRmsDbfs": {
+    "drums": -19.31,
+    "bass": -21.92,
+    "guitar": -77.94,
+    "piano": -73.34,
+    "other": -23.03,
+    "vocals": -25.59
+  },
+  "dynamicArc": {
+    "verdict": "PASS",
+    "sectionRmsRangeDb": 4.57,
+    "sections": {
+      "f2_intro": {
+        "rmsDbfs": -16.93,
+        "midOnsetsPerSec": 3.86,
+        "midBandPeakToMedianRatio": 3.7
+      },
+      "verse1": {
+        "rmsDbfs": -16.03,
+        "midOnsetsPerSec": 3.5,
+        "midBandPeakToMedianRatio": 16.7
+      },
+      "chorus1_vocoder": {
+        "rmsDbfs": -16.1,
+        "midOnsetsPerSec": 3.22,
+        "midBandPeakToMedianRatio": 32.1
+      },
+      "verse2_groove": {
+        "rmsDbfs": -15.33,
+        "midOnsetsPerSec": 3.24,
+        "midBandPeakToMedianRatio": 138.2
+      },
+      "chorus2_vocoder": {
+        "rmsDbfs": -16.35,
+        "midOnsetsPerSec": 3.11,
+        "midBandPeakToMedianRatio": 49.2
+      },
+      "bridge_mod": {
+        "rmsDbfs": -15.57,
+        "midOnsetsPerSec": 2.72,
+        "midBandPeakToMedianRatio": 74.6
+      },
+      "minimoog_solo": {
+        "rmsDbfs": -16.04,
+        "midOnsetsPerSec": 3.46,
+        "midBandPeakToMedianRatio": 52.2
+      },
+      "final_climax": {
+        "rmsDbfs": -15.63,
+        "midOnsetsPerSec": 3.65,
+        "midBandPeakToMedianRatio": 53.1
+      },
+      "outro_vocoder": {
+        "rmsDbfs": -19.9,
+        "midOnsetsPerSec": 1.91,
+        "midBandPeakToMedianRatio": 293.3
+      }
+    },
+    "issues": []
+  },
+  "auditionSlices": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/phase070_v6_final/v6_f2_master_part1_000_046s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/phase070_v6_final/v6_f2_master_part2_045_091s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/phase070_v6_final/v6_f2_master_part3_090_136s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/phase070_v6_final/v6_f2_master_part4_135_178s.mp3"
+  ]
+}
