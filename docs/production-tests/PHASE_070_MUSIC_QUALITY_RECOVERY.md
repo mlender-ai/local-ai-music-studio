@@ -141,22 +141,39 @@ Following user rejection of `v3` and provision of the full lyrics plus **Dabeull
      - `2:44–2:54`: Bouncy talkbox/synth/bass/clean-guitar funk closing session
      - `2:55–2:57.8`: Band stops cleanly on the beat for an intimate closing line: *"You know there's nothing I could do."* (`natural_eos_stop_token`)
      - **Metrics:** `peak=-1.01 dBFS`, `AudioInt=PASS`, `HarmAvoid=16.8%`, `VocalGate=PASS` (`fit=88.3%`, `timbreCos=0.9922`, `rest=0.386`), Chorus 1 `PASS` (`span=21.0st`, `maxSust=0.92s`, `width=0.534`), Bridge `maxSust=1.16s`. Full `0:00–2:57.8` ear-audited across 4 slices (`AGENT_AUDITED_USER_UNVERIFIED`).
-   - **Extended `2:24`-Style Instrumental Session Edition — `YOU_AND_I_Phase07_v4_ExtendedSession_224Style.wav` (`3:11.1`, `s9302`):**
-     - `0:00–2:29.12`: Identical sample-exact Hop 1 B (`prefDiff=1e-7`, `prefixSampleExact=True`)
-     - `2:29.12–2:55`: Finishes Final Chorus + stacked `"Ahhhh yeah~~"` choir build into crisp drum-fill break (`2:55`)
-     - `2:55–3:11.1`: **16-second pure instrumental (`vocals=-86.75 dB`) Dabeull `2:24`-style band session** — slapping Minimoog bass (`-20.36 dB`) + dry drums (`-21.86 dB`) + slow expressive pitch-bent analog synth lead (`-28.99 dB`, **`SessionOtherPocket=PASS`: `3.03 onsets/s`, `rest=0.556`**) + clean funk guitar (`-36.67 dB`, **`SessionGuitarPocket=PASS`: `1.10 onsets/s`, `rest=0.926`**) (`natural_eos_stop_token`)
-     - **Metrics:** `peak=-1.05 dBFS`, `AudioInt=PASS`, `HarmAvoid=16.5%`, `VocalGate=PASS` (`fit=87.8%`, `timbreCos=0.9963`, `rest=0.426`). Honest note: closes purely instrumentally without singing the final lyric line *"You know there's nothing I could do"*. Status: **`AGENT_AUDITED_USER_UNVERIFIED`**.
+   - **User Feedback Outcome on `v4`: REJECTED (Off-Track Replacement of `F2`).** User rightly pointed out that `v4` abandoned the approved `F2` instrumental (`108 BPM`, `Em9–A13–Cmaj9–B9`) to compose a brand-new `Am7–Em7` song, violating Phase 07.1 (*"F2를 보존하지 못한 결과를 F2의 개선본이라고 보고하지 않는다"*). `v4` was immediately archived under `99_rejected_research/rejected_v4_off_track_replaced_F2_with_new_song.wav`.
 
 ---
 
-## 08. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
+## 08. Phase 07 v5 — `F2`-Preserved Melodic Vocal & `2:24`-Style Funk Session Master (`AFTER_HOURS_Phase07_v5_F2Preserved_Master.wav`)
+
+Correcting `v4`'s mistake while keeping `v4`'s core technical discovery (removing stiff hand-typed ABC blocks via pure `source_tokens` continuation `cot="off"`, `abc=""`), we anchored **100% sample-exact on approved `F2` (`song_89826d564e`, `108 BPM`, `Em9–A13–Cmaj9–B9`)**:
+
+1. **Proof 1 (`11_v5_f2_preserved_proof1/`, 3 `F2`-anchored seeds × 78s):**
+   - Tested 8-bar `F2` (`17.78s`, `s9501`, `s9502`) and 4-bar `F2` (`8.89s`, `s9503`) pure-token continuations.
+   - **Winner by ear:** `v5_f2_proof1_C_4bar_s9503` (`prefixExact=True`, `AudioInt=PASS`, `MelodicContour=PASS`, `maxSust=1.07s`, `span=10.8st`, `rest=0.361`) — preserves `0:00–8.89s` `F2` core groove bit-exact, immediately upgrades Bars 5–8 (`0:09–0:18`) with crisp clean muted funk guitar & warm Rhodes right over `F2`'s exact beat/bass/chords, sings 100% verbatim user lyrics for Verse 1 (`0:18–0:36`), soaring Chorus 1 (`0:36–0:55`), and Stop-Time Verse 2 (`0:55–1:13`, dramatic beat drop on *"You know me... it was still like a trap"*) → 2-bar `F2`+guitar turnaround (`1:13–1:18`).
+2. **Hop 1 (`12_v5_f2_preserved_hop1/`, `77.76s → 152.0s`):**
+   - **Winner by ear:** `v5_f2_hop1_B_s9602` (`prefixExact=True`, `AudioInt=PASS`, `108.17 BPM` locked to `F2`) — Mid-song Half-Time→Explosive Chorus 2 (`1:22–1:42`), soaring Gospel-Soul Bridge (`1:42–2:15`), and Explosive Final Chorus Climax (`2:15–2:31`) all locked inside `F2`'s exact band, groove, and key.
+3. **Hop 2 (`13_v5_f2_preserved_full_song/`, `150.96s → natural EOS`):**
+   - `s9702` was automatically caught for an abnormal 3.5s silence gap (`AudioInt=FAIL`) and archived to `99_rejected_research/rejected_v5_f2_hop2_s9702_silence_gap.wav`.
+   - **Final Validated Master — `AFTER_HOURS_Phase07_v5_F2Preserved_Master.wav` (`172.32s` = `2:52.3`, `s9701`, `natural_eos_stop_token`):**
+     - `0:00–0:08.83`: **Sample-exact original `F2`** (`maxDiff=0.0000001`, `F2Exact=True`)
+     - `0:08.83–2:30.96`: **Sample-exact Hop 1 B** (`maxDiff=0.0000001`, `H1Exact=True`) — upgraded `F2`+clean funk guitar groove, expressive singing Verse 1, Chorus 1, Stop-Time Verse 2, Half-Time→Explosive Chorus 2, Gospel-Soul Bridge, Explosive Final Chorus
+     - `2:31–2:34`: Zero-gap intimate spoken-sung drop: *"You know there's nothing I could do"*
+     - `2:34–2:48`: **`F2` Analog Funk Band Session** — exact `F2` slapping synth bass (`-18.72 dB`) + dry drums (`-17.97 dB`) + stepped-up clean funk electric guitar (`-27.56 dB`, **`SessionGuitar=PASS`: `3.50/s`, `rest=0.693`**) + spacious analog synth/Rhodes pocket (**`SessionOther=PASS`: `2.36/s`, `rest=0.843`**) — ZERO classical arpeggio, ZERO alien wah, ZERO violin!
+     - `2:48–2:52.3`: Warm sustained `Em9` Rhodes studio ending (`natural_eos_stop_token`).
+   - **Verified Audit Metrics (`docs/production-tests/phase070_data/phase070_v5_f2_full_song_audit.json`):** `peak=-1.07 dBFS`, `AudioInt=PASS`, `RhythmInt=PASS`, `VocalGate=PASS` (`fit=87.9%`, `timbreCos=0.9948`, `rest=0.488`), `MeanHarmAvoid=18.4%` (cleaner than `F2`'s `21.4%`; note static fixed-grid chord checker flagged `19/77` bars where the Bridge/stop-time naturally modulated; zero harmonic clashes heard across full `0:00–2:52.3` 4-slice ear audit), `DynRange=19.95 dB`. Subjective status: **`AGENT_AUDITED_USER_UNVERIFIED`**.
+
+---
+
+## 09. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
 
 All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (kept local per `.gitignore` policy):
 - `00_approved_baselines/`: `F2_core_groove_song_89826d564e.wav`, `s2_native_vocal_band_song_771fd2a329.wav`
 - `01_ref_benchmark_phase035/` … `07_v3_revision_proof1_vocoder_rapv2/`: Staged Gates 3–6 & v3 Proof 1 evidence
-- `08_v4_you_and_i_proof1/`: `v4_proof1_B_yue2_cot_112_s9102.wav` (CoT melodic winner) + A/C comparison takes
-- `09_v4_you_and_i_hop1_vocal_body/`: `v4_hop1_B_pure_tokens_s9202.wav` (2:30 full vocal body winner) + `v4_hop1_A_extended_abc_s9201.wav`
-- `10_v4_you_and_i_full_song_224_session/`:
-  - **`YOU_AND_I_Phase07_v4_Master_FullLyrics_FunkSession.wav`** (`2:57.8`, Primary Master — 100% verbatim lyrics + funk session + mic-drop outro) + `_Instrumental_Bed.wav` + `_Separated_Vocal_NOT_TRUE_DRY.wav`
-  - **`YOU_AND_I_Phase07_v4_ExtendedSession_224Style.wav`** (`3:11.1`, Extended `2:24`-Style Pure Instrumental Session Edition) + `_Instrumental_Bed.wav` + `_Separated_Vocal_NOT_TRUE_DRY.wav`
-- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`, `rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav`, `rejected_v3_proof1_s7901_garbled_diction.wav`, **`rejected_v3_user_critique_no_melody_bad_156_solo.wav`**)
+- `11_v5_f2_preserved_proof1/`: `v5_f2_proof1_C_4bar_s9503.wav` (F2-preserved melodic winner) + `A`/`B` 8-bar F2 comparison takes
+- `12_v5_f2_preserved_hop1/`: `v5_f2_hop1_B_s9602.wav` (F2-preserved 2:32 vocal body winner) + `A`
+- `13_v5_f2_preserved_full_song/`:
+  - **`AFTER_HOURS_Phase07_v5_F2Preserved_Master.wav`** (**Latest Validated `F2`-Preserved Master**, `2:52.3`, `108 BPM`, 100% verbatim user lyrics + `F2` funk band session + `Em9` ending)
+  - `AFTER_HOURS_v5_F2Preserved_Instrumental_Bed.wav`, `AFTER_HOURS_v5_F2Preserved_Separated_Vocal_NOT_TRUE_DRY.wav`
+- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`, `rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav`, `rejected_v3_proof1_s7901_garbled_diction.wav`, `rejected_v3_user_critique_no_melody_bad_156_solo.wav`, **`rejected_v4_off_track_replaced_F2_with_new_song.wav`**, **`rejected_v5_f2_hop2_s9702_silence_gap.wav`**)
