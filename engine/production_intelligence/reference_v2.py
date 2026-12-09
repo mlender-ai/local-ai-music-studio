@@ -444,6 +444,53 @@ class ReferenceFeatureMap:
         }
 
 
+def validate_yue2_style_prompt(
+    style: str,
+    *,
+    allow_resonant_wah: bool = False,
+) -> dict[str, Any]:
+    """Screen a YuE2 style prompt for known neural-generation failure triggers:
+    1. Negative instrument phrases ("zero violin", "no strings") — YuE2's text encoder
+       activates the mentioned instrument instead of negating it!
+    2. Extreme resonant-filter descriptors ("wah", "squelchy", "auto-wah") — frequently
+       produce creaky, alien-sounding formant squawks on guitar/clav textures unless
+       explicitly opted in.
+    """
+    low = (style or "").lower()
+    issues: list[str] = []
+    warnings: list[str] = []
+
+    neg_triggers = [
+        "zero violin", "no violin", "without violin",
+        "zero strings", "no strings", "without strings",
+        "zero orchestral", "no orchestral",
+        "no sax", "zero sax",
+    ]
+    found_neg = [p for p in neg_triggers if p in low]
+    if found_neg:
+        issues.append(
+            f"NEGATIVE_PROMPT_ACTIVATION_TRAP: Phrases {found_neg} activate unwanted instruments in YuE2. "
+            "Remove negative phrases and describe ONLY desired positive timbres."
+        )
+
+    wah_triggers = ["squelchy", "auto-wah", "wah-funk", "wah funk", "wah guitar", "envelope filter"]
+    found_wah = [p for p in wah_triggers if p in low]
+    if found_wah and not allow_resonant_wah:
+        issues.append(
+            f"RESONANT_WAH_ARTIFACT_RISK: Descriptors {found_wah} trigger creaky alien-like filter squawks "
+            "in YuE2. Use clean descriptors like 'clean muted rhythmic electric guitar' or 'crisp funk guitar strums'."
+        )
+
+    return {
+        "verdict": "FAIL" if issues else ("WARNING" if warnings else "PASS"),
+        "safeForYue2": len(issues) == 0,
+        "negativePromptTraps": found_neg,
+        "resonantWahRisks": found_wah,
+        "issues": issues,
+        "warnings": warnings,
+    }
+
+
 def check_yue2_audio_conditioning_capability(models_dir: Path | str) -> dict[str, Any]:
     """Honestly report what conditioning modes the installed local YuE2 runtime supports."""
     mdir = Path(models_dir)

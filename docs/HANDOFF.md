@@ -27,9 +27,10 @@
   .venv/bin/python scripts/production/phase070_gate7_v2_section_targeted.py
   ```
 - **Local Audio Deliverables (`outputs/exports/Phase070_Quality_Recovery/` — gitignored WAVs):**
-  - Validated full-song candidate (3:09): `06_gate7_full_song_candidate/AFTER_HOURS_Phase07_Gate7_FullSong_v2.wav` (`AGENT_AUDITED_USER_UNVERIFIED`) + `Instrumental_Bed.wav` + `Separated_Vocal_NOT_TRUE_DRY.wav`
+  - Latest validated full-song candidate (2:42.5, dynamic v3): `06_gate7_full_song_candidate/AFTER_HOURS_Phase07_v3_DynamicFullSong.wav` (`AGENT_AUDITED_USER_UNVERIFIED`) + `AFTER_HOURS_v3_Instrumental_Bed.wav` + `AFTER_HOURS_v3_Separated_Vocal_NOT_TRUE_DRY.wav`
+  - Proof 1 clean guitar + vocoder + rap V2 anchor: `07_v3_revision_proof1_vocoder_rapv2/proof1_clean_vocoder_rapv2_s7902.wav`
   - Staged Gate 2–6 artifacts: `00_approved_baselines/` … `05_gate6_sequential_continuation_and_longform_bench/`
-  - Isolated rejected research takes: `99_rejected_research/`
+  - Isolated rejected research takes (including rejected `Gate 7 v2`): `99_rejected_research/`
 - **Full Audit & Evidence Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
 
 ---

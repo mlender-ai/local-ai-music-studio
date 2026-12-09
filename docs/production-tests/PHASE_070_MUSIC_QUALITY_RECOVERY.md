@@ -96,7 +96,30 @@ Inspection of compiled C++ source (`prompt.h`, `sampling.h`, `pipeline.h`) **ref
 
 ---
 
-## 06. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
+## 06. Phase 07 v3 Revision — User Feedback Resolution (`AFTER_HOURS_Phase07_v3_DynamicFullSong.wav`)
+
+Following direct user listening critique of Gate 7 v2 (*"기타 개이상하고 외계인소리나고 삐걱거리고 / 2절 후렴이 거의 끝나갈때 나옴 / 1·2절 벌스 똑같이 뱉음 / 보코더·랩 변주 없이 밋밋함 / 생뚱맞지 않은 클라이막스 필요"*), we applied strict **Phase 08 Rollback & Common Engine Prevention**:
+
+1. **Root Causes Diagnosed & Guarded in `engine/production_intelligence/`:**
+   - **Alien/Creaky Wah Guitar:** Triggered by `"wah"` + `"squelchy"` descriptors baked into `gate6_hop3` (`1:04–1:38`) and carried into `v2`. Added `validate_yue2_style_prompt()` blocking both negative-prompt activation traps (`zero violin`) AND creaky resonant-wah triggers (`squelchy`, `wah guitar`, `auto-wah`).
+   - **Flat Identical Verses, Late Chorus 2 & Missing Climax:** `v2` copy-pasted Verse 1's slow quarter-note ABC directly into Verse 2 and stalled 34 seconds in Post-Chorus, pushing Chorus 2 to `2:06`. Added `audit_composition_variation()` (pre-gen) and `audit_audio_dynamic_arc()` (post-gen) rejecting identical verse delivery, Chorus 2 starting past 62%, Post-Chorus stalls `> 8` bars, and flat energy spans (`< 0.30`).
+2. **Clean Rollback to Untouched `F2` (`0:00–8.89s`) & Two-Stage Ear-Verified Build (`v2` archived to `99_rejected_research/`):**
+   - **Proof 1 (`proof1_clean_vocoder_rapv2_s7902.wav`, `68.0s`, `prefixExact=True`):** Proved clean guitar (zero alien wah), lifted Talkbox/Vocoder Chorus 1, and bouncy syncopated funk-rap Verse 2 + crisp finger-snap spoken-rap breakdown (`s7901` archived to `99_rejected_research/`).
+   - **v3 Full Song (`AFTER_HOURS_Phase07_v3_DynamicFullSong.wav`, `162.52s` = `2:42.5`, `stop=natural_eos_stop_token`):** Single unbroken continuation from `s7902` (`66.80s` sample-exact preserved!):
+     - `0:00–0:09`: Sample-exact `F2` core groove Intro
+     - `0:09–0:27`: Clean Rhodes + crisp electric guitar + smooth male Verse 1
+     - `0:27–0:44`: Lifted **Talkbox/Vocoder** Chorus 1
+     - `0:44–1:16`: **Bouncy syncopated funk-rap Verse 2 + low-voice finger-snap breakdown**
+     - `1:16–1:34`: **Mid-Song Chorus 2 (`46%` mark!)** with lush Vocoder/Talkbox harmonies
+     - `1:34–1:54`: **Stripped Dynamic Breakdown Bridge** (`Am7→D7→Gmaj7→Cmaj7→B7`, soaring emotional build)
+     - `1:54–2:15`: **Clean Singing Analog Synth Solo** (`"Woo!"` funk drop — zero wah/creak/violin)
+     - `2:15–2:32`: **Earned Explosive Final Chorus Climax** (returns to the exact `AFTER HOURS` hook + `F2` groove at full band power)
+     - `2:32–2:42.5`: **Natural Vocoder + Rhodes Studio Outro** (`natural_eos_stop_token`)
+   - **Verified Objective Metrics (`gate7_v3_dynamic_full_song_report.json`):** `AudioInt=PASS`, `HarmAvoid=16.7%`, `VocalGate=PASS` (`fit=86.9%`, `timbreCos=0.9985`), `DynRange=14.84 dB`, `PANNsCos=0.9936`, `prefixExact=True`. Final subjective verdict remains **`AGENT_AUDITED_USER_UNVERIFIED`** until user listening.
+
+---
+
+## 07. Local Audio Deliverables Index (Separated Validated vs Rejected Research)
 
 All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (kept local per `.gitignore` policy):
 - `00_approved_baselines/`: `F2_core_groove_song_89826d564e.wav`, `s2_native_vocal_band_song_771fd2a329.wav`
@@ -105,5 +128,6 @@ All local WAV assets live under `outputs/exports/Phase070_Quality_Recovery/` (ke
 - `03_gate4_vocal_cohesion/`: `gate4_A_v2_clean_cogenerated.wav` (winner) vs `gate4_B_separated_vocal_on_f2_bed.wav`
 - `04_gate5_selective_improvement/`: `gate5_parent_before.wav` vs `gate5_v2_cand_drfonk_solo.wav` (1-variable A/B)
 - `05_gate6_sequential_continuation_and_longform_bench/`: `longform_A_single_native_90s.wav`, `gate6_B_hop2_62s.wav`, `gate6_B_hop3_sequential_90s.wav`, `phase052_and_gate6_report.json`
-- `06_gate7_full_song_candidate/`: **`AFTER_HOURS_Phase07_Gate7_FullSong_v2.wav`** (full 3:09 candidate), `AFTER_HOURS_Gate7_v2_Instrumental_Bed.wav`, `AFTER_HOURS_Gate7_v2_Separated_Vocal_NOT_TRUE_DRY.wav`, `gate7_v2_full_song_report.json`
-- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`)
+- `07_v3_revision_proof1_vocoder_rapv2/`: `proof1_clean_vocoder_rapv2_s7902.wav` (clean guitar + vocoder chorus + rap V2 proof)
+- `06_gate7_full_song_candidate/`: **`AFTER_HOURS_Phase07_v3_DynamicFullSong.wav`** (latest 2:42.5 dynamic full-song candidate), `AFTER_HOURS_v3_Instrumental_Bed.wav`, `AFTER_HOURS_v3_Separated_Vocal_NOT_TRUE_DRY.wav`, `gate7_v3_dynamic_full_song_report.json`
+- `99_rejected_research/`: Clearly isolated failed/superseded takes (`rejected_phase035_*`, `rejected_gate4A_negative_prompt_violin.wav`, `rejected_gate5_v1_weak_solo.wav`, `rejected_gate7_v1_singlehop_missing_solo.wav`, `rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav`, `rejected_v3_proof1_s7901_garbled_diction.wav`)

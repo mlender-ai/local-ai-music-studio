@@ -11,6 +11,8 @@ from .composition_plan import (
     MotifDevelopmentStep,
     SectionArrangement,
     SoloProductionRules,
+    audit_audio_dynamic_arc,
+    audit_composition_variation,
     audit_score_compliance,
     compile_yue2_abc_and_lyrics,
 )
@@ -44,6 +46,7 @@ from .reference_v2 import (
     SectionSpec,
     analyze_reference_audio_v2,
     check_yue2_audio_conditioning_capability,
+    validate_yue2_style_prompt,
 )
 from .revision_guard import (
     RevisionHistoryLedger,
@@ -97,11 +100,14 @@ __all__ = [
     "ReferenceSourceContribution",
     "ReferenceFeatureMap",
     "check_yue2_audio_conditioning_capability",
+    "validate_yue2_style_prompt",
     "MotifDevelopmentStep",
     "SectionArrangement",
     "SoloProductionRules",
     "CompositionPlan",
     "compile_yue2_abc_and_lyrics",
+    "audit_composition_variation",
+    "audit_audio_dynamic_arc",
     "audit_score_compliance",
     "Yue2GenerationArtifact",
     "probe_yue2_runtime_limits",

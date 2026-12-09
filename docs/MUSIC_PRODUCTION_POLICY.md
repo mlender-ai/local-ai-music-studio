@@ -83,7 +83,8 @@ Enforced programmatically via `engine/production_intelligence/`:
 8. **Honest Reference & Positive-Only YuE2 Prompting (`reference_v2.py`):**
    - Reference analysis MUST separate `measured`, `estimated`, `user_described`, `musical_interpretation`, `model_instructions`, and `uncontrollable`, and refuses to claim completion when only a URL is provided without accessible audio.
    - Never claim unsupported external-WAV audio conditioning when `AudioTokenizer/MERT` weights are absent.
-   - Never include negative timbre tokens (`"zero violin"`, `"no strings"`) in YuE2 `style` prompts (they activate those timbres in attention); use **positive-only timbre descriptions**.
+   - Never include negative timbre tokens (`"zero violin"`, `"no strings"`) in YuE2 `style` prompts (they activate those timbres in attention), and block resonant-wah artifact triggers (`"squelchy"`, `"wah guitar"`, `"auto-wah"`) via `validate_yue2_style_prompt()`; use **clean positive-only timbre descriptions**.
+   - Enforce pre-generation structural variation (`audit_composition_variation()`): Verse 2 must differ rhythmically/melodically from Verse 1, Chorus 2 must arrive near song midpoint (`<= 62%`), Post-Chorus must not stall (`<= 8` bars), and Climax must be earned via prior Bridge/Breakdown tension drop.
 9. **Vocal Integrity & Dryness Honesty (`vocal_intelligence.py`):**
    - Co-generated native vocal+band mixes take priority over pasting Demucs-separated vocals onto separate beds.
    - Lyrics must pass relaxed syllable spacing validation BEFORE generation; layback and syncopation are never penalized as timing errors.

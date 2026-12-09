@@ -19,6 +19,8 @@ from engine.production_intelligence import (
     RevisionRequest,
     SectionArrangement,
     analyze_reference_audio_v2,
+    audit_audio_dynamic_arc,
+    audit_composition_variation,
     check_yue2_audio_conditioning_capability,
     compare_parent_vs_candidate,
     compile_yue2_abc_and_lyrics,
@@ -29,6 +31,7 @@ from engine.production_intelligence import (
     preserve_parent_prefix_sample_exact,
     probe_yue2_runtime_limits,
     validate_vocal_lyric_spacing,
+    validate_yue2_style_prompt,
 )
 
 SR = 48000
@@ -255,3 +258,69 @@ def test_revision_budget_dual_condition_and_rollback_ledger(tmp_path: Path):
     assert qg["technicalGatesPassed"] is True
     assert qg["overallStatus"] == "TECHNICAL_PASS_MUSICAL_UNVERIFIED"
     assert qg["pillars"]["musicalQuality"]["status"] == "MUSICAL_QUALITY_UNVERIFIED"
+
+
+def test_yue2_prompt_hygiene_and_variation_guards_catch_v2_failures():
+    # 1) Prompt hygiene blocks negative-instrument activation traps AND creaky wah/squelchy triggers
+    bad_p = validate_yue2_style_prompt("1980s boogie funk, squelchy wah guitar, zero violin, no strings")
+    assert bad_p["verdict"] == "FAIL"
+    assert not bad_p["safeForYue2"]
+    assert bad_p["negativePromptTraps"] and bad_p["resonantWahRisks"]
+
+    clean_p = validate_yue2_style_prompt(
+        "1980s french boogie funk, clean muted electric guitar strums, warm rhodes electric piano, vintage talkbox vocoder chorus"
+    )
+    assert clean_p["verdict"] == "PASS" and clean_p["safeForYue2"]
+
+    # 2) Composition variation catches identical Verse 1/Verse 2 ABC, excessive Post-Chorus stall, and late Chorus 2!
+    ch = ["Em9", "A13", "Cmaj9", "B9"]
+    same_v = ['"Em7"z4 B4 d4 B4', '"A7"A8 z8']
+    bad_plan = CompositionPlan(
+        title="FlatLateSong",
+        bpm=108.0, key="E minor", meter="4/4", signature_hook="hook", main_motif_notes=["E", "G"],
+        bassline_identity="bass", core_chord_cycle=ch, rhythmic_identity="groove", tension_release_arc="flat",
+        motif_developments=[],
+        sections=[
+            SectionArrangement("Intro", "Intro", 1, 8, ch, "drums", ["bass"], [], 0.60, False),
+            SectionArrangement("Verse 1", "Verse", 9, 16, ch, "vocal", ["band"], [], 0.65, True, melody_abc_bars=same_v),
+            SectionArrangement("Chorus 1", "Chorus", 17, 24, ch, "vocal", ["band"], [], 0.70, True),
+            SectionArrangement("Post-Chorus", "Post-Chorus", 25, 40, ch, "wah", ["band"], [], 0.65, False),  # 16-bar stall!
+            SectionArrangement("Verse 2", "Verse", 41, 52, ch, "vocal", ["band"], [], 0.66, True, melody_abc_bars=same_v),  # identical V1!
+            SectionArrangement("Chorus 2", "Chorus", 53, 60, ch, "vocal", ["band"], [], 0.72, True),  # starts at 65%+ (late!)
+            SectionArrangement("Outro", "Outro", 61, 68, ch, "keys", ["band"], [], 0.55, False),
+        ],
+    )
+    v_bad = audit_composition_variation(bad_plan)
+    assert v_bad["verdict"] == "FAIL"
+    assert any("IDENTICAL_VERSE" in x for x in v_bad["issues"])
+    assert any("CHORUS2_TOO_LATE" in x for x in v_bad["issues"])
+    assert any("POST_CHORUS_STALL" in x for x in v_bad["issues"])
+    assert any("FLAT_DYNAMIC_ARC" in x for x in v_bad["issues"])
+
+    # 3) Well-structured plan with distinct rhythmic V2, mid-song Chorus 2, stripped Bridge, & earned Climax PASSES!
+    rap_v2 = ['"Em7"z2 B1B1 d1B1 G1A1 B2 d1B1 e2d2', '"A7"^c1^c1 A1G1 E1G1 A2 ^c1B1 A2 z4']
+    good_plan = CompositionPlan(
+        title="DynamicSong",
+        bpm=108.0, key="E minor", meter="4/4", signature_hook="hook", main_motif_notes=["E", "G"],
+        bassline_identity="bass", core_chord_cycle=ch, rhythmic_identity="groove", tension_release_arc="dynamic",
+        motif_developments=[],
+        sections=[
+            SectionArrangement("Intro", "Intro", 1, 4, ch, "drums+bass", ["clean_guitar"], [], 0.45, False),
+            SectionArrangement("Verse 1", "Verse", 5, 12, ch, "smooth_vocal", ["band"], [], 0.58, True, melody_abc_bars=same_v),
+            SectionArrangement("Chorus 1", "Chorus", 13, 20, ch, "vocal+vocoder", ["band"], [], 0.80, True),
+            SectionArrangement("Verse 2", "Verse", 21, 28, ch, "rhythmic_rap_vocal", ["band"], [], 0.72, True, melody_abc_bars=rap_v2),
+            SectionArrangement("Chorus 2", "Chorus", 29, 36, ch, "vocal+vocoder", ["band"], [], 0.86, True),
+            SectionArrangement("Bridge", "Bridge", 37, 44, ["Am9", "D13", "Gmaj9", "B7"], "airy_vocal", ["rhodes", "snaps"], [], 0.42, True),
+            SectionArrangement("Solo", "Instrumental Solo", 45, 52, ch, "analog_lead", ["band"], [], 0.84, False),
+            SectionArrangement("Final Chorus", "Final Chorus", 53, 62, ch, "soaring_vocal+vocoder", ["full_band"], [], 0.98, True),
+            SectionArrangement("Outro", "Outro", 63, 68, ch, "rhodes+vocoder", ["bass"], [], 0.35, False),
+        ],
+    )
+    v_good = audit_composition_variation(good_plan)
+    assert v_good["verdict"] == "PASS", f"Good dynamic plan should pass: {v_good['issues']}"
+
+    # 4) Audio dynamic arc detects flat RMS across sections
+    flat_aud = _chord_audio([40, 52, 55, 59], 9.0, sr=SR, amp=0.14)
+    dyn_flat = audit_audio_dynamic_arc(flat_aud, SR, {"v1": (0.0, 3.0), "br": (3.0, 6.0), "clx": (6.0, 9.0)})
+    assert dyn_flat["verdict"] == "FAIL"
+

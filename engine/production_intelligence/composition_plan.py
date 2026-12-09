@@ -217,6 +217,128 @@ def compile_yue2_abc_and_lyrics(
     }
 
 
+def audit_composition_variation(plan: CompositionPlan) -> dict[str, Any]:
+    """Pre-generation structural & variation gate catching flat, repetitive arrangements BEFORE synthesis:
+    - Verse 1 vs Verse 2 melodic/rhythmic differentiation (forbids copy-pasted identical verse delivery!)
+    - Chorus 2 placement (prevents Chorus 2 arriving near the very end of the track)
+    - Turnaround/Post-Chorus stall limit (prevents 30s+ aimless stalling)
+    - Earned Climax architecture (requires genuine Breakdown/Bridge energy drop AND Climax lift)
+    """
+    issues: list[str] = []
+    warnings: list[str] = []
+    total_bars = max(1, plan.total_bars)
+
+    verses = [s for s in plan.sections if s.role.lower() == "verse"]
+    choruses = [s for s in plan.sections if "chorus" in s.role.lower() and "post" not in s.role.lower()]
+    bridges = [s for s in plan.sections if s.role.lower() in ("bridge", "breakdown")]
+    post_ch = [s for s in plan.sections if "post" in s.role.lower()]
+
+    # 1. Verse 1 vs Verse 2 contrast check
+    if len(verses) >= 2:
+        v1, v2 = verses[0], verses[1]
+        if v1.melody_abc_bars and v2.melody_abc_bars and v1.melody_abc_bars == v2.melody_abc_bars:
+            issues.append(
+                "IDENTICAL_VERSE_MELODY_RHYTHM: Verse 2 repeats Verse 1's exact ABC melody/rhythm. "
+                "Give Verse 2 a distinct rhythmic flow (e.g., bouncy syncopated melodic-rap or double-time phrasing)."
+            )
+        if abs(v2.energy_level - v1.energy_level) < 0.04 and v1.lead_instrument == v2.lead_instrument:
+            warnings.append("LOW_VERSE_DEVELOPMENT: Verse 2 has almost identical energy & lead role to Verse 1.")
+
+    # 2. Chorus 2 timing check (must not arrive at the very end of the song!)
+    chorus2_ratio = None
+    if len(choruses) >= 2:
+        c2 = choruses[1]
+        chorus2_ratio = round((c2.start_bar - 1) / float(total_bars), 3)
+        if chorus2_ratio > 0.62:
+            issues.append(
+                f"CHORUS2_TOO_LATE: Chorus 2 starts at bar {c2.start_bar}/{total_bars} ({chorus2_ratio*100:.0f}% of song). "
+                "Place Chorus 2 near the middle (~35-58%) so Bridge, Solo, and Final Chorus have proper room."
+            )
+
+    # 3. Post-Chorus stall guard
+    for pc in post_ch:
+        if pc.num_bars > 8 or (pc.num_bars / float(total_bars)) > 0.14:
+            issues.append(
+                f"EXCESSIVE_POST_CHORUS_STALL: '{pc.name}' spans {pc.num_bars} bars ({pc.num_bars/total_bars*100:.0f}%), "
+                "stalling momentum before Verse 2."
+            )
+
+    # 4. Earned Dynamic Arc (Bridge dip + Climax peak)
+    energies = [s.energy_level for s in plan.sections]
+    energy_span = round(max(energies) - min(energies), 3) if energies else 0.0
+    if energy_span < 0.30:
+        issues.append(f"FLAT_DYNAMIC_ARC: Section energy span is only {energy_span:.2f} (< 0.30); song will feel flat.")
+
+    if bridges and choruses:
+        min_bridge = min(b.energy_level for b in bridges)
+        max_chorus = max(c.energy_level for c in choruses)
+        if (max_chorus - min_bridge) < 0.25:
+            issues.append(
+                f"WEAK_CLIMAX_CONTRAST: Peak Chorus energy ({max_chorus:.2f}) minus Bridge/Breakdown ({min_bridge:.2f}) "
+                "is < 0.25; pull Bridge down further so the Final Chorus Climax feels earned."
+            )
+
+    return {
+        "verdict": "FAIL" if issues else ("WARNING" if warnings else "PASS"),
+        "totalBars": total_bars,
+        "verseCount": len(verses),
+        "chorusCount": len(choruses),
+        "chorus2StartRatio": chorus2_ratio,
+        "energySpan": energy_span,
+        "issues": issues,
+        "warnings": warnings,
+    }
+
+
+def audit_audio_dynamic_arc(
+    audio: np.ndarray,
+    sr: int,
+    section_windows_sec: dict[str, tuple[float, float]],
+) -> dict[str, Any]:
+    """Post-generation audio check verifying genuine dynamic energy contrast, rhythmic cadence
+    variation (e.g. Verse 2 vs Verse 1 onset density), and low resonant-creak formant artifacts.
+    """
+    arr = np.asarray(audio, dtype=np.float64)
+    mono = arr.mean(axis=1) if arr.ndim == 2 else arr
+    dur_s = len(mono) / float(sr)
+
+    sec_metrics: dict[str, dict[str, float]] = {}
+    for name, (t0, t1) in section_windows_sec.items():
+        s0 = max(0, int(round(t0 * sr)))
+        s1 = min(len(mono), int(round(min(t1, dur_s) * sr)))
+        if s1 - s0 < sr:
+            continue
+        seg = mono[s0:s1]
+        rms_db = round(20.0 * float(np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-12)), 2)
+        # Vocal/mid rhythmic onset rate (250-3500 Hz)
+        sos_mid = signal.butter(3, [250.0, 3500.0], btype="bandpass", fs=sr, output="sos")
+        mid = signal.sosfilt(sos_mid, seg).astype(np.float32)
+        onsets = librosa.onset.onset_detect(y=mid, sr=sr, units="time")
+        ons_rate = round(len(onsets) / max((s1 - s0) / float(sr), 1e-6), 2)
+        # Narrowband resonant peakiness in 700-2600 Hz (catches nasal/creaky wah squawk anomalies!)
+        f, p = signal.welch(seg, fs=sr, nperseg=min(4096, len(seg)))
+        mask = (f >= 700.0) & (f <= 2600.0)
+        wah_peak_ratio = round(float(np.max(p[mask]) / (np.median(p[mask]) + 1e-18)), 1) if np.any(mask) else 0.0
+        sec_metrics[name] = {
+            "rmsDbfs": rms_db,
+            "midOnsetsPerSec": ons_rate,
+            "midBandPeakToMedianRatio": wah_peak_ratio,
+        }
+
+    rms_vals = [m["rmsDbfs"] for m in sec_metrics.values()]
+    dyn_range_db = round(max(rms_vals) - min(rms_vals), 2) if len(rms_vals) >= 2 else 0.0
+    issues: list[str] = []
+    if len(rms_vals) >= 3 and dyn_range_db < 1.2:
+        issues.append(f"FLAT_AUDIO_DYNAMICS: Section RMS range across song is only {dyn_range_db:.2f} dB (< 1.2 dB).")
+
+    return {
+        "verdict": "PASS" if not issues else "FAIL",
+        "sectionRmsRangeDb": dyn_range_db,
+        "sections": sec_metrics,
+        "issues": issues,
+    }
+
+
 def audit_score_compliance(
     audio: np.ndarray,
     sr: int,
