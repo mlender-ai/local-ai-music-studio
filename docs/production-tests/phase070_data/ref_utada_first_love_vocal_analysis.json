@@ -1,0 +1,66 @@
+{
+  "reference": "Utada Hikaru - First Love (o1sUaVJUeB0)",
+  "usageScope": "Japanese female vocal tone, clarity, emotional delivery & natural Japanese clause prosody ONLY (instrumental stays Hwal Hwal shoegaze/psychedelic rock)",
+  "sections": {
+    "verse1_intimate": {
+      "vocRmsDbfs": -35.12,
+      "hfOver6kDbfs": -51.52,
+      "hfToTotalDb": -16.4,
+      "d2CrackleP999": 0.03588,
+      "contour": {
+        "verdict": "PASS",
+        "durationSec": 36.0,
+        "stereoWidth": 0.2668,
+        "restSpaceRatio": 0.657,
+        "pitchSpanP90P10Semitones": 13.27,
+        "distinctHeldNotes": 17,
+        "topNoteDominance": 0.217,
+        "maxSustainedNoteSec": 0.87,
+        "p90SustainedNoteSec": 0.5,
+        "melodicTurnsPer10Sec": 6.11,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "chorus1_soar": {
+      "vocRmsDbfs": -31.67,
+      "hfOver6kDbfs": -45.81,
+      "hfToTotalDb": -14.14,
+      "d2CrackleP999": 0.06013,
+      "contour": {
+        "verdict": "PASS",
+        "durationSec": 34.0,
+        "stereoWidth": 0.289,
+        "restSpaceRatio": 0.345,
+        "pitchSpanP90P10Semitones": 7.8,
+        "distinctHeldNotes": 13,
+        "topNoteDominance": 0.247,
+        "maxSustainedNoteSec": 1.57,
+        "p90SustainedNoteSec": 0.39,
+        "melodicTurnsPer10Sec": 10.29,
+        "issues": [],
+        "warnings": []
+      }
+    },
+    "verse2_tender": {
+      "vocRmsDbfs": -37.02,
+      "hfOver6kDbfs": -52.29,
+      "hfToTotalDb": -15.27,
+      "d2CrackleP999": 0.03506,
+      "contour": {
+        "verdict": "PASS",
+        "durationSec": 32.0,
+        "stereoWidth": 0.2473,
+        "restSpaceRatio": 0.712,
+        "pitchSpanP90P10Semitones": 11.2,
+        "distinctHeldNotes": 11,
+        "topNoteDominance": 0.191,
+        "maxSustainedNoteSec": 0.82,
+        "p90SustainedNoteSec": 0.38,
+        "melodicTurnsPer10Sec": 5.94,
+        "issues": [],
+        "warnings": []
+      }
+    }
+  }
+}
