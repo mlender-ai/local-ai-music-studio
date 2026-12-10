@@ -1,0 +1,984 @@
+{
+  "referenceId": "ref_hwal_hwal_SIIuhCARkE4",
+  "provenanceStrict": {
+    "measuredFromAudio": {
+      "durationSec": 337.4,
+      "sampleRate": 48000,
+      "globalRmsDbfs": -11.97,
+      "globalPeakDbfs": 0.0,
+      "quietToLoudChorusJumpDb": 5.24,
+      "verse2ToClimaxJumpDb": 4.83,
+      "sectionStemMatrix": {
+        "Intro_Verse1A_Ethereal": {
+          "windowSec": [
+            0.0,
+            33.0
+          ],
+          "mixRmsDbfs": -17.0,
+          "mixStereoWidth": 0.3851,
+          "stemsRmsDbfs": {
+            "drums": -82.75,
+            "bass": -78.74,
+            "guitar": -79.2,
+            "piano": -25.1,
+            "other": -21.08,
+            "vocals": -23.99
+          }
+        },
+        "Verse1B_PreChorus_Build": {
+          "windowSec": [
+            33.0,
+            69.0
+          ],
+          "mixRmsDbfs": -12.8,
+          "mixStereoWidth": 0.3045,
+          "stemsRmsDbfs": {
+            "drums": -23.15,
+            "bass": -19.54,
+            "guitar": -24.53,
+            "piano": -30.06,
+            "other": -21.91,
+            "vocals": -20.73
+          }
+        },
+        "Chorus1_Distortion_Wall": {
+          "windowSec": [
+            69.0,
+            98.0
+          ],
+          "mixRmsDbfs": -11.76,
+          "mixStereoWidth": 0.3542,
+          "stemsRmsDbfs": {
+            "drums": -22.56,
+            "bass": -18.76,
+            "guitar": -22.92,
+            "piano": -76.03,
+            "other": -20.52,
+            "vocals": -17.83
+          }
+        },
+        "Interlude_Main_Guitar_Riff": {
+          "windowSec": [
+            98.0,
+            132.0
+          ],
+          "mixRmsDbfs": -12.34,
+          "mixStereoWidth": 0.3467,
+          "stemsRmsDbfs": {
+            "drums": -22.03,
+            "bass": -18.56,
+            "guitar": -18.61,
+            "piano": -42.71,
+            "other": -20.99,
+            "vocals": -77.62
+          }
+        },
+        "Verse2_Dreamy_Stripdown": {
+          "windowSec": [
+            132.0,
+            165.0
+          ],
+          "mixRmsDbfs": -13.95,
+          "mixStereoWidth": 0.1993,
+          "stemsRmsDbfs": {
+            "drums": -23.02,
+            "bass": -18.57,
+            "guitar": -23.3,
+            "piano": -77.75,
+            "other": -32.92,
+            "vocals": -20.86
+          }
+        },
+        "Chorus2_Distortion_Wall": {
+          "windowSec": [
+            165.0,
+            194.0
+          ],
+          "mixRmsDbfs": -11.27,
+          "mixStereoWidth": 0.3358,
+          "stemsRmsDbfs": {
+            "drums": -22.58,
+            "bass": -17.87,
+            "guitar": -21.36,
+            "piano": -76.57,
+            "other": -21.82,
+            "vocals": -16.91
+          }
+        },
+        "Guitar_Solo_Psychedelic_Wail": {
+          "windowSec": [
+            194.0,
+            232.0
+          ],
+          "mixRmsDbfs": -10.9,
+          "mixStereoWidth": 0.3997,
+          "stemsRmsDbfs": {
+            "drums": -21.05,
+            "bass": -19.22,
+            "guitar": -17.66,
+            "piano": -31.32,
+            "other": -19.09,
+            "vocals": -26.34
+          }
+        },
+        "Bridge_Final_Climax": {
+          "windowSec": [
+            232.0,
+            295.0
+          ],
+          "mixRmsDbfs": -9.12,
+          "mixStereoWidth": 0.4773,
+          "stemsRmsDbfs": {
+            "drums": -21.29,
+            "bass": -19.3,
+            "guitar": -18.24,
+            "piano": -35.71,
+            "other": -18.5,
+            "vocals": -15.59
+          }
+        },
+        "Outro_Clean_Arpeggio_Fade": {
+          "windowSec": [
+            295.0,
+            337.4
+          ],
+          "mixRmsDbfs": -17.83,
+          "mixStereoWidth": 0.5462,
+          "stemsRmsDbfs": {
+            "drums": -82.01,
+            "bass": -46.09,
+            "guitar": -23.3,
+            "piano": -34.41,
+            "other": -22.82,
+            "vocals": -77.53
+          }
+        }
+      },
+      "vocalContours": {
+        "verse1a_ethereal": {
+          "verdict": "PASS",
+          "durationSec": 30.0,
+          "stereoWidth": 0.0815,
+          "restSpaceRatio": 0.589,
+          "pitchSpanP90P10Semitones": 5.0,
+          "distinctHeldNotes": 8,
+          "topNoteDominance": 0.459,
+          "maxSustainedNoteSec": 1.32,
+          "p90SustainedNoteSec": 0.65,
+          "melodicTurnsPer10Sec": 2.67,
+          "issues": [],
+          "warnings": []
+        },
+        "verse1b_build": {
+          "verdict": "PASS",
+          "durationSec": 34.0,
+          "stereoWidth": 0.0629,
+          "restSpaceRatio": 0.545,
+          "pitchSpanP90P10Semitones": 5.77,
+          "distinctHeldNotes": 8,
+          "topNoteDominance": 0.421,
+          "maxSustainedNoteSec": 1.35,
+          "p90SustainedNoteSec": 0.91,
+          "melodicTurnsPer10Sec": 3.24,
+          "issues": [],
+          "warnings": []
+        },
+        "chorus1_soar": {
+          "verdict": "PASS",
+          "durationSec": 28.0,
+          "stereoWidth": 0.2061,
+          "restSpaceRatio": 0.403,
+          "pitchSpanP90P10Semitones": 7.2,
+          "distinctHeldNotes": 8,
+          "topNoteDominance": 0.305,
+          "maxSustainedNoteSec": 1.24,
+          "p90SustainedNoteSec": 0.72,
+          "melodicTurnsPer10Sec": 6.43,
+          "issues": [],
+          "warnings": []
+        },
+        "verse2_intimate": {
+          "verdict": "PASS",
+          "durationSec": 31.0,
+          "stereoWidth": 0.1002,
+          "restSpaceRatio": 0.524,
+          "pitchSpanP90P10Semitones": 6.1,
+          "distinctHeldNotes": 10,
+          "topNoteDominance": 0.456,
+          "maxSustainedNoteSec": 1.28,
+          "p90SustainedNoteSec": 0.93,
+          "melodicTurnsPer10Sec": 2.9,
+          "issues": [],
+          "warnings": []
+        },
+        "final_climax": {
+          "verdict": "WARNING",
+          "durationSec": 56.0,
+          "stereoWidth": 0.4266,
+          "restSpaceRatio": 0.273,
+          "pitchSpanP90P10Semitones": 5.5,
+          "distinctHeldNotes": 14,
+          "topNoteDominance": 0.37,
+          "maxSustainedNoteSec": 1.5,
+          "p90SustainedNoteSec": 1.2,
+          "melodicTurnsPer10Sec": 7.32,
+          "issues": [],
+          "warnings": [
+            "LOW_BREATHING_SPACE: Vocal rest ratio is 0.27 (reference soul/boogie chorus sits at 0.45-0.70)."
+          ]
+        }
+      },
+      "interludeGuitarPocket": {
+        "verdict": "PASS",
+        "durationSec": 34.0,
+        "onsetRatePerSec": 3.5,
+        "activeRatio": 1.0,
+        "restSpaceRatio": 0.0,
+        "issues": [],
+        "warnings": []
+      },
+      "soloGuitarPocket": {
+        "verdict": "FAIL",
+        "durationSec": 38.0,
+        "onsetRatePerSec": 6.92,
+        "activeRatio": 1.0,
+        "restSpaceRatio": 0.0,
+        "issues": [
+          "OVERLY_DENSE_MECHANICAL_SOLO: Lead onset density 6.92/s (> 5.4/s) with low pocket rest ratio 0.00 (< 0.45); risks sounding like a frantic arpeggio run instead of a grooving funk/soul band session."
+        ],
+        "warnings": []
+      }
+    },
+    "estimatedFromAudio": {
+      "librosaBeatTrackBpm": 119.68,
+      "medianTempogramBpm": 119.68,
+      "keyAndChords": {
+        "estimatedKey": "D major",
+        "topKeyCandidates": [
+          [
+            "D major",
+            0.9262
+          ],
+          [
+            "B minor",
+            0.6946
+          ],
+          [
+            "G major",
+            0.5589
+          ],
+          [
+            "D minor",
+            0.5104
+          ],
+          [
+            "A major",
+            0.4917
+          ]
+        ],
+        "chorus1EstimatedBarChords": [
+          {
+            "bar": 1,
+            "startSec": 69.0,
+            "chord": "D"
+          },
+          {
+            "bar": 2,
+            "startSec": 71.01,
+            "chord": "D"
+          },
+          {
+            "bar": 3,
+            "startSec": 73.01,
+            "chord": "E"
+          },
+          {
+            "bar": 4,
+            "startSec": 75.02,
+            "chord": "Em"
+          },
+          {
+            "bar": 5,
+            "startSec": 77.02,
+            "chord": "G"
+          },
+          {
+            "bar": 6,
+            "startSec": 79.03,
+            "chord": "Gm"
+          },
+          {
+            "bar": 7,
+            "startSec": 81.03,
+            "chord": "D"
+          },
+          {
+            "bar": 8,
+            "startSec": 83.04,
+            "chord": "Bm"
+          },
+          {
+            "bar": 9,
+            "startSec": 85.04,
+            "chord": "Bm"
+          },
+          {
+            "bar": 10,
+            "startSec": 87.05,
+            "chord": "Bm"
+          }
+        ]
+      },
+      "meterFeel": "Slow dramatic 4/4 (or 6/8 triplet sway around ~66-72 BPM / double-time ~132-144 BPM)",
+      "vocalTimbreEstimate": "Husky, smoky, breathy female/androgynous indie-rock alto-mezzo with wide airy hall reverb in verses and raw soaring belt/falsetto wails on choruses",
+      "guitarTimbreEstimate": "Clean shimmer-reverb arpeggio in Intro/Verse/Outro vs wall-of-sound saturated fuzz/shoegaze distortion chords and sustained singing Gilmour/psychedelic feedback lead bends in Interlude & Guitar Solo"
+    },
+    "userDescribed": {
+      "title": "消えゆく夢を抱いて",
+      "language": "Japanese",
+      "sectionsRequested": [
+        "Intro (deep reverb dreamy guitar arpeggio, low humming bass)",
+        "Verse 1 (quiet monologue whisper)",
+        "Pre-Chorus (drums & bass gradually swelling)",
+        "Chorus (heavy gritty distortion guitar riff explosion)",
+        "Interlude (long signature main guitar riff theme)",
+        "Verse 2 (instruments drop out, dreamy reverb space)",
+        "Pre-Chorus 2",
+        "Chorus 2 (guitar riff + desperate emotional vocal peaking)",
+        "Bridge (stripped confession — vocal + reverb tail only)",
+        "Guitar Solo (weeping, long-reaching psychedelic guitar solo)",
+        "Outro (riff slowly fading out with lingering afterglow)"
+      ]
+    },
+    "musicalInterpretation": {
+      "coreMagic": "Extreme quiet-to-loud dynamic contrast (~9-11 dB surge from gossamer reverb whisper to massive shoegaze fuzz distortion tidal wave), anchored by a slow singing mournful distorted lead guitar motif that cries with long sustained bends rather than fast shredding.",
+      "originalCompositionDirection": "Compose a 100% original Japanese shoegaze / dream-pop / psychedelic alt-rock track (NEVER copying Hwal Hwal's melody or lyrics) in B minor / D major (slow emotional ~70 BPM / 140 half-time feel) honoring every requested section transition and verbatim Japanese lyric."
+    },
+    "uncontrollableInCurrentRuntime": [
+      "Exact physical guitar pedals / vintage Mellotron hardware / studio room mic placement (only timbre descriptors can be conditioned in YuE2)",
+      "Direct external-WAV audio prompt conditioning (AudioTokenizer/MERT weights not installed locally; YuE2 runs pure native text + lyrics + optional CoT/ABC conditioning)"
+    ]
+  },
+  "referenceV2Summary": {
+    "schemaVersion": 2,
+    "referenceId": "ref_hwal_hwal_SIIuhCARkE4",
+    "title": "Hwal Hwal (활활) - Hwang Soyoon (So!YoON!)",
+    "sourceUrl": "https://www.youtube.com/watch?v=SIIuhCARkE4",
+    "audioPath": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_SIIuhCARkE4/ref_track.wav",
+    "status": "ANALYZED",
+    "analysisComplete": true,
+    "provenance": {
+      "measured": {
+        "sampleRate": 48000,
+        "durationSec": 337.404,
+        "globalBpm": 119.68,
+        "tempoStabilityStdBpm": 3.92,
+        "totalBeatsDetected": 568,
+        "globalRmsDbfs": -12.61,
+        "globalStereoWidth": 0.4001,
+        "sectionCount": 9
+      },
+      "estimated": {
+        "hardwareOrSynthNote": "Exact hardware synths, plugins, and mixer settings CANNOT be proven from a stereo mix alone; any instrument/gear resemblance is strictly an estimate."
+      },
+      "userDescribed": [
+        "Title: 〈消えゆく夢を抱いて〉 (Japanese shoegaze / dream-pop / psychedelic alt-rock)",
+        "Intro: deep reverb dreamy guitar arpeggio + low humming bass",
+        "Verse 1 & 2: quiet monologue whisper / dreamy spacious strip-down",
+        "Pre-Chorus: drums & bass gradually swelling",
+        "Chorus: heavy gritty distortion guitar riff explosion + soaring desperate vocal",
+        "Interlude: long signature main guitar riff theme",
+        "Bridge: stripped confession — vocal + reverb tail only",
+        "Guitar Solo: weeping, long-reaching psychedelic guitar solo",
+        "Outro: riff slowly fading out with lingering afterglow"
+      ],
+      "musicalInterpretation": [
+        "Extreme quiet-to-loud dynamic contrast from gossamer reverb whisper to massive shoegaze fuzz distortion wall",
+        "Slow crying sustained melodic guitar bends rather than rapid technical shredding",
+        "Original Japanese composition inspired by Hwal Hwal's emotional dynamics & timbral arc without copying melody or lyrics"
+      ],
+      "modelInstructions": [
+        "Slow dramatic Japanese shoegaze / psychedelic dream-rock ballad (~70 BPM / 140 half-time feel)",
+        "Lush wide hall reverb clean electric guitar arpeggio & warm low bass in Intro/Verse/Outro",
+        "Massive gritty fuzzy distortion electric guitar riffs & crashing wash cymbals on Chorus",
+        "Smoky breathy emotional Japanese indie-rock vocal whispering in Verses/Bridge and soaring raw in Choruses",
+        "Long weeping psychedelic feedback electric guitar solo with sustained pitch bends"
+      ],
+      "uncontrollable": [
+        "Exact hardware fuzz pedals, vintage Mellotron unit, or studio room microphones",
+        "Direct external-WAV audio prompt conditioning in local YuE2 runtime (AudioTokenizer/MERT not installed)"
+      ]
+    },
+    "sections": [
+      {
+        "role": "Intro",
+        "startSec": 0.0,
+        "endSec": 33.0,
+        "durationSec": 33.0,
+        "measured": {
+          "localBpm": 122.28,
+          "beatCount": 56,
+          "rmsDbfs": -17.6,
+          "crestFactorDb": 16.87,
+          "stereoWidth": 0.3851,
+          "spectralCentroidHz": 424.1,
+          "rolloff85Hz": 585.9,
+          "bandEnergyRatio": {
+            "sub30_90": 0.0002,
+            "bass90_240": 0.2072,
+            "mid240_2800": 0.7873,
+            "high2800_14k": 0.0052
+          },
+          "midGuitarOnsetsPerSec": 1.82,
+          "highPercOnsetsPerSec": 1.0,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9779
+        },
+        "estimated": {
+          "chordSequence": [
+            "D",
+            "D",
+            "D",
+            "D",
+            "E7",
+            "E7",
+            "G",
+            "Gm",
+            "D",
+            "D",
+            "Bm",
+            "Bm",
+            "E",
+            "E7",
+            "G",
+            "Gm"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 97.8,
+            "estimatedF0MedianHz": 165.7,
+            "estimatedF0P90Hz": 327.0,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.364
+          },
+          "pannsTopTags": {
+            "Music": 0.7892
+          },
+          "instrumentEntries": [
+            "Music"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Intro + Verse 1A ethereal pad & breathy vocal"
+      },
+      {
+        "role": "Verse",
+        "startSec": 33.0,
+        "endSec": 69.0,
+        "durationSec": 36.0,
+        "measured": {
+          "localBpm": 59.84,
+          "beatCount": 32,
+          "rmsDbfs": -13.18,
+          "crestFactorDb": 13.18,
+          "stereoWidth": 0.3045,
+          "spectralCentroidHz": 318.6,
+          "rolloff85Hz": 457.0,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2204,
+            "bass90_240": 0.3309,
+            "mid240_2800": 0.4405,
+            "high2800_14k": 0.0076
+          },
+          "midGuitarOnsetsPerSec": 2.25,
+          "highPercOnsetsPerSec": 2.0,
+          "drumToBassPocketOffsetMs": 10.67,
+          "motifHalfSimilarity": 0.9864
+        },
+        "estimated": {
+          "chordSequence": [
+            "D",
+            "D",
+            "D",
+            "E7",
+            "E7",
+            "Em7",
+            "Gm",
+            "Gm",
+            "D",
+            "D",
+            "Bm",
+            "E7",
+            "E7",
+            "E7",
+            "Gm",
+            "Em7"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 97.5,
+            "estimatedF0MedianHz": 164.3,
+            "estimatedF0P90Hz": 295.7,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 4.167
+          },
+          "pannsTopTags": {
+            "Music": 0.8783,
+            "Soul music": 0.0969,
+            "Guitar": 0.0791,
+            "Rhythm and blues": 0.0578
+          },
+          "instrumentEntries": [
+            "Guitar",
+            "Soul music"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Verse 1B / Pre-Chorus slow drums, bass & reverb guitar enter"
+      },
+      {
+        "role": "Chorus",
+        "startSec": 69.0,
+        "endSec": 98.0,
+        "durationSec": 29.0,
+        "measured": {
+          "localBpm": 119.68,
+          "beatCount": 57,
+          "rmsDbfs": -12.28,
+          "crestFactorDb": 12.28,
+          "stereoWidth": 0.3542,
+          "spectralCentroidHz": 427.8,
+          "rolloff85Hz": 738.3,
+          "bandEnergyRatio": {
+            "sub30_90": 0.1952,
+            "bass90_240": 0.2961,
+            "mid240_2800": 0.4974,
+            "high2800_14k": 0.0108
+          },
+          "midGuitarOnsetsPerSec": 4.69,
+          "highPercOnsetsPerSec": 2.55,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9929
+        },
+        "estimated": {
+          "chordSequence": [
+            "F#m7",
+            "E",
+            "E",
+            "E",
+            "Bm7",
+            "D",
+            "D",
+            "D",
+            "Bm",
+            "E7",
+            "E",
+            "E7",
+            "Bm7",
+            "Gm"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 109.9,
+            "estimatedF0MedianHz": 184.0,
+            "estimatedF0P90Hz": 336.5,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.621
+          },
+          "pannsTopTags": {
+            "Music": 0.8531,
+            "Soul music": 0.0901,
+            "Rhythm and blues": 0.053
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Guitar"
+          ]
+        },
+        "musicalInterpretation": "Chorus 1 massive fuzz distortion guitar wall & soaring vocal"
+      },
+      {
+        "role": "Instrumental Solo",
+        "startSec": 98.0,
+        "endSec": 132.0,
+        "durationSec": 34.0,
+        "measured": {
+          "localBpm": 119.68,
+          "beatCount": 67,
+          "rmsDbfs": -12.83,
+          "crestFactorDb": 12.83,
+          "stereoWidth": 0.3467,
+          "spectralCentroidHz": 395.9,
+          "rolloff85Hz": 597.7,
+          "bandEnergyRatio": {
+            "sub30_90": 0.232,
+            "bass90_240": 0.3622,
+            "mid240_2800": 0.3885,
+            "high2800_14k": 0.0166
+          },
+          "midGuitarOnsetsPerSec": 3.29,
+          "highPercOnsetsPerSec": 3.21,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9984
+        },
+        "estimated": {
+          "chordSequence": [
+            "D",
+            "D",
+            "D",
+            "C#m7",
+            "E7",
+            "Bm7",
+            "Gm",
+            "D",
+            "D",
+            "D",
+            "D",
+            "C#m7",
+            "E",
+            "Bm7",
+            "Gm",
+            "D"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 98.2,
+            "estimatedF0MedianHz": 148.4,
+            "estimatedF0P90Hz": 271.6,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 4.206
+          },
+          "pannsTopTags": {
+            "Music": 0.8947,
+            "Guitar": 0.3809,
+            "Electric guitar": 0.1535,
+            "Drum kit": 0.0507
+          },
+          "instrumentEntries": [
+            "Electric guitar",
+            "Guitar"
+          ],
+          "instrumentExits": [
+            "Soul music"
+          ]
+        },
+        "musicalInterpretation": "Interlude weeping distorted main guitar riff theme"
+      },
+      {
+        "role": "Verse",
+        "startSec": 132.0,
+        "endSec": 165.0,
+        "durationSec": 33.0,
+        "measured": {
+          "localBpm": 59.84,
+          "beatCount": 30,
+          "rmsDbfs": -14.12,
+          "crestFactorDb": 14.12,
+          "stereoWidth": 0.1993,
+          "spectralCentroidHz": 307.8,
+          "rolloff85Hz": 574.2,
+          "bandEnergyRatio": {
+            "sub30_90": 0.2823,
+            "bass90_240": 0.3088,
+            "mid240_2800": 0.4011,
+            "high2800_14k": 0.0072
+          },
+          "midGuitarOnsetsPerSec": 2.12,
+          "highPercOnsetsPerSec": 1.94,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9868
+        },
+        "estimated": {
+          "chordSequence": [
+            "D",
+            "D",
+            "Em7",
+            "E7",
+            "G",
+            "A7",
+            "D",
+            "D",
+            "D",
+            "D",
+            "E",
+            "E7",
+            "Gm",
+            "Em7",
+            "D",
+            "D"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 98.1,
+            "estimatedF0MedianHz": 146.1,
+            "estimatedF0P90Hz": 293.5,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.303
+          },
+          "pannsTopTags": {
+            "Music": 0.8715,
+            "Rhythm and blues": 0.103,
+            "Soul music": 0.0842
+          },
+          "instrumentEntries": [
+            "Rhythm and blues",
+            "Soul music"
+          ],
+          "instrumentExits": [
+            "Electric guitar",
+            "Guitar"
+          ]
+        },
+        "musicalInterpretation": "Verse 2 dreamy strip-down with shimmer guitar & intimate vocal"
+      },
+      {
+        "role": "Chorus",
+        "startSec": 165.0,
+        "endSec": 194.0,
+        "durationSec": 29.0,
+        "measured": {
+          "localBpm": 119.68,
+          "beatCount": 49,
+          "rmsDbfs": -11.73,
+          "crestFactorDb": 11.73,
+          "stereoWidth": 0.3358,
+          "spectralCentroidHz": 456.0,
+          "rolloff85Hz": 867.2,
+          "bandEnergyRatio": {
+            "sub30_90": 0.1885,
+            "bass90_240": 0.2999,
+            "mid240_2800": 0.4978,
+            "high2800_14k": 0.0132
+          },
+          "midGuitarOnsetsPerSec": 4.38,
+          "highPercOnsetsPerSec": 2.69,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9918
+        },
+        "estimated": {
+          "chordSequence": [
+            "F#m7",
+            "E7",
+            "E",
+            "E",
+            "Bm7",
+            "D",
+            "D",
+            "D",
+            "F#7",
+            "E",
+            "E7",
+            "E7",
+            "Bm7",
+            "Gm"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 109.7,
+            "estimatedF0MedianHz": 168.1,
+            "estimatedF0P90Hz": 344.9,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 1.828
+          },
+          "pannsTopTags": {
+            "Music": 0.8476,
+            "Soul music": 0.0901
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Rhythm and blues"
+          ]
+        },
+        "musicalInterpretation": "Chorus 2 distortion wall explosion"
+      },
+      {
+        "role": "Instrumental Solo",
+        "startSec": 194.0,
+        "endSec": 232.0,
+        "durationSec": 38.0,
+        "measured": {
+          "localBpm": 119.68,
+          "beatCount": 74,
+          "rmsDbfs": -11.54,
+          "crestFactorDb": 11.54,
+          "stereoWidth": 0.3997,
+          "spectralCentroidHz": 519.0,
+          "rolloff85Hz": 750.0,
+          "bandEnergyRatio": {
+            "sub30_90": 0.1433,
+            "bass90_240": 0.3647,
+            "mid240_2800": 0.4543,
+            "high2800_14k": 0.0372
+          },
+          "midGuitarOnsetsPerSec": 6.79,
+          "highPercOnsetsPerSec": 4.39,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9951
+        },
+        "estimated": {
+          "chordSequence": [
+            "D",
+            "D",
+            "D",
+            "E",
+            "E",
+            "G",
+            "Gm",
+            "D",
+            "D",
+            "D",
+            "D",
+            "E7",
+            "E",
+            "G",
+            "Gm",
+            "D"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 97.9,
+            "estimatedF0MedianHz": 147.0,
+            "estimatedF0P90Hz": 278.4,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 5.526
+          },
+          "pannsTopTags": {
+            "Music": 0.9263,
+            "Guitar": 0.6258,
+            "Electric guitar": 0.3561,
+            "Bass guitar": 0.0799,
+            "Drum kit": 0.0566
+          },
+          "instrumentEntries": [
+            "Bass guitar",
+            "Electric guitar",
+            "Guitar"
+          ],
+          "instrumentExits": [
+            "Soul music"
+          ]
+        },
+        "musicalInterpretation": "38s weeping psychedelic feedback guitar solo"
+      },
+      {
+        "role": "Climax",
+        "startSec": 232.0,
+        "endSec": 295.0,
+        "durationSec": 63.0,
+        "measured": {
+          "localBpm": 119.68,
+          "beatCount": 118,
+          "rmsDbfs": -10.02,
+          "crestFactorDb": 10.02,
+          "stereoWidth": 0.4773,
+          "spectralCentroidHz": 610.8,
+          "rolloff85Hz": 878.9,
+          "bandEnergyRatio": {
+            "sub30_90": 0.0902,
+            "bass90_240": 0.2552,
+            "mid240_2800": 0.6211,
+            "high2800_14k": 0.033
+          },
+          "midGuitarOnsetsPerSec": 4.92,
+          "highPercOnsetsPerSec": 3.81,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9976
+        },
+        "estimated": {
+          "chordSequence": [
+            "E",
+            "G#m7",
+            "G",
+            "Gm",
+            "D",
+            "D",
+            "D",
+            "D",
+            "E",
+            "Em",
+            "G",
+            "Bm",
+            "D",
+            "D",
+            "D",
+            "D"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 110.0,
+            "estimatedF0MedianHz": 164.4,
+            "estimatedF0P90Hz": 295.4,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 3.397
+          },
+          "pannsTopTags": {
+            "Music": 0.8807,
+            "Guitar": 0.0984
+          },
+          "instrumentEntries": [],
+          "instrumentExits": [
+            "Bass guitar",
+            "Electric guitar"
+          ]
+        },
+        "musicalInterpretation": "Epic soaring post-solo bridge & anthemic twin-guitar climax"
+      },
+      {
+        "role": "Outro",
+        "startSec": 295.0,
+        "endSec": 337.4,
+        "durationSec": 42.4,
+        "measured": {
+          "localBpm": 119.68,
+          "beatCount": 59,
+          "rmsDbfs": -18.96,
+          "crestFactorDb": 17.82,
+          "stereoWidth": 0.5462,
+          "spectralCentroidHz": 374.3,
+          "rolloff85Hz": 492.2,
+          "bandEnergyRatio": {
+            "sub30_90": 0.003,
+            "bass90_240": 0.3066,
+            "mid240_2800": 0.6842,
+            "high2800_14k": 0.0061
+          },
+          "midGuitarOnsetsPerSec": 1.96,
+          "highPercOnsetsPerSec": 1.91,
+          "drumToBassPocketOffsetMs": 0.0,
+          "motifHalfSimilarity": 0.9173
+        },
+        "estimated": {
+          "chordSequence": [
+            "D",
+            "E7",
+            "Em7",
+            "Gm",
+            "Gm",
+            "D",
+            "D",
+            "D",
+            "Bm",
+            "E7",
+            "Em",
+            "G",
+            "Gm",
+            "C7",
+            "Gm",
+            "D"
+          ],
+          "vocalBandPhrasing": {
+            "estimatedF0P10Hz": 97.9,
+            "estimatedF0MedianHz": 147.6,
+            "estimatedF0P90Hz": 288.2,
+            "activeDensityRatio": 0.55,
+            "phraseEntriesPerSec": 2.264
+          },
+          "pannsTopTags": {
+            "Music": 0.8764,
+            "Guitar": 0.4292,
+            "Electric guitar": 0.1199,
+            "Piano": 0.1014
+          },
+          "instrumentEntries": [
+            "Electric guitar",
+            "Piano"
+          ],
+          "instrumentExits": []
+        },
+        "musicalInterpretation": "Clean reverb guitar arpeggio & warm organ fadeout"
+      }
+    ]
+  }
+}

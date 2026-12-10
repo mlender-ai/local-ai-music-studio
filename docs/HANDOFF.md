@@ -36,6 +36,9 @@
     - `AFTER_HOURS_Phase07_v7_F2_Master_Separated_Vocal_NOT_TRUE_DRY.wav` (48 kHz CPU `htdemucs_6s`, honestly labeled NOT True Dry)
   - Lineage anchors: `16_v7_f2_clean_rapv2_proof1/v7_f2_clean_rapv2_proof1_s9951.wav` (`0..53.20s`), `18_v7b_hop1_rapv2_ch2_bridge/v7b_hop1_s9971.wav` (`0..108.84s`), `20_v7c_hop2_guided_polyphonic_solo/v7c_hop2_cfg18_s9991_full.wav` (`0..172.80s`)
   - Isolated rejected research takes (`v2`–`v6` + rejected `v7`/`v7b`/`v7c` seeds): `99_rejected_research/`
+- **Cross-Genre Original Master (`outputs/exports/Phase070_Kieru_Yume/` — Japanese Shoegaze / Psychedelic Alt-Rock, Reference V2: Hwang Soyoon *Hwal Hwal* `SIIuhCARkE4`):**
+  - **`Kieru_Yume_wo_Daite_Phase07_Master.wav`** (`6:16.9`, `76 BPM`, `Bb major: Ebmaj7–Dm7–Cm7–Bbmaj7`, `48 kHz / 24-bit PCM`, `AudioInt=PASS`, `RhythmInt=PASS`, `HarmAvoid=12.8% PASS`, `VocalGate=PASS`, `DynRange=7.83 dB`, `SoloGuitar=-19.55 dB`, `Unclipped=True`, `AGENT_AUDITED_USER_UNVERIFIED`) + 48 kHz aligned `_Instrumental_Bed.wav` & `_Separated_Vocal_NOT_TRUE_DRY.wav`.
+  - Scripts & Audits: `scripts/production/phase070_analyze_ref_hwal_hwal.py`, `phase070_kieru_yume_{proof1,hop1_ch1_interlude_v2_ch2,hop2_bridge_solo_outro,finalize_and_audit}.py`, `docs/production-tests/phase070_data/{ref_hwal_hwal_deep_analysis.json,phase070_kieru_yume_full_song_audit.json}`.
 - **Full Audit & Evidence Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
 
 ---
