@@ -1,0 +1,93 @@
+{
+  "title": "消えゆく夢を抱いて (Holding Fading Dreams) — Final Commercial Release Master",
+  "sourceUncutMaster": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev5/Kieru_Yume_wo_Daite_Phase07_v1Rev5_Master.wav",
+  "sourceSizeMb": 83.94,
+  "sourceEbuR128": {
+    "integratedLufs": -13.6,
+    "lraLu": 5.8,
+    "truePeakDbtp": -1.0
+  },
+  "masteringChain": [
+    "28 Hz 2nd-order zero-phase Butterworth sub-rumble HPF",
+    "LowShelf +0.6 dB @ 75 Hz (Q=0.7)",
+    "PeakFilter -0.8 dB @ 280 Hz (Q=0.9)",
+    "HighShelf +0.8 dB @ 11.5 kHz (Q=0.7)",
+    "Transparent Bus Compressor (threshold=-14 dB, ratio=1.5:1, attack=28ms, release=180ms)",
+    "Makeup Gain +1.80 dB + Transparent Lookahead Limiter (threshold=-1.2 dB, release=140ms, 4x True Peak <= -1.05 dBTP)",
+    "High-precision polyphase resample 48 kHz -> 44.1 kHz + TPDF 16-bit dither"
+  ],
+  "master48kAudioIntegrity": {
+    "verdict": "PASS",
+    "issues": [],
+    "warnings": [],
+    "metrics": {
+      "sampleRate": 48000,
+      "durationSec": 305.618,
+      "peakDbfs": -2.2,
+      "integratedLufs": -10.53,
+      "truePeakDbtp": -1.35,
+      "clippedSamples": 0,
+      "maxConsecutiveClips": 0,
+      "interiorSilenceDetected": false,
+      "glitchCount": 0,
+      "frameRepeatDetected": false,
+      "digitalNoiseFrames": 0,
+      "wobbleFlutterRatio": 0.1696,
+      "metallicCombRatio": 5.18,
+      "stereoPhaseCorr": 0.938,
+      "invertedPhaseBlocks": 0
+    }
+  },
+  "deliverables": {
+    "mp3_320k": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER.mp3",
+      "sizeMb": 11.66,
+      "reductionVs84MbWavPct": 86.1,
+      "ebuR128": {
+        "integratedLufs": -10.5,
+        "lraLu": 4.1,
+        "truePeakDbtp": -1.3
+      },
+      "sha256": "82f0fdf2cc00d2fd1c8cf11e2d8bd2a5a95ccc4544a4dc709896c5039221a193"
+    },
+    "m4a_256k_aac": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER.m4a",
+      "sizeMb": 9.52,
+      "reductionVs84MbWavPct": 88.7,
+      "ebuR128": {
+        "integratedLufs": -10.5,
+        "lraLu": 4.1,
+        "truePeakDbtp": -1.5
+      },
+      "sha256": "429712cfd04d38a673463cfaea40663d11c17b4a9a5e7dc4ebe38b8fe04e572e"
+    },
+    "flac_16bit_lossless": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER.flac",
+      "sizeMb": 30.61,
+      "reductionVs84MbWavPct": 63.5,
+      "ebuR128": {
+        "integratedLufs": -10.5,
+        "lraLu": 4.1,
+        "truePeakDbtp": -1.3
+      },
+      "sha256": "d97ec3110967096b4d45b47836611413eec21d053acd1aae7b642a79e48591e8"
+    },
+    "wav_cd_44k1_16bit": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav",
+      "sizeMb": 51.41,
+      "reductionVs84MbWavPct": 38.7,
+      "ebuR128": {
+        "integratedLufs": -10.5,
+        "lraLu": 4.1,
+        "truePeakDbtp": -1.3
+      },
+      "sha256": "49231dfe04956186de564623ca892b3ec2a6f80ebb1ff2f8c4e8014b64023656"
+    }
+  },
+  "auditionClipsFromFinalMp3": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_master/final_mp3_01_intro_verse1_mastered.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_master/final_mp3_02_chorus2_bridge_mastered.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_master/final_mp3_03_uncut_solo_fadeout_mastered.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
