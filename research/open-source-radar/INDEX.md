@@ -8,3 +8,4 @@
 | 2026-12-01 | [mir_eval](https://github.com/mir-evaluation/mir_eval) | 음악 분석 독립 정답 벤치마크 | ADOPTED | [상세](candidates/mir-evaluation--mir_eval.md) |
 | 2026-12-03 | [Hypothesis](https://github.com/HypothesisWorks/hypothesis) | 부분 음원 편집 PCM 보존 경계 조건 자동 검증 | ADOPTED | [상세](candidates/hypothesisworks--hypothesis.md) |
 | 2026-12-09 | [pyloudnorm](https://github.com/csteinmetz1/pyloudnorm) | 기존 LUFS/LRA 측정기의 독립 검증 및 레벨 매칭 청취 비교 | NOMINATED | [상세](candidates/csteinmetz1--pyloudnorm.md) |
+| 2026-12-12 | [pyopenjtalk-plus](https://github.com/tsukumijima/pyopenjtalk-plus) | 일본어 가사 모라 기반 생성 전 밀도 검수 | NOMINATED | [상세](candidates/tsukumijima--pyopenjtalk-plus.md) |
