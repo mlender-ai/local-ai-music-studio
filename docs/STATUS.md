@@ -31,7 +31,7 @@
     - `Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav` (`44.1 kHz / 16-bit CD WAV`, **`50.88 MB`**, `-38.7%`, `TP=-1.4 dBTP`)
     - Directly ear-audited from decoded 320k MP3 (`2:50–3:05` fixed V2→Pre2 transition & `4:00–5:02.5` Bridge→Uncut Solo Fade-Out; `AudioInt=PASS`, `0` clips, **`AGENT_AUDITED_USER_UNVERIFIED`** pending final user check).
   - **Prior Baselines Retained for Rollback/A-B:** `v1-Rev4` (`4:59.6`), `v1-Rev3` (`5:35.0`), `v1-Rev2` (`5:34.3`), and `v1-Rev` (`5:23.6`, `s7101[0:00..36.12s]` bit-exact).
-- **Full Report:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md`
+- **Full Reports:** `docs/production-tests/PHASE_070_MUSIC_QUALITY_RECOVERY.md` (`AFTER HOURS` Gates 1–7) · `docs/production-tests/PHASE_071_KIERU_YUME_WO_DAITE_PRODUCTION_REPORT.md` (〈消えゆく夢を抱いて〉 `v1`→`v1-Rev6` Final Master & Open-Source Vocal Humanization R&D)
 
 ---
 
