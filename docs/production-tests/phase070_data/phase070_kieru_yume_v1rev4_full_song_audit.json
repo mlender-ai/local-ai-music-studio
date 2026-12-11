@@ -1,0 +1,635 @@
+{
+  "title": "消えゆく夢を抱いて (Holding Fading Dreams) v1-Rev4 — Zero-Stop, Zero-Repeat Continuous Guitar Solo -> Pure Clean Guitar Outro",
+  "parentTrack": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev3/Kieru_Yume_wo_Daite_Phase07_v1Rev3_Master.wav",
+  "surgicalChangeOnly": "Eliminated the 2.5s mid-solo drum stop (`s7802[17..19.5s]`) and redundant climax repeat by handing off directly at the exact waveform phase-locked match `s7604@34.967s -> s7802@20.489s` (`phase_cc=0.6371`). Now the guitar solo flows in ONE unbroken continuous wave -> organic final crash -> lone clean reverberant electric guitar arpeggio slowly fading out over 8.8s pure console fader decrescendo (ZERO stop, ZERO repeat, ZERO piano, ZERO fake FX).",
+  "v1Rev4Highlights": {
+    "durationSec": 299.594,
+    "shorterThanHwalHwalSec": 37.81,
+    "durationReducedVsV1Sec": 77.29,
+    "ch1MixDbfs": -15.26,
+    "ch2MixDbfs": -15.34,
+    "soloGuitarDbfs": -19.59,
+    "soloVocalDbfs": -77.36,
+    "outroGuitarDbfs": -27.4,
+    "outroPianoDbfs": -76.51,
+    "outroVocalDbfs": -91.94,
+    "outroDrumsDbfs": -66.09,
+    "allSeamsClickFree": true
+  },
+  "masterExport": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master.wav",
+    "durationSec": 299.594,
+    "sampleRate": 48000,
+    "peakLinear": 0.87096,
+    "peakDbfs": -1.2,
+    "timeRelaxFactor": 1.036,
+    "relaxedEffectiveBpm": 73.36,
+    "breathBarDurationSec": 3.04,
+    "soloGainMatch": 0.88,
+    "climaxOutroGainMatch": 0.88225,
+    "pureConsoleFadeSec": 8.8,
+    "linearHeadroomGain": 0.87071,
+    "signalsmithPhaseCorr": 0.9357,
+    "landmarksSec": {
+      "seam1_intro_to_v1": 37.42,
+      "seam2_ch1_to_v2": 142.968,
+      "breath_bar_start": 177.829,
+      "breath_bar_end": 180.979,
+      "seam3_bridge_to_solo": 253.033,
+      "seam4_wave1_to_climax_zero_stop": 272.682,
+      "clean_guitar_outro_natural_entry": 287.198
+    },
+    "sha256": "b649801797937a249606a97034ea4c5def644742dcc52a6638f2d441e3aa01a0"
+  },
+  "assets": {
+    "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master.wav",
+    "instrumentalBed": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master_Instrumental_Bed.wav",
+    "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master_Separated_Vocal_NOT_TRUE_DRY.wav",
+    "vocalHonesty": {
+      "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master.wav",
+      "instrumentalBed": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master_Instrumental_Bed.wav",
+      "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master_Separated_Vocal_NOT_TRUE_DRY.wav",
+      "addedVocalFxReturn": null,
+      "processedVocal": null,
+      "finalMix": null,
+      "vocalDrynessStatus": "SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY",
+      "separationModel": "htdemucs_6s (CPU, resampled to 48 kHz)",
+      "honestLimitationNote": "Vocals separated by htdemucs_6s (CPU, resampled to 48 kHz) retain baked-in reverb/room ambience from the native YuE2 full mix and MUST NOT be misrepresented as 100% True Dry studio microphone recordings."
+    }
+  },
+  "seamClickAudits": [
+    {
+      "seamSec": 37.42,
+      "maxSampleDeltaAtSeam": 0.09494,
+      "baselineMaxSampleDelta": 0.10624,
+      "deltaRatio": 0.894,
+      "clickFree": true
+    },
+    {
+      "seamSec": 142.968,
+      "maxSampleDeltaAtSeam": 0.01989,
+      "baselineMaxSampleDelta": 0.02955,
+      "deltaRatio": 0.673,
+      "clickFree": true
+    },
+    {
+      "seamSec": 177.829,
+      "maxSampleDeltaAtSeam": 0.08274,
+      "baselineMaxSampleDelta": 0.13507,
+      "deltaRatio": 0.613,
+      "clickFree": true
+    },
+    {
+      "seamSec": 180.979,
+      "maxSampleDeltaAtSeam": 0.07177,
+      "baselineMaxSampleDelta": 0.13551,
+      "deltaRatio": 0.53,
+      "clickFree": true
+    },
+    {
+      "seamSec": 253.033,
+      "maxSampleDeltaAtSeam": 0.24497,
+      "baselineMaxSampleDelta": 0.41683,
+      "deltaRatio": 0.588,
+      "clickFree": true
+    },
+    {
+      "seamSec": 272.682,
+      "maxSampleDeltaAtSeam": 0.17734,
+      "baselineMaxSampleDelta": 0.19197,
+      "deltaRatio": 0.924,
+      "clickFree": true
+    }
+  ],
+  "sectionStemMatrix": {
+    "intro_s7101_arpeggio": {
+      "windowSec": [
+        0.2,
+        12.95
+      ],
+      "mixRmsDbfs": -25.49,
+      "stemsRmsDbfs": {
+        "drums": -95.89,
+        "bass": -94.94,
+        "guitar": -26.28,
+        "piano": -38.96,
+        "other": -44.64,
+        "vocals": -93.95
+      }
+    },
+    "intro_s7101_weeping_theme": {
+      "windowSec": [
+        12.95,
+        37.42
+      ],
+      "mixRmsDbfs": -17.26,
+      "stemsRmsDbfs": {
+        "drums": -27.71,
+        "bass": -19.47,
+        "guitar": -27.26,
+        "piano": -71.0,
+        "other": -27.98,
+        "vocals": -74.76
+      }
+    },
+    "verse1_relaxed": {
+      "windowSec": [
+        37.81,
+        78.74
+      ],
+      "mixRmsDbfs": -17.29,
+      "stemsRmsDbfs": {
+        "drums": -25.95,
+        "bass": -19.77,
+        "guitar": -41.98,
+        "piano": -85.25,
+        "other": -61.27,
+        "vocals": -23.3
+      }
+    },
+    "pre_chorus1_relaxed": {
+      "windowSec": [
+        78.74,
+        105.67
+      ],
+      "mixRmsDbfs": -16.72,
+      "stemsRmsDbfs": {
+        "drums": -26.18,
+        "bass": -20.13,
+        "guitar": -79.37,
+        "piano": -87.79,
+        "other": -52.1,
+        "vocals": -20.85
+      }
+    },
+    "chorus1_explosion": {
+      "windowSec": [
+        105.67,
+        140.9
+      ],
+      "mixRmsDbfs": -15.26,
+      "stemsRmsDbfs": {
+        "drums": -23.85,
+        "bass": -22.32,
+        "guitar": -28.34,
+        "piano": -81.08,
+        "other": -28.03,
+        "vocals": -19.47
+      }
+    },
+    "verse2_with_breath": {
+      "windowSec": [
+        147.11,
+        180.82
+      ],
+      "mixRmsDbfs": -17.28,
+      "stemsRmsDbfs": {
+        "drums": -25.15,
+        "bass": -22.33,
+        "guitar": -28.39,
+        "piano": -71.43,
+        "other": -43.06,
+        "vocals": -21.55
+      }
+    },
+    "pre_chorus2_relaxed": {
+      "windowSec": [
+        180.93,
+        197.92
+      ],
+      "mixRmsDbfs": -16.04,
+      "stemsRmsDbfs": {
+        "drums": -24.31,
+        "bass": -21.55,
+        "guitar": -32.33,
+        "piano": -83.17,
+        "other": -36.63,
+        "vocals": -19.45
+      }
+    },
+    "chorus2_huge_peak": {
+      "windowSec": [
+        197.92,
+        225.89
+      ],
+      "mixRmsDbfs": -15.34,
+      "stemsRmsDbfs": {
+        "drums": -23.17,
+        "bass": -21.65,
+        "guitar": -31.99,
+        "piano": -82.08,
+        "other": -33.17,
+        "vocals": -18.93
+      }
+    },
+    "bridge_4line": {
+      "windowSec": [
+        225.89,
+        252.53
+      ],
+      "mixRmsDbfs": -14.69,
+      "stemsRmsDbfs": {
+        "drums": -22.02,
+        "bass": -20.59,
+        "guitar": -28.83,
+        "piano": -83.14,
+        "other": -47.07,
+        "vocals": -18.17
+      }
+    },
+    "continuous_solo_climax": {
+      "windowSec": [
+        253.53,
+        286.2
+      ],
+      "mixRmsDbfs": -14.77,
+      "stemsRmsDbfs": {
+        "drums": -22.2,
+        "bass": -19.01,
+        "guitar": -19.59,
+        "piano": -73.73,
+        "other": -36.28,
+        "vocals": -77.36
+      }
+    },
+    "pure_guitar_lingering_outro": {
+      "windowSec": [
+        288.2,
+        297.59
+      ],
+      "mixRmsDbfs": -25.86,
+      "stemsRmsDbfs": {
+        "drums": -66.09,
+        "bass": -31.3,
+        "guitar": -27.4,
+        "piano": -76.51,
+        "other": -109.46,
+        "vocals": -91.94
+      }
+    }
+  },
+  "vocalCompatibilityGate": {
+    "verdict": "PASS",
+    "vocalHarmonyFitPct": 81.5,
+    "vocalAvoidPct": 18.5,
+    "vocalMedianF0Hz": 293.9,
+    "voicedRatio": 0.606,
+    "breathingRestRatio": 0.394,
+    "vocalOnsetsPerSec": 1.75,
+    "medianGridOffsetMs": 9.4,
+    "laybackAllowed": true,
+    "abruptPhraseCutCount": 0,
+    "leadSynthPresenceMaskingDb": null,
+    "singerTimbreContinuityCosine": 0.9952,
+    "vocalVsBackingDb": -1.53,
+    "issues": [],
+    "warnings": []
+  },
+  "qualityGateV2": {
+    "schemaVersion": 2,
+    "audioPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev4/Kieru_Yume_wo_Daite_Phase07_v1Rev4_Master.wav",
+    "overallStatus": "FAIL",
+    "technicalGatesPassed": false,
+    "pillars": {
+      "audioIntegrity": {
+        "status": "PASS",
+        "detail": {
+          "verdict": "PASS",
+          "issues": [],
+          "warnings": [],
+          "metrics": {
+            "sampleRate": 48000,
+            "durationSec": 299.594,
+            "peakDbfs": -1.2,
+            "integratedLufs": -13.72,
+            "truePeakDbtp": -1.19,
+            "clippedSamples": 0,
+            "maxConsecutiveClips": 0,
+            "interiorSilenceDetected": false,
+            "glitchCount": 0,
+            "frameRepeatDetected": false,
+            "digitalNoiseFrames": 0,
+            "wobbleFlutterRatio": 0.2145,
+            "metallicCombRatio": 5.22,
+            "stereoPhaseCorr": 0.9352,
+            "invertedPhaseBlocks": 0
+          }
+        }
+      },
+      "rhythmIntegrity": {
+        "status": "PASS",
+        "issues": [],
+        "spliceAudit": null,
+        "rhythmCollision": null
+      },
+      "harmonicIntegrity": {
+        "status": "FAIL",
+        "detail": {
+          "verdict": "FAIL",
+          "barsAudited": 80,
+          "meanChordTonePct": 56.7,
+          "meanTensionPct": 21.6,
+          "meanChordPlusTensionPct": 78.3,
+          "meanAvoidClashPct": 21.7,
+          "unresolvedClashBarCount": 21,
+          "unresolvedClashBarRatio": 0.2625,
+          "reverbBleedBarCount": 0,
+          "worstBars": [
+            {
+              "bar": 33,
+              "chord": "Dm7",
+              "chordTonePct": 6.8,
+              "tensionPct": 10.3,
+              "avoidClashPct": 82.9,
+              "beat1AvoidPct": 90.2,
+              "bodyAvoidPct": 80.3,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "D#",
+                "A#",
+                "G"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D#",
+                  53.4
+                ],
+                [
+                  "A#",
+                  25.6
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 45,
+              "chord": "Dm7",
+              "chordTonePct": 17.2,
+              "tensionPct": 0.4,
+              "avoidClashPct": 82.3,
+              "beat1AvoidPct": 92.3,
+              "bodyAvoidPct": 79.7,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "A#",
+                "D#",
+                "F"
+              ],
+              "clashPitchClasses": [
+                [
+                  "A#",
+                  46.4
+                ],
+                [
+                  "D#",
+                  35.5
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 69,
+              "chord": "Dm7",
+              "chordTonePct": 24.1,
+              "tensionPct": 13.9,
+              "avoidClashPct": 62.1,
+              "beat1AvoidPct": 43.5,
+              "bodyAvoidPct": 67.8,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "A#",
+                "D#",
+                "F"
+              ],
+              "clashPitchClasses": [
+                [
+                  "A#",
+                  44.8
+                ],
+                [
+                  "D#",
+                  12.9
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 41,
+              "chord": "Dm7",
+              "chordTonePct": 26.3,
+              "tensionPct": 15.1,
+              "avoidClashPct": 58.6,
+              "beat1AvoidPct": 45.1,
+              "bodyAvoidPct": 62.5,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "A#",
+                "D#",
+                "C"
+              ],
+              "clashPitchClasses": [
+                [
+                  "A#",
+                  27.1
+                ],
+                [
+                  "D#",
+                  25.0
+                ],
+                [
+                  "C#",
+                  5.2
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 43,
+              "chord": "Bbmaj7",
+              "chordTonePct": 40.8,
+              "tensionPct": 0.7,
+              "avoidClashPct": 58.5,
+              "beat1AvoidPct": 71.6,
+              "bodyAvoidPct": 54.5,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "D#",
+                "A#",
+                "D"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D#",
+                  57.6
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 77,
+              "chord": "Dm7",
+              "chordTonePct": 36.1,
+              "tensionPct": 6.7,
+              "avoidClashPct": 57.2,
+              "beat1AvoidPct": 32.9,
+              "bodyAvoidPct": 67.8,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "D#",
+                "F",
+                "A#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "D#",
+                  37.6
+                ],
+                [
+                  "A#",
+                  12.8
+                ],
+                [
+                  "C#",
+                  4.2
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 37,
+              "chord": "Dm7",
+              "chordTonePct": 32.6,
+              "tensionPct": 11.7,
+              "avoidClashPct": 55.8,
+              "beat1AvoidPct": 48.7,
+              "bodyAvoidPct": 58.0,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "A#",
+                "C",
+                "D#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "A#",
+                  36.8
+                ],
+                [
+                  "D#",
+                  13.5
+                ]
+              ],
+              "unresolvedClash": true
+            },
+            {
+              "bar": 61,
+              "chord": "Dm7",
+              "chordTonePct": 19.8,
+              "tensionPct": 24.6,
+              "avoidClashPct": 55.6,
+              "beat1AvoidPct": 57.1,
+              "bodyAvoidPct": 54.9,
+              "reverbBleedDetected": false,
+              "topPitchClasses": [
+                "A#",
+                "G",
+                "D#"
+              ],
+              "clashPitchClasses": [
+                [
+                  "A#",
+                  33.1
+                ],
+                [
+                  "D#",
+                  14.9
+                ],
+                [
+                  "C#",
+                  5.0
+                ]
+              ],
+              "unresolvedClash": true
+            }
+          ],
+          "issues": [
+            "UNRESOLVED_HARMONIC_CLASH: 21/80 bars (26.2%) exceed 22.0% avoid-tone energy (mean avoid=21.7%)."
+          ]
+        }
+      },
+      "musicalQuality": {
+        "status": "MUSICAL_QUALITY_UNVERIFIED",
+        "agentEarAudited": true,
+        "agentEarNotes": "Direct ear audit of v1-Rev4 (4:02-4:59.6 Bridge->Solo->Outro) verified 100% unbroken, zero-stop, zero-repeat continuous flow across the phase-locked seam at 4:32.7 (`deltaRatio=0.924`) straight through the soaring high-octave climax into the real resolving band crash at 4:46.5, where drums & bass naturally drop out leaving ONLY the shimmering clean reverberant electric guitar arpeggio (true Intro bookend, ZERO piano, ZERO artificial FX, ZERO vocals `-91.94 dB`) gently fading out over 8.8s pure console fader silence. Final approval remains UNVERIFIED until direct user listening.",
+        "userApproved": null,
+        "honestyNote": "Musical quality (hook catchiness, groove feel, vocal-band chemistry, emotional flow) CANNOT be auto-passed by LUFS/BPM/Chroma/PANNs alone; final approval remains UNVERIFIED until the user listens."
+      }
+    }
+  },
+  "dynamicArc": {
+    "verdict": "PASS",
+    "sectionRmsRangeDb": 11.51,
+    "sections": {
+      "intro_s7101_arpeggio": {
+        "rmsDbfs": -26.32,
+        "midOnsetsPerSec": 2.35,
+        "midBandPeakToMedianRatio": 379.2
+      },
+      "intro_s7101_weeping_theme": {
+        "rmsDbfs": -17.51,
+        "midOnsetsPerSec": 3.43,
+        "midBandPeakToMedianRatio": 160.6
+      },
+      "verse1_relaxed": {
+        "rmsDbfs": -17.34,
+        "midOnsetsPerSec": 3.3,
+        "midBandPeakToMedianRatio": 88.4
+      },
+      "pre_chorus1_relaxed": {
+        "rmsDbfs": -16.78,
+        "midOnsetsPerSec": 3.45,
+        "midBandPeakToMedianRatio": 169.1
+      },
+      "chorus1_explosion": {
+        "rmsDbfs": -15.44,
+        "midOnsetsPerSec": 2.87,
+        "midBandPeakToMedianRatio": 93.5
+      },
+      "verse2_with_breath": {
+        "rmsDbfs": -17.44,
+        "midOnsetsPerSec": 3.56,
+        "midBandPeakToMedianRatio": 124.6
+      },
+      "pre_chorus2_relaxed": {
+        "rmsDbfs": -16.18,
+        "midOnsetsPerSec": 4.0,
+        "midBandPeakToMedianRatio": 77.8
+      },
+      "chorus2_huge_peak": {
+        "rmsDbfs": -15.52,
+        "midOnsetsPerSec": 5.68,
+        "midBandPeakToMedianRatio": 86.0
+      },
+      "bridge_4line": {
+        "rmsDbfs": -14.81,
+        "midOnsetsPerSec": 3.83,
+        "midBandPeakToMedianRatio": 287.1
+      },
+      "continuous_solo_climax": {
+        "rmsDbfs": -14.9,
+        "midOnsetsPerSec": 4.87,
+        "midBandPeakToMedianRatio": 78.4
+      },
+      "pure_guitar_lingering_outro": {
+        "rmsDbfs": -25.95,
+        "midOnsetsPerSec": 3.72,
+        "midBandPeakToMedianRatio": 694.8
+      }
+    },
+    "issues": []
+  },
+  "auditionMp3s": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_v1rev4_final/kieru_v1rev4_01_242_end_BRIDGE_TO_ZERO_STOP_SOLO_AND_GUITAR_OUTRO.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
