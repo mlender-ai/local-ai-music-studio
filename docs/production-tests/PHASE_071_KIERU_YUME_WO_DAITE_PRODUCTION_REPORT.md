@@ -1,4 +1,4 @@
-# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·오픈소스 휴먼 보컬 업그레이드(`v1-Rev7`) 및 최종 마스터링 리포트
+# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·최종 네이티브 마스터(`v1-Rev6.1`) 및 보컬 SVC R&D 롤백 리포트
 
 **Date:** 2026-12-12  
 **Branch:** `feat/music-production-intelligence-recovery`  
@@ -41,26 +41,28 @@ Phase 08 수정 원칙(실패한 수정본 위에 덧칠하지 않고 승인된 
 | **`v1-Rev5` (무편집 원테이크 솔로 + 14초 순수 페이드아웃)** | `70b7f04` | `5:05.6` | `s7802`·`s7701`·솔로 중간 편집·인위적 FX **전면 제거**. 브릿지 끝(`4:13`)부터 `s7604` 일렉 기타 솔로 `51초` 전체를 **무편집 원테이크**로 밀고 가다 마지막 `14.0초`만 순수 콘솔 마스터 페이더(`cos^1.25`)로 자연스럽게 페이드아웃 | **구성·연출 승인 및 마스터링 요청!** (*"이제 마스터링해줘 용량이 너무 크니까"*) | 83.94 MB 무압축 WAV → 상용 스트리밍 마스터링 + 컴팩트 포맷 4종 인코딩 진행. |
 | **1차 마스터링 팩 (`v1-Rev5` 기반)** | `28de232` | `5:05.6` | 28 Hz HPF + 미세 스튜디오 EQ(`75 Hz +0.6 dB`, `280 Hz -0.8 dB`, `11.5 kHz +0.8 dB`) + 1.35:1 투명 글루 컴프레서 + 트루피크 `-1.35 dBTP` 리미터 + 44.1 kHz / 16-bit TPDF 디더링 → MP3/M4A/FLAC/CD WAV 생성 | **2분 59초 미세 씹힘 포착!** (*"?2분 59초에 씹히는 거 뭐야"*) | `v1-Rev2` 때 `2:57.8–3:01.0` 사이에 삽입해 두었던 **Demucs 분리 반주(`Instrumental_Bed`) 1마디**에 잔여 보컬 뭉개짐 + `0.31s` 박자 어긋남이 숨어 있었음. |
 | **`v1-Rev6` Clean 3-Seam Final Release Master** | `1e43738` | `5:02.5` | **`2:59` Demucs 삽입 마디 완전 제거.** 전 곡에 Demucs 스템을 단 1샘플도 섞지 않고 **오직 3개의 순수 네이티브 YuE2 이음매**(`37.42s / 142.97s / 249.88s`, 모두 `clickFree=True`)로만 구성. 균일 `1.036×` 호흡 이완 + 무편집 51초 일렉 기타 솔로 + 14초 순수 페이드아웃 + 상용 마스터링 적용 | **곡 구성 및 인스트루멘탈 최종 승인!** (*"지금 곡 구성은 너무 좋은데 ... 인스트루멘탈은 지금 완벽하거든?"*) + **보컬 휴먼화·감정 강화 R&D 착수 요청** | **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**, 보컬만 별도 트랙으로 업그레이드하는 오픈소스 4-Way A/B 검증 착수. |
-| **`v1-Rev7` (초기 휴먼 보컬 전곡본)** | `efa6b3a` | `5:02.5` | 사용자 선택 1순위(`YingMusic-SVC` 50-step CPU)를 5개 무음 경계 청크로 전곡 적용, Intro/Solo bit-exact 보존 | **고역 노이즈 지적** (*"노이즈가 너무 심해"*) | 1 kHz 정밀 스펙트럼 감사 결과: ① `YingMusic-SVC`/BigVGAN이 `7–18 kHz`에 `+5.5~+13.6 dB` 화이트노이즈 선반 주입, ② 보컬 `10 kHz +1.8 dB` & 마스터 `11.5 kHz +0.8 dB` 부스트가 이를 증폭(1절 `HF>10k` 원곡 대비 12배 `2.02%`), ③ 6-스템 분리 반주 위상 아티팩트, ④ 기존 검수 슬라이스가 `22050 Hz / 64k`로 다운샘플링되어 9 kHz 이상 히스를 가렸음. |
-| **`v1-Rev7.1` Clean De-Noised Full-Song `YingMusic-SVC` PureHuman Final Master (현재 최신 최종본)** | **Current** | **`5:02.5`** | ① CPU 2-스템 `htdemucs --two-stems=vocals` 클린 반주 교체(`Recon Err = -50.1 dB`, 6-스템 위상 아티팩트 제거), ② **`syz.wav` 실측 기준 `6.8–13 kHz` BigVGAN 고역 노이즈 선반 외과적 복원 + `5.5–11.5 kHz` 동적 Split-Band De-Esser + `-46..-34 dB` 무음 게이트 강화 + 다크 댐핑 리버브(`0.80`)**, ③ 보컬/마스터 고역 부스트 전면 제거 + 안전 헤드룸(`TP <= -1.2 dBTP` M4A 포함), ④ **전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 + 자동 HF 노이즈 회귀 게이트 도입** | **풀대역 44.1 kHz 전 구간 청취 검수 통과 (`AGENT_AUDITED_USER_UNVERIFIED`)** — 1절 `HF>10k` `2.02% → 0.12%` (17배 저감, 원곡 `0.17%`보다 깨끗함!) | 사용자 최종 감상 확인 대기. |
+| **`v1-Rev7` / `v1-Rev7.1` (오픈소스 SVC 보컬 교체 실험)** | `efa6b3a`, `5a2447a` | `5:02.5` | `YingMusic-SVC` 50-step CPU 전곡 적용(`v1-Rev7`) 및 BigVGAN `7–18 kHz` 노이즈 복원 + 2-스템 반주 교체(`v1-Rev7.1`) | **SVC 교체 거부 & 원보컬 복귀 확정** (*"이건 안될거같아 그냥 다시 적용안했던 보컬로 돌려 그리고 2분 22초대에 인스트루멘탈 갑자기 씹히거든 그것도 찾아서 고쳐"*) | Phase 08 롤백 원칙에 따라 SVC 산출물은 `99_rejected_research/`로 격리 보존하고, **100% 순수 네이티브 YuE2 보컬(`v1-Rev6`)로 완전 복귀** 후 `2:22` 기타 씹힘 원인을 추적. |
+| **`v1-Rev6.1` Pure Native YuE2 Final Release Master (현재 최신 최종본)** | **Current** | **`5:02.5`** | **① 100% 순수 네이티브 YuE2 보컬·반주 원복**(Demucs/SVC 0%), **② `2:22` (`142.97s`) 클린 기타 아르페지오 씹힘 영구 수정:** 기존 `s7402→s7501` 이음매(`138.00s`, `s7402` 종료 페이드 직전 `-62.6 ms` 위상 오차)를 **1절 후렴 풀밴드 내부 `133.00s` 정확 `0-샘플 (0.00 ms)` 위상 정렬(`wave_cc=0.6921`, 50ms 등전력 블렌드)**로 이전하여 `2:20–2:30` 클린 기타 아르페지오 전체를 무편집 네이티브 `s7501`로 연결, **③ 무인공 고역 부스트 투명 마스터링**(`I=-10.8 LUFS`, `LRA=4.7 LU`, M4A 포함 전 포맷 `TP <= -1.5 dBTP`) | **전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료 (`AGENT_AUDITED_USER_UNVERIFIED`)** — `2:22` 씹힘·`2:59` 씹힘·노이즈 모두 0 확인 | 사용자 최종 감상 확인 대기 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`). |
 
 ---
 
-## 03. 현재 최종 완성 마스터링 산출물 (`v1-Rev6` Clean 3-Seam Edition)
+## 03. 현재 최종 완성 마스터링 산출물 (`v1-Rev6.1` Pure Native YuE2 + Fixed `2:22` Seam Edition)
 
-로컬 대용량 음원은 레포 정책상 `outputs/exports/`에 보관하며, 재현 스크립트와 정량 감사 JSON은 모두 GitHub에 추적됩니다.
+로컬 대용량 음원은 레포 정책상 `outputs/exports/`에 보관하며, 재현 스크립트와 정량 감사 JSON은 모두 GitHub에 추적됩니다. (거부된 SVC 보컬 실험 `v1-Rev7` / `v1-Rev7.1`은 Phase 08 롤백 원칙에 따라 `outputs/exports/Phase070_Kieru_Yume_v1Rev/99_rejected_research/`로 격리 보존했습니다.)
 
 - **제작·마스터링 재현 스크립트:** `scripts/production/phase070_kieru_yume_v1rev6_clean_3seam_master.py`
 - **감사 리포트 JSON:** `docs/production-tests/phase070_data/phase070_kieru_yume_final_release_master_audit.json`
-- **음향 지표:** 길이 `5:02.5` (`302.47s`, *활활* 대비 `-34.9s` / 원곡 `v1` 대비 `-74.4s`), `AudioInt=PASS`, `Signalsmith phaseCorr=0.9454`, 3개 이음매 모두 `clickFree=True` (`deltaRatio=1.103 / 0.669 / 0.447`), `I = -10.4 LUFS`, `LRA = 4.1 LU`, 클리핑 `0`.
+- **`2:22` 기타 아르페지오 씹힘 수정 증명:**
+  - 기존 `138.00s` (`2:22.97`, `s7402` 종료 페이드 직전 `-62.6 ms` 위상 오차 / `+1.7 dB` 단차) 이음매를 폐기하고, **`s7402 → raw s7501`을 `song 133.00s` (`2:17.79`, 정확 `0-샘플 / +0.00 ms` 위상 정렬, `wave_cc = 0.6921`, `deltaRatio = 0.620`)**에서 50ms 등전력 블렌드 → `2:20–2:30` 노출 클린 기타 아르페지오 구간 100% 무편집 연속 재생.
+- **음향 지표:** 길이 `5:02.5` (`302.47s`, *활활* 대비 `-34.9s` / 원곡 `v1` 대비 `-74.4s`), `AudioInt=PASS`, `Signalsmith phaseCorr=0.9437`, 3개 순수 네이티브 이음매 모두 `clickFree=True` (`37.42s / 137.79s / 249.88s`, `deltaRatio = 1.103 / 0.620 / 0.535`), `I = -10.8 LUFS`, `LRA = 4.7 LU`, 클리핑 `0`, Demucs/SVC 오디오 `0%`, 전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료(`AGENT_AUDITED_USER_UNVERIFIED`).
 - **컴팩트 배포 포맷 4종 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`):**
 
 | 포맷 | 파일명 | 용량 | 48k/24b WAV 대비 절감 | EBU R128 (`I / LRA / TP`) | 용도 |
 |---|---|---|---|---|---|
-| **MP3 320k CBR** | `Kieru_Yume_wo_Daite_FINAL_MASTER.mp3` | **`11.54 MB`** | **`-86.1%`** | `-10.4 LUFS / 4.1 LU / -1.2 dBTP` | 일상 감상·공유용 (추천) |
-| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_FINAL_MASTER.m4a` | **`9.43 MB`** | **`-88.7%`** | `-10.5 LUFS / 4.1 LU / -0.3 dBTP` | Apple/모바일 네이티브 |
-| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER.flac` | **`30.35 MB`** | **`-63.5%`** | `-10.4 LUFS / 4.1 LU / -1.4 dBTP` | 무손실 유통·유튜브 업로드 |
-| **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav` | **`50.88 MB`** | **`-38.7%`** | `-10.4 LUFS / 4.1 LU / -1.4 dBTP` | 44.1 kHz CD 표준 보관 |
+| **MP3 320k CBR** | `Kieru_Yume_wo_Daite_FINAL_MASTER.mp3` | **`11.54 MB`** | **`-86.1%`** | `-10.8 LUFS / 4.7 LU / -1.5 dBTP` | 일상 감상·공유용 (추천) |
+| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_FINAL_MASTER.m4a` | **`9.42 MB`** | **`-88.7%`** | `-10.8 LUFS / 4.6 LU / -1.5 dBTP` | Apple/모바일 네이티브 |
+| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER.flac` | **`29.84 MB`** | **`-64.1%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 무손실 유통·유튜브 업로드 |
+| **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav` | **`50.88 MB`** | **`-38.7%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 44.1 kHz CD 표준 보관 |
 
 ---
 
@@ -94,43 +96,12 @@ Phase 08 수정 원칙(실패한 수정본 위에 덧칠하지 않고 승인된 
 
 ---
 
-## 06. 최종 전곡 완성본 — `v1-Rev7.1` Clean De-Noised Full-Song `YingMusic-SVC` PureHuman Vocal Master
+## 06. 오픈소스 SVC 전곡 실험 (`v1-Rev7` / `v1-Rev7.1`) 연구 기록 및 롤백 사유 (`99_rejected_research/`)
 
-사용자 선택 1순위(`01_YingMusicSVC_PureHuman`)를 `5:02.5` 전곡에 적용한 뒤, 초기 `v1-Rev7`에서 사용자가 즉시 포착한 고역 노이즈(*"노이즈가 너무 심해"*)를 **1 kHz 대역 정밀 분석으로 근본 원인 규명·제거**한 최종 마스터입니다.
+> **상태: REJECTED / ROLLED BACK → `v1-Rev6.1` 순수 네이티브 YuE2 최종본으로 원복 완료**  
+> 사용자 청취 판단(*"이건 안될거같아 그냥 다시 적용안했던 보컬로 돌려"*)에 따라 오픈소스 SVC(`YingMusic-SVC`) 후처리 경로는 본 마스터에서 완전히 제외하고 `outputs/exports/Phase070_Kieru_Yume_v1Rev/99_rejected_research/`에 연구 자료로만 격리 보존했습니다.
 
-### 6.1 `v1-Rev7` 노이즈 근본 원인 진단 및 `v1-Rev7.1` 외과적 해결
-- **진단 결과 (1 kHz 정밀 스펙트럼 비교):**
-  1. `YingMusic-SVC` (`BigVGAN` 44k vocoder)는 `0–6 kHz`에서는 실제 사람 레퍼런스(`syz.wav`)와 `±1 dB` 이내로 일치하지만, **`7–18 kHz` 구간에 `+5.5 dB ~ +13.6 dB`의 인위적 고역 화이트노이즈 선반**을 주입함(`9–12 kHz` `+8.3~+9.1 dB`, `16–17 kHz` `+13.6 dB`).
-  2. 초기 `v1-Rev7`의 보컬 `10 kHz +1.8 dB` 및 마스터 `11.5 kHz +0.8 dB` 부스트가 이 화이트노이즈를 증폭시켜, 반주가 조용한 1절(`40–70s`)에서 `HF > 10 kHz` 에너지가 원곡(`0.17%`) 대비 **12배(`2.02%`)**, 2차 미분 크래클(`d2_p999`)이 `0.139 → 0.470`으로 급증.
-  3. 초기 6-슬라이스 검수 MP3가 `22050 Hz / 64 kbps`로 다운샘플링되어 `9 kHz` 이상 고역 노이즈를 청취 검수에서 가린 사각지대가 존재했음.
-- **적용한 4가지 근본 수정 (`scripts/production/phase070_kieru_yume_v1rev7_full_human_vocal.py`):**
-  1. **클린 2-스템 반주 교체:** `htdemucs_6s` 대신 **CPU `htdemucs --two-stems=vocals` (`no_vocals.wav`, `Recon Err = -50.1 dB`)** 사용으로 6-스템 위상·심벌 아티팩트 제거.
-  2. **BigVGAN 고역 노이즈 선반 외과적 복원 + 동적 디에서:** `6.8 kHz -8.2 dB` 하이셸프 + `10 kHz -2.5 dB` 피크 + `13 kHz` 로우패스 + `2.5 kHz -2.2 dB` 정리 + **Zero-Phase Split-Band Dynamic De-Esser (`5.5–11.5 kHz`)** + **다크 댐핑 스튜디오 리버브(`damping=0.80`)** + **`-46..-34 dB` 무음 게이트 강화**로 단어 사이 잔여 블리드 및 치찰음 노이즈 완전 차단.
-  3. **Intro & 무편집 일렉 기타 솔로 100% BIT-EXACT 보존 (Pre-Master 기준):** Intro(`0:00..37.125s`, **`introMaxDiff = 0.00e+00`**), Uncut 51s Solo + 14s Fade-Out(`249.475..302.469s`, **`uncutSoloMaxDiff = 0.00e+00`**).
-  4. **영구 노이즈 회귀 방지 게이트 + 풀대역(`44.1 kHz / 192 kbps`) 청취 검수 의무화:** 모든 구간 `HF > 10 kHz <= 0.65%`, `d2_p999 <= 0.25` 자동 assert 및 전 구간 `44.1 kHz / 192 kbps` 풀대역 직접 청취 완료.
-
-### 6.2 구간별 고역 노이즈 개선 실측 (`v1-Rev6` 원본 vs 초기 `v1-Rev7` vs 최종 `v1-Rev7.1`)
-
-| 구간 | `v1-Rev6` 원본 (`HF>10k` / `d2`) | 초기 `v1-Rev7` 노이즈본 | **최종 `v1-Rev7.1` 클린 마스터** | 개선 효과 |
-|---|---:|---:|---:|---|
-| **Verse 1 (`40–70s`)** | `0.17%` / `0.1393` | `2.02%` / `0.4699` | **`0.12%` / `0.1771`** | **고역 노이즈 17배 저감 (원곡보다 깨끗함)** |
-| **Chorus 1 (`105–135s`)** | `0.31%` / `0.1888` | `1.35%` / `0.4656` | **`0.20%` / `0.1917`** | **6.8배 저감, 원곡 이하** |
-| **Verse 2 (`155–185s`)** | `0.39%` / `0.1746` | `1.43%` / `0.3937` | **`0.09%` / `0.1628`** | **16배 저감, 원곡 이하** |
-| **Chorus 2 (`190–220s`)** | `0.40%` / `0.1735` | `1.84%` / `0.6610` | **`0.29%` / `0.2009`** | **6.3배 저감, 크래클 3.3배 저감** |
-| **Bridge (`225–248s`)** | `0.42%` / `0.1994` | — | **`0.29%` / `0.2202`** | **원곡 이하 클린 고백 톤** |
-
-### 6.3 최종 배포용 마스터 산출물 (`outputs/exports/Phase070_Kieru_Yume_HUMAN_VOCAL_FINAL/`)
-- **감사 리포트 JSON:** `docs/production-tests/phase070_data/phase070_kieru_yume_v1rev7_human_vocal_final_audit.json`
-- **오디오 무결성 (`48 kHz` 마스터):** `AudioInt = PASS`, 클리핑 `0`, 디지털 노이즈 `0`, 글리치 `0`, 스테레오 위상 상관 `0.9456`, **`I = -10.4 LUFS`**, **`LRA = 4.7 LU`** (M4A AAC 포함 전 포맷 트루피크 **`-1.2 dBTP` 이하** 안전 여유 확보).
-- **주관적 품질 상태:** **`AGENT_AUDITED_USER_UNVERIFIED`** (풀대역 `44.1 kHz / 192 kbps` 6-슬라이스 전 구간 직접 청취 완료 — 사용자 최종 감상 확인 대기).
-
-| 포맷 | 파일명 | 용량 | 48k/24b WAV 대비 절감 | EBU R128 (`I / LRA / TP`) | 용도 |
-|---|---|---|---|---|---|
-| **MP3 320k CBR** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.mp3` | **`11.54 MB`** | **`-86.1%`** | `-10.4 LUFS / 4.7 LU / -1.7 dBTP` | 일상 감상·공유용 (추천) |
-| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.m4a` | **`9.43 MB`** | **`-88.6%`** | `-10.4 LUFS / 4.7 LU / -1.2 dBTP` | Apple/모바일 네이티브 |
-| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.flac` | **`30.15 MB`** | **`-63.7%`** | `-10.4 LUFS / 4.7 LU / -1.8 dBTP` | 무손실 유통·유튜브 업로드 |
-| **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL_CD_16bit.wav` | **`50.88 MB`** | **`-38.7%`** | `-10.4 LUFS / 4.7 LU / -1.8 dBTP` | 44.1 kHz CD 표준 보관 |
-
-- **보존 마스터 에셋 (`outputs/exports/Phase070_Kieru_Yume_v1Rev7_HumanVocal/`):**
-  - `Kieru_Yume_wo_Daite_v1Rev7_HumanVocal_PreMaster_48k24.wav` (`48 kHz / 24-bit`, Intro & Solo 100% Bit-Exact)
-  - `Kieru_Yume_wo_Daite_v1Rev7_TrueDry_HumanVocal_Stem_48k24.wav` (`48 kHz / 24-bit` 클린 복원 True-Dry 휴먼 보컬 스템)
+### 6.1 연구에서 확인된 근본 교훈 (향후 Phase 07+ 공통 원칙 반영)
+1. **분리+SVC 후처리 파이프라인의 근본 한계:** 풀믹스에서 보컬을 분리해 SVC(`BigVGAN`)로 재합성하면, 고역(`7–18 kHz`) 화이트노이즈를 외과적으로 억제(`Verse 1 HF>10k: 2.02% → 0.12%`)하더라도 **원본 네이티브 풀믹스가 가진 자연스러운 공간 일체감과 무손실 반주 선명도**를 넘어서기 어렵다.
+2. **검수 슬라이스 풀대역 의무화:** `22050 Hz / 64 kbps` 다운샘플 청취 검수는 `9 kHz` 이상 고역 노이즈를 가리는 심각한 사각지대를 유발하므로, **모든 청취 검수는 반드시 `44.1 kHz / 192 kbps` 이상 풀대역으로 고정**한다.
+3. **노출 단독 악기 구간의 이음매 금지 (`2:22` 교훈):** `s7402→s7501`을 단독 클린 기타 아르페지오 한가운데(`138.00s`)에 두면 미세한 위상·레벨 차이라도 즉시 "씹힘"으로 들린다. 이음매는 반드시 **밀도 높은 풀밴드 구간 내부에서 `0-샘플` 파형 상관 정렬(`133.00s`, `wave_cc=0.6921`)**로 숨겨야 완전히 무흔적 연결이 가능하다.
