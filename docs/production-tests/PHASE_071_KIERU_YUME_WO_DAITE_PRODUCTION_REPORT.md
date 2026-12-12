@@ -1,6 +1,6 @@
-# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·마스터링 전 과정 리포트 및 오픈소스 보컬 휴먼화 R&D 현황
+# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·오픈소스 휴먼 보컬 업그레이드(`v1-Rev7`) 및 최종 마스터링 리포트
 
-**Date:** 2026-12-11  
+**Date:** 2026-12-12  
 **Branch:** `feat/music-production-intelligence-recovery`  
 **Repository:** `https://github.com/mlender-ai/local-ai-music-studio`  
 **Strategic Policy:** **DAW DEVELOPMENT ON HOLD** — Phase 07 원칙(*"Music first. Quality before features. Every revision must justify itself."*)에 따라 DAW UI/MCP/아키텍처 수정 없이 음악 제작 완성도와 수정 정밀도 회복에만 집중.
@@ -40,7 +40,8 @@ Phase 08 수정 원칙(실패한 수정본 위에 덧칠하지 않고 승인된 
 | **`v1-Rev4` (파형 위상 매칭 컷 시도)** | `6d8de22` | `4:59.6` | `s7604@34.967s → s7802@20.489s` (`phase_cc=0.637`)로 솔로 중간을 잘라 `s7802` 클린 기타 아웃트로로 바로 점프 | **솔로 씹힘 지적 및 최종 방향 확정** (*"4분 31초에 솔로 가다가 갑자기 씹히고 다른 걸로 전개되는데? 그냥 뒤에 통기타도 나오지 말고 일렉기타 쭉 솔로로 하다가 그냥 끝내 여운있게"*) | 서로 다른 솔로 테이크를 중간에서 이은 것이 씹힘의 원인. 솔로 중간 편집과 별도 아웃트로 트랙을 **전부 제거**하기로 결정. |
 | **`v1-Rev5` (무편집 원테이크 솔로 + 14초 순수 페이드아웃)** | `70b7f04` | `5:05.6` | `s7802`·`s7701`·솔로 중간 편집·인위적 FX **전면 제거**. 브릿지 끝(`4:13`)부터 `s7604` 일렉 기타 솔로 `51초` 전체를 **무편집 원테이크**로 밀고 가다 마지막 `14.0초`만 순수 콘솔 마스터 페이더(`cos^1.25`)로 자연스럽게 페이드아웃 | **구성·연출 승인 및 마스터링 요청!** (*"이제 마스터링해줘 용량이 너무 크니까"*) | 83.94 MB 무압축 WAV → 상용 스트리밍 마스터링 + 컴팩트 포맷 4종 인코딩 진행. |
 | **1차 마스터링 팩 (`v1-Rev5` 기반)** | `28de232` | `5:05.6` | 28 Hz HPF + 미세 스튜디오 EQ(`75 Hz +0.6 dB`, `280 Hz -0.8 dB`, `11.5 kHz +0.8 dB`) + 1.35:1 투명 글루 컴프레서 + 트루피크 `-1.35 dBTP` 리미터 + 44.1 kHz / 16-bit TPDF 디더링 → MP3/M4A/FLAC/CD WAV 생성 | **2분 59초 미세 씹힘 포착!** (*"?2분 59초에 씹히는 거 뭐야"*) | `v1-Rev2` 때 `2:57.8–3:01.0` 사이에 삽입해 두었던 **Demucs 분리 반주(`Instrumental_Bed`) 1마디**에 잔여 보컬 뭉개짐 + `0.31s` 박자 어긋남이 숨어 있었음. |
-| **`v1-Rev6` Clean 3-Seam Final Release Master (현재 최신 완성본)** | `1e43738` | **`5:02.5`** | **`2:59` Demucs 삽입 마디 완전 제거.** 전 곡에 Demucs 스템을 단 1샘플도 섞지 않고 **오직 3개의 순수 네이티브 YuE2 이음매**(`37.42s / 142.97s / 249.88s`, 모두 `clickFree=True`)로만 구성. 균일 `1.036×` 호흡 이완 + 무편집 51초 일렉 기타 솔로 + 14초 순수 페이드아웃 + 상용 마스터링 적용 | **곡 구성 및 인스트루멘탈 최종 승인!** (*"지금 곡 구성은 너무 좋은데 ... 인스트루멘탈은 지금 완벽하거든?"*) + **보컬 휴먼화·감정 강화 R&D 착수 요청** | **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**, 보컬만 별도 트랙으로 업그레이드하는 오픈소스 R&D 단계로 진입. |
+| **`v1-Rev6` Clean 3-Seam Final Release Master** | `1e43738` | `5:02.5` | **`2:59` Demucs 삽입 마디 완전 제거.** 전 곡에 Demucs 스템을 단 1샘플도 섞지 않고 **오직 3개의 순수 네이티브 YuE2 이음매**(`37.42s / 142.97s / 249.88s`, 모두 `clickFree=True`)로만 구성. 균일 `1.036×` 호흡 이완 + 무편집 51초 일렉 기타 솔로 + 14초 순수 페이드아웃 + 상용 마스터링 적용 | **곡 구성 및 인스트루멘탈 최종 승인!** (*"지금 곡 구성은 너무 좋은데 ... 인스트루멘탈은 지금 완벽하거든?"*) + **보컬 휴먼화·감정 강화 R&D 착수 요청** | **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**, 보컬만 별도 트랙으로 업그레이드하는 오픈소스 4-Way A/B 검증 착수. |
+| **`v1-Rev7` Full-Song `YingMusic-SVC` PureHuman Vocal Final Master (현재 최신 최종본)** | **Current** | **`5:02.5`** | 사용자 선택 1순위(**`YingMusic-SVC` 50-step CPU bit-accurate, `syz.wav` ref, `semi_tone_shift=0`**)를 보컬 전 구간(`37.12s..249.47s`, 5개 무음 경계 청크)에 적용. **Intro(`0:00..37.12s`)와 무편집 51초 일렉 기타 솔로+14초 페이드아웃(`249.47s..302.47s`)은 `v1-Rev6` 100% BIT-EXACT(`maxDiff=0.0`) 보존.** `01_PureHuman` 스튜디오 체인 + 상용 스트리밍 마스터링 + 컴팩트 4종 인코딩 완료 | **전 구간 6-슬라이스 직접 청취 검수 완료 (`AGENT_AUDITED_USER_UNVERIFIED`)** — 사용자 최종 청취 확인 대기 | 320k MP3(`11.54 MB`), 256k M4A(`9.46 MB`), 16-bit FLAC(`30.38 MB`), CD WAV(`50.88 MB`) 최종 전달. |
 
 ---
 
@@ -72,19 +73,60 @@ Phase 08 수정 원칙(실패한 수정본 위에 덧칠하지 않고 승인된 
 
 ---
 
-## 05. 진행 중인 다음 단계 — 오픈소스 보컬 휴먼화 & 하이라이트 감정 강화 R&D
+## 05. 오픈소스 보컬 휴먼화 38초 후렴 하이라이트 A/B 벤치마크 결과
 
-사용자 승인 하에 **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**하고, **2절 후렴 하이라이트 38초 구간(`188s–226s`)**에서 아래 2가지 오픈소스 보컬 엔진을 동시 A/B 비교하는 실험을 진행 중입니다.
+사용자 승인 하에 **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**하고, **2절 후렴 하이라이트 38초 구간(`188s–226s`)**에서 오픈소스 보컬 엔진 3종(`ACE-Step 1.5 Base`, `Seed-VC`, `YingMusic-SVC`)을 격리 환경(`/Users/cocteau/.gemini/antigravity/scratch/vocal_rd/`, 메인 레포·`.venv` 무오염)에서 동일 조건으로 실측·청취 비교했습니다.
 
-### 5.1 준비 완료 사항
-- **38초 후렴 하이라이트 테스트베드 추출 및 CPU `htdemucs_6s` 분리 완료:**
-  `outputs/exports/Phase070_Kieru_Yume_Vocal_AB/00_testbed/` (`00_Baseline_v1Rev6_Chorus2_38s.wav`, `v1Rev6_Chorus2_Instrumental_Bed_48k.wav`, `v1Rev6_Chorus2_Vocal_Raw_48k.wav` 및 44.1 kHz 정렬본)
-- **격리된 R&D 환경 구성 (`/Users/cocteau/.gemini/antigravity/scratch/vocal_rd/`, 메인 레포·`.venv` 무오염):**
-  - `Plachtaa/seed-vc` 클론 완료 (`Plachta/Seed-VC` 44.1 kHz Singing F0 DiT 체크포인트 `782.8 MB` 확인)
-  - `GiantAILab/YingMusic-SVC` 클론 완료 (`YingMusic-SVC-full.pt` `697.8 MB` + SOTA 보컬 분리기 `bs_roformer.ckpt` `1.23 GB` 확인)
-  - 기존 로컬 `vendor/ACE-Step-1.5` 코드베이스 및 `ACE-Step/acestep-v15-base` (`4.46 GB`, `lego` 보컬 생성 모드 지원) 확인
+### 5.1 핵심 기술 발견 — Apple Silicon MPS 노이즈 결함 규명 및 수정
+- **문제 발견:** `Seed-VC` 및 `YingMusic-SVC`의 44.1 kHz DiT/BigVGAN 추론을 macOS Apple Silicon `mps` 디바이스로 실행하면 F0 텐서 `float64` 충돌뿐 아니라 출력 오디오가 `-35..-46 dBFS` 노이즈로 붕괴하는 심각한 MPS 버그를 확인.
+- **해결:** F0 텐서 `.float()` 강제 캐스팅, `torchaudio 2.11` 호환 `soundfile.write(..., subtype="PCM_24")` 교체, 키 고정(`semi_tone_shift=0`), 그리고 **100% 비트 정확한 CPU 추론(`--cuda cpu --fp16 False`, 3-워커 병렬 `OMP_NUM_THREADS=4`)**으로 전환해 `-10 dBFS` 스튜디오급 True-Dry 휴먼 보컬을 확보.
 
-### 5.2 예정된 38초 후렴 하이라이트 A/B 실험 설계
-1. **후보 A — `ACE-Step 1.5 Base` (`Lego` vocals 모드):** 완벽한 `v1-Rev6` 인스트루멘탈을 `src_audio`로 고정하고 일본어 후렴 가사 원문 + 애절한 록 여성 보컬 감정 지시로 **보컬 트랙만 새로 가창** 생성.
-2. **후보 B — `YingMusic-SVC` / `Seed-VC` (44.1 kHz Singing F0-Conditioned Zero-Shot SVC):** 기존 `v1-Rev6`의 정확한 멜로디·일본어 발음·박자를 100% 유지하면서 AI 보코더 질감을 벗겨내고 오픈 라이선스 실제 인간 여성 가창 보이스 질감으로 변환 (+ `bs_roformer` 정밀 보컬 분리 비교).
-3. **직접 청취 검수 후 승자 확정:** 38초 하이라이트 A/B를 사용자와 함께 청취 비교한 뒤, 확실히 더 인간적이고 애절한 방식(또는 A+B 하이브리드)이 검증된 경우에만 5분 전곡에 적용.
+### 5.2 38초 Chorus 2 4-Way A/B 비교 결과 (`outputs/exports/Phase070_Kieru_Yume_Vocal_AB/FINAL_AB_COMPARE/`)
+
+| 후보 | 엔진 / 방식 | 일본어 발음·멜로디 정확도 | 인간미·감정선·다이나믹 | 판정 |
+|---|---|---|---|---|
+| **Baseline** (`00_Baseline_YuE2_Chorus2.mp3`) | YuE2 풀믹스 원보컬 | 100% 정확 | AI 광택·성대 숨결 부족 | 비교 기준선 |
+| **`ACE-Step 1.5 Base` (`Lego` / `Cover`)** | 한자 원문(`Lego`) & 히라가나(`Cover`) 보컬 재생성 | **실패** (일본어 가사 뭉개짐·원 멜로디 이탈) | 가창 의도 왜곡 | **폐기 (REJECTED)** |
+| **`03_SeedVC_44k_SoftHuman_Chorus2.mp3`** | `Seed-VC` 44.1 kHz Singing F0 DiT (CPU) | 100% 정확 | 깨끗하나 고음 클라이맥스 벨팅 에너지가 다소 부드러움(`-13.35 dBFS`) | 3순위 |
+| **`02_YingMusicSVC_Heartbreaking_Highlight_Chorus2.mp3`** | `YingMusic-SVC` 50-step CPU + 하이라이트 새추레이션/리버브 강조 | 100% 정확 | 애절하고 강렬하지만 스튜디오 드라이 질감이 약간 짙게 가공됨 | 2순위 |
+| **`01_YingMusicSVC_PureHuman_Chorus2.mp3`** | **`YingMusic-SVC` 50-step CPU (`syz.wav` ref, `semi_tone_shift=0`) + 순수 스튜디오 EQ/컴프/룸** | **100% 완벽 일치** | **속삭임(`-17.5 dBFS`)→고음 폭발(`-10.5 dBFS`) `+7.0 dB` 자연 감정 낙차, 실제 숨결·비브라토·록 그릿 구현, 기타 블리드 0** | **🏆 최종 우승 — 사용자 선택 (*"추천 1순위 이걸로 만들어줘"*)** |
+
+---
+
+## 06. 최종 전곡 완성본 — `v1-Rev7` Full-Song `YingMusic-SVC` PureHuman Vocal Master
+
+사용자 선택 1순위(`01_YingMusicSVC_PureHuman`)를 `5:02.5` 전곡에 적용한 최종 마스터입니다.
+
+### 6.1 설계 및 무손실 원본 보호 원칙
+- **재현 스크립트:** `scripts/production/phase070_kieru_yume_v1rev7_full_human_vocal.py`
+- **감사 리포트 JSON:** `docs/production-tests/phase070_data/phase070_kieru_yume_v1rev7_human_vocal_final_audit.json`
+- **Intro & 무편집 일렉 기타 솔로 100% BIT-EXACT 보존 (Pre-Master 기준):**
+  - Intro (`0:00.000..37.125s`): **`introMaxDiff = 0.00e+00`** (Demucs 미통과, `v1-Rev6` 100% 원본)
+  - Uncut 51s Electric Guitar Solo + 14s Pure Fade-Out (`249.475..302.469s`): **`uncutSoloMaxDiff = 0.00e+00`** (Demucs 미통과, `v1-Rev6` 100% 원본)
+- **무음 경계 5-청크 분할 변환 (`37.125s..249.475s`, 3-워커 병렬 50-step CPU `YingMusic-SVC`, 총 `1503.1s`):**
+  - 모든 분할 지점을 실제 보컬 무음(`-94.5 / -90.7 / -97.4 / -65.9 / -97.1 / -89.0 dBFS`)에 정확히 배치하여 청크 이음매 클릭·단절 `0`.
+  - 청크별 원곡 활성 RMS 추종 보정(`g = 0.491 / 0.534 / 0.499 / 0.584 / 0.607`)으로 **1·2절 벌스의 속삭임 → 후렴 폭발 → 브릿지 고백**의 원곡 다이나믹 아크를 자연스럽게 유지.
+  - 부드러운 보컬 활성 게이트(`-64..-48 dB`) + 승인된 `01_PureHuman` 스튜디오 체인(`105 Hz HPF`, `260 Hz -1.5 dB`, `10 kHz +1.8 dB`, `Comp -16 dB 2.2:1`, `Reverb room=0.52 wet=0.18 dry=0.92`) 적용.
+
+### 6.2 전 구간 6-슬라이스 직접 청취 검수 결과 (`0:00..5:02.5`, 320k MP3 디코딩본)
+- **`0:00..0:55` (Intro → Verse 1):** `0:00..0:37.1` 원본 기타 아르페지오/리드 무손실 유지 → `0:37.1` 이음매 잡음 0으로 속삭이듯 들어오는 실제 사람 음색 진입.
+- **`0:50..1:45` (Verse 1 → Pre-Chorus 1):** 숨소리·비브라토·일본어 자음 전달 자연스러움, `88.47s` 청크 경계 이음매 티 없음.
+- **`1:40..2:35` (Chorus 1 → Interlude):** *"このままで"* 직후 폭발하는 후렴 벨팅에서 AI 광택 완전 제거, 성대 진동과 애절한 록 그릿 구현; 간주 보컬라이즈(*"はあああ〜"*) 깨끗함.
+- **`2:30..3:20` (Verse 2 → Pre-Chorus 2 → 2:59 클린 검증):** `2:58..3:00` 씹힘/잡음 **0**, 2절의 담담한 읊조림에서 2절 후렴 진입까지 완벽한 흐름.
+- **`3:12..4:14` (Chorus 2 → Bridge → Solo Launch):** 최고조 후렴 이후 악기가 빠지는 4행 브릿지(*"砕けた欠片さえ..."*)의 여백·호흡·애절함이 극대화되며, `4:09.5`(*"言えますように"*) 끝자락에서 드럼 필인과 함께 원본 솔로로 이질감 없이 직결.
+- **`4:08..5:02.5` (Uncut 51s Electric Guitar Solo + 14s Fade-Out):** 100% 무손실 원테이크 일렉 기타 솔로와 순수 14초 콘솔 페이드아웃 완벽 유지.
+- **주관적 품질 상태:** **`AGENT_AUDITED_USER_UNVERIFIED`** (에이전트 전 구간 직접 청취 완료, 사용자 최종 감상 승인 대기).
+
+### 6.3 최종 배포용 마스터 산출물 (`outputs/exports/Phase070_Kieru_Yume_HUMAN_VOCAL_FINAL/`)
+- **오디오 무결성 (`48 kHz` 마스터):** `AudioInt = PASS`, 클리핑 `0`, 디지털 노이즈 `0`, 글리치 `0`, 스테레오 위상 상관 `0.9456`, **`I = -11.8 LUFS`**, **`LRA = 4.9 LU`** (인간 보컬의 자연스러운 강약과 펀치를 해치지 않는 최적 스트리밍 마스터링; M4A AAC까지 트루피크 `-1.0 dBTP` 완벽 여유 확보).
+
+| 포맷 | 파일명 | 용량 | 48k/24b WAV 대비 절감 | EBU R128 (`I / LRA / TP`) | 용도 |
+|---|---|---|---|---|---|
+| **MP3 320k CBR** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.mp3` | **`11.54 MB`** | **`-86.1%`** | `-11.8 LUFS / 4.9 LU / -1.6 dBTP` | 일상 감상·공유용 (추천) |
+| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.m4a` | **`9.46 MB`** | **`-88.6%`** | `-11.8 LUFS / 4.8 LU / -1.0 dBTP` | Apple/모바일 네이티브 |
+| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.flac` | **`30.38 MB`** | **`-63.4%`** | `-11.8 LUFS / 4.9 LU / -1.5 dBTP` | 무손실 유통·유튜브 업로드 |
+| **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL_CD_16bit.wav` | **`50.88 MB`** | **`-38.7%`** | `-11.8 LUFS / 4.9 LU / -1.5 dBTP` | 44.1 kHz CD 표준 보관 |
+
+- **보존 마스터 에셋 (`outputs/exports/Phase070_Kieru_Yume_v1Rev7_HumanVocal/`):**
+  - `Kieru_Yume_wo_Daite_v1Rev7_HumanVocal_PreMaster_48k24.wav` (`48 kHz / 24-bit`, Intro & Solo 100% Bit-Exact)
+  - `Kieru_Yume_wo_Daite_v1Rev7_TrueDry_HumanVocal_Stem_48k24.wav` (`48 kHz / 24-bit` True-Dry 휴먼 보컬 스템)
