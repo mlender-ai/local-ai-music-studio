@@ -1,9 +1,10 @@
 {
-  "title": "消えゆく夢を抱いて (Holding Fading Dreams) v1-Rev7 — Full-Song YingMusic-SVC PureHuman Vocal Final Master",
+  "title": "消えゆく夢を抱いて (Holding Fading Dreams) v1-Rev7.1 — Clean De-Noised Full-Song YingMusic-SVC PureHuman Vocal Final Master",
   "sourceInstrumentalParent": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev6/Kieru_Yume_wo_Daite_Phase07_v1Rev6_PreMaster_48k24.wav",
-  "vocalEngine": "YingMusic-SVC (YingMusic-SVC-full.pt, 50 steps, CPU bit-accurate, semi_tone_shift=0, ref=syz.wav)",
+  "instrumentalSeparator": "CPU htdemucs --two-stems=vocals (no_vocals.wav, phase-coherent complement, zero 6-stem swirl)",
+  "vocalEngine": "YingMusic-SVC (YingMusic-SVC-full.pt, 50 steps, CPU bit-accurate, semi_tone_shift=0, ref=syz.wav) + Surgical BigVGAN HF Noise Restoration + Dynamic Split-Band De-Esser",
   "durationSec": 302.469,
-  "totalElapsedSec": 1503.1,
+  "totalElapsedSec": 72.7,
   "bitExactProtectionPreMaster": {
     "introWindowSec": [
       0.0,
@@ -84,8 +85,90 @@
       "matchedGain": 0.6067
     }
   ],
-  "globalVocalGain": 0.7338,
-  "spanLevelMatchGain": 0.9658,
+  "globalVocalGain": 0.7644,
+  "spanLevelMatchGain": 0.9727,
+  "hfNoiseRegressionAudit": {
+    "verse1_40_70s": {
+      "v1Rev6Orig": {
+        "hfGt6kPct": 0.884,
+        "hfGt10kPct": 0.165,
+        "hfGt14kPct": 0.005,
+        "d2P999": 0.1393,
+        "d2Max": 0.3491
+      },
+      "v1Rev7CleanMaster": {
+        "hfGt6kPct": 0.394,
+        "hfGt10kPct": 0.118,
+        "hfGt14kPct": 0.012,
+        "d2P999": 0.1771,
+        "d2Max": 0.3065
+      }
+    },
+    "chorus1_105_135s": {
+      "v1Rev6Orig": {
+        "hfGt6kPct": 1.509,
+        "hfGt10kPct": 0.313,
+        "hfGt14kPct": 0.026,
+        "d2P999": 0.1888,
+        "d2Max": 0.4326
+      },
+      "v1Rev7CleanMaster": {
+        "hfGt6kPct": 0.946,
+        "hfGt10kPct": 0.201,
+        "hfGt14kPct": 0.024,
+        "d2P999": 0.1917,
+        "d2Max": 0.3478
+      }
+    },
+    "verse2_155_185s": {
+      "v1Rev6Orig": {
+        "hfGt6kPct": 1.663,
+        "hfGt10kPct": 0.387,
+        "hfGt14kPct": 0.052,
+        "d2P999": 0.1746,
+        "d2Max": 0.453
+      },
+      "v1Rev7CleanMaster": {
+        "hfGt6kPct": 0.561,
+        "hfGt10kPct": 0.087,
+        "hfGt14kPct": 0.007,
+        "d2P999": 0.1628,
+        "d2Max": 0.3363
+      }
+    },
+    "chorus2_190_220s": {
+      "v1Rev6Orig": {
+        "hfGt6kPct": 1.976,
+        "hfGt10kPct": 0.398,
+        "hfGt14kPct": 0.059,
+        "d2P999": 0.1735,
+        "d2Max": 0.3638
+      },
+      "v1Rev7CleanMaster": {
+        "hfGt6kPct": 1.237,
+        "hfGt10kPct": 0.288,
+        "hfGt14kPct": 0.041,
+        "d2P999": 0.2009,
+        "d2Max": 0.3967
+      }
+    },
+    "bridge_225_248s": {
+      "v1Rev6Orig": {
+        "hfGt6kPct": 2.226,
+        "hfGt10kPct": 0.416,
+        "hfGt14kPct": 0.053,
+        "d2P999": 0.1994,
+        "d2Max": 0.3954
+      },
+      "v1Rev7CleanMaster": {
+        "hfGt6kPct": 1.211,
+        "hfGt10kPct": 0.293,
+        "hfGt14kPct": 0.041,
+        "d2P999": 0.2202,
+        "d2Max": 0.3978
+      }
+    }
+  },
   "master48kAudioIntegrity": {
     "verdict": "PASS",
     "issues": [],
@@ -93,18 +176,18 @@
     "metrics": {
       "sampleRate": 48000,
       "durationSec": 302.469,
-      "peakDbfs": -3.42,
-      "integratedLufs": -11.83,
-      "truePeakDbtp": -1.35,
+      "peakDbfs": -2.18,
+      "integratedLufs": -10.44,
+      "truePeakDbtp": -1.8,
       "clippedSamples": 0,
       "maxConsecutiveClips": 0,
       "interiorSilenceDetected": false,
       "glitchCount": 0,
       "frameRepeatDetected": false,
       "digitalNoiseFrames": 0,
-      "wobbleFlutterRatio": 0.1622,
-      "metallicCombRatio": 6.12,
-      "stereoPhaseCorr": 0.9456,
+      "wobbleFlutterRatio": 0.1509,
+      "metallicCombRatio": 5.59,
+      "stereoPhaseCorr": 0.9476,
       "invertedPhaseBlocks": 0
     }
   },
@@ -114,44 +197,44 @@
       "sizeMb": 11.54,
       "reductionVs48k24WavPct": 86.1,
       "ebuR128": {
-        "integratedLufs": -11.8,
-        "lraLu": 4.9,
-        "truePeakDbtp": -1.6
+        "integratedLufs": -10.4,
+        "lraLu": 4.7,
+        "truePeakDbtp": -1.7
       },
-      "sha256": "2f4f619f9b32b090c65f5c5e90f57df579268aebce24fb9fb12bf89dbef05815"
+      "sha256": "33c6bde97710a26bb34eecb83f404f08f9677283cb7a40844612900c39b50583"
     },
     "m4a_256k_aac": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_HUMAN_VOCAL_FINAL/Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.m4a",
-      "sizeMb": 9.46,
+      "sizeMb": 9.43,
       "reductionVs48k24WavPct": 88.6,
       "ebuR128": {
-        "integratedLufs": -11.8,
-        "lraLu": 4.8,
-        "truePeakDbtp": -1.0
+        "integratedLufs": -10.4,
+        "lraLu": 4.7,
+        "truePeakDbtp": -1.2
       },
-      "sha256": "287e8d3e0e960e168d565d37f70d43d1ce8010878423468ab8b4cb6540fcf7bd"
+      "sha256": "fe2515785ab267cde89e7c1759a5e3e0a5a10056f88506f2789d0616c760112f"
     },
     "flac_16bit_lossless": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_HUMAN_VOCAL_FINAL/Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL.flac",
-      "sizeMb": 30.38,
-      "reductionVs48k24WavPct": 63.4,
+      "sizeMb": 30.15,
+      "reductionVs48k24WavPct": 63.7,
       "ebuR128": {
-        "integratedLufs": -11.8,
-        "lraLu": 4.9,
-        "truePeakDbtp": -1.5
+        "integratedLufs": -10.4,
+        "lraLu": 4.7,
+        "truePeakDbtp": -1.8
       },
-      "sha256": "8372f4affc7fa66703b13090d92711a362616a551848908681d34d952e3d5d91"
+      "sha256": "afcc179e2367d8a7612da44e1f121e47b8be76a7339e345296e107bfaeb5c229"
     },
     "wav_cd_44k1_16bit": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_HUMAN_VOCAL_FINAL/Kieru_Yume_wo_Daite_HUMAN_VOCAL_FINAL_CD_16bit.wav",
       "sizeMb": 50.88,
       "reductionVs48k24WavPct": 38.7,
       "ebuR128": {
-        "integratedLufs": -11.8,
-        "lraLu": 4.9,
-        "truePeakDbtp": -1.5
+        "integratedLufs": -10.4,
+        "lraLu": 4.7,
+        "truePeakDbtp": -1.8
       },
-      "sha256": "fa897af8987144fcf634637b59ec1f96d1d0dcd83671befa67a61d6c17ce0d4c"
+      "sha256": "4bf41cd48c2e5e755680bcec5cc9cddcd3714d4e969884ad5fb89488dd66a2e5"
     }
   },
   "auditionSlicesFromFinalMp3": [
