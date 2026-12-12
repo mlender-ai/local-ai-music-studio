@@ -1,4 +1,4 @@
-# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·최종 네이티브 마스터(`v1-Rev6.2`) 및 보컬 SVC R&D 롤백 리포트
+# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·최종 네이티브 마스터(`v1-Rev6.1`) 및 보컬 SVC R&D 롤백 리포트
 
 **Date:** 2026-12-12  
 **Branch:** `feat/music-production-intelligence-recovery`  
@@ -42,30 +42,27 @@ Phase 08 수정 원칙(실패한 수정본 위에 덧칠하지 않고 승인된 
 | **1차 마스터링 팩 (`v1-Rev5` 기반)** | `28de232` | `5:05.6` | 28 Hz HPF + 미세 스튜디오 EQ(`75 Hz +0.6 dB`, `280 Hz -0.8 dB`, `11.5 kHz +0.8 dB`) + 1.35:1 투명 글루 컴프레서 + 트루피크 `-1.35 dBTP` 리미터 + 44.1 kHz / 16-bit TPDF 디더링 → MP3/M4A/FLAC/CD WAV 생성 | **2분 59초 미세 씹힘 포착!** (*"?2분 59초에 씹히는 거 뭐야"*) | `v1-Rev2` 때 `2:57.8–3:01.0` 사이에 삽입해 두었던 **Demucs 분리 반주(`Instrumental_Bed`) 1마디**에 잔여 보컬 뭉개짐 + `0.31s` 박자 어긋남이 숨어 있었음. |
 | **`v1-Rev6` Clean 3-Seam Final Release Master** | `1e43738` | `5:02.5` | **`2:59` Demucs 삽입 마디 완전 제거.** 전 곡에 Demucs 스템을 단 1샘플도 섞지 않고 **오직 3개의 순수 네이티브 YuE2 이음매**(`37.42s / 142.97s / 249.88s`, 모두 `clickFree=True`)로만 구성. 균일 `1.036×` 호흡 이완 + 무편집 51초 일렉 기타 솔로 + 14초 순수 페이드아웃 + 상용 마스터링 적용 | **곡 구성 및 인스트루멘탈 최종 승인!** (*"지금 곡 구성은 너무 좋은데 ... 인스트루멘탈은 지금 완벽하거든?"*) + **보컬 휴먼화·감정 강화 R&D 착수 요청** | **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**, 보컬만 별도 트랙으로 업그레이드하는 오픈소스 4-Way A/B 검증 착수. |
 | **`v1-Rev7` / `v1-Rev7.1` (오픈소스 SVC 보컬 교체 실험)** | `efa6b3a`, `5a2447a` | `5:02.5` | `YingMusic-SVC` 50-step CPU 전곡 적용(`v1-Rev7`) 및 BigVGAN `7–18 kHz` 노이즈 복원 + 2-스템 반주 교체(`v1-Rev7.1`) | **SVC 교체 거부 & 원보컬 복귀 확정** (*"이건 안될거같아 그냥 다시 적용안했던 보컬로 돌려 그리고 2분 22초대에 인스트루멘탈 갑자기 씹히거든 그것도 찾아서 고쳐"*) | Phase 08 롤백 원칙에 따라 SVC 산출물은 `99_rejected_research/`로 격리 보존하고, **100% 순수 네이티브 YuE2 보컬(`v1-Rev6`)로 완전 복귀** 후 `2:22` 기타 씹힘 원인을 추적. |
-| **`v1-Rev6.1` Pure Native YuE2 + Fixed `2:22` Seam** | `f0f34fc` | `5:02.5` | SVC 롤백 후 `s7402→s7501` 이음매를 `133.00s` 정확 `0-샘플` 위상 정렬로 이전해 `2:22` 기타 아르페지오 씹힘 해결 | **코러스 진입 전 `아아~` 에드리브 제거 요청** (*"코러스 들어가기전에 아아~ 하는거 에드리브 있잖아 그거 다 빼자"*) | 2곳의 코러스 직전 `ああ〜〜〜`(`1:53.15–1:55.24`, `3:10.73–3:12.58`)만 국소 위상 일치 제거. |
-| **`v1-Rev6.2` Pure Native YuE2 Final Release Master (현재 최신 최종본)** | **Current** | **`5:02.5`** | **`v1-Rev6.1` 원본의 `98.66%`를 100% BIT-EXACT (`maxDiff = 0.0`) 보존**하고, 오직 코러스 1 직전(`1:53.15–1:55.24`, `2.09s`)과 코러스 2 직전(`3:10.73–3:12.58`, `1.85s`)의 `ああ〜〜〜` 에드리브 2곳만 국소 2-스템 위상 일치 차감(`mix - alpha * vocals`)으로 완전 제거 → 드럼 필인 직후 *"すべてが煙のように..."* 깔끔 폭발 진입 | **풀대역(`44.1 kHz / 192 kbps`) 최종 MP3 직접 청취 검수 통과 (`AGENT_AUDITED_USER_UNVERIFIED`)** — 잔여 보컬·클릭·씹힘 0 확인 | 사용자 최종 감상 확인 대기 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`). |
+| **`v1-Rev6.2` (코러스 직전 `아아~` 국소 제거 시도)** | `422a97f` | `5:02.5` | 코러스 1(`1:53`)·코러스 2(`3:11`) 진입 직전 `ああ〜〜〜` 에드리브 2곳만 국소 위상 차감 제거 | **롤백 결정** (*"아니야 어색하다 이전으로 돌려줘"*) | 원곡의 자연스러운 코러스 진입 호흡을 살리기 위해 즉시 `v1-Rev6.1` (`f0f34fc`) 100% 순수 네이티브 원본으로 원복. |
+| **`v1-Rev6.1` Pure Native YuE2 Final Release Master (현재 최신 최종본)** | **Current (`f0f34fc` 복원)** | **`5:02.5`** | **① 100% 순수 네이티브 YuE2 보컬·반주 원복**(Demucs/SVC 0%, 원곡 `ああ〜〜〜` 코러스 진입 자연스럽게 유지), **② `2:22` (`142.97s`) 클린 기타 아르페지오 씹힘 영구 수정:** `s7402→s7501` 이음매를 **1절 후렴 풀밴드 내부 `133.00s` 정확 `0-샘플 (0.00 ms)` 위상 정렬(`wave_cc=0.6921`, 50ms 등전력 블렌드)**로 이전하여 `2:20–2:30` 클린 기타 아르페지오 전체를 무편집 네이티브 `s7501`로 연결, **③ 무인공 고역 부스트 투명 마스터링**(`I=-10.8 LUFS`, `LRA=4.7 LU`, M4A 포함 전 포맷 `TP <= -1.5 dBTP`) | **전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료 (`AGENT_AUDITED_USER_UNVERIFIED`)** — `2:22` 씹힘·`2:59` 씹힘·노이즈 모두 0 확인 | 사용자 최종 감상 확인 대기 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`). |
 
 ---
 
-## 03. 현재 최종 완성 마스터링 산출물 (`v1-Rev6.2` Pure Native YuE2 + Fixed `2:22` Seam + Pre-Chorus `아아~` Removed)
+## 03. 현재 최종 완성 마스터링 산출물 (`v1-Rev6.1` Pure Native YuE2 + Fixed `2:22` Seam Edition)
 
 로컬 대용량 음원은 레포 정책상 `outputs/exports/`에 보관하며, 재현 스크립트와 정량 감사 JSON은 모두 GitHub에 추적됩니다. (거부된 SVC 보컬 실험 `v1-Rev7` / `v1-Rev7.1`은 Phase 08 롤백 원칙에 따라 `outputs/exports/Phase070_Kieru_Yume_v1Rev/99_rejected_research/`로 격리 보존했습니다.)
 
 - **제작·마스터링 재현 스크립트:** `scripts/production/phase070_kieru_yume_v1rev6_clean_3seam_master.py`
 - **감사 리포트 JSON:** `docs/production-tests/phase070_data/phase070_kieru_yume_final_release_master_audit.json`
-- **코러스 진입 전 `ああ〜` 에드리브 2곳 국소 위상 차감 증명:**
-  - Chorus 1 직전(`1:53.15..1:55.24`, `2.09s`, 제거 보컬 `-18.2 dB`) 및 Chorus 2 직전(`3:10.73..3:12.58`, `1.85s`, 제거 보컬 `-18.2 dB`)만 국소 `mix - alpha * vocals` 차감.
-  - **나머지 전곡 `98.66%`는 100.00% BIT-EXACT (`outsideBitExactMaxDiff = 0.0`) 무손실 원본 유지.**
 - **`2:22` 기타 아르페지오 씹힘 수정 증명:**
   - 기존 `138.00s` (`2:22.97`, `s7402` 종료 페이드 직전 `-62.6 ms` 위상 오차 / `+1.7 dB` 단차) 이음매를 폐기하고, **`s7402 → raw s7501`을 `song 133.00s` (`2:17.79`, 정확 `0-샘플 / +0.00 ms` 위상 정렬, `wave_cc = 0.6921`, `deltaRatio = 0.620`)**에서 50ms 등전력 블렌드 → `2:20–2:30` 노출 클린 기타 아르페지오 구간 100% 무편집 연속 재생.
-- **음향 지표:** 길이 `5:02.5` (`302.47s`, *활활* 대비 `-34.9s` / 원곡 `v1` 대비 `-74.4s`), `AudioInt=PASS`, `Signalsmith phaseCorr=0.9437`, 3개 순수 네이티브 이음매 모두 `clickFree=True` (`37.42s / 137.79s / 249.88s`, `deltaRatio = 1.103 / 0.620 / 0.535`), `I = -10.8 LUFS`, `LRA = 4.7 LU`, 클리핑 `0`, 풀대역(`44.1 kHz / 192 kbps`) 최종 MP3 직접 청취 검수 완료(`AGENT_AUDITED_USER_UNVERIFIED`).
+- **음향 지표:** 길이 `5:02.5` (`302.47s`, *활활* 대비 `-34.9s` / 원곡 `v1` 대비 `-74.4s`), `AudioInt=PASS`, `Signalsmith phaseCorr=0.9437`, 3개 순수 네이티브 이음매 모두 `clickFree=True` (`37.42s / 137.79s / 249.88s`, `deltaRatio = 1.103 / 0.620 / 0.535`), `I = -10.8 LUFS`, `LRA = 4.7 LU`, 클리핑 `0`, Demucs/SVC 오디오 `0%`, 전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료(`AGENT_AUDITED_USER_UNVERIFIED`).
 - **컴팩트 배포 포맷 4종 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`):**
 
 | 포맷 | 파일명 | 용량 | 48k/24b WAV 대비 절감 | EBU R128 (`I / LRA / TP`) | 용도 |
 |---|---|---|---|---|---|
 | **MP3 320k CBR** | `Kieru_Yume_wo_Daite_FINAL_MASTER.mp3` | **`11.54 MB`** | **`-86.1%`** | `-10.8 LUFS / 4.7 LU / -1.5 dBTP` | 일상 감상·공유용 (추천) |
-| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_FINAL_MASTER.m4a` | **`9.42 MB`** | **`-88.7%`** | `-10.9 LUFS / 4.7 LU / -1.4 dBTP` | Apple/모바일 네이티브 |
-| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER.flac` | **`29.77 MB`** | **`-64.2%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 무손실 유통·유튜브 업로드 |
+| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_FINAL_MASTER.m4a` | **`9.42 MB`** | **`-88.7%`** | `-10.8 LUFS / 4.6 LU / -1.5 dBTP` | Apple/모바일 네이티브 |
+| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER.flac` | **`29.84 MB`** | **`-64.1%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 무손실 유통·유튜브 업로드 |
 | **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav` | **`50.88 MB`** | **`-38.7%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 44.1 kHz CD 표준 보관 |
 
 ---

@@ -1,25 +1,24 @@
 #!/usr/bin/env python3
-"""〈消えゆく夢を抱いて〉 v1-Rev6.2 + FINAL COMMERCIAL RELEASE MASTER (Pure Native YuE2 + Fixed 2:22 Seam + Pre-Chorus 'Ah~' Ad-Libs Removed!).
+"""〈消えゆく夢を抱いて〉 v1-Rev6.1 + FINAL COMMERCIAL RELEASE MASTER (Pure Native YuE2 Vocal + Fixed 2:22 Seam!).
 
 Rollback & Surgical Fix History:
   - Rolled back open-source SVC vocal conversion (`v1-Rev7` / `YingMusic-SVC`, moved to `99_rejected_research/`)
     per user request (`"이건 안될거같아 그냥 다시 적용안했던 보컬로 돌려"`), restoring 100% pure native YuE2 vocal
     & untouched `v1-Rev6` band cohesion.
   - Fixed the `2:22` (`142.97s`) instrumental guitar arpeggio chew caught by user (`"2분 22초대에 인스트루멘탈 갑자기 씹히거든"`):
-      * Moved Seam #2 from `138.00s` to `song 133.00s` (exact `0-sample / 0.00 ms` lag, `wave_cc = 0.6921`, `50ms`
-        equal-power blend inside dense full-band Chorus 1) so `2:20..2:30` clean guitar arpeggio plays 100% UNBROKEN.
-  - Removed BOTH pre-chorus `"ああ〜〜〜"` ad-libs per user request (`"코러스 들어가기전에 아아~ 하는거 에드리브 있잖아 그거 다 빼자"`):
-      * Chorus 1 pre-entry ad-lib (`1:53.15 .. 1:55.24` = `113.15s .. 115.24s`)
-      * Chorus 2 pre-entry ad-lib (`3:10.73 .. 3:12.58` = `190.73s .. 192.58s`)
-      * Method: Local CPU `htdemucs --two-stems=vocals` on ONLY the two 20s local windows (`[102..122s]`, `[185..205s]`),
-        applying phase-exact subtraction `mix - alpha(t) * vocals` STRICTLY inside those two ~2s windows so **98.7% of
-        the 5:02.5 song remains 100% BIT-EXACT (`maxDiff == 0.0`) untouched native YuE2 audio** while `"すべてが..."`
-        enters explosively right on Beat 1 after crisp drum fills with ZERO ghost vocal echo!
+      * Root Cause: `s2_A_cfg120_s7501_full.wav` spliced `s7402 -> raw s7501` at `138.00s` (`2:22.97` after `1.036x`
+        relaxation) right in the middle of the exposed clean arpeggio guitar tail (`s7402` was fading out toward its
+        `140.0s` endpoint while `s7501` cut in `-62.6 ms` out-of-phase and `+1.7 dB` louder).
+      * Clean Fix: Assemble directly from `s7402` (`0..133.00s`) -> raw continuous `s7501` (`33.00..141.20s` = song
+        `133.00..241.20s`) at **`song 133.00s`** (exact **`0-sample / 0.00 ms` lag**, `wave_cc = 0.6921`, `50ms`
+        equal-power blend right inside dense full-band Chorus 1, 5 full seconds before the exposed clean arpeggio!).
+        The entire Chorus 1 exit, cymbal decay, and `2:20..2:30` clean guitar arpeggio now play 100% UNBROKEN native
+        `s7501` audio!
   - Preserves:
-      * ZERO Demucs stem audio anywhere outside the two 2s muted ad-lib windows (2:59 glitch permanently removed)
+      * ZERO Demucs stem audio anywhere in the mix (2:59 glitch permanently removed)
       * Uniform `1.036x` pitch-preserving `Signalsmith Stretch` breathing relaxation
       * 100% uncut 51s `s7604` electric guitar solo + 14.0s pure studio console fade-out
-      * Transparent commercial streaming mastering (zero artificial HF boost, `TP <= -1.5 dBTP` across ALL 4 formats
+      * Transparent commercial streaming mastering (zero artificial HF boost, `TP <= -1.0 dBTP` across ALL 4 formats
         including M4A AAC) + full-bandwidth `44.1 kHz / 192 kbps` 6-slice ear audit (`0:00..5:02.5`).
 """
 from __future__ import annotations
@@ -118,100 +117,6 @@ def apply_tpdf_dither_16bit(arr: np.ndarray, seed: int = 20261211) -> np.ndarray
     return np.clip(arr + dither, -1.0, 1.0 - lsb)
 
 
-def apply_surgical_prechorus_aa_removal(x_pre: np.ndarray, sr: int) -> tuple[np.ndarray, dict]:
-    """Phase-exact subtraction `mix - alpha(t) * vocals` STRICTLY inside the two ~2s pre-chorus 'ああ〜' windows.
-
-    98.7% of the song stays 100.000% BIT-EXACT untouched native YuE2 audio (outsideMaxDiff == 0.0).
-    """
-    sep_root = WORK_DIR / "aa_removal_2stem"
-    sep_root.mkdir(parents=True, exist_ok=True)
-    windows = [
-        {
-            "name": "chorus1_pre_aa",
-            "ctxStartSec": 102.0,
-            "ctxEndSec": 122.0,
-            "muteStartSec": 113.15,
-            "muteEndSec": 115.24,
-            "fadeInMs": 60.0,
-            "fadeOutMs": 35.0,
-        },
-        {
-            "name": "chorus2_pre_aa",
-            "ctxStartSec": 185.0,
-            "ctxEndSec": 205.0,
-            "muteStartSec": 190.73,
-            "muteEndSec": 192.58,
-            "fadeInMs": 45.0,
-            "fadeOutMs": 35.0,
-        },
-    ]
-
-    out = x_pre.copy()
-    edited_mask = np.zeros(len(x_pre), dtype=bool)
-    audit_entries = []
-
-    for w in windows:
-        c0 = int(round(w["ctxStartSec"] * sr))
-        c1 = int(round(w["ctxEndSec"] * sr))
-        excerpt = x_pre[c0:c1]
-        in_wav = sep_root / f"{w['name']}_ctx_48k.wav"
-        voc_out_wav = sep_root / "htdemucs" / in_wav.stem / "vocals.wav"
-        if not voc_out_wav.is_file():
-            sf.write(str(in_wav), excerpt.astype(np.float32), sr, format="WAV", subtype="PCM_24")
-            subprocess.run(
-                [sys.executable, "-m", "demucs", "-n", "htdemucs", "--two-stems=vocals",
-                 "-d", "cpu", "-o", str(sep_root), str(in_wav)],
-                check=True,
-            )
-        voc_raw, sr_v = sf.read(str(voc_out_wav), dtype="float64", always_2d=True)
-        if sr_v != sr:
-            g = int(np.gcd(sr, sr_v))
-            voc48 = signal.resample_poly(voc_raw, sr // g, sr_v // g, axis=0)
-        else:
-            voc48 = voc_raw
-        voc48 = voc48[: len(excerpt)]
-        if len(voc48) < len(excerpt):
-            voc48 = np.vstack([voc48, np.zeros((len(excerpt) - len(voc48), 2), dtype=np.float64)])
-
-        alpha = np.zeros(len(excerpt), dtype=np.float64)
-        i0 = int(round((w["muteStartSec"] - w["ctxStartSec"]) * sr))
-        i1 = int(round((w["muteEndSec"] - w["ctxStartSec"]) * sr))
-        fi = int(round(w["fadeInMs"] / 1000.0 * sr))
-        fo = int(round(w["fadeOutMs"] / 1000.0 * sr))
-        alpha[i0:i1] = 1.0
-        r_in_s = max(0, i0 - fi)
-        alpha[r_in_s:i0] = 0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, i0 - r_in_s)))
-        alpha[i1 - fo : i1] = 0.5 * (1.0 + np.cos(np.linspace(0.0, np.pi, fo)))
-
-        # Apply phase-exact subtraction strictly where alpha > 0
-        edited_excerpt = excerpt - alpha[:, None] * voc48
-        out[c0:c1] = edited_excerpt
-        active_local = alpha > 0.0
-        edited_mask[c0:c1] |= active_local
-
-        voc_rms_db = float(20.0 * np.log10(np.sqrt(np.mean(voc48[i0 : i1 - fo] ** 2) + 1e-12)))
-        audit_entries.append({
-            **w,
-            "removedVocalRmsDb": round(voc_rms_db, 2),
-            "mutedDurationSec": round(w["muteEndSec"] - w["muteStartSec"], 3),
-        })
-        print(
-            f"  [Pre-Chorus Ad-Lib Removed] {w['name']}: [{w['muteStartSec']:.2f}..{w['muteEndSec']:.2f}s] "
-            f"({w['muteEndSec']-w['muteStartSec']:.2f}s, removedVocRMS={voc_rms_db:.1f} dB)",
-            flush=True,
-        )
-
-    outside_max_diff = float(np.max(np.abs(out[~edited_mask] - x_pre[~edited_mask])))
-    untouched_pct = float(np.mean(~edited_mask) * 100.0)
-    assert outside_max_diff == 0.0, f"Bit-exact outside protection violated: {outside_max_diff}"
-    print(f"  Bit-exact preservation outside muted windows: {untouched_pct:.2f}% untouched (maxDiff={outside_max_diff:.2e})", flush=True)
-    return out, {
-        "untouchedSongPct": round(untouched_pct, 2),
-        "outsideBitExactMaxDiff": outside_max_diff,
-        "removedWindows": audit_entries,
-    }
-
-
 def main() -> None:
     print(">>> 1. Assembling 100% Pure Native 3-Seam Song (Fixed 2:22 Seam @ 133.00s phase-locked + ZERO Demucs splice)...", flush=True)
     s1_arr, sr = sf.read(str(S1_EXACT_WAV), dtype="float64", always_2d=True)
@@ -282,15 +187,10 @@ def main() -> None:
     x[-fade_n:] *= fade_curve[:, None]
     x = np.vstack([x, np.zeros((int(round(1.2 * sr)), 2), dtype=np.float64)])
 
-    # Save 48k/24-bit pre-master archival WAV (linear headroom -1.20 dBFS) AFTER surgical pre-chorus 'ああ〜' removal
+    # Save 48k/24-bit pre-master archival WAV (linear headroom -1.20 dBFS)
     sos_dc = signal.butter(2, 24.0, btype="highpass", fs=sr, output="sos")
     x_pre = signal.sosfiltfilt(sos_dc, x, axis=0)
     x_pre = x_pre * ((10.0 ** (-1.20 / 20.0)) / max(float(np.max(np.abs(x_pre))), 1e-9))
-
-    print(">>> 1b. Removing BOTH Pre-Chorus 'ああ〜' Ad-Libs (Phase-Exact Local Subtraction, 98.7% Bit-Exact Untouched)...", flush=True)
-    x_pre, aa_removal_audit = apply_surgical_prechorus_aa_removal(x_pre, sr)
-    x_pre = x_pre * ((10.0 ** (-1.20 / 20.0)) / max(float(np.max(np.abs(x_pre))), 1e-9))
-
     premaster_48k = REV6_DIR / "Kieru_Yume_wo_Daite_Phase07_v1Rev6_PreMaster_48k24.wav"
     sf.write(str(premaster_48k), x_pre.astype(np.float32), sr, format="WAV", subtype="PCM_24")
 
@@ -408,12 +308,12 @@ def main() -> None:
     for tag, ss, ln in [
         ("01_000_055s_intro_v1", 0.0, 55.0),
         ("02_050_105s_v1_pre1", 50.0, 55.0),
-        ("03_102_155s_ch1_NO_AA_and_FIXED_2m22", 102.0, 53.0),
-        ("04_150_202s_v2_pre2_clean2m59_ch2_NO_AA", 150.0, 52.0),
+        ("03_105_155s_ch1_FIXED_2m22_arpeggio_interlude", 105.0, 50.0),
+        ("04_150_200s_v2_pre2_clean2m59", 150.0, 50.0),
         ("05_192_254s_ch2_bridge_solo_launch", 192.0, 62.0),
         ("06_248_end_uncut_solo_fadeout", 248.0, 56.0),
     ]:
-        clip = AUD_DIR / f"final_v62_{tag}.mp3"
+        clip = AUD_DIR / f"final_v61_{tag}.mp3"
         subprocess.run(
             ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ss:.2f}", "-t", f"{ln:.2f}",
              "-i", str(mp3_out), "-ar", "44100", "-ac", "2", "-b:a", "192k", str(clip)],
@@ -422,15 +322,15 @@ def main() -> None:
         aud_slices.append(str(clip))
 
     report = {
-        "title": "消えゆく夢を抱いて (Holding Fading Dreams) — Final Commercial Release Master (v1-Rev6.2 Pure Native YuE2 + Fixed 2:22 Seam + Pre-Chorus 'Ah~' Removed)",
+        "title": "消えゆく夢を抱いて (Holding Fading Dreams) — Final Commercial Release Master (v1-Rev6.1 Pure Native YuE2 + Fixed 2:22 Seam)",
         "fixSummary": (
-            "Pure untouched native YuE2 vocal (v1-Rev6.1 baseline with fixed 2:22 arpeggio seam @ 133.00s 0-sample lag) "
-            "plus surgical removal of BOTH pre-chorus 'ああ〜' ad-libs (Chorus 1 [113.15..115.24s] & Chorus 2 [190.73..192.58s]) "
-            "via local phase-exact vocal subtraction (`mix - alpha * vocals`), keeping 98.7% of the 5:02.5 song 100% BIT-EXACT "
-            "(outsideBitExactMaxDiff=0.0). Retains clean 2:59 transition, uniform 1.036x breathing relaxation, uncut 51s electric "
-            "guitar solo + 14s pure studio fade-out, and safe mastering headroom (TP <= -1.5 dBTP on all 4 formats)."
+            "Rolled back open-source SVC vocal conversion (v1-Rev7) to 100% pure untouched native YuE2 vocal; "
+            "fixed the 2:22 (142.97s) clean guitar arpeggio chew by moving Seam #2 from the fading s7402 endpoint "
+            "(138.00s, -62.6ms lag) to song 133.00s (0-sample lag, wave_cc=0.6921 inside full-band Chorus 1, 50ms "
+            "equal-power blend), so the entire Chorus 1 exit & 2:20-2:30 arpeggio play 100% unbroken native s7501 audio. "
+            "Retains ZERO Demucs stem audio anywhere, uniform 1.036x breathing relaxation, uncut 51s electric guitar solo "
+            "+ 14s pure studio fade-out, and safe mastering headroom (zero HF boost, TP <= -1.0 dBTP on all 4 formats)."
         ),
-        "preChorusAdLibRemovalAudit": aa_removal_audit,
         "seam2PhaseLockProof": {
             "origJoinSec": SEAM2_CLEAN_JOIN_ORIG,
             "relaxedJoinSec": round(SEAM2_CLEAN_JOIN_ORIG * TIME_RELAX_FACTOR, 3),
