@@ -1,4 +1,4 @@
-# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·최종 네이티브 마스터(`v1-Rev6.1`) 및 보컬 SVC R&D 롤백 리포트
+# Phase 07.1 — 〈消えゆく夢を抱いて〉 제작·수정·최종 네이티브 마스터(`v1-Rev6.3`) 및 보컬 SVC R&D 롤백 리포트
 
 **Date:** 2026-12-12  
 **Branch:** `feat/music-production-intelligence-recovery`  
@@ -43,27 +43,33 @@ Phase 08 수정 원칙(실패한 수정본 위에 덧칠하지 않고 승인된 
 | **`v1-Rev6` Clean 3-Seam Final Release Master** | `1e43738` | `5:02.5` | **`2:59` Demucs 삽입 마디 완전 제거.** 전 곡에 Demucs 스템을 단 1샘플도 섞지 않고 **오직 3개의 순수 네이티브 YuE2 이음매**(`37.42s / 142.97s / 249.88s`, 모두 `clickFree=True`)로만 구성. 균일 `1.036×` 호흡 이완 + 무편집 51초 일렉 기타 솔로 + 14초 순수 페이드아웃 + 상용 마스터링 적용 | **곡 구성 및 인스트루멘탈 최종 승인!** (*"지금 곡 구성은 너무 좋은데 ... 인스트루멘탈은 지금 완벽하거든?"*) + **보컬 휴먼화·감정 강화 R&D 착수 요청** | **완벽한 `v1-Rev6` 인스트루멘탈은 100% 고정 보존**, 보컬만 별도 트랙으로 업그레이드하는 오픈소스 4-Way A/B 검증 착수. |
 | **`v1-Rev7` / `v1-Rev7.1` (오픈소스 SVC 보컬 교체 실험)** | `efa6b3a`, `5a2447a` | `5:02.5` | `YingMusic-SVC` 50-step CPU 전곡 적용(`v1-Rev7`) 및 BigVGAN `7–18 kHz` 노이즈 복원 + 2-스템 반주 교체(`v1-Rev7.1`) | **SVC 교체 거부 & 원보컬 복귀 확정** (*"이건 안될거같아 그냥 다시 적용안했던 보컬로 돌려 그리고 2분 22초대에 인스트루멘탈 갑자기 씹히거든 그것도 찾아서 고쳐"*) | Phase 08 롤백 원칙에 따라 SVC 산출물은 `99_rejected_research/`로 격리 보존하고, **100% 순수 네이티브 YuE2 보컬(`v1-Rev6`)로 완전 복귀** 후 `2:22` 기타 씹힘 원인을 추적. |
 | **`v1-Rev6.2` (코러스 직전 `아아~` 국소 제거 시도)** | `422a97f` | `5:02.5` | 코러스 1(`1:53`)·코러스 2(`3:11`) 진입 직전 `ああ〜〜〜` 에드리브 2곳만 국소 위상 차감 제거 | **롤백 결정** (*"아니야 어색하다 이전으로 돌려줘"*) | 원곡의 자연스러운 코러스 진입 호흡을 살리기 위해 즉시 `v1-Rev6.1` (`f0f34fc`) 100% 순수 네이티브 원본으로 원복. |
-| **`v1-Rev6.1` Pure Native YuE2 Final Release Master (현재 최신 최종본)** | **Current (`f0f34fc` 복원)** | **`5:02.5`** | **① 100% 순수 네이티브 YuE2 보컬·반주 원복**(Demucs/SVC 0%, 원곡 `ああ〜〜〜` 코러스 진입 자연스럽게 유지), **② `2:22` (`142.97s`) 클린 기타 아르페지오 씹힘 영구 수정:** `s7402→s7501` 이음매를 **1절 후렴 풀밴드 내부 `133.00s` 정확 `0-샘플 (0.00 ms)` 위상 정렬(`wave_cc=0.6921`, 50ms 등전력 블렌드)**로 이전하여 `2:20–2:30` 클린 기타 아르페지오 전체를 무편집 네이티브 `s7501`로 연결, **③ 무인공 고역 부스트 투명 마스터링**(`I=-10.8 LUFS`, `LRA=4.7 LU`, M4A 포함 전 포맷 `TP <= -1.5 dBTP`) | **전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료 (`AGENT_AUDITED_USER_UNVERIFIED`)** — `2:22` 씹힘·`2:59` 씹힘·노이즈 모두 0 확인 | 사용자 최종 감상 확인 대기 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`). |
+| **`v1-Rev6.1` Pure Native YuE2 Final Release Master** | `f0f34fc` / `7d82aec` | `5:02.5` | **① 100% 순수 네이티브 YuE2 보컬·반주 원복**(Demucs/SVC 0%, 원곡 `ああ〜〜〜` 코러스 진입 유지), **② `2:22` 클린 기타 아르페지오 씹힘 영구 수정:** `s7402→s7501` 이음매를 1절 후렴 풀밴드 내부 `133.00s` (`0-샘플` 위상 정렬, `wave_cc=0.6921`)로 이전 | **순수 네이티브 베이스라인 승인 + 3개 프레이징 외과적 업그레이드 요청** (1절·2절 프리코러스 4박자 휴식, 마지막 브릿지 여운 있게 가창 — *"곡을 해치면 안 돼"*) | `v1-Rev6.1`을 부모로 100% 보존하면서 3개 포인트만 순수 네이티브 오디오로 외과적 적용(`v1-Rev6.3`). |
+| **`v1-Rev6.3` Surgical Phrasing Upgrade Pure Native Master (현재 최신 최종본)** | **Current** | **`5:11.4`** | **Demucs 0% / SVC 0% 순수 네이티브 YuE2 오디오로 3개 프레이징 요청 정확 구현:** ① **1절 프리코러스 (`1:40.9–1:44.1`):** `深く沈むのか` 직후 동일 곡 `s7402`의 무보컬(`<-70 dB`) **SNARE-to-SNARE 4박자 `Cm7` 드럼+베이스 포켓(`BarB`, `3.11s`)** 정밀 삽입 → 원곡 `壊れてしまってもいいよ、このままで` 100% 보존, ② **2절 프리코러스 (`3:09.5–3:12.8`):** `名前を失ってゆくよ` 직후 동일 **SNARE-to-SNARE 4박자 브레이크(`BarB`, `3.11s`)** 삽입 → 원곡 `飲み込まれてもいいよ、このままで` 100% 보존, ③ **마지막 브릿지 (`4:07.8–4:18.3`):** 급히 끝나던 기존 마지막 줄을 `s7501[115.56..133.56s]` 네이티브 연속 생성(`spot3_lingering_s7953_cfg126`, `lag=-2.12 ms`, `wave_cc=0.565`)으로 교체하여 `確かにここにあったと〜 言えますように〜〜〜`를 6초간 애절하게 뻗은 뒤 **1.95초 자연 홀 리버브 여운(`-50.6 dB`)** → `s7604` 스네어 픽업 → **무편집 51초 일렉 기타 솔로 + 14초 순수 콘솔 페이드아웃** 연결 | **전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료 (`AGENT_AUDITED_USER_UNVERIFIED`)** — 3개 수정 구간 자연스러움, `2:22`·`2:59` 씹힘 0, 8개 이음매 전부 `clickFree=True`, 클리핑 0 확인 | 사용자 최종 감상 확인 대기 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`). |
 
 ---
 
-## 03. 현재 최종 완성 마스터링 산출물 (`v1-Rev6.1` Pure Native YuE2 + Fixed `2:22` Seam Edition)
+## 03. 현재 최종 완성 마스터링 산출물 (`v1-Rev6.3` Pure Native YuE2 + Pre1/Pre2 4-Beat Rests + Lingering Bridge Edition)
 
 로컬 대용량 음원은 레포 정책상 `outputs/exports/`에 보관하며, 재현 스크립트와 정량 감사 JSON은 모두 GitHub에 추적됩니다. (거부된 SVC 보컬 실험 `v1-Rev7` / `v1-Rev7.1`은 Phase 08 롤백 원칙에 따라 `outputs/exports/Phase070_Kieru_Yume_v1Rev/99_rejected_research/`로 격리 보존했습니다.)
 
-- **제작·마스터링 재현 스크립트:** `scripts/production/phase070_kieru_yume_v1rev6_clean_3seam_master.py`
+- **제작·마스터링 재현 스크립트:**
+  - `scripts/production/phase070_kieru_yume_v1rev63_spot3_bridge.py` (마지막 브릿지 여운 네이티브 연속 생성 `s7953`)
+  - `scripts/production/phase070_kieru_yume_v1rev63_final_release_master.py` (전곡 조립·SNARE 4박자 휴식·브릿지 여운 접합·상용 마스터링)
 - **감사 리포트 JSON:** `docs/production-tests/phase070_data/phase070_kieru_yume_final_release_master_audit.json`
-- **`2:22` 기타 아르페지오 씹힘 수정 증명:**
-  - 기존 `138.00s` (`2:22.97`, `s7402` 종료 페이드 직전 `-62.6 ms` 위상 오차 / `+1.7 dB` 단차) 이음매를 폐기하고, **`s7402 → raw s7501`을 `song 133.00s` (`2:17.79`, 정확 `0-샘플 / +0.00 ms` 위상 정렬, `wave_cc = 0.6921`, `deltaRatio = 0.620`)**에서 50ms 등전력 블렌드 → `2:20–2:30` 노출 클린 기타 아르페지오 구간 100% 무편집 연속 재생.
-- **음향 지표:** 길이 `5:02.5` (`302.47s`, *활활* 대비 `-34.9s` / 원곡 `v1` 대비 `-74.4s`), `AudioInt=PASS`, `Signalsmith phaseCorr=0.9437`, 3개 순수 네이티브 이음매 모두 `clickFree=True` (`37.42s / 137.79s / 249.88s`, `deltaRatio = 1.103 / 0.620 / 0.535`), `I = -10.8 LUFS`, `LRA = 4.7 LU`, 클리핑 `0`, Demucs/SVC 오디오 `0%`, 전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료(`AGENT_AUDITED_USER_UNVERIFIED`).
+- **3개 외과적 프레이징 업그레이드 검증 증명 (원곡 무훼손):**
+  1. **1절 프리코러스 4박자 휴식 (`1:40.9–1:44.1`, `100.883s–104.106s`):** `s7402 97.3773s` (SNARE 온셋) 직후에 동일 곡 `s7402`의 무보컬(`<-70 dB`) **SNARE-to-SNARE 4박자 `BarB [70.7041..73.8512s]`** (`3.111s`, `gain=1.0128`)를 10ms 리드 + 18ms 등전력 블렌드로 정밀 삽입 (`deltaRatio = 0.933 / 1.977`, `clickFree=True`).
+  2. **2절 프리코러스 4박자 휴식 (`3:09.5–3:12.8`, `189.544s–192.767s`):** `s7501 79.8464s` (SNARE 온셋) 직후에 동일 **SNARE-to-SNARE 4박자 드럼+베이스 브레이크** (`3.111s`, `gain=1.18`)를 삽입 (`deltaRatio = 0.958 / 2.250`, `clickFree=True`). `KICK–SNARE` 그루브 위상 100% 유지 및 원곡 보컬 100% 보존.
+  3. **마지막 브릿지 여운 강화 (`4:07.8–4:18.3`, `247.811s–258.295s`):** `s7501 133.00s` (`あの夏の記憶のように` 직후)에서 `spot3_lingering_s7953_cfg126` (`lag=-102 samp / -2.125 ms`, `wave_cc=0.565`, `g=1.0482`)으로 무흔적 연결 → `確かにここにあったと〜 言えますように〜〜〜` 애절한 6초 롱톤 + **1.95초 자연 리버브 여운 (`25.60..27.55s`)** → `s7604 15.48s` 스네어 픽업 → **무편집 51초 일렉 기타 솔로 + 14초 콘솔 페이드아웃** (`deltaRatio = 0.613 / 2.226`, `clickFree=True`).
+  4. **`2:22` 클린 기타 아르페지오 무훼손 유지:** `s7402 → raw s7501` 위상 고정 이음매(`140.985s`, `lag=-2 samp`, `wave_cc=0.6921`, `deltaRatio=0.659`)로 `2:22–2:32` 클린 기타 아르페지오 100% 무편집 연속 재생.
+- **음향 지표:** 길이 **`5:11.4`** (`311.42s`, *활활* `5:37.4` 대비 `-26.0s` / 원곡 `v1` `6:16.9` 대비 `-65.5s`), `AudioInt=PASS`, `Signalsmith phaseCorr=0.9438`, 전 8개 이음매 모두 `clickFree=True`, `I = -10.9 LUFS`, `LRA = 4.8 LU`, 클리핑 `0`, Demucs/SVC 오디오 `0%`, 전 구간 풀대역(`44.1 kHz / 192 kbps`) 6-슬라이스 직접 청취 검수 완료(`AGENT_AUDITED_USER_UNVERIFIED`).
 - **컴팩트 배포 포맷 4종 (`outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/`):**
 
 | 포맷 | 파일명 | 용량 | 48k/24b WAV 대비 절감 | EBU R128 (`I / LRA / TP`) | 용도 |
 |---|---|---|---|---|---|
-| **MP3 320k CBR** | `Kieru_Yume_wo_Daite_FINAL_MASTER.mp3` | **`11.54 MB`** | **`-86.1%`** | `-10.8 LUFS / 4.7 LU / -1.5 dBTP` | 일상 감상·공유용 (추천) |
-| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_FINAL_MASTER.m4a` | **`9.42 MB`** | **`-88.7%`** | `-10.8 LUFS / 4.6 LU / -1.5 dBTP` | Apple/모바일 네이티브 |
-| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER.flac` | **`29.84 MB`** | **`-64.1%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 무손실 유통·유튜브 업로드 |
-| **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav` | **`50.88 MB`** | **`-38.7%`** | `-10.8 LUFS / 4.7 LU / -1.6 dBTP` | 44.1 kHz CD 표준 보관 |
+| **MP3 320k CBR** | `Kieru_Yume_wo_Daite_FINAL_MASTER.mp3` | **`11.88 MB`** | **`-86.1%`** | `-10.9 LUFS / 4.8 LU / -1.6 dBTP` | 일상 감상·공유용 (추천) |
+| **M4A 256k AAC** | `Kieru_Yume_wo_Daite_FINAL_MASTER.m4a` | **`9.69 MB`** | **`-88.7%`** | `-11.0 LUFS / 4.8 LU / -1.6 dBTP` | Apple/모바일 네이티브 |
+| **FLAC 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER.flac` | **`30.50 MB`** | **`-64.3%`** | `-10.9 LUFS / 4.8 LU / -1.7 dBTP` | 무손실 유통·유튜브 업로드 |
+| **CD WAV 16-bit** | `Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav` | **`52.39 MB`** | **`-38.7%`** | `-10.9 LUFS / 4.8 LU / -1.7 dBTP` | 44.1 kHz CD 표준 보관 |
 
 ---
 
