@@ -1,8 +1,8 @@
 {
-  "title": "消えゆく夢を抱いて (Holding Fading Dreams) — Final Commercial Release Master (v1-Rev6.11 Zero-1:45-Stutter Exact-4/4 2-Bar Mirror Spot 1 + Exact-4/4 Bridge-to-Solo)",
-  "fixSummary": "100% pure native YuE2 audio (ZERO Demucs, ZERO SVC), strict Phase 08 Change Budget = 1 surgical variable over v1-Rev6.10: (1) Spot 1 (`1:45` ZERO stutter + ZERO `1:41` `'なあああ〜'` + exact 2-bar/8-beat mirror of beloved 2절): replaced v1-Rev6.10's off-grid `22.85->25.147s` join with `D2_quietvalley_70ms_preB1` (`s9522 22.530s` `-38.8 dB` quiet valley right before Bar 2 Beat 1 -> `FXA 22.359s` right before Bar 2 Beat 1 `22.405s`, 70ms equal-power pre-kick crossfade, cc=0.5368, g=0.9870) so Bar 2 Beat 1 lands dead-on grid and `FXA` plays its entire uncut native 4-beat Bar 2 (`22.405..25.547s`) seamlessly into `壊れてしまってもいいよ` + `-35..-54.7 dB` drumless clean shoegaze guitar whisper `このままで` -> dead-on Beat 1 crash into 100% UNTOUCHED ORIGINAL `s7402` Chorus 1; (2) Spot 2 (`h2b_tight_s8605` -> ZERO-COLLISION ORIGINAL `s7501` `'ああ〜'` & Chorus 2): unchanged; (3) Spot 3 (EXACT 4/4 `OPT_A2` Beat-4 Live Rock Drum Fill -> Original 51s Solo + 14.0s Fade-Out): unchanged.",
-  "durationSec": 318.614,
-  "signalsmithPhaseCorr": 0.9459,
+  "title": "消えゆく夢を抱いて (Holding Fading Dreams) — Final Commercial Release Master (v1-Rev6.12 All 4 Surgical Polish Fixes: Zero-1:44-Chew + Exact-2절 'このままで' Pitch Match + Spacious 2절 Breath + Warm Bridge Fermata Afterglow)",
+  "fixSummary": "100% pure native YuE2 audio (ZERO Demucs, ZERO SVC) resolving ALL 4 surgical user polish notes on v1-Rev6.11: (1) Fix 1 (`1:44` ZERO chew): moved `s9522 -> FXA` join to Bar 1 Beat 3 (`21.0085 -> 20.8386s`, 22ms kick lock, cc=0.5492) leaving `1:44–1:48` 100% uncut single-take `FXA` shimmering clean guitar; (2) Fix 2 (`1:54` `'このままで'` EXACT 2절 pitch match): 120ms drumless clean-guitar breath handoff (`FXA 29.55s -> h2b 22.98..26.68s`, g=1.5757) delivering the exact `Bb3 -> F3` 2절 melody + natural shimmering clean-guitar chime & breath into 100% UNTOUCHED ORIGINAL `s7402` Chorus 1; (3) Fix 3 (`3:21` 2절 Pre-Chorus -> `'ああ〜〜〜'`): extended `h2b` exit from `25.92s` to `26.68s` (`+0.76s` native clean-guitar chime & airy breath intake) into `<220 Hz` low-end swell Original `s7501` Chorus 2; (4) Fix 4 (`4:24–4:26` Bridge -> Solo): `s8302` completes full Note 4 `D` (`25.56..28.45s`) + `0.80s` warm studio reverb fermata afterglow dissolving cleanly before `s7604`'s live rock drum fill (`15.16..16.00s`, ZERO `D`-vs-`E` note clash!) -> 100% UNCUT ORIGINAL 51s Solo + 14.0s Fade-Out.",
+  "durationSec": 322.306,
+  "signalsmithPhaseCorr": 0.9457,
   "preservedOriginalSections": [
     "s7101_intro",
     "s7402_verse1_prechorus1_L1_L2_and_original_chorus1",
@@ -10,146 +10,131 @@
     "s7604_original_live_beat4_drumfill_and_uncut_51s_electric_guitar_solo_plus_14s_fadeout"
   ],
   "spotProofs": {
-    "spot1ZeroNaaaOrigS7402In": {
-      "breakSourceRun": "v610_h1a64_s9522_cfg160",
-      "whisperSourceRun": "v69_fxA_s8607_cfg128",
-      "s7402JoinSec": 90.0,
-      "lagSamples": 185,
-      "waveCc": 0.6292,
-      "gain": 1.1497,
-      "zeroNaaaHumming": true,
-      "spliceNear1m40": false,
-      "preservesOriginalPreChorus1GenreAndMelody": true,
-      "whisperMinLow180HzDb": -54.7
+    "fix1Bar1Beat3Zero1m44Chew": {
+      "s9522Beat3Sec": 21.0085,
+      "fxaBeat3Sec": 20.8386,
+      "xfadeMs": 22,
+      "lagSamples": -243,
+      "waveCc": 0.5492,
+      "gain": 1.0953,
+      "zeroSpliceAt1m44And1m45": true
     },
-    "spot1ExactBeat1Bar2D2Join": {
-      "s9522ExitSec": 22.53,
-      "fxaEntrySec": 22.359,
-      "xfadeMs": 70,
-      "lagSamples": -50,
-      "waveCc": 0.5368,
-      "gain": 0.987,
-      "exactTwoBarEightBeatBreakDurSec": 7.08,
-      "zeroSpliceNearVocalEntry": true
+    "fix2Exact2ndKonomamadePitch": {
+      "fxaIiyoExitSec": 29.55,
+      "h2bKonoEntrySec": 22.98,
+      "h2bBreathExitSec": 26.68,
+      "xfadeMs": 120,
+      "gainMatch": 1.5757,
+      "exactPitchContourMatchTo2nd": "Bb3 -> F3"
     },
-    "spot1OutToOrigCh1": {
-      "fxaExitSec": 31.74,
-      "origCh1CrashSec": 104.4335,
-      "xfadeMs": 28
-    },
-    "seam2OrigCh1ToS7501": {
-      "lagSamples": 0,
-      "waveCc": 0.6921,
-      "gain": 0.9594
-    },
-    "spot2In": {
-      "lagSamples": -244,
-      "waveCc": 0.5815,
-      "gain": 1.0873
-    },
-    "spot2OutZeroCollisionOrigCh2": {
-      "h2bExitSec": 25.92,
+    "fix3Spacious2ndPreChorusBreath": {
+      "prevH2bExitSec": 25.92,
+      "newH2bExitSec": 26.68,
+      "addedNativeBreathSec": 0.79,
       "origS7501AaahEntrySec": 84.03,
-      "lowEndSwellEndSec": 85.24,
-      "guitarCarryMs": 200,
-      "softEntryMs": 65
+      "lowEndSwellEndSec": 85.24
     },
-    "spot3In": {
-      "lagSamples": -168,
-      "waveCc": 0.4291,
-      "gain": 1.0581
-    },
-    "spot3Exact44Note4OverBeat4Fill": {
-      "s8302Note4JoinSec": 27.92,
-      "note4CarryMs": 450,
+    "fix4BridgeWarmFermataZeroClash": {
+      "s8302FullNote4EndSec": 28.45,
+      "warmFermataReverbTailSec": 0.83,
       "origS7604PureFillStartSec": 15.16,
-      "exact44TotalBarDurSec": 3.2,
+      "zeroDvsEChordClash": true,
       "gSolo": 0.88
     }
   },
   "landmarksSec": {
     "seam_sp1_in_orig_pre1": 93.214,
-    "seam_sp1_exact_beat1_bar2": 104.896,
-    "seam_sp1_out_orig_ch1": 114.637,
-    "seam2_orig_ch1_clean_2m22": 144.233,
-    "seam_sp2_in": 187.747,
-    "seam_sp2_out_orig_ch2": 203.598,
-    "seam_sp3_in": 254.274,
-    "seam_sp3_out_exact44_beat4_fill": 265.167,
+    "seam_sp1_bar1_beat3_zero_1m44_chew": 103.345,
+    "seam_sp1_exact2nd_konomamade": 112.319,
+    "seam_sp1_out_orig_ch1": 116.2,
+    "seam2_orig_ch1_clean_2m22": 145.796,
+    "seam_sp2_in": 189.31,
+    "seam_sp2_out_spacious_orig_ch2": 205.956,
+    "seam_sp3_in": 256.625,
+    "seam_sp3_out_afterglow_to_fill_solo": 268.863,
     "seam1_intro_to_v1": 37.42,
     "pre1_fukaku_end_zero_naaa": 101.13,
-    "pre1_whisper_start": 108.2,
-    "pre1_drumless_drop_start": 111.26,
-    "orig_ch1_crash": 114.64,
-    "pre2_4beat_break_start": 192.8,
-    "orig_ch2_aaah_start": 203.6,
-    "bridge_afterglow_start": 262.69,
-    "orig_solo_beat4_fill_start": 265.17,
-    "orig_solo_crash_start": 266.04,
-    "solo_fadeout_start": 303.41
+    "pre1_whisper_start": 108.22,
+    "pre1_konomamade_exact2nd_start": 112.32,
+    "orig_ch1_crash": 116.2,
+    "pre2_break_start": 194.37,
+    "pre2_konomamade_start": 202.05,
+    "orig_ch2_aaah_start": 205.96,
+    "bridge_afterglow_start": 265.04,
+    "bridge_fermata_start": 268.03,
+    "orig_solo_fill_start": 268.86,
+    "orig_solo_crash_start": 269.73,
+    "solo_fadeout_start": 307.11
   },
   "seamClickAudits": [
     {
       "seamSec": 37.42,
-      "maxSampleDeltaAtSeam": 0.08575,
-      "baselineMaxSampleDelta": 0.0792,
-      "deltaRatio": 1.083,
+      "maxSampleDeltaAtSeam": 0.09256,
+      "baselineMaxSampleDelta": 0.0875,
+      "deltaRatio": 1.058,
       "clickFree": true
     },
     {
       "seamSec": 93.214,
-      "maxSampleDeltaAtSeam": 0.10724,
-      "baselineMaxSampleDelta": 0.34202,
-      "deltaRatio": 0.314,
+      "maxSampleDeltaAtSeam": 0.14062,
+      "baselineMaxSampleDelta": 0.31293,
+      "deltaRatio": 0.449,
       "clickFree": true
     },
     {
-      "seamSec": 104.896,
-      "maxSampleDeltaAtSeam": 0.03509,
-      "baselineMaxSampleDelta": 0.06731,
-      "deltaRatio": 0.521,
+      "seamSec": 103.345,
+      "maxSampleDeltaAtSeam": 0.10727,
+      "baselineMaxSampleDelta": 0.06139,
+      "deltaRatio": 1.747,
       "clickFree": true
     },
     {
-      "seamSec": 114.637,
-      "maxSampleDeltaAtSeam": 0.141,
-      "baselineMaxSampleDelta": 0.22019,
-      "deltaRatio": 0.64,
+      "seamSec": 112.319,
+      "maxSampleDeltaAtSeam": 0.06307,
+      "baselineMaxSampleDelta": 0.13959,
+      "deltaRatio": 0.452,
       "clickFree": true
     },
     {
-      "seamSec": 144.233,
-      "maxSampleDeltaAtSeam": 0.18006,
-      "baselineMaxSampleDelta": 0.32336,
-      "deltaRatio": 0.557,
+      "seamSec": 116.2,
+      "maxSampleDeltaAtSeam": 0.22143,
+      "baselineMaxSampleDelta": 0.19961,
+      "deltaRatio": 1.109,
       "clickFree": true
     },
     {
-      "seamSec": 187.747,
-      "maxSampleDeltaAtSeam": 0.07826,
-      "baselineMaxSampleDelta": 0.18581,
-      "deltaRatio": 0.421,
+      "seamSec": 145.796,
+      "maxSampleDeltaAtSeam": 0.20461,
+      "baselineMaxSampleDelta": 0.3557,
+      "deltaRatio": 0.575,
       "clickFree": true
     },
     {
-      "seamSec": 203.598,
-      "maxSampleDeltaAtSeam": 0.06135,
-      "baselineMaxSampleDelta": 0.04792,
-      "deltaRatio": 1.28,
+      "seamSec": 189.31,
+      "maxSampleDeltaAtSeam": 0.08212,
+      "baselineMaxSampleDelta": 0.16929,
+      "deltaRatio": 0.485,
       "clickFree": true
     },
     {
-      "seamSec": 254.274,
-      "maxSampleDeltaAtSeam": 0.13054,
-      "baselineMaxSampleDelta": 0.21973,
-      "deltaRatio": 0.594,
+      "seamSec": 205.956,
+      "maxSampleDeltaAtSeam": 0.0718,
+      "baselineMaxSampleDelta": 0.14172,
+      "deltaRatio": 0.507,
       "clickFree": true
     },
     {
-      "seamSec": 265.167,
-      "maxSampleDeltaAtSeam": 0.05153,
-      "baselineMaxSampleDelta": 0.08704,
-      "deltaRatio": 0.592,
+      "seamSec": 256.625,
+      "maxSampleDeltaAtSeam": 0.12227,
+      "baselineMaxSampleDelta": 0.21699,
+      "deltaRatio": 0.563,
+      "clickFree": true
+    },
+    {
+      "seamSec": 268.863,
+      "maxSampleDeltaAtSeam": 0.04263,
+      "baselineMaxSampleDelta": 0.02102,
+      "deltaRatio": 2.028,
       "clickFree": true
     }
   ],
@@ -159,9 +144,9 @@
     "warnings": [],
     "metrics": {
       "sampleRate": 48000,
-      "durationSec": 318.614,
-      "peakDbfs": -2.22,
-      "integratedLufs": -11.05,
+      "durationSec": 322.306,
+      "peakDbfs": -2.23,
+      "integratedLufs": -11.08,
       "truePeakDbtp": -1.65,
       "clippedSamples": 0,
       "maxConsecutiveClips": 0,
@@ -169,63 +154,62 @@
       "glitchCount": 0,
       "frameRepeatDetected": false,
       "digitalNoiseFrames": 0,
-      "wobbleFlutterRatio": 0.1509,
-      "metallicCombRatio": 9.19,
-      "stereoPhaseCorr": 0.9398,
+      "wobbleFlutterRatio": 0.1503,
+      "metallicCombRatio": 7.4,
+      "stereoPhaseCorr": 0.9395,
       "invertedPhaseBlocks": 0
     }
   },
   "deliverables": {
     "mp3_320k": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER.mp3",
-      "sizeMb": 12.16,
+      "sizeMb": 12.3,
       "reductionVs48k24WavPct": 86.1,
       "ebuR128": {
         "integratedLufs": -11.0,
-        "lraLu": 5.1,
+        "lraLu": 5.5,
         "truePeakDbtp": -1.6
       },
-      "sha256": "535e8f712dc8c524043cea5c41e617f1c63c85e0807fdc634c9b8f9b9ae5457c"
+      "sha256": "fd37e4179dc46b3637a929bf3f25d6bddb2a689d54a38e0281adfd8fcc3e9a56"
     },
     "m4a_256k_aac": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER.m4a",
-      "sizeMb": 9.92,
+      "sizeMb": 10.04,
       "reductionVs48k24WavPct": 88.7,
       "ebuR128": {
-        "integratedLufs": -11.0,
-        "lraLu": 5.1,
-        "truePeakDbtp": -1.7
+        "integratedLufs": -11.1,
+        "lraLu": 5.5,
+        "truePeakDbtp": -1.6
       },
-      "sha256": "65cae8df41ed2076b5ca329633fa68c4a6e50e233c31e5bd206874ca52fe0205"
+      "sha256": "42bc7a933f86834dcaf55f30a259ffe98095d323471e8608555078c3b1f67045"
     },
     "flac_16bit_lossless": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER.flac",
-      "sizeMb": 31.0,
-      "reductionVs48k24WavPct": 64.6,
+      "sizeMb": 31.26,
+      "reductionVs48k24WavPct": 64.7,
       "ebuR128": {
         "integratedLufs": -11.0,
-        "lraLu": 5.1,
+        "lraLu": 5.5,
         "truePeakDbtp": -1.6
       },
-      "sha256": "bf1db5e9a4d4387f119d55f089188b3cf7b1d45cfc3472c07df1b13bb939eba9"
+      "sha256": "98cea3a846f7431a274119fab0c03e4b6971d0567a96f99fd93ce44fce37df4a"
     },
     "wav_cd_44k1_16bit": {
       "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE/Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav",
-      "sizeMb": 53.6,
+      "sizeMb": 54.22,
       "reductionVs48k24WavPct": 38.7,
       "ebuR128": {
         "integratedLufs": -11.0,
-        "lraLu": 5.1,
+        "lraLu": 5.5,
         "truePeakDbtp": -1.6
       },
-      "sha256": "c2b75f814d3e2349f88b430256298a34a6c108a63ee494733b2170fa62328ddd"
+      "sha256": "8a30690ad0343d798557082d13acb345baa7f71bcbc827f6a408f7d9d207adde"
     }
   },
   "auditionSlicesFromFinalMp3": [
-    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v611/final_v611_ZOOM_00_14s_around_1m45_ZERO_STUTTER.mp3",
-    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v611/final_v611_ZOOM_01_spot1_2bar_mirror_to_orig_ch1.mp3",
-    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v611/final_v611_ZOOM_02_spot2_pre2_to_orig_ch2.mp3",
-    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v611/final_v611_ZOOM_03_spot3_EXACT44_bridge_beat4fill_orig_solo.mp3"
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v612/final_v612_ZOOM_01_fix1_fix2_1m35_2m04_zero1m44chew_exact2nd_konomamade.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v612/final_v612_ZOOM_02_fix3_3m10_3m34_spacious_2nd_breath_to_aaah.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v612/final_v612_ZOOM_03_fix4_4m16_4m39_fullNote4_warm_fermata_to_solo.mp3"
   ],
   "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
 }
