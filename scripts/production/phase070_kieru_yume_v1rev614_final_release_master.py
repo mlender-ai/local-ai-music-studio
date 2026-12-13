@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""〈消えゆく夢を抱いて〉 v1-Rev6.14 — Final Commercial Release Master.
+
+Built strictly on the user-approved `v1-Rev6.1` clean 3-seam pure native parent (`0:00..3:15` 100% untouched:
+Intro, Verse 1, Pre-Chorus 1 + 1절 Session, Chorus 1, unbroken `2:22` arpeggio, Verse 2, Pre-Chorus 2 up to
+`"このままで"`), applying ONLY the 2 surgical symmetry upgrades requested by the user using 100% same-song
+native YuE2 audio (ZERO Demucs, ZERO SVC, ZERO synthetic reverb, ZERO cross-take vocal paste, ZERO timbre drift):
+
+  1. Spot A (2절 Pre-Chorus `"このままで"` -> 1절-Matching Epic Session -> `"ああ〜〜〜"` Chorus 2):
+     - After 2절 `"飲み込まれてもいいよ このままで"` finishes cleanly (`s7501 84.04s`, vocal trough `-29.8 dB`),
+       launches straight into the song's exact `Eb -> F` full-band epic session (`s7402 104.420..109.430s`,
+       starting strictly on the kick/crash transient with ZERO `s7402` vocal bleed, level-matched to `s7501`
+       Chorus 2) -> dramatic silent stop breath (`109.18..109.43s`) -> 100% untouched original `s7501`
+       `"ああ〜〜〜"` & Chorus 2 (`84.08s`, gentle 200ms `<220 Hz` low-end swell for clean vocal emergence).
+  2. Spot B (Bridge `"言えますように"` -> 1-Bar Pure Clean Arpeggio Rest -> Epic Session + Live Fill -> 51s Solo):
+     - After `"確かにここにあったと言えますように"` finishes cleanly (`s7501 139.25s`, skipping the premature
+       `139.4s` drums), glides seamlessly into `s7501`'s OWN pure kick-free shimmering clean guitar arpeggio
+       (`142.376..145.496s`, 1 full bar = `3.12s` unrelaxed / `3.23s` relaxed breathing space `"좀 쉬었다가"`)
+       -> explodes into the exact monumental `Eb -> F` full-band epic session (`s7402 104.420..109.400s`)
+       -> crisp dramatic stop breath (`0.36s`) -> `s7604`'s organic live rock snare/tom drum roll
+       (`15.160..16.000s`, `TA-DA-DUM-DUM-CRASH!`) -> 100% uncut 51s `s7604` electric guitar solo + 14.0s pure
+       studio console fade-out.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+import pedalboard
+import soundfile as sf
+from scipy import signal
+
+REPO_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPO_ROOT))
+
+from engine.dsp.signalsmith_stretch import stretch_wav_offline
+from engine.production_intelligence import scan_audio_integrity
+
+REV_DIR = REPO_ROOT / "outputs/exports/Phase070_Kieru_Yume_v1Rev"
+REV614_DIR = REPO_ROOT / "outputs/exports/Phase070_Kieru_Yume_v1Rev614"
+REL_DIR = REPO_ROOT / "outputs/exports/Phase070_Kieru_Yume_FINAL_RELEASE"
+WORK_DIR = REV614_DIR / "work"
+AUD_DIR = Path(
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/kieru_yume_final_v614"
+)
+for d in (REV614_DIR, REL_DIR, WORK_DIR, AUD_DIR):
+    d.mkdir(parents=True, exist_ok=True)
+
+S1_EXACT_WAV = REV_DIR / "01_stage1_tight_clean_from_s7101/kieru_v1rev_s1_B_cfg125_s7402_exact_s7101.wav"
+S2_RAW_WAV = REV_DIR / "02_stage2_interlude_v2_huge_ch2_bridge/kieru_v1rev_s2_A_cfg120_s7501.wav"
+S3A_SOLO_WAV = REV_DIR / "03_stage3a_explosive_guitar_solo/kieru_v1rev_s3a_puresolo_D_cfg18_s7604.wav"
+
+# Exact proven v1-Rev6.1 constants (0:00..3:15 untouched!)
+S2_SLICE_START_ORIG = 100.00
+SEAM2_CLEAN_JOIN_ORIG = 133.00  # Exact 0-sample lag inside full-band Chorus 1 (5s BEFORE 2:22 arpeggio!)
+SOLO_UNCUT_END = 65.60
+TIME_RELAX_FACTOR = 1.036
+TARGET_LUFS = -11.6
+TARGET_TP_DBTP = -1.65
+
+# Exact Spot A (A_P1) & Spot B (B_P4) surgical boundaries (unrelaxed seconds in source WAVs)
+S1_SESS_START = 104.420  # 10ms pre-crash transient (zero s7402 vocal bleed!)
+S1_SESS_END_A = 109.430  # Dramatic silent stop breath before 'ああ〜〜〜'
+S1_SESS_END_B = 109.400  # Crisp 0.36s dramatic stop breath before s7604 live snare-tom fill
+
+S2_PRE2_END = 84.040     # End of 2절 'このままで' (vocal trough -29.8 dB)
+S2_CH2_AH_START = 84.080 # Start of 2절 'ああ〜〜〜' Chorus 2
+
+S2_BRIDGE_END = 139.250  # Clean -20.9 dB ring-out after '言えますように' (strictly BEFORE 139.40s drums)
+S2_ARP_START = 142.376   # Pure kick-free (-53 dB low) shimmering clean guitar arpeggio pluck
+S2_ARP_DUR = 3.120       # Exact 1 full 4/4 bar (4 beats) breathing rest
+
+S3_FILL_START = 15.160   # Live rock snare-tom roll (TA-DA-DUM-DUM-CRASH! -> 16.00s uncut 51s solo)
+
+
+def sha256_file(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def xfade(a: np.ndarray, b: np.ndarray, xf_ms: float, sr: int) -> tuple[np.ndarray, float]:
+    """Equal-power crossfade returning (concatenated_audio, seam_midpoint_sec)."""
+    n = int(round(xf_ms * 1e-3 * sr))
+    if n <= 0:
+        return np.vstack([a, b]), len(a) / float(sr)
+    t = np.linspace(0.0, 0.5 * np.pi, n)[:, None]
+    blend = a[-n:] * np.cos(t) + b[:n] * np.sin(t)
+    seam_sec = (len(a) - 0.5 * n) / float(sr)
+    return np.vstack([a[:-n], blend, b[n:]]), seam_sec
+
+
+def check_seam_click(arr: np.ndarray, sr: int, seam_sec: float, name: str) -> dict:
+    idx = int(round(seam_sec * sr))
+    w = int(0.025 * sr)
+    local = arr[max(1, idx - w) : min(len(arr), idx + w)]
+    pre = arr[max(1, idx - int(0.6 * sr)) : max(2, idx - int(0.05 * sr))]
+    post = arr[min(len(arr) - 2, idx + int(0.05 * sr)) : min(len(arr), idx + int(0.6 * sr))]
+    max_d = float(np.max(np.abs(np.diff(local, axis=0))))
+    pre_d = float(np.max(np.abs(np.diff(pre, axis=0)))) + 1e-9
+    post_d = float(np.max(np.abs(np.diff(post, axis=0)))) + 1e-9
+    base_d = max(pre_d, post_d)
+    ratio = max_d / base_d
+    return {
+        "name": name,
+        "seamSec": round(seam_sec, 3),
+        "maxSampleDeltaAtSeam": round(max_d, 5),
+        "preBaselineMaxSampleDelta": round(pre_d, 5),
+        "postBaselineMaxSampleDelta": round(post_d, 5),
+        "baselineMaxSampleDelta": round(base_d, 5),
+        "deltaRatio": round(ratio, 3),
+        "clickFree": bool(ratio < 3.5),
+    }
+
+
+def measure_ebur128(path: Path) -> dict:
+    res = subprocess.run(
+        ["ffmpeg", "-hide_banner", "-i", str(path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+        capture_output=True, text=True, check=True,
+    )
+    txt = res.stderr
+    def grab(pat: str) -> float | None:
+        m = re.search(pat, txt)
+        return float(m.group(1)) if m else None
+    return {
+        "integratedLufs": grab(r"Integrated loudness:\s+I:\s+(-?\d+\.\d+)\s+LUFS"),
+        "lraLu": grab(r"Loudness range:\s+LRA:\s+(-?\d+\.\d+)\s+LU"),
+        "truePeakDbtp": grab(r"True peak:\s+Peak:\s+(-?\d+\.\d+)\s+dBFS"),
+    }
+
+
+def true_peak_dbtp(arr: np.ndarray) -> float:
+    up = signal.resample_poly(arr, 4, 1, axis=0)
+    return float(20.0 * np.log10(max(float(np.max(np.abs(up))), 1e-12)))
+
+
+def apply_tpdf_dither_16bit(arr: np.ndarray, seed: int = 20261213) -> np.ndarray:
+    rng = np.random.default_rng(seed)
+    lsb = 1.0 / 32768.0
+    dither = (rng.random(arr.shape) - rng.random(arr.shape)) * lsb
+    return np.clip(arr + dither, -1.0, 1.0 - lsb)
+
+
+def main() -> None:
+    print(">>> 1. Loading untouched pure native YuE2 sources (s7402, s7501, s7604)...", flush=True)
+    s1_arr, sr = sf.read(str(S1_EXACT_WAV), dtype="float64", always_2d=True)
+    s2_raw, sr2 = sf.read(str(S2_RAW_WAV), dtype="float64", always_2d=True)
+    s3a, sr3a = sf.read(str(S3A_SOLO_WAV), dtype="float64", always_2d=True)
+    assert sr == sr2 == sr3a == 48000
+
+    # --- EXACT v1-Rev6.1 Seam #2 (0-sample phase-locked join @ 133.00s inside dense Chorus 1) ---
+    i_p = int(round(SEAM2_CLEAN_JOIN_ORIG * sr))
+    i_c0 = int(round((SEAM2_CLEAN_JOIN_ORIG - S2_SLICE_START_ORIG) * sr))
+    w_m = int(0.15 * sr)
+    w_s = int(0.015 * sr)
+    a_m = s1_arr[i_p - w_m : i_p + w_m].mean(axis=1)
+    b_m = s2_raw[i_c0 - w_m - w_s : i_c0 + w_m + w_s].mean(axis=1)
+    cc2 = signal.correlate(b_m, a_m, mode="valid")
+    bi2 = int(np.argmax(cc2))
+    seam2_lag_samp = bi2 - w_s
+    i_c = i_c0 + seam2_lag_samp
+    seam2_wave_cc = float(cc2[bi2] / (np.linalg.norm(a_m) * np.linalg.norm(b_m[bi2 : bi2 + len(a_m)]) + 1e-12))
+
+    p_rms2 = float(np.sqrt(np.mean(s1_arr[i_p - sr : i_p] ** 2) + 1e-12))
+    c_rms2 = float(np.sqrt(np.mean(s2_raw[i_c - sr : i_c] ** 2) + 1e-12))
+    g_s2 = float(np.clip(p_rms2 / max(c_rms2, 1e-9), 0.90, 1.12))
+    print(
+        f"  [Seam #2 @ {SEAM2_CLEAN_JOIN_ORIG:.2f}s] lag={seam2_lag_samp:+d} samp, "
+        f"wave_cc={seam2_wave_cc:.4f}, g_s2={g_s2:.4f}",
+        flush=True,
+    )
+
+    # Scale s2_raw to s1's exact level using g_s2 (exact v1-Rev6.1 level alignment)
+    s2_scaled = s2_raw * g_s2
+
+    # Compute session gain relative to s2_scaled Chorus 2 (same musical weight as 2절 Chorus 2!)
+    s1_ch1_rms = float(np.sqrt(np.mean(s1_arr[int(111 * sr) : int(128 * sr)] ** 2) + 1e-12))
+    s2_ch2_rms = float(np.sqrt(np.mean(s2_scaled[int(86 * sr) : int(103 * sr)] ** 2) + 1e-12))
+    g_sess_A = (s2_ch2_rms / max(s1_ch1_rms, 1e-9)) * 0.96
+    g_sess_B = (s2_ch2_rms / max(s1_ch1_rms, 1e-9)) * 0.98
+
+    # Compute solo gain relative to s2_scaled Chorus 2 (identical formula to v1-Rev6.1!)
+    solo_body_rms = float(np.sqrt(np.mean(s3a[int(16 * sr) : int(SOLO_UNCUT_END * sr)] ** 2) + 1e-12))
+    g_solo = float(np.clip((s2_ch2_rms * 10.0 ** (1.2 / 20.0)) / max(solo_body_rms, 1e-9), 0.65, 0.92))
+    print(f"  [Gains] g_sess_A={g_sess_A:.4f} | g_sess_B={g_sess_B:.4f} | g_solo={g_solo:.4f}", flush=True)
+
+    # --- PART 1: 0:00 through 2절 Pre-Chorus `"このままで"` (100% untouched v1-Rev6.1!) ---
+    xf2 = int(round(0.050 * sr))
+    t2 = np.linspace(0.0, 0.5 * np.pi, xf2)[:, None]
+    blend_s2 = s1_arr[i_p - xf2 : i_p] * np.cos(t2) + s2_scaled[i_c - xf2 : i_c] * np.sin(t2)
+    i_pre2_end = int(round(S2_PRE2_END * sr)) + seam2_lag_samp
+    part1 = np.vstack([s1_arr[: i_p - xf2], blend_s2, s2_scaled[i_c : i_pre2_end]])
+
+    # --- SPOT A: 1절-Matching Epic Session -> Dramatic Stop -> Untouched 2절 `"ああ〜〜〜"` & Chorus 2 & Bridge ---
+    sess_A = s1_arr[int(round(S1_SESS_START * sr)) : int(round(S1_SESS_END_A * sr))] * g_sess_A
+    i_ch2_start = int(round(S2_CH2_AH_START * sr)) + seam2_lag_samp
+    i_br_end = int(round(S2_BRIDGE_END * sr)) + seam2_lag_samp
+    s2_ch2_to_bridge = s2_scaled[i_ch2_start : i_br_end].copy()
+
+    # Gentle 200ms <220 Hz low-end swell on first 0.5s of `"ああ〜〜〜"` so it emerges cleanly out of dramatic stop
+    sos_lo = signal.butter(3, 220.0, btype="lowpass", fs=sr, output="sos")
+    n_sw_win = int(0.50 * sr)
+    lo_p = signal.sosfiltfilt(sos_lo, s2_ch2_to_bridge[:n_sw_win], axis=0)
+    hi_p = s2_ch2_to_bridge[:n_sw_win] - lo_p
+    env_lo = np.ones((n_sw_win, 1))
+    n_sw = int(0.20 * sr)
+    env_lo[:n_sw, 0] = 0.5 * (1.0 - np.cos(np.linspace(0.0, np.pi, n_sw)))
+    s2_ch2_to_bridge[:n_sw_win] = hi_p + lo_p * env_lo
+
+    acc, seam_A_in_orig = xfade(part1, sess_A, 15.0, sr)
+    acc, seam_A_out_orig = xfade(acc, s2_ch2_to_bridge, 30.0, sr)
+
+    # --- SPOT B: 1-Bar Pure Clean Arpeggio Rest -> Epic Session -> Dramatic Stop -> Live Fill -> Uncut 51s Solo ---
+    i_arp_s = int(round(S2_ARP_START * sr)) + seam2_lag_samp
+    i_arp_e = int(round((S2_ARP_START + S2_ARP_DUR) * sr)) + seam2_lag_samp
+    arp_1bar = s2_scaled[i_arp_s : i_arp_e]
+
+    sess_B = s1_arr[int(round(S1_SESS_START * sr)) : int(round(S1_SESS_END_B * sr))] * g_sess_B
+    s3_fill_and_solo = s3a[int(round(S3_FILL_START * sr)) : int(round(SOLO_UNCUT_END * sr))] * g_solo
+
+    acc, seam_B_rest_orig = xfade(acc, arp_1bar, 150.0, sr)
+    acc, seam_B_sess_orig = xfade(acc, sess_B, 15.0, sr)
+    full_unrelaxed, seam_B_fill_orig = xfade(acc, s3_fill_and_solo, 25.0, sr)
+
+    # --- Uniform pitch-preserving breathing relaxation (`time_factor=1.036`) over ENTIRE song ---
+    pre_wav = WORK_DIR / "v1rev614_pre_relax.wav"
+    rel_wav = WORK_DIR / "v1rev614_relaxed_1036.wav"
+    sf.write(str(pre_wav), full_unrelaxed.astype(np.float32), sr, format="WAV", subtype="PCM_24")
+    st_res = stretch_wav_offline(pre_wav, rel_wav, time_factor=TIME_RELAX_FACTOR, semitones=0.0)
+    print(
+        f"  [Signalsmith Breath Relax] factor={TIME_RELAX_FACTOR} -> "
+        f"dur={st_res.input_duration_sec:.2f}s->{st_res.actual_duration_sec:.2f}s "
+        f"phaseCorr={st_res.stereo_phase_corr}",
+        flush=True,
+    )
+    x, sr_r = sf.read(str(rel_wav), dtype="float64", always_2d=True)
+    assert sr_r == sr
+
+    # Pure 14.0s studio master fader fade-out on uncut electric guitar solo + 1.2s clean trailing silence
+    fade_sec = 14.0
+    fade_n = int(round(fade_sec * sr))
+    fade_curve = (0.5 * (1.0 + np.cos(np.linspace(0.0, np.pi, fade_n)))) ** 1.25
+    x[-fade_n:] *= fade_curve[:, None]
+    x = np.vstack([x, np.zeros((int(round(1.2 * sr)), 2), dtype=np.float64)])
+
+    # Save 48k/24-bit pre-master archival WAV (linear headroom -1.20 dBFS)
+    sos_dc = signal.butter(2, 24.0, btype="highpass", fs=sr, output="sos")
+    x_pre = signal.sosfiltfilt(sos_dc, x, axis=0)
+    x_pre = x_pre * ((10.0 ** (-1.20 / 20.0)) / max(float(np.max(np.abs(x_pre))), 1e-9))
+    premaster_48k = REV614_DIR / "Kieru_Yume_wo_Daite_Phase07_v1Rev614_PreMaster_48k24.wav"
+    sf.write(str(premaster_48k), x_pre.astype(np.float32), sr, format="WAV", subtype="PCM_24")
+
+    sc = TIME_RELAX_FACTOR
+    solo_crash_orig = seam_B_fill_orig + (16.000 - S3_FILL_START)
+    lm = {
+        "seam1_intro_to_v1": round(36.12 * sc, 3),
+        "seam2_ch1_phase_locked_clean": round(SEAM2_CLEAN_JOIN_ORIG * sc, 3),
+        "unbroken_2m22_arpeggio_window": [round(135.5 * sc, 3), round(146.0 * sc, 3)],
+        "seam3_spotA_pre2_to_session": round(seam_A_in_orig * sc, 3),
+        "seam4_spotA_session_to_ch2_ah": round(seam_A_out_orig * sc, 3),
+        "seam5_spotB_bridge_to_1bar_arp_rest": round(seam_B_rest_orig * sc, 3),
+        "seam6_spotB_arp_rest_to_session": round(seam_B_sess_orig * sc, 3),
+        "seam7_spotB_session_to_live_fill": round(seam_B_fill_orig * sc, 3),
+        "spotB_solo_explosion_crash": round(solo_crash_orig * sc, 3),
+        "solo_fadeout_start": round((len(x_pre) / sr) - 1.2 - fade_sec, 3),
+    }
+    seam_keys = [
+        "seam1_intro_to_v1",
+        "seam2_ch1_phase_locked_clean",
+        "seam3_spotA_pre2_to_session",
+        "seam4_spotA_session_to_ch2_ah",
+        "seam5_spotB_bridge_to_1bar_arp_rest",
+        "seam6_spotB_arp_rest_to_session",
+        "seam7_spotB_session_to_live_fill",
+    ]
+    seams = [check_seam_click(x_pre, sr, lm[k], k) for k in seam_keys]
+    print(
+        "  ALL 7 Pure Native Seams:",
+        [(s["name"], s["seamSec"], s["deltaRatio"], s["clickFree"]) for s in seams],
+        flush=True,
+    )
+    assert all(s["clickFree"] for s in seams), f"Seam click detected: {seams}"
+
+    print(">>> 2. Applying Transparent Commercial Streaming Mastering Chain (Zero Artificial HF Boost)...", flush=True)
+    sos_hp = signal.butter(2, 28.0, btype="highpass", fs=sr, output="sos")
+    y = signal.sosfiltfilt(sos_hp, x_pre, axis=0)
+
+    board_tone = pedalboard.Pedalboard([
+        pedalboard.LowShelfFilter(cutoff_frequency_hz=75.0, gain_db=0.5, q=0.7),
+        pedalboard.PeakFilter(cutoff_frequency_hz=280.0, gain_db=-0.6, q=0.9),
+        pedalboard.Compressor(threshold_db=-9.5, ratio=1.30, attack_ms=30.0, release_ms=200.0),
+    ])
+    y = board_tone(y.T.astype(np.float32), sr).T.astype(np.float64)
+
+    tmp_tone = WORK_DIR / "_tmp_post_tone.wav"
+    sf.write(str(tmp_tone), y.astype(np.float32), sr, format="WAV", subtype="PCM_24")
+    tone_ebu = measure_ebur128(tmp_tone)
+    cur_lufs = float(tone_ebu["integratedLufs"])
+    makeup_db = float(np.clip((TARGET_LUFS - cur_lufs) - 1.5, 0.0, 0.8))
+    tmp_tone.unlink(missing_ok=True)
+    print(f"  Post-EQ/Glue EBU={tone_ebu} -> makeup={makeup_db:+.2f} dB + transparent limiter", flush=True)
+
+    board_lim = pedalboard.Pedalboard([
+        pedalboard.Gain(gain_db=makeup_db),
+        pedalboard.Limiter(threshold_db=-1.60, release_ms=180.0),
+    ])
+    y = board_lim(y.T.astype(np.float32), sr).T.astype(np.float64)
+
+    tp = true_peak_dbtp(y)
+    if tp > TARGET_TP_DBTP:
+        y = y * (10.0 ** ((TARGET_TP_DBTP - tp) / 20.0))
+        tp = true_peak_dbtp(y)
+
+    ai48 = scan_audio_integrity(y, sr)
+    assert ai48["verdict"] == "PASS", f"AudioIntegrity failed: {ai48}"
+    print(f"  Mastered 48k float64: AudioInt=PASS | TP={tp:.2f} dBTP | dur={len(y)/sr:.2f}s", flush=True)
+
+    # High-precision 48k -> 44.1k polyphase resample + TPDF 16-bit dither
+    sr_cd = 44100
+    g = int(np.gcd(sr_cd, sr))
+    y_44 = signal.resample_poly(y, sr_cd // g, sr // g, axis=0)
+    tp44 = true_peak_dbtp(y_44)
+    if tp44 > TARGET_TP_DBTP:
+        y_44 = y_44 * (10.0 ** ((TARGET_TP_DBTP - tp44) / 20.0))
+    y_44_dith = apply_tpdf_dither_16bit(y_44)
+
+    wav_cd = REL_DIR / "Kieru_Yume_wo_Daite_FINAL_MASTER_CD_16bit.wav"
+    flac_out = REL_DIR / "Kieru_Yume_wo_Daite_FINAL_MASTER.flac"
+    mp3_out = REL_DIR / "Kieru_Yume_wo_Daite_FINAL_MASTER.mp3"
+    m4a_out = REL_DIR / "Kieru_Yume_wo_Daite_FINAL_MASTER.m4a"
+
+    sf.write(str(wav_cd), y_44_dith, sr_cd, format="WAV", subtype="PCM_16")
+    meta_flags = [
+        "-metadata", "title=消えゆく夢を抱いて (Holding Fading Dreams)",
+        "-metadata", "artist=Local AI Music Studio",
+        "-metadata", "album=消えゆく夢を抱いて - Single",
+        "-metadata", "genre=Alternative Rock / Shoegaze",
+        "-metadata", "date=2026",
+    ]
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_cd),
+         "-c:a", "flac", "-compression_level", "8", *meta_flags, str(flac_out)],
+        check=True,
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_cd),
+         "-c:a", "libmp3lame", "-b:a", "320k", "-compression_level", "0", *meta_flags, str(mp3_out)],
+        check=True,
+    )
+    subprocess.run(
+        ["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav_cd),
+         "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", *meta_flags, str(m4a_out)],
+        check=True,
+    )
+
+    pre_mb = os.path.getsize(premaster_48k) / (1024 * 1024)
+    deliverables = {}
+    for label, p in [
+        ("mp3_320k", mp3_out),
+        ("m4a_256k_aac", m4a_out),
+        ("flac_16bit_lossless", flac_out),
+        ("wav_cd_44k1_16bit", wav_cd),
+    ]:
+        ebu = measure_ebur128(p)
+        mb = os.path.getsize(p) / (1024 * 1024)
+        deliverables[label] = {
+            "path": str(p),
+            "sizeMb": round(mb, 2),
+            "reductionVs48k24WavPct": round((1.0 - mb / pre_mb) * 100.0, 1),
+            "ebuR128": ebu,
+            "sha256": sha256_file(p),
+        }
+        print(
+            f"  [{label:20s}] {mb:6.2f} MB (-{deliverables[label]['reductionVs48k24WavPct']:4.1f}%) | "
+            f"I={ebu['integratedLufs']} LUFS | LRA={ebu['lraLu']} LU | TP={ebu['truePeakDbtp']} dBTP",
+            flush=True,
+        )
+
+    # Extract 7 FULL-BANDWIDTH (44.1 kHz / 192 kbps) audition slices covering 100% of final MP3 + Spot A & B spotlights!
+    aud_slices = []
+    for tag, ss, ln in [
+        ("01_000_055s_intro_v1", 0.0, 55.0),
+        ("02_050_115s_v1_pre1_session_ch1", 50.0, 65.0),
+        ("03_110_165s_ch1_unbroken2m22_v2", 110.0, 55.0),
+        ("04_160_215s_SPOT_A_v2_pre2_session_ch2", 160.0, 55.0),
+        ("05_182_212s_SPOT_A_ZOOM_konomamade_session_ah", 182.0, 30.0),
+        ("06_235_285s_SPOT_B_bridge_1barRest_session_fill_solo", 235.0, 50.0),
+        ("07_270_end_uncut_solo_fadeout", 270.0, 50.0),
+    ]:
+        clip = AUD_DIR / f"final_v614_{tag}.mp3"
+        subprocess.run(
+            ["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{ss:.2f}", "-t", f"{ln:.2f}",
+             "-i", str(mp3_out), "-ar", "44100", "-ac", "2", "-b:a", "192k", str(clip)],
+            check=True,
+        )
+        aud_slices.append(str(clip))
+
+    report = {
+        "title": "消えゆく夢を抱いて (Holding Fading Dreams) — Final Commercial Release Master (v1-Rev6.14 Same-Song Native Session Symmetry)",
+        "fixSummary": (
+            "Built strictly on the user-approved v1-Rev6.1 clean 3-seam pure native parent (0:00..3:15 100% untouched "
+            "including 1절 Pre-Chorus + 1절 Session, unbroken 2:22 arpeggio, and zero 2:59 Demucs glitch), adding ONLY "
+            "the 2 user-requested symmetry transitions using 100% same-song native YuE2 audio (zero Demucs, zero SVC, "
+            "zero synthetic reverb, zero cross-take vocal paste): "
+            "(1) Spot A: After 2절 'このままで' (s7501 84.04s), inserts the song's exact Eb->F full-band epic session "
+            "(s7402 104.420..109.430s, zero s7402 vocal bleed) + dramatic stop breath -> untouched original 2절 'ああ〜〜〜' "
+            "& Chorus 2 (84.08s, gentle 200ms <220 Hz swell); "
+            "(2) Spot B: After Bridge '言えますように' (s7501 139.25s), rests cleanly for 1 full bar (3.12s unrelaxed / "
+            "3.23s relaxed) on s7501's own pure shimmering clean guitar arpeggio (142.376..145.496s, zero drums/vocals) "
+            "-> explodes into the exact Eb->F full-band epic session (s7402 104.420..109.400s) -> crisp dramatic stop "
+            "breath -> s7604 live rock snare-tom roll (15.160..16.000s) -> 100% uncut 51s electric guitar solo + 14.0s "
+            "pure studio console fade-out."
+        ),
+        "spotASymmetryProof": {
+            "pre2EndOrigSec": S2_PRE2_END,
+            "sessionSource": "s7402[104.420..109.430s] (exact 1절 post-Pre-Chorus Eb->F epic session, zero s7402 vocal bleed)",
+            "ch2AhStartOrigSec": S2_CH2_AH_START,
+            "relaxedWindowSec": [lm["seam3_spotA_pre2_to_session"], lm["seam4_spotA_session_to_ch2_ah"]],
+            "sessionGainMatch": round(g_sess_A, 4),
+        },
+        "spotBSymmetryProof": {
+            "bridgeEndOrigSec": S2_BRIDGE_END,
+            "cleanArpeggioRestSource": f"s7501[{S2_ARP_START:.3f}..{S2_ARP_START + S2_ARP_DUR:.3f}s] (1 full bar pure kick-free shimmering arpeggio)",
+            "sessionSource": "s7402[104.420..109.400s] (exact 1절-style Eb->F epic session + crisp dramatic stop breath)",
+            "liveDrumFillSource": "s7604[15.160..16.000s] -> uncut 51s electric guitar solo + 14.0s console fade-out",
+            "relaxedWindowSec": [lm["seam5_spotB_bridge_to_1bar_arp_rest"], lm["spotB_solo_explosion_crash"]],
+            "sessionGainMatch": round(g_sess_B, 4),
+            "soloGainMatch": round(g_solo, 4),
+        },
+        "seam2PhaseLockProof": {
+            "origJoinSec": SEAM2_CLEAN_JOIN_ORIG,
+            "relaxedJoinSec": round(SEAM2_CLEAN_JOIN_ORIG * TIME_RELAX_FACTOR, 3),
+            "lagSamples": seam2_lag_samp,
+            "lagMs": round(seam2_lag_samp / float(sr) * 1000.0, 3),
+            "waveCrossCorr": round(seam2_wave_cc, 4),
+            "rmsMatchGain": round(g_s2, 4),
+        },
+        "durationSec": round(len(y) / float(sr), 3),
+        "signalsmithPhaseCorr": st_res.stereo_phase_corr,
+        "landmarksSec": lm,
+        "all7PureNativeSeamAudits": seams,
+        "master48kAudioIntegrity": ai48,
+        "deliverables": deliverables,
+        "auditionClipsFromFinalMp3": aud_slices,
+        "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED",
+    }
+    audit_json = REPO_ROOT / "docs/production-tests/phase070_data/phase070_kieru_yume_final_release_master_audit.json"
+    audit_json.write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"\nDONE! Saved v1-Rev6.14 final release pack & audit JSON ({audit_json})", flush=True)
+
+
+if __name__ == "__main__":
+    main()
