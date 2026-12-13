@@ -4,6 +4,10 @@
 > **현재 DAW UI/타임라인, 독립 세션 확장, MCP 도구 추가, 신규 VST/모델 설치, 프로젝트 아키텍처 재설계는 전면 HOLD 상태입니다.**  
 > Phase 07에서는 오직 공통 음악 제작 지능(`engine/production_intelligence/`)과 실제 음원 완성도 회복(Gates 1–7)에만 집중했습니다.
 
+## December Table · 2026-12-13
+
+[제작 회고](production-tests/DECEMBER_TABLE_PRODUCTION_REVIEW.md)와 [파일 검증표](production-tests/DECEMBER_TABLE_EXPORTS.md)를 함께 확인한다. 사용자가 지정한 반주는 18번 Live Groove Instrumental, 현재 가창 믹스는 24번이다. 후속 편곡인 Afterglow와 혼동하지 않는다. 마지막 후렴의 발음과 호흡은 사용자 청취 확인이 남아 있다.
+
 ## Phase 07 Snapshot (`feat/music-production-intelligence-recovery`)
 
 - **Base Branch / Commit:** `handoff/phase062-after-hours-gaps` @ `7ff7d704ea1beae9a5de4b8a60afaacc58d96cd3`
