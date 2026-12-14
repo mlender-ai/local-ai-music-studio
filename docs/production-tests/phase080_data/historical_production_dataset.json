@@ -1,0 +1,1288 @@
+{
+  "schemaVersion": "phase08.reverse_engineering.v1",
+  "priors": {
+    "totalRecords": 26,
+    "verdictCounts": {
+      "USER_APPROVED": 6,
+      "USER_REJECTED": 15,
+      "AGENT_AUDITED_PENDING": 5
+    },
+    "failureMechanismFrequency": {
+      "composition_design_failure": 8,
+      "audio_processing_failure": 7,
+      "model_control_limit": 4,
+      "conditioning_delivery_failure": 4,
+      "token_time_mapping_failure": 4,
+      "vocal_synthesis_failure": 3,
+      "rhythm_collision": 2,
+      "candidate_evaluation_failure": 1
+    },
+    "detectedSilentAbcDropBugs": [
+      "ky_v1rev6_clean3seam"
+    ],
+    "detectedStockCfgScoreCancellation": [
+      "dt_native_10225",
+      "dt_chorus_edit_fail",
+      "ky_v1_s7101_anchor"
+    ],
+    "generalizedCausalFindings": [
+      {
+        "factor": "ABC Score & Chain-of-Thought Interaction",
+        "causalEffect": "Self-planned cot='full' (abc='') consistently produced the strongest full-song musical cohesion (December Table 10225, Kieru Yume s7101). Passing abc!='' with cot='off' silently drops the entire score in prompt.h:93. Bracket polyphony like [E2G2B2] inside V:Ins suppresses real guitar/synth solos.",
+        "engineRule": "Reject cot='off' when abc is supplied; sanitize V:Ins to clean monophonic/melodic cues + quoted chords."
+      },
+      {
+        "factor": "CFG Score Cancellation Bug in Stock yue2.cpp",
+        "causalEffect": "In prompt.h:113, yue2_build_negative_ids() copies identical abc_ids into the unconditional CFG stream. Raising cfg_scale > 1.0 therefore amplifies ONLY style/lyrics while CANCELLING ABC score edits!",
+        "engineRule": "Implement cfg_mode='score_guided' and 'score_contrastive' directly in yue-edit.cpp."
+      },
+      {
+        "factor": "AR Context Length vs Arrangement Inertia",
+        "causalEffect": "Long prior semantic context (>40-100s) locks YuE2 into previous instrumentation density (AFTER HOURS v6/v7b monophonic solo; Kieru Yume Hop1/2). Trimming AR context to 12-25s before a transition/solo while preserving full parent latents/tokens for NAR RePaint & sample-exact splicing broke inertia (+48.96 dB guitar lift).",
+        "engineRule": "Expose explicit ar_context_limit in yue-edit.cpp while keeping full held latents for NAR RePaint."
+      },
+      {
+        "factor": "Entangled Full-Mix Stream vs Independent Vocal Control",
+        "causalEffect": "YuE2 encodes vocals + entire band in a single 25 Hz token stream. Re-running YuE2 to fix one vocal line's melody/prosody (December Table chorus-edit) or one transition (Kieru Yume v1-Rev6.15) mutates band timbre, timing, or melody. Conversely, formant-preserving elastic pitch/time warping + differential remix edits vocal melody/prosody EXACTLY while keeping the original instrumental untouched.",
+        "engineRule": "Route vocal melody/duration/timing/formant edits to deterministic VocalControlEngine; reserve YuE2 for full-mix composition or phrase donor generation."
+      },
+      {
+        "factor": "Unconstrained Join Lengths Break Beat Phase",
+        "causalEffect": "Stock yue-edit score_joins() searches every frame offset (+-50 frames), permitting off-beat jumps and causing splice chews (Kieru Yume 2:59, 4:01). Constraining join frame counts to exact beat-grid multiples preserves bar/beat phase across boundaries.",
+        "engineRule": "Add explicit allowed_counts beat-grid filter to score_joins() in yue-edit.cpp."
+      },
+      {
+        "factor": "Technical-Only Metrics Miss Musical & Preference Failures",
+        "causalEffect": "Multiple user-rejected takes (AFTER HOURS v3, v5, v6; Kieru Yume v1-Rev6.15; December Table Studio Drums) passed LUFS/peak/clipping technical gates while failing melodic contour, groove feel, or original-identity preservation.",
+        "engineRule": "Strictly separate TechnicalQuality, MusicalQuality, and UserPreference; train empirical CandidateRanker on real labeled takes."
+      }
+    ]
+  },
+  "records": [
+    {
+      "take_id": "ah_f2_core",
+      "song_family": "AFTER_HOURS",
+      "label": "F2 Approved Core Groove (8.89s YuE2 Native)",
+      "user_verdict": "USER_APPROVED",
+      "user_feedback_summary": "User approved F2 groove, bass pocket, and 108 BPM Em9-A13-Cmaj9-B7#9 funk identity.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/00_approved_baselines/F2_core_groove_song_89826d564e.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 35.559,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "FLOAT",
+        "rmsDbfs": -17.82,
+        "peakDbfs": -1.17,
+        "crestDb": 16.65,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9233,
+        "activeDynamicSpanDb": 3.84
+      }
+    },
+    {
+      "take_id": "ah_s2_native_band",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS s2 YuE2 Native Vocal + Band Baseline",
+      "user_verdict": "USER_APPROVED",
+      "user_feedback_summary": "User preferred native YuE2 full-band cohesion before destructive external edits.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/00_approved_baselines/s2_native_vocal_band_song_771fd2a329.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 88.359,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "FLOAT",
+        "rmsDbfs": -15.73,
+        "peakDbfs": -0.52,
+        "crestDb": 15.21,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8505,
+        "activeDynamicSpanDb": 2.95
+      }
+    },
+    {
+      "take_id": "ah_v10_vst_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS v10 CleanStudio EXS24/VST3 Instrumental Attempt",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "VST/sampler solo & session sounded unnatural compared to native YuE2 cohesion.",
+      "failure_mechanisms": [
+        "composition_design_failure",
+        "audio_processing_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase062_After_Hours/10_Instrumental_AFTER_HOURS_CleanStudio_Master.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 182.089,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -12.51,
+        "peakDbfs": -1.0,
+        "crestDb": 11.51,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9175,
+        "activeDynamicSpanDb": 2.9
+      }
+    },
+    {
+      "take_id": "ah_v8_release_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS v8 Release Master (np.interp + loop fatigue + muffled fill)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Drum fill muffled/eaten, solo behind chorus clashed, 2nd half repeated like a static loop.",
+      "failure_mechanisms": [
+        "audio_processing_failure",
+        "composition_design_failure",
+        "rhythm_collision"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase062_After_Hours/07_Final_Master_AFTER_HOURS_F2_DrFonk.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 182.089,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -13.52,
+        "peakDbfs": -1.0,
+        "crestDb": 12.52,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8913,
+        "activeDynamicSpanDb": 5.49
+      }
+    },
+    {
+      "take_id": "ah_v9_perc_collision_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS v9 External Loop + Synth Overlay (Beat Masking & Clash)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Added percussion/break ate the original beat; severe dissonance; unlistenable.",
+      "failure_mechanisms": [
+        "rhythm_collision",
+        "audio_processing_failure",
+        "candidate_evaluation_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase062_After_Hours/08d_AFTER_HOURS_F2_With_Dreamy_Vocal_Master.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 182.089,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -12.3,
+        "peakDbfs": -1.0,
+        "crestDb": 11.3,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9126,
+        "activeDynamicSpanDb": 3.3
+      }
+    },
+    {
+      "take_id": "ah_v2_alienwah_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v2 (Alien Guitar / Late Ch2 / Identical Verses)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Weird squeaking alien guitar, Ch2 arrived too late, Verse 1 & 2 identical, no climax.",
+      "failure_mechanisms": [
+        "composition_design_failure",
+        "model_control_limit"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 188.999,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -17.28,
+        "peakDbfs": -0.87,
+        "crestDb": 16.41,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.942,
+        "activeDynamicSpanDb": 6.35
+      }
+    },
+    {
+      "take_id": "ah_v3_flat_vocal_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v3 (Flat Vocal / Unfitting 1:56 Solo)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Vocal lacked melodic contour ('음율'), 1:56 classical arpeggio solo broke funk vibe.",
+      "failure_mechanisms": [
+        "vocal_synthesis_failure",
+        "composition_design_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v3_user_critique_no_melody_bad_156_solo.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 162.519,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -17.57,
+        "peakDbfs": -1.17,
+        "crestDb": 16.4,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.827,
+        "activeDynamicSpanDb": 13.48
+      }
+    },
+    {
+      "take_id": "ah_v4_replaced_f2_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v4 (Replaced F2 With Brand New Song)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "User explicitly demanded improving existing F2 instrumental, not inventing a new song.",
+      "failure_mechanisms": [
+        "conditioning_delivery_failure",
+        "token_time_mapping_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v4_off_track_replaced_F2_with_new_song.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 177.799,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -16.67,
+        "peakDbfs": -1.01,
+        "crestDb": 15.66,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8937,
+        "activeDynamicSpanDb": 3.82
+      }
+    },
+    {
+      "take_id": "ah_v5_sparse_gaps_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v5 (Excess Rest Gaps / Flat Pulse / Missing Vocoder)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Too many empty rest gaps, unclear bridge/chorus/climax progression, monotonous vocal rhythm.",
+      "failure_mechanisms": [
+        "composition_design_failure",
+        "conditioning_delivery_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v5_f2_sparse_flat_novocoder_weaksolo.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 172.319,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -16.54,
+        "peakDbfs": -1.17,
+        "crestDb": 15.37,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9283,
+        "activeDynamicSpanDb": 8.68
+      }
+    },
+    {
+      "take_id": "ah_v6_over_vocoder_mono_solo_fail",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v6 (Excess Ad-Libs / Monophonic Solo / Clipped End)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "2min+ session energy liked, but over-adlibbed vocal, vocoder everywhere, monophonic solo, cut ending.",
+      "failure_mechanisms": [
+        "conditioning_delivery_failure",
+        "model_control_limit"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v6_f2_over_vocoder_mono_solo_clipped_end.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 178.449,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -16.2,
+        "peakDbfs": -1.01,
+        "crestDb": 15.18,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8012,
+        "activeDynamicSpanDb": 3.33
+      }
+    },
+    {
+      "take_id": "ah_v7_f2_master",
+      "song_family": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v7 F2 Master (Short-Context Hop2 + Guided CFG 1.8)",
+      "user_verdict": "AGENT_AUDITED_PENDING",
+      "user_feedback_summary": "20s sliced Bridge context + CFG 1.8 broke 109s inertia (+48.96 dB solo guitar), bit-exact F2 prefix.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/AFTER_HOURS_Phase07_v7_F2_Master.wav",
+      "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/18_v7b_hop1_rapv2_ch2_bridge/v7b_hop1_s9971_request.json",
+      "abc_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/18_v7b_hop1_rapv2_ch2_bridge/v7b_hop1_s9971_score.abc",
+      "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/18_v7b_hop1_rapv2_ch2_bridge/v7b_hop1_s9971_tokens.csv",
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": true,
+        "cot": "full",
+        "cfgScale": -1.0,
+        "steps": 32,
+        "lmSeed": 9971,
+        "noiseSeed": 10971,
+        "requestedDurationSec": 122.0,
+        "hasInputAbc": true,
+        "inputAbcChars": 1668,
+        "styleChars": 776,
+        "lyricsChars": 762,
+        "hasSourceTokens": true,
+        "sourceTokenFrames": 1700,
+        "sourceStartSec": 0.0,
+        "sourceEndSec": 53.2,
+        "contextDurationSec": 53.2,
+        "silentAbcDropBug": false,
+        "stockCfgCancelsAbc": false,
+        "semanticSampling": null,
+        "outputTokenFrames": 2779,
+        "outputTokenSec": 111.16
+      },
+      "abc_stats": {
+        "present": true,
+        "charCount": 1668,
+        "barMarkers": 67,
+        "hasVocalVoice": true,
+        "hasInsVoice": true,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 50,
+        "quotedChords": [
+          "Em7",
+          "A7",
+          "Cmaj7",
+          "B7",
+          "Am7",
+          "D7",
+          "Gmaj7",
+          "F#m7"
+        ],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 172.799,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -15.1,
+        "peakDbfs": -0.87,
+        "crestDb": 14.23,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.915,
+        "activeDynamicSpanDb": 4.1
+      }
+    },
+    {
+      "take_id": "dt_native_10225",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table Native 10225 (cot=full self-planned 244-bar City Pop)",
+      "user_verdict": "USER_APPROVED",
+      "user_feedback_summary": "Strong 1980s Tokyo city-pop groove & vocal cohesion; user kept original playing, wanted 4:21-4:26 vocal line fixed.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-native/december-native-10225.wav",
+      "request_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-native/december-native-10225_request.json",
+      "abc_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-native/december-native-10225_score.abc",
+      "tokens_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-native/december-native-10225_tokens.csv",
+      "latents_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-native/december-native-10225_latents.vae",
+      "generation_params": {
+        "requestExists": true,
+        "cot": "full",
+        "cfgScale": 1.35,
+        "steps": 32,
+        "lmSeed": 10225,
+        "noiseSeed": 11225,
+        "requestedDurationSec": 288.0,
+        "hasInputAbc": false,
+        "inputAbcChars": 0,
+        "styleChars": 927,
+        "lyricsChars": 686,
+        "hasSourceTokens": false,
+        "sourceTokenFrames": 0,
+        "sourceStartSec": null,
+        "sourceEndSec": null,
+        "contextDurationSec": 0.0,
+        "silentAbcDropBug": false,
+        "stockCfgCancelsAbc": true,
+        "semanticSampling": null,
+        "outputTokenFrames": 7200,
+        "outputTokenSec": 288.0
+      },
+      "abc_stats": {
+        "present": true,
+        "charCount": 4373,
+        "barMarkers": 244,
+        "hasVocalVoice": true,
+        "hasInsVoice": true,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 152,
+        "quotedChords": [
+          "Fmaj7",
+          "Bbmaj7",
+          "Gm7",
+          "C7sus4",
+          "C7",
+          "Am7",
+          "Dm7",
+          "C"
+        ],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 287.999,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "FLOAT",
+        "rmsDbfs": -17.12,
+        "peakDbfs": 1.02,
+        "crestDb": 18.15,
+        "clippedSamples": 5,
+        "stereoPhaseCorr": 0.8402,
+        "activeDynamicSpanDb": 3.28
+      }
+    },
+    {
+      "take_id": "dt_chorus_edit_fail",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table YuE2 Chorus Edit (source_tokens + stock CFG 1.3)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Stock YuE2 continuation could not surgically change a single sung vocal melody without altering band/timbre.",
+      "failure_mechanisms": [
+        "model_control_limit",
+        "vocal_synthesis_failure",
+        "conditioning_delivery_failure"
+      ],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-chorus-edit/chorus-final.wav",
+      "request_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-chorus-edit/chorus-final_request.json",
+      "abc_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-chorus-edit/chorus-final_score.abc",
+      "tokens_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-chorus-edit/chorus-final_tokens.csv",
+      "latents_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-chorus-edit/chorus-final_latents.vae",
+      "generation_params": {
+        "requestExists": true,
+        "cot": "full",
+        "cfgScale": 1.3,
+        "steps": 28,
+        "lmSeed": 51024,
+        "noiseSeed": 52124,
+        "requestedDurationSec": 62.0,
+        "hasInputAbc": true,
+        "inputAbcChars": 781,
+        "styleChars": 712,
+        "lyricsChars": 143,
+        "hasSourceTokens": true,
+        "sourceTokenFrames": 7200,
+        "sourceStartSec": 64.48,
+        "sourceEndSec": 73.44,
+        "contextDurationSec": 8.96,
+        "silentAbcDropBug": false,
+        "stockCfgCancelsAbc": true,
+        "semanticSampling": null,
+        "outputTokenFrames": 1374,
+        "outputTokenSec": 54.96
+      },
+      "abc_stats": {
+        "present": true,
+        "charCount": 781,
+        "barMarkers": 33,
+        "hasVocalVoice": true,
+        "hasInsVoice": true,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 25,
+        "quotedChords": [
+          "Gm7",
+          "C7sus4",
+          "C",
+          "Fmaj7",
+          "Bbmaj7",
+          "F6"
+        ],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 54.959,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "FLOAT",
+        "rmsDbfs": -15.67,
+        "peakDbfs": 0.66,
+        "crestDb": 16.33,
+        "clippedSamples": 6,
+        "stereoPhaseCorr": 0.9157,
+        "activeDynamicSpanDb": 2.88
+      }
+    },
+    {
+      "take_id": "dt_studio_drums_mechanical_fail",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table Studio Drums / MIDI Remake (Mechanical Drums & Guitar)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Replacing native band with rule-based MIDI stems sounded mechanical and lost original studio chemistry.",
+      "failure_mechanisms": [
+        "composition_design_failure",
+        "audio_processing_failure"
+      ],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-drum/December Table - Studio Drums.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 303.952,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -17.63,
+        "peakDbfs": -1.23,
+        "crestDb": 16.4,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9382,
+        "activeDynamicSpanDb": 5.09
+      }
+    },
+    {
+      "take_id": "dt_original_vocal_master",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table Original Vocal Master (Mastered Native City Pop)",
+      "user_verdict": "USER_APPROVED",
+      "user_feedback_summary": "Mastered native December Table baseline preserving original band & vocal cohesion.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-original-vocal/December Table - Original Vocal.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 303.952,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -16.25,
+        "peakDbfs": -2.31,
+        "crestDb": 13.94,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8479,
+        "activeDynamicSpanDb": 5.14
+      }
+    },
+    {
+      "take_id": "dt_session_groove_fail",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table Session Groove (Too-Frequent MIDI Drum Fills)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "User found drum fills too frequent across the MIDI remake.",
+      "failure_mechanisms": [
+        "composition_design_failure"
+      ],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-session/December Table - Session Groove.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 303.952,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -17.96,
+        "peakDbfs": -2.03,
+        "crestDb": 15.93,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9357,
+        "activeDynamicSpanDb": 5.14
+      }
+    },
+    {
+      "take_id": "dt_straight_beat_fail",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table Straight Beat (Missing Opening Fill / Band Timing Issues)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "User missed the opening fill and reported timing and harmony issues across the band.",
+      "failure_mechanisms": [
+        "composition_design_failure",
+        "token_time_mapping_failure"
+      ],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-steady/December Table - Straight Beat.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 303.952,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -18.28,
+        "peakDbfs": -1.52,
+        "crestDb": 16.76,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9354,
+        "activeDynamicSpanDb": 6.48
+      }
+    },
+    {
+      "take_id": "dt_rising_phrase_elastic",
+      "song_family": "DECEMBER_TABLE",
+      "label": "December Table Relaxed Chorus + Rising Phrase (Formant-Preserving Elastic Vocal)",
+      "user_verdict": "AGENT_AUDITED_PENDING",
+      "user_feedback_summary": "Formant-preserving elastic pitch/time warping edited vocal melody & cadence over untouched backing.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-chorus-phrasing/December Table - Relaxed Chorus.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 303.952,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -16.25,
+        "peakDbfs": -2.31,
+        "crestDb": 13.94,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8479,
+        "activeDynamicSpanDb": 5.14
+      }
+    },
+    {
+      "take_id": "ky_v1_s7101_anchor",
+      "song_family": "KIERU_YUME",
+      "label": "Kieru Yume v1 s7101 (cot=full, CFG 1.6 — User-Beloved Original Groove & Intro)",
+      "user_verdict": "USER_APPROVED",
+      "user_feedback_summary": "User praised v1 instrumental & vibe as the best baseline; wanted tighter runtime, longer explosive solo, cleaner vocal breathing.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume/01_proof1_intro_to_interlude/kieru_proof1_A_cotfull_s7101.wav",
+      "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume/01_proof1_intro_to_interlude/kieru_proof1_A_cotfull_s7101_request.json",
+      "abc_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume/01_proof1_intro_to_interlude/kieru_proof1_A_cotfull_s7101_score.abc",
+      "tokens_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume/01_proof1_intro_to_interlude/kieru_proof1_A_cotfull_s7101_tokens.csv",
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": true,
+        "cot": "full",
+        "cfgScale": 1.6,
+        "steps": 32,
+        "lmSeed": 7101,
+        "noiseSeed": 8101,
+        "requestedDurationSec": 125.0,
+        "hasInputAbc": false,
+        "inputAbcChars": 0,
+        "styleChars": 1017,
+        "lyricsChars": 304,
+        "hasSourceTokens": false,
+        "sourceTokenFrames": 0,
+        "sourceStartSec": null,
+        "sourceEndSec": null,
+        "contextDurationSec": 0.0,
+        "silentAbcDropBug": false,
+        "stockCfgCancelsAbc": true,
+        "semanticSampling": null,
+        "outputTokenFrames": 3125,
+        "outputTokenSec": 125.0
+      },
+      "abc_stats": {
+        "present": true,
+        "charCount": 1979,
+        "barMarkers": 110,
+        "hasVocalVoice": true,
+        "hasInsVoice": true,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 77,
+        "quotedChords": [
+          "Ebmaj7",
+          "Dm7",
+          "Cm7",
+          "Bbmaj7",
+          "Dm",
+          "Bb",
+          "F"
+        ],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 124.999,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "FLOAT",
+        "rmsDbfs": -15.8,
+        "peakDbfs": -0.96,
+        "crestDb": 14.84,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9186,
+        "activeDynamicSpanDb": 9.82
+      }
+    },
+    {
+      "take_id": "ky_v1rev6_clean3seam",
+      "song_family": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.1 (Pure Native 3-Seam Clean Master, Approved Instrumental)",
+      "user_verdict": "USER_APPROVED",
+      "user_feedback_summary": "User praised instrumental & song structure ('인스트루멘탈은 지금 완벽하거든?', '곡구성은 너무 좋은데'), requested 2 transition symmetries.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev6/Kieru_Yume_wo_Daite_Phase07_v1Rev6_PreMaster_48k24.wav",
+      "request_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev/01_stage1_tight_clean_from_s7101/kieru_v1rev_s1_B_cfg125_s7402_request.json",
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": true,
+        "cot": "off",
+        "cfgScale": 1.25,
+        "steps": 32,
+        "lmSeed": 7402,
+        "noiseSeed": 8402,
+        "requestedDurationSec": 140.0,
+        "hasInputAbc": true,
+        "inputAbcChars": 1445,
+        "styleChars": 969,
+        "lyricsChars": 305,
+        "hasSourceTokens": true,
+        "sourceTokenFrames": 903,
+        "sourceStartSec": 0.0,
+        "sourceEndSec": 36.12,
+        "contextDurationSec": 36.12,
+        "silentAbcDropBug": true,
+        "stockCfgCancelsAbc": false,
+        "semanticSampling": null
+      },
+      "abc_stats": {
+        "present": true,
+        "charCount": 1445,
+        "barMarkers": 70,
+        "hasVocalVoice": true,
+        "hasInsVoice": true,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 47,
+        "quotedChords": [
+          "Ebmaj7",
+          "Dm7",
+          "Cm7",
+          "Bbmaj7",
+          "F7"
+        ],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 302.469,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -18.45,
+        "peakDbfs": -1.32,
+        "crestDb": 17.13,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9239,
+        "activeDynamicSpanDb": 11.3
+      }
+    },
+    {
+      "take_id": "ky_v1rev7_svc_noise_fail",
+      "song_family": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev7 YingMusic-SVC Vocal Replacement (Noise Rejection)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Demucs vocal separation bleed + SVC resynthesis introduced audible noise ('노이즈가 너무 심해').",
+      "failure_mechanisms": [
+        "vocal_synthesis_failure",
+        "audio_processing_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_Vocal_AB/FINAL_AB_COMPARE/01_YingMusicSVC_PureHuman_Chorus2.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 37.999,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -15.96,
+        "peakDbfs": -1.01,
+        "crestDb": 14.94,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9428,
+        "activeDynamicSpanDb": 10.8
+      }
+    },
+    {
+      "take_id": "ky_v1rev614_rushed_fail",
+      "song_family": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.14 (Off-Beat 2nd Pre-Chorus Crash & Awkward Bridge Collage)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "2nd chorus crashed immediately after konomamade without breathing; ending collage sounded awkward.",
+      "failure_mechanisms": [
+        "token_time_mapping_failure",
+        "audio_processing_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev614/Kieru_Yume_wo_Daite_Phase07_v1Rev614_PreMaster_48k24.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 314.616,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -17.91,
+        "peakDbfs": -1.23,
+        "crestDb": 16.68,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9305,
+        "activeDynamicSpanDb": 11.63
+      }
+    },
+    {
+      "take_id": "ky_v1rev615_new_comp_fail",
+      "song_family": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.15 Native Spot Retake (2:59 Chew / 3:12 New Comp / 4:01 Noise)",
+      "user_verdict": "USER_REJECTED",
+      "user_feedback_summary": "Splicing newly generated YuE2 segments chewed 2:59, altered 3:12 melody, and introduced 4:01 fast-forward/VAE noise.",
+      "failure_mechanisms": [
+        "model_control_limit",
+        "token_time_mapping_failure",
+        "audio_processing_failure"
+      ],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev615/Kieru_Yume_wo_Daite_Phase07_v1Rev615_PreMaster_48k24.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 315.163,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -17.89,
+        "peakDbfs": -1.22,
+        "crestDb": 16.67,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9309,
+        "activeDynamicSpanDb": 11.64
+      }
+    },
+    {
+      "take_id": "ky_v1rev616_orig_only",
+      "song_family": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.16 100% Original-Audio Only Master (Bar-1 Breath + Full Fill)",
+      "user_verdict": "AGENT_AUDITED_PENDING",
+      "user_feedback_summary": "Zero new composition; exact Bar-1 Beat-1 1.31s breath on Spot A, 2-beat breath + uncut s7604 fill on Spot B.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev616/Kieru_Yume_wo_Daite_Phase07_v1Rev616_PreMaster_48k24.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 310.26,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -18.05,
+        "peakDbfs": -1.25,
+        "crestDb": 16.8,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.927,
+        "activeDynamicSpanDb": 11.63
+      }
+    },
+    {
+      "take_id": "ctc_v3_final",
+      "song_family": "CUT_THE_CORD",
+      "label": "Cut The Cord v3 FINAL (cot=full + abc_override 16th-Note Break, 57.4s Bit-Exact)",
+      "user_verdict": "AGENT_AUDITED_PENDING",
+      "user_feedback_summary": "Demonstrated cot=full + explicit ABC chord-pick break with 0.0 max diff on 57.4s prefix and overlapCorr=1.0.",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Cut_The_Cord_v3_Final/Cut_The_Cord_v3_FINAL.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 159.199,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "PCM_24",
+        "rmsDbfs": -15.49,
+        "peakDbfs": -1.56,
+        "crestDb": 13.93,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.9863,
+        "activeDynamicSpanDb": 7.73
+      }
+    },
+    {
+      "take_id": "p60_orig_yue2",
+      "song_family": "OTHER",
+      "label": "Phase 06.0 YuE2 Native Studio Baseline (00_Original_YuE2)",
+      "user_verdict": "AGENT_AUDITED_PENDING",
+      "user_feedback_summary": "Verified 4-stage yue-edit baseline (AR perform + KV join + NAR RePaint + sample-exact splice).",
+      "failure_mechanisms": [],
+      "wav_path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase060_YuE2_Native_Studio/00_Original_YuE2.wav",
+      "request_path": null,
+      "abc_path": null,
+      "tokens_path": null,
+      "latents_path": null,
+      "generation_params": {
+        "requestExists": false
+      },
+      "abc_stats": {
+        "present": false,
+        "charCount": 0,
+        "barMarkers": 0,
+        "hasVocalVoice": false,
+        "hasInsVoice": false,
+        "hasBracketChordsInIns": false,
+        "chordSymbolCount": 0,
+        "quotedChords": [],
+        "sectionComments": []
+      },
+      "audio_stats": {
+        "exists": true,
+        "durationSec": 44.999,
+        "sampleRate": 48000,
+        "channels": 2,
+        "subtype": "FLOAT",
+        "rmsDbfs": -18.12,
+        "peakDbfs": -1.81,
+        "crestDb": 16.3,
+        "clippedSamples": 0,
+        "stereoPhaseCorr": 0.8673,
+        "activeDynamicSpanDb": 7.69
+      }
+    }
+  ]
+}

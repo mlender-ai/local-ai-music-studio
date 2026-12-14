@@ -17,6 +17,10 @@ apps/daw/dist/
 apps/daw/.vite/
 *.tsbuildinfo
 
+# Local compiled native DSP libraries (rebuilt from engine/dsp/*.cpp)
+engine/dsp/*.dylib
+engine/dsp/*.so
+
 # Local QA records can contain machine paths and session metadata
 docs/*-qa.json
 docs/generation-results.json

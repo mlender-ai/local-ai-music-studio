@@ -1,0 +1,67 @@
+{
+  "feature_names": [
+    "technical_pass",
+    "crest_db",
+    "stereo_phase_corr",
+    "active_dynamic_span_db",
+    "onset_groove_regularity",
+    "melodic_pitch_entropy",
+    "spectral_rolloff_khz",
+    "midband_clarity_ratio",
+    "silence_gap_ratio",
+    "hf_artifact_ratio"
+  ],
+  "mean": [
+    0.904762,
+    15.261086,
+    0.904805,
+    6.350048,
+    0.656671,
+    0.990571,
+    5.33511,
+    0.257876,
+    0.014595,
+    0.009752
+  ],
+  "std": [
+    0.293544,
+    1.747109,
+    0.038969,
+    3.326116,
+    0.154594,
+    0.006292,
+    1.569593,
+    0.124634,
+    0.018352,
+    0.006409
+  ],
+  "weights": [
+    -0.004032,
+    0.340052,
+    -0.727377,
+    -0.167157,
+    -0.225206,
+    -0.481851,
+    -0.413612,
+    -0.013719,
+    -0.3133,
+    -0.330803
+  ],
+  "bias": -0.260913,
+  "training_summary": {
+    "labeledSamples": 21,
+    "approvedCount": 6,
+    "rejectedCount": 15,
+    "songFamilies": [
+      "AFTER_HOURS",
+      "DECEMBER_TABLE",
+      "KIERU_YUME"
+    ],
+    "legacyTechnicalOnlyAgreement": 0.2857,
+    "legacyTechnicalFalsePositives": 14,
+    "rankerLooRocAuc": 0.2444,
+    "rankerLosoRocAuc": 0.4444,
+    "rankerCalibrationStatus": "INSUFFICIENT_DATA_OR_LOCAL_EDIT_BLIND_SPOT",
+    "honestCaveat": "Dataset contains real historical user takes (n=21). Legacy technical-only PASS agreed with user approval only 28.6% of the time (14/15 false positives). Global-feature CV AUC (LOO=0.2444, LOSO=0.4444) proves n=21 global descriptors cannot yet detect local 2-3s edit regressions or replace user listening; accumulate >=50 local+global labeled pairs before enabling autonomous ranking."
+  }
+}

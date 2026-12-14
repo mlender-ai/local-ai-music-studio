@@ -1,0 +1,462 @@
+{
+  "schemaVersion": "phase08.user_preference_dataset.v1",
+  "summary": {
+    "labeledSamples": 21,
+    "approvedCount": 6,
+    "rejectedCount": 15,
+    "songFamilies": [
+      "AFTER_HOURS",
+      "DECEMBER_TABLE",
+      "KIERU_YUME"
+    ],
+    "legacyTechnicalOnlyAgreement": 0.2857,
+    "legacyTechnicalFalsePositives": 14,
+    "rankerLooRocAuc": 0.2444,
+    "rankerLosoRocAuc": 0.4444,
+    "rankerCalibrationStatus": "INSUFFICIENT_DATA_OR_LOCAL_EDIT_BLIND_SPOT",
+    "honestCaveat": "Dataset contains real historical user takes (n=21). Legacy technical-only PASS agreed with user approval only 28.6% of the time (14/15 false positives). Global-feature CV AUC (LOO=0.2444, LOSO=0.4444) proves n=21 global descriptors cannot yet detect local 2-3s edit regressions or replace user listening; accumulate >=50 local+global labeled pairs before enabling autonomous ranking."
+  },
+  "records": [
+    {
+      "takeId": "ah_f2_core",
+      "songFamily": "AFTER_HOURS",
+      "label": "F2 Approved Core Groove (8.89s YuE2 Native)",
+      "userVerdict": "USER_APPROVED",
+      "y": 1,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/00_approved_baselines/F2_core_groove_song_89826d564e.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.6499,
+        "stereo_phase_corr": 0.9233,
+        "active_dynamic_span_db": 3.837,
+        "onset_groove_regularity": 0.8611,
+        "melodic_pitch_entropy": 0.9956,
+        "spectral_rolloff_khz": 0.6137,
+        "midband_clarity_ratio": 0.0497,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0063
+      }
+    },
+    {
+      "takeId": "ah_s2_native_band",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS s2 YuE2 Native Vocal + Band Baseline",
+      "userVerdict": "USER_APPROVED",
+      "y": 1,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/00_approved_baselines/s2_native_vocal_band_song_771fd2a329.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 15.3512,
+        "stereo_phase_corr": 0.8639,
+        "active_dynamic_span_db": 2.9572,
+        "onset_groove_regularity": 0.8219,
+        "melodic_pitch_entropy": 0.996,
+        "spectral_rolloff_khz": 6.5461,
+        "midband_clarity_ratio": 0.1305,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0092
+      }
+    },
+    {
+      "takeId": "ah_v10_vst_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS v10 CleanStudio EXS24/VST3 Instrumental Attempt",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase062_After_Hours/10_Instrumental_AFTER_HOURS_CleanStudio_Master.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 11.3833,
+        "stereo_phase_corr": 0.914,
+        "active_dynamic_span_db": 2.777,
+        "onset_groove_regularity": 0.7158,
+        "melodic_pitch_entropy": 0.9967,
+        "spectral_rolloff_khz": 4.7804,
+        "midband_clarity_ratio": 0.2367,
+        "silence_gap_ratio": 0.0133,
+        "hf_artifact_ratio": 0.0072
+      }
+    },
+    {
+      "takeId": "ah_v8_release_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS v8 Release Master (np.interp + loop fatigue + muffled fill)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase062_After_Hours/07_Final_Master_AFTER_HOURS_F2_DrFonk.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 12.2129,
+        "stereo_phase_corr": 0.8975,
+        "active_dynamic_span_db": 4.5389,
+        "onset_groove_regularity": 0.7413,
+        "melodic_pitch_entropy": 0.9939,
+        "spectral_rolloff_khz": 2.4871,
+        "midband_clarity_ratio": 0.1839,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0036
+      }
+    },
+    {
+      "takeId": "ah_v9_perc_collision_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS v9 External Loop + Synth Overlay (Beat Masking & Clash)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase062_After_Hours/08d_AFTER_HOURS_F2_With_Dreamy_Vocal_Master.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 11.1273,
+        "stereo_phase_corr": 0.9113,
+        "active_dynamic_span_db": 2.9786,
+        "onset_groove_regularity": 0.7616,
+        "melodic_pitch_entropy": 0.9972,
+        "spectral_rolloff_khz": 5.8086,
+        "midband_clarity_ratio": 0.0746,
+        "silence_gap_ratio": 0.0133,
+        "hf_artifact_ratio": 0.0058
+      }
+    },
+    {
+      "takeId": "ah_v2_alienwah_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v2 (Alien Guitar / Late Ch2 / Identical Verses)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_gate7_v2_user_critique_alienwah_flat_latech2.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.1379,
+        "stereo_phase_corr": 0.9427,
+        "active_dynamic_span_db": 6.3719,
+        "onset_groove_regularity": 0.8305,
+        "melodic_pitch_entropy": 0.9972,
+        "spectral_rolloff_khz": 5.0603,
+        "midband_clarity_ratio": 0.0886,
+        "silence_gap_ratio": 0.0133,
+        "hf_artifact_ratio": 0.0112
+      }
+    },
+    {
+      "takeId": "ah_v3_flat_vocal_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v3 (Flat Vocal / Unfitting 1:56 Solo)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v3_user_critique_no_melody_bad_156_solo.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.0808,
+        "stereo_phase_corr": 0.8246,
+        "active_dynamic_span_db": 12.624,
+        "onset_groove_regularity": 0.8093,
+        "melodic_pitch_entropy": 0.9957,
+        "spectral_rolloff_khz": 7.5582,
+        "midband_clarity_ratio": 0.1156,
+        "silence_gap_ratio": 0.0133,
+        "hf_artifact_ratio": 0.017
+      }
+    },
+    {
+      "takeId": "ah_v4_replaced_f2_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v4 (Replaced F2 With Brand New Song)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v4_off_track_replaced_F2_with_new_song.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 15.5205,
+        "stereo_phase_corr": 0.9008,
+        "active_dynamic_span_db": 3.6367,
+        "onset_groove_regularity": 0.6271,
+        "melodic_pitch_entropy": 0.9967,
+        "spectral_rolloff_khz": 6.9552,
+        "midband_clarity_ratio": 0.1584,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0106
+      }
+    },
+    {
+      "takeId": "ah_v5_sparse_gaps_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v5 (Excess Rest Gaps / Flat Pulse / Missing Vocoder)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v5_f2_sparse_flat_novocoder_weaksolo.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 15.4024,
+        "stereo_phase_corr": 0.9278,
+        "active_dynamic_span_db": 8.2114,
+        "onset_groove_regularity": 0.7833,
+        "melodic_pitch_entropy": 0.9944,
+        "spectral_rolloff_khz": 5.7547,
+        "midband_clarity_ratio": 0.2383,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.01
+      }
+    },
+    {
+      "takeId": "ah_v6_over_vocoder_mono_solo_fail",
+      "songFamily": "AFTER_HOURS",
+      "label": "AFTER HOURS Phase07 v6 (Excess Ad-Libs / Monophonic Solo / Clipped End)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Quality_Recovery/99_rejected_research/rejected_v6_f2_over_vocoder_mono_solo_clipped_end.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 14.9745,
+        "stereo_phase_corr": 0.8198,
+        "active_dynamic_span_db": 2.8619,
+        "onset_groove_regularity": 0.788,
+        "melodic_pitch_entropy": 0.9962,
+        "spectral_rolloff_khz": 7.7627,
+        "midband_clarity_ratio": 0.2259,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0237
+      }
+    },
+    {
+      "takeId": "dt_native_10225",
+      "songFamily": "DECEMBER_TABLE",
+      "label": "December Table Native 10225 (cot=full self-planned 244-bar City Pop)",
+      "userVerdict": "USER_APPROVED",
+      "y": 1,
+      "technicalVerdict": "FAIL",
+      "wavPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-native/december-native-10225.wav",
+      "features": {
+        "technical_pass": 0.0,
+        "crest_db": 18.1197,
+        "stereo_phase_corr": 0.8445,
+        "active_dynamic_span_db": 3.1044,
+        "onset_groove_regularity": 0.7051,
+        "melodic_pitch_entropy": 0.9911,
+        "spectral_rolloff_khz": 5.8086,
+        "midband_clarity_ratio": 0.3869,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0113
+      }
+    },
+    {
+      "takeId": "dt_chorus_edit_fail",
+      "songFamily": "DECEMBER_TABLE",
+      "label": "December Table YuE2 Chorus Edit (source_tokens + stock CFG 1.3)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "FAIL",
+      "wavPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/december-table-chorus-edit/chorus-final.wav",
+      "features": {
+        "technical_pass": 0.0,
+        "crest_db": 16.3315,
+        "stereo_phase_corr": 0.9157,
+        "active_dynamic_span_db": 2.8822,
+        "onset_groove_regularity": 0.6486,
+        "melodic_pitch_entropy": 0.9907,
+        "spectral_rolloff_khz": 6.7937,
+        "midband_clarity_ratio": 0.462,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0096
+      }
+    },
+    {
+      "takeId": "dt_studio_drums_mechanical_fail",
+      "songFamily": "DECEMBER_TABLE",
+      "label": "December Table Studio Drums / MIDI Remake (Mechanical Drums & Guitar)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-drum/December Table - Studio Drums.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.1968,
+        "stereo_phase_corr": 0.9362,
+        "active_dynamic_span_db": 5.8125,
+        "onset_groove_regularity": 0.6935,
+        "melodic_pitch_entropy": 0.9882,
+        "spectral_rolloff_khz": 4.5381,
+        "midband_clarity_ratio": 0.2899,
+        "silence_gap_ratio": 0.0267,
+        "hf_artifact_ratio": 0.0061
+      }
+    },
+    {
+      "takeId": "dt_original_vocal_master",
+      "songFamily": "DECEMBER_TABLE",
+      "label": "December Table Original Vocal Master (Mastered Native City Pop)",
+      "userVerdict": "USER_APPROVED",
+      "y": 1,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-original-vocal/December Table - Original Vocal.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 13.7976,
+        "stereo_phase_corr": 0.8465,
+        "active_dynamic_span_db": 4.8516,
+        "onset_groove_regularity": 0.6124,
+        "melodic_pitch_entropy": 0.9906,
+        "spectral_rolloff_khz": 5.6202,
+        "midband_clarity_ratio": 0.4816,
+        "silence_gap_ratio": 0.0133,
+        "hf_artifact_ratio": 0.0123
+      }
+    },
+    {
+      "takeId": "dt_session_groove_fail",
+      "songFamily": "DECEMBER_TABLE",
+      "label": "December Table Session Groove (Too-Frequent MIDI Drum Fills)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-session/December Table - Session Groove.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 15.7659,
+        "stereo_phase_corr": 0.9342,
+        "active_dynamic_span_db": 5.9561,
+        "onset_groove_regularity": 0.5685,
+        "melodic_pitch_entropy": 0.9896,
+        "spectral_rolloff_khz": 4.5758,
+        "midband_clarity_ratio": 0.3103,
+        "silence_gap_ratio": 0.0267,
+        "hf_artifact_ratio": 0.0047
+      }
+    },
+    {
+      "takeId": "dt_straight_beat_fail",
+      "songFamily": "DECEMBER_TABLE",
+      "label": "December Table Straight Beat (Missing Opening Fill / Band Timing Issues)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/Documents/ChatGPT/ai music studio/outputs/exports/december-table-steady/December Table - Straight Beat.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.9203,
+        "stereo_phase_corr": 0.9341,
+        "active_dynamic_span_db": 6.0392,
+        "onset_groove_regularity": 0.7147,
+        "melodic_pitch_entropy": 0.9892,
+        "spectral_rolloff_khz": 4.2313,
+        "midband_clarity_ratio": 0.3303,
+        "silence_gap_ratio": 0.0267,
+        "hf_artifact_ratio": 0.0049
+      }
+    },
+    {
+      "takeId": "ky_v1_s7101_anchor",
+      "songFamily": "KIERU_YUME",
+      "label": "Kieru Yume v1 s7101 (cot=full, CFG 1.6 — User-Beloved Original Groove & Intro)",
+      "userVerdict": "USER_APPROVED",
+      "y": 1,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume/01_proof1_intro_to_interlude/kieru_proof1_A_cotfull_s7101.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 14.6445,
+        "stereo_phase_corr": 0.9208,
+        "active_dynamic_span_db": 9.8588,
+        "onset_groove_regularity": 0.3329,
+        "melodic_pitch_entropy": 0.9832,
+        "spectral_rolloff_khz": 5.2972,
+        "midband_clarity_ratio": 0.2819,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0056
+      }
+    },
+    {
+      "takeId": "ky_v1rev6_clean3seam",
+      "songFamily": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.1 (Pure Native 3-Seam Clean Master, Approved Instrumental)",
+      "userVerdict": "USER_APPROVED",
+      "y": 1,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev6/Kieru_Yume_wo_Daite_Phase07_v1Rev6_PreMaster_48k24.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.4454,
+        "stereo_phase_corr": 0.9291,
+        "active_dynamic_span_db": 10.9209,
+        "onset_groove_regularity": 0.502,
+        "melodic_pitch_entropy": 0.9772,
+        "spectral_rolloff_khz": 5.1572,
+        "midband_clarity_ratio": 0.3014,
+        "silence_gap_ratio": 0.0533,
+        "hf_artifact_ratio": 0.0057
+      }
+    },
+    {
+      "takeId": "ky_v1rev7_svc_noise_fail",
+      "songFamily": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev7 YingMusic-SVC Vocal Replacement (Noise Rejection)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_Vocal_AB/FINAL_AB_COMPARE/01_YingMusicSVC_PureHuman_Chorus2.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 14.9438,
+        "stereo_phase_corr": 0.9428,
+        "active_dynamic_span_db": 10.802,
+        "onset_groove_regularity": 0.322,
+        "melodic_pitch_entropy": 0.9828,
+        "spectral_rolloff_khz": 6.18,
+        "midband_clarity_ratio": 0.4659,
+        "silence_gap_ratio": 0.0,
+        "hf_artifact_ratio": 0.0296
+      }
+    },
+    {
+      "takeId": "ky_v1rev614_rushed_fail",
+      "songFamily": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.14 (Off-Beat 2nd Pre-Chorus Crash & Awkward Bridge Collage)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev614/Kieru_Yume_wo_Daite_Phase07_v1Rev614_PreMaster_48k24.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.2504,
+        "stereo_phase_corr": 0.9355,
+        "active_dynamic_span_db": 11.1906,
+        "onset_groove_regularity": 0.4773,
+        "melodic_pitch_entropy": 0.9799,
+        "spectral_rolloff_khz": 5.2541,
+        "midband_clarity_ratio": 0.3011,
+        "silence_gap_ratio": 0.0533,
+        "hf_artifact_ratio": 0.0052
+      }
+    },
+    {
+      "takeId": "ky_v1rev615_new_comp_fail",
+      "songFamily": "KIERU_YUME",
+      "label": "Kieru Yume v1-Rev6.15 Native Spot Retake (2:59 Chew / 3:12 New Comp / 4:01 Noise)",
+      "userVerdict": "USER_REJECTED",
+      "y": 0,
+      "technicalVerdict": "PASS",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase070_Kieru_Yume_v1Rev615/Kieru_Yume_wo_Daite_Phase07_v1Rev615_PreMaster_48k24.wav",
+      "features": {
+        "technical_pass": 1.0,
+        "crest_db": 16.2262,
+        "stereo_phase_corr": 0.9358,
+        "active_dynamic_span_db": 11.1381,
+        "onset_groove_regularity": 0.4732,
+        "melodic_pitch_entropy": 0.9799,
+        "spectral_rolloff_khz": 5.2541,
+        "midband_clarity_ratio": 0.3019,
+        "silence_gap_ratio": 0.0533,
+        "hf_artifact_ratio": 0.0052
+      }
+    }
+  ]
+}

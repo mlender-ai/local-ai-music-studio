@@ -394,6 +394,12 @@ class YuE2EditingEngine:
         abc_override: str | None = None,
         temperature: float | None = None,
         cfg_scale: float | None = None,
+        cfg_mode: str = "standard",
+        negative_style: str | None = None,
+        negative_lyrics: str | None = None,
+        negative_abc: str | None = None,
+        ar_context_limit: int = 0,
+        allowed_counts: list[int] | None = None,
         steps: int | None = None,
         search_width: int | None = None,
         join_frames: int = 75,
@@ -485,6 +491,8 @@ class YuE2EditingEngine:
             "noise_seed": int(noise_seed if noise_seed is not None else lm_seed),
             "steps": int(steps if steps is not None else parent.steps),
             "cfg_scale": float(cfg_scale if cfg_scale is not None else parent.cfg_scale),
+            "cfg_mode": str(cfg_mode),
+            "ar_context_limit": int(max(0, ar_context_limit)),
             "margin": int(margin),
             "window": int(window),
             "semantic_sampling": sem_sampling,
@@ -503,6 +511,14 @@ class YuE2EditingEngine:
             spec["earliest"] = int(earliest)
         if longest is not None:
             spec["longest"] = int(longest)
+        if negative_style:
+            spec["negative_style"] = str(negative_style)
+        if negative_lyrics:
+            spec["negative_lyrics"] = str(negative_lyrics)
+        if negative_abc:
+            spec["negative_abc"] = str(negative_abc)
+        if allowed_counts:
+            spec["allowed_counts"] = [int(c) for c in allowed_counts if int(c) >= 1]
 
         spec_path.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
 

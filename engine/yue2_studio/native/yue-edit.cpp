@@ -51,6 +51,18 @@ struct EditSpec {
     std::string abc;
     std::string cot = "full";
 
+    // Phase 08 Section 03 internal control extensions:
+    // cfg_mode:
+    //   "standard"          -> stock yue2_build_negative_ids (style+lyrics only; cancels ABC)
+    //   "score_guided"      -> drops ABC from negative stream (amplifies ABC + style + lyrics)
+    //   "score_contrastive" -> puts orig_abc/negative_abc in negative stream (steers AWAY from old score TOWARD new ABC)
+    std::string      cfg_mode = "standard";
+    std::string      negative_style;
+    std::string      negative_lyrics;
+    std::string      negative_abc;
+    int              ar_context_limit = 0;  // 0 = full [0..start); >0 = keep last N frames for AR only (breaks inertia)
+    std::vector<int> allowed_counts;        // optional beat-aligned join frame counts for score_joins()
+
     // Optional original prompt conditions for natural_join baseline scoring
     bool        has_orig_prompt = false;
     std::string orig_style;
@@ -215,6 +227,26 @@ static bool parse_edit_spec(const char * path, EditSpec * sp) {
     if ((v = yyjson_obj_get(root, "lyrics")) && yyjson_is_str(v)) sp->lyrics = yy_get_string(v);
     if ((v = yyjson_obj_get(root, "abc")) && yyjson_is_str(v)) sp->abc = yy_get_string(v);
     if ((v = yyjson_obj_get(root, "cot")) && yyjson_is_str(v)) sp->cot = yy_get_string(v);
+    if ((v = yyjson_obj_get(root, "cfg_mode")) && yyjson_is_str(v)) sp->cfg_mode = yy_get_string(v);
+    if ((v = yyjson_obj_get(root, "negative_style")) && yyjson_is_str(v)) sp->negative_style = yy_get_string(v);
+    if ((v = yyjson_obj_get(root, "negative_lyrics")) && yyjson_is_str(v)) sp->negative_lyrics = yy_get_string(v);
+    if ((v = yyjson_obj_get(root, "negative_abc")) && yyjson_is_str(v)) sp->negative_abc = yy_get_string(v);
+    if ((v = yyjson_obj_get(root, "ar_context_limit")) && yyjson_is_int(v)) {
+        sp->ar_context_limit = std::max(0, (int) yyjson_get_int(v));
+    }
+    if ((v = yyjson_obj_get(root, "allowed_counts")) && yyjson_is_arr(v)) {
+        size_t idx = 0, max_n = 0;
+        yyjson_val * item = nullptr;
+        yyjson_arr_foreach(v, idx, max_n, item) {
+            if (yyjson_is_int(item)) {
+                int c = (int) yyjson_get_int(item);
+                if (c >= 1) sp->allowed_counts.push_back(c);
+            }
+        }
+        std::sort(sp->allowed_counts.begin(), sp->allowed_counts.end());
+        sp->allowed_counts.erase(std::unique(sp->allowed_counts.begin(), sp->allowed_counts.end()),
+                                 sp->allowed_counts.end());
+    }
 
     if ((v = yyjson_obj_get(root, "orig_style")) && yyjson_is_str(v)) {
         sp->orig_style = yy_get_string(v);
@@ -431,7 +463,7 @@ static double mean_suffix_logprob(const float *            logits_span,
     return total_lp / (double) n;
 }
 
-// Compute join scores over count in [lowest, highest] (exact port of YuE2-ComfyUI joins())
+// Compute join scores over candidate counts (supports explicit beat-aligned allowed_counts or [lowest..highest])
 static std::map<int, double> score_joins(Qwen3LM *                lm,
                                          Qw3lmKvCache *           kv,
                                          const std::vector<int> & context,
@@ -440,16 +472,36 @@ static std::map<int, double> score_joins(Qwen3LM *                lm,
                                          int                      highest,
                                          int                      step,
                                          const std::vector<int> & suffix,
-                                         int                      chunk_size) {
+                                         int                      chunk_size,
+                                         const std::vector<int> * allowed_counts = nullptr) {
     std::map<int, double> scores;
-    if (suffix.empty() || lowest > highest || highest > (int) new_tokens.size()) {
+    if (suffix.empty()) {
         return scores;
     }
-    const int row0 = YUE2_CODEC_OFFSET;
-    const int rows = YUE2_CODEC_SIZE;
+    std::vector<int> counts;
+    if (allowed_counts && !allowed_counts->empty()) {
+        for (int cnt : *allowed_counts) {
+            if (cnt >= 1 && cnt <= (int) new_tokens.size()) {
+                counts.push_back(cnt);
+            }
+        }
+    } else {
+        if (lowest > highest || highest > (int) new_tokens.size()) {
+            return scores;
+        }
+        for (int cnt = lowest; cnt <= highest; cnt += std::max(1, step)) {
+            counts.push_back(cnt);
+        }
+    }
+    if (counts.empty()) {
+        return scores;
+    }
+    const int min_cnt = counts.front();
+    const int row0    = YUE2_CODEC_OFFSET;
+    const int rows    = YUE2_CODEC_SIZE;
 
     std::vector<int> base = context;
-    base.insert(base.end(), new_tokens.begin(), new_tokens.begin() + lowest);
+    base.insert(base.end(), new_tokens.begin(), new_tokens.begin() + min_cnt);
     if (base.empty()) {
         return scores;
     }
@@ -465,17 +517,17 @@ static std::map<int, double> score_joins(Qwen3LM *                lm,
     const int suff_n   = (int) suffix.size();
     std::vector<float> logits_span((size_t) suff_n * (size_t) rows);
 
-    for (int cnt = lowest; cnt <= highest; cnt += step) {
+    for (int cnt : counts) {
         qw3lm_kv_trim(kv, 0, kv_start);
         std::vector<int> chunk;
-        chunk.reserve((size_t) (1 + (cnt - lowest) + suff_n));
+        chunk.reserve((size_t) (1 + (cnt - min_cnt) + suff_n));
         chunk.push_back(base.back());
-        for (int k = lowest; k < cnt; k++) {
+        for (int k = min_cnt; k < cnt; k++) {
             chunk.push_back(new_tokens[(size_t) k]);
         }
         chunk.insert(chunk.end(), suffix.begin(), suffix.end());
 
-        int keep_offset = cnt - lowest;
+        int keep_offset = cnt - min_cnt;
         qw3lm_forward_span(lm, kv, chunk.data(), (int) chunk.size(), 0, logits_span.data(), row0, rows, keep_offset,
                            suff_n);
         double lp   = mean_suffix_logprob(logits_span.data(), rows, suffix);
@@ -681,7 +733,7 @@ int main(int argc, char ** argv) {
         return 0;
     }
 
-    // Build prompt & optional negative prompt for retake / repaint_only
+    // Build prompt & configurable CFG negative stream (Phase 08 Section 03)
     bool has_score = (cot != YUE2_COT_OFF) && !sp.abc.empty();
     if (cot != YUE2_COT_OFF && sp.abc.empty()) {
         cot       = YUE2_COT_OFF;
@@ -690,9 +742,32 @@ int main(int argc, char ** argv) {
     std::vector<int> abc_ids = has_score ? bpe_enc(sp.abc) : std::vector<int>{};
     std::vector<int> prefix  = yue2_build_prompt_ids(bpe_enc, cot, sp.style, sp.lyrics, has_score ? &abc_ids : nullptr);
     float            guidance = sp.cfg_scale < 0.0f ? yue2_default_guidance(cot) : sp.cfg_scale;
+    std::string      effective_cfg_mode = sp.cfg_mode;
     std::vector<int> negative;
     if (guidance != 1.0f) {
-        negative = yue2_build_negative_ids(bpe_enc, cot, has_score ? &abc_ids : nullptr);
+        if (sp.cfg_mode == "score_guided") {
+            // Unconditional stream drops ABC entirely so CFG amplifies ABC + style + lyrics together!
+            negative = yue2_build_negative_ids(bpe_enc, YUE2_COT_OFF, nullptr);
+        } else if (sp.cfg_mode == "score_contrastive") {
+            // Contrastive CFG: uncond carries old/negative ABC (and same or negative style/lyrics)
+            // so uncond + cfg * (cond - uncond) explicitly pushes AR logits AWAY from old score TOWARD new ABC!
+            std::string neg_st  = !sp.negative_style.empty() ? sp.negative_style : (!sp.orig_style.empty() ? sp.orig_style : sp.style);
+            std::string neg_lyr = !sp.negative_lyrics.empty() ? sp.negative_lyrics : (!sp.orig_lyrics.empty() ? sp.orig_lyrics : sp.lyrics);
+            std::string neg_sc  = !sp.negative_abc.empty() ? sp.negative_abc : sp.orig_abc;
+            if (!neg_sc.empty() && cot != YUE2_COT_OFF) {
+                std::vector<int> neg_abc_ids = bpe_enc(neg_sc);
+                negative = yue2_build_prompt_ids(bpe_enc, cot, neg_st, neg_lyr, &neg_abc_ids);
+            } else {
+                // Fallback to score_guided if no reference old score was supplied
+                effective_cfg_mode = "score_guided";
+                negative = yue2_build_negative_ids(bpe_enc, YUE2_COT_OFF, nullptr);
+            }
+        } else {
+            effective_cfg_mode = "standard";
+            negative = yue2_build_negative_ids(bpe_enc, cot, has_score ? &abc_ids : nullptr);
+        }
+        fprintf(stderr, "[Edit] CFG=%.2f mode=%s (prefix=%zu, negative=%zu tokens)\n",
+                (double) guidance, effective_cfg_mode.c_str(), prefix.size(), negative.size());
     }
 
     // State produced for Stage 3 (NAR RePaint) & Stage 4 (VAE Decode)
@@ -758,10 +833,15 @@ int main(int argc, char ** argv) {
             return 1;
         }
         const bool at_end = (sp.stop >= T_old);
-        const int  room   = pipeline.kv.cfg.max_seq_len - (int) prefix.size() - sp.start - target_len - 2;
+        const int  ar_ctx_lo = (sp.ar_context_limit > 0 && sp.start > sp.ar_context_limit)
+                                   ? (sp.start - sp.ar_context_limit)
+                                   : 0;
+        const int  ar_ctx_len = sp.start - ar_ctx_lo;
+        const size_t max_pref_len = (guidance != 1.0f && negative.size() > prefix.size()) ? negative.size() : prefix.size();
+        const int  room   = pipeline.kv.cfg.max_seq_len - (int) max_pref_len - ar_ctx_len - target_len - 2;
         if (room < 0) {
-            fprintf(stderr, "[Edit] FATAL: prefix (%zu) + start (%d) + target (%d) exceeds max_seq (%d)\n",
-                    prefix.size(), sp.start, target_len, pipeline.kv.cfg.max_seq_len);
+            fprintf(stderr, "[Edit] FATAL: max_prefix (%zu) + ar_ctx (%d) + target (%d) exceeds max_seq (%d)\n",
+                    max_pref_len, ar_ctx_len, target_len, pipeline.kv.cfg.max_seq_len);
             pipeline_free(&pipeline);
             store_free(store);
             return 1;
@@ -769,7 +849,11 @@ int main(int argc, char ** argv) {
         const int width = sp.search_width >= 0 ? std::min(sp.search_width, room)
                                                : std::max(0, std::min({ 50, target_len / 3, room }));
         const int shortest = std::max(1, target_len - width);
-        const int longest  = sp.longest > 0 ? std::min(sp.longest, target_len + room) : (target_len + width);
+        int longest_raw = sp.longest > 0 ? sp.longest : (target_len + width);
+        if (!sp.allowed_counts.empty()) {
+            longest_raw = std::max(longest_raw, sp.allowed_counts.back());
+        }
+        const int longest  = std::min(longest_raw, target_len + room);
         const int earliest = (at_end || sp.allow_end)
                                  ? (sp.earliest >= 1 ? sp.earliest : std::max(1, target_len - 50))
                                  : longest;
@@ -780,11 +864,11 @@ int main(int argc, char ** argv) {
         }
 
         std::vector<int> context = prefix;
-        context.insert(context.end(), old_ids.begin(), old_ids.begin() + sp.start);
+        context.insert(context.end(), old_ids.begin() + ar_ctx_lo, old_ids.begin() + sp.start);
         std::vector<int> neg_context;
         if (guidance != 1.0f) {
             neg_context = negative;
-            neg_context.insert(neg_context.end(), old_ids.begin(), old_ids.begin() + sp.start);
+            neg_context.insert(neg_context.end(), old_ids.begin() + ar_ctx_lo, old_ids.begin() + sp.start);
         }
 
         const int pen_win = sp.semantic_sampling.penalty_window;
@@ -794,10 +878,11 @@ int main(int argc, char ** argv) {
         const int suffix_end = std::min(T_old, sp.stop + sp.join_frames);
         std::vector<int> suffix(old_ids.begin() + sp.stop, old_ids.begin() + suffix_end);
 
-        ar_context_frames = sp.start;
+        ar_context_frames = sp.start - ar_ctx_lo;
         fprintf(stderr,
-                "[Edit] Retake [%d, %d) (removed=%d, target=%d, search=[%d..%d], longest=%d, earliest=%d, suffix=%zu)\n",
-                sp.start, sp.stop, removed, target_len, shortest, target_len + width, longest, earliest, suffix.size());
+                "[Edit] Retake [%d, %d) (removed=%d, target=%d, ar_ctx=%d [from %d], search=[%d..%d], allowed=%zu, longest=%d, earliest=%d, suffix=%zu)\n",
+                sp.start, sp.stop, removed, target_len, ar_context_frames, ar_ctx_lo, shortest, target_len + width,
+                sp.allowed_counts.size(), longest, earliest, suffix.size());
 
         // Load AR half once for natural_join + perform + join scoring
         Qwen3LM * lm = require_lm(&pipeline, {});
@@ -867,20 +952,21 @@ int main(int argc, char ** argv) {
                 perform_ms          = t_perf.ms();
             }
 
-            // Stage 2: Bidirectional Join Scoring (KV cache rewind)
+            // Stage 2: Bidirectional Join Scoring (KV cache rewind, with optional beat-aligned allowed_counts)
             if (ended_naturally) {
                 chosen_frames = (int) new_ids.size();
-            } else if (at_end || suffix.empty() || width == 0) {
+            } else if (at_end || suffix.empty() || (width == 0 && sp.allowed_counts.empty())) {
                 chosen_frames = std::min(target_len, (int) new_ids.size());
             } else {
                 Timer t_join;
                 int hi_bound = std::min(target_len + width, (int) new_ids.size());
                 int lo_bound = std::min(shortest, hi_bound);
+                const std::vector<int> * allowed_ptr = sp.allowed_counts.empty() ? nullptr : &sp.allowed_counts;
                 join_scores  = score_joins(lm, &pipeline.kv, context, new_ids, lo_bound, hi_bound, sp.join_step, suffix,
-                                           sp.prefill_chunk);
+                                           sp.prefill_chunk, allowed_ptr);
                 join_ms      = t_join.ms();
                 if (!join_scores.empty()) {
-                    int    best_c = lo_bound;
+                    int    best_c = join_scores.begin()->first;
                     double best_s = -std::numeric_limits<double>::infinity();
                     for (const auto & kvp : join_scores) {
                         if (kvp.second > best_s) {
@@ -891,8 +977,8 @@ int main(int argc, char ** argv) {
                     chosen_frames     = best_c;
                     chosen_join_score = best_s;
                     has_join_score    = true;
-                    fprintf(stderr, "[Edit] Join search [%d..%d] step %d -> chosen=%d (score=%.4f vs natural=%.4f) in %.0f ms\n",
-                            lo_bound, hi_bound, sp.join_step, chosen_frames, chosen_join_score,
+                    fprintf(stderr, "[Edit] Join search (allowed=%zu, [%d..%d] step %d) -> chosen=%d (score=%.4f vs natural=%.4f) in %.0f ms\n",
+                            sp.allowed_counts.size(), lo_bound, hi_bound, sp.join_step, chosen_frames, chosen_join_score,
                             has_natural_join ? natural_join_score : 0.0, join_ms);
                 } else {
                     chosen_frames = std::min(target_len, (int) new_ids.size());
@@ -1143,6 +1229,10 @@ int main(int argc, char ** argv) {
         yyjson_mut_doc_set_root(doc, root);
 
         yyjson_mut_obj_add_str(doc, root, "op", sp.op.c_str());
+        yyjson_mut_obj_add_str(doc, root, "cfg_mode", effective_cfg_mode.c_str());
+        yyjson_mut_obj_add_real(doc, root, "cfg_scale", (double) guidance);
+        yyjson_mut_obj_add_int(doc, root, "ar_context_limit", sp.ar_context_limit);
+        yyjson_mut_obj_add_bool(doc, root, "beat_aligned_join_filter", !sp.allowed_counts.empty());
         yyjson_mut_obj_add_int(doc, root, "start_frame", sp.start);
         yyjson_mut_obj_add_int(doc, root, "stop_frame", sp.stop);
         yyjson_mut_obj_add_int(doc, root, "ar_context_frames", ar_context_frames);
@@ -1154,6 +1244,15 @@ int main(int argc, char ** argv) {
         }
         if (has_natural_join) {
             yyjson_mut_obj_add_real(doc, root, "natural_join_score", natural_join_score);
+        }
+        if (!join_scores.empty()) {
+            yyjson_mut_val * js_obj = yyjson_mut_obj(doc);
+            for (const auto & kvp : join_scores) {
+                char kbuf[32];
+                snprintf(kbuf, sizeof(kbuf), "%d", kvp.first);
+                yyjson_mut_obj_add(js_obj, yyjson_mut_strcpy(doc, kbuf), yyjson_mut_real(doc, kvp.second));
+            }
+            yyjson_mut_obj_add_val(doc, root, "join_scores_by_count", js_obj);
         }
 
         yyjson_mut_obj_add_int(doc, root, "total_new_frames", T_new);

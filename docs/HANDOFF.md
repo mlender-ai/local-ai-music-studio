@@ -1,8 +1,46 @@
 # HANDOFF.md — Multi-Agent Handoff
 
-> **⚠️ DAW DEVELOPMENT ON HOLD (Phase 07 · 2026-12-08)**  
-> **현재 DAW UI/타임라인, 독립 세션 확장, MCP 도구 추가, 신규 VST/모델 설치, 프로젝트 아키텍처 재설계는 전면 HOLD 상태입니다.**  
-> Phase 07에서는 오직 공통 음악 제작 지능(`engine/production_intelligence/`)과 실제 음원 완성도 회복(Gates 1–7)에만 집중했습니다.
+> **⚠️ DAW DEVELOPMENT ON HOLD (Phase 07–08 · 2026-12-14)**  
+> **DAW UI/타임라인 확장, MCP 도구 추가, 신규 VST 설치는 전면 HOLD 상태입니다.**  
+> Phase 08에서는 Gemini/Codex 등 외부 LLM API 호출 없이 독립 실행 가능한 **자체 제어 가능 음악 제작·편집 엔진(`engine/music_control/`)**과 Metal `yue-edit` 내부 제어 업그레이드 및 C++17 보컬 DSP를 구축·검증했습니다.
+
+## Phase 08 Snapshot (`feat/controllable-music-production-engine`)
+
+- **Base Branch / Commit:** `feat/music-production-intelligence-recovery` @ `bc0d885`
+- **Active Working Branch:** `feat/controllable-music-production-engine`
+- **Core Architecture & Reports:**
+  - `docs/CONTROLLABLE_MUSIC_PRODUCTION_ENGINE.md` (overall architecture & CLI reference)
+  - `docs/research/PHASE_080_PRODUCTION_REVERSE_ENGINEERING.md` (26-take historical audit across AFTER HOURS, December Table, Kieru Yume, Cut The Cord)
+  - `docs/research/PHASE_081_YUE2_INTERNAL_CONTROL_AUDIT.md` (9-axis `EXACT / CONDITIONAL / STOCHASTIC / UNSUPPORTED` matrix & C++ Metal upgrades)
+  - `docs/production-tests/PHASE_080_CONTROLLABLE_ENGINE_VALIDATION.md` (real-audio `TEST A`–`E` report + ear audit)
+- **New Standalone Engine (`engine/music_control/`, ZERO External LLM APIs):**
+  - `project.py` · `operations.py` · `vocal_engine.py` · `vocal_dataset.py` · `evaluation.py` · `failure_diagnosis.py` · `reverse_engineering.py` · `yue2_control_audit.py` · `cli.py` · `__main__.py`
+  - **Compiled Native C++/Metal Components:**
+    - `engine/yue2_studio/native/yue-edit.cpp` (rebuilt into `/Users/cocteau/.gemini/antigravity/scratch/yue2cpp_edit/build/yue-edit` with `cfg_mode="score_guided"/"score_contrastive"`, `ar_context_limit`, and beat-aligned `allowed_counts`)
+    - `engine/dsp/vocal_elastic.cpp` (auto-compiles to `engine/dsp/libvocal_elastic.dylib` linking MIT Signalsmith Stretch for formant-preserving pitch/time/formant vocal resynthesis)
+  - **Empirical Data & Ranker:** `docs/production-tests/phase080_data/{historical_production_dataset,yue2_control_audit,user_preference_dataset,phase08_regression_tests_AE_report}.json` & `config/production/candidate_ranker_v1.json` (`n=21` real labeled takes; legacy technical-only agreement `28.6%` / `14/15` false positives; honest `INSUFFICIENT_DATA_OR_LOCAL_EDIT_BLIND_SPOT` calibration gate).
+- **Reproducible Standalone Commands (Zero External LLM APIs):**
+  ```bash
+  # Automated regression suite (Phase 08 + YuE2 Studio + Phase 07)
+  .venv/bin/pytest -v tests/test_phase08_controllable_engine.py tests/test_phase060_yue2_studio.py tests/test_phase070_production_intelligence.py tests/test_phase070_gate1_failure_detection.py
+
+  # Standalone CLI audits & declarative job execution
+  .venv/bin/python -m engine.music_control audit-history
+  .venv/bin/python -m engine.music_control audit-yue2
+  .venv/bin/python -m engine.music_control train-ranker
+  .venv/bin/python -m engine.music_control run-job <job_spec.json>
+
+  # Real-audio end-to-end regression suite (TEST A-E)
+  .venv/bin/python -u scripts/validation/phase08_regression_suite.py
+  ```
+- **Local Real-Audio Validation Artifacts (`outputs/exports/Phase08_Controllable_Engine/` — gitignored WAVs, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - `TEST_A_December_Table/audition/A0..A3_*.wav` (December Table final chorus: original vs rising melody/prosody vs decoupled formant timbre vs donor phrase resing, `backingPreservedExact=True`)
+  - `TEST_B_Kieru_Yume/audition/B0..B3_*.wav` (Kieru Yume 2-beat breath & live drum fill preserving vocals/solo sample-exact)
+  - `TEST_C_After_Hours/audition/C0..C1_*.wav` (AFTER HOURS F2 + upgraded Metal `yue-edit` `score_contrastive` CFG + `ar_context_limit=300` + beat-aligned `chosenFrames=222`, `overlapCorr=[1.0, 1.0]`)
+  - `TEST_D_Unseen_New_Song/audition/D0..D2_*.wav` (Brand-new unseen 92 BPM D minor neo-soul *Rain on Platform 9* generated + Metal recomposed + energy/breath edited + rollback verified)
+  - `TEST_E_Standalone_Parity/` (Two isolated API-key-stripped CLI runners proving `bitIdenticalPcmAudio=True`, `pcmMaxAbsDiff=0.0`)
+
+---
 
 ## Phase 07 Snapshot (`feat/music-production-intelligence-recovery`)
 

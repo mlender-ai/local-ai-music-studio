@@ -1,0 +1,315 @@
+{
+  "schemaVersion": "phase08.regression_suite.v1",
+  "tests": {
+    "TEST_E": {
+      "test": "TEST_E_Standalone_Parity",
+      "elapsedSec": 6.83,
+      "externalLlmCalls": 0,
+      "identicalStepOrder": true,
+      "identicalExecutionModes": true,
+      "bitIdenticalPcmAudio": true,
+      "pcmMaxAbsDiff": 0.0,
+      "codexRunnerPcmSha256": "5d0d77a65008296c2137dab214c14042aeb449f99bb562a7c2426364a0f3030f",
+      "geminiRunnerPcmSha256": "5d0d77a65008296c2137dab214c14042aeb449f99bb562a7c2426364a0f3030f",
+      "deterministicOps": [
+        "import",
+        "edit_phrase_duration",
+        "edit_section_energy",
+        "verify",
+        "evaluate"
+      ]
+    },
+    "TEST_A": {
+      "test": "TEST_A_December_Table",
+      "elapsedSec": 12.94,
+      "melodyProsodyAudit": {
+        "prefixExact": true,
+        "suffixExact": true,
+        "backingPreservedExact": true,
+        "backingMaxDiff": 1e-07,
+        "peakVocalTrimDb": 2.521,
+        "medianF0BeforeHz": 227.77,
+        "medianF0AfterHz": 270.0,
+        "realizedMedianPitchShiftSemitones": 2.94,
+        "audioIntegrity": "PASS",
+        "honestVocalAsset": {
+          "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/v000_root/master.wav",
+          "instrumentalBed": null,
+          "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_70d4c60f42/old_vocal_phrase.wav",
+          "addedVocalFxReturn": null,
+          "processedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_70d4c60f42/new_vocal_phrase.wav",
+          "finalMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_70d4c60f42/master.wav",
+          "vocalDrynessStatus": "SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY",
+          "separationModel": "htdemucs_6s",
+          "honestLimitationNote": "Vocals separated by htdemucs_6s retain baked-in reverb/room ambience from the native YuE2 full mix and MUST NOT be misrepresented as 100% True Dry studio microphone recordings."
+        }
+      },
+      "timbreShiftAudit": {
+        "prefixExact": true,
+        "suffixExact": true,
+        "backingPreservedExact": true,
+        "backingMaxDiff": 1e-07,
+        "peakVocalTrimDb": 0.0,
+        "medianF0BeforeHz": 227.77,
+        "medianF0AfterHz": 227.74,
+        "realizedMedianPitchShiftSemitones": -0.0,
+        "audioIntegrity": "PASS",
+        "honestVocalAsset": {
+          "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/v000_root/master.wav",
+          "instrumentalBed": null,
+          "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_28ec2f50df/old_vocal_phrase.wav",
+          "addedVocalFxReturn": null,
+          "processedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_28ec2f50df/new_vocal_phrase.wav",
+          "finalMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_28ec2f50df/master.wav",
+          "vocalDrynessStatus": "SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY",
+          "separationModel": "htdemucs_6s",
+          "honestLimitationNote": "Vocals separated by htdemucs_6s retain baked-in reverb/room ambience from the native YuE2 full mix and MUST NOT be misrepresented as 100% True Dry studio microphone recordings."
+        },
+        "timbreBackend": "signalsmith_formant_elastic",
+        "formantFactor": 0.92,
+        "mfccTimbreCosineVsOriginal": 0.9992
+      },
+      "timingShiftAudit": {
+        "prefixExact": true,
+        "suffixExact": true,
+        "backingPreservedExact": true,
+        "backingMaxDiff": 1e-07,
+        "peakVocalTrimDb": 1.619,
+        "medianF0BeforeHz": 227.34,
+        "medianF0AfterHz": 227.17,
+        "realizedMedianPitchShiftSemitones": -0.01,
+        "audioIntegrity": "PASS",
+        "honestVocalAsset": {
+          "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/v000_root/master.wav",
+          "instrumentalBed": null,
+          "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_93e457a2b0/old_vocal_phrase.wav",
+          "addedVocalFxReturn": null,
+          "processedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_93e457a2b0/new_vocal_phrase.wav",
+          "finalMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_93e457a2b0/master.wav",
+          "vocalDrynessStatus": "SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY",
+          "separationModel": "htdemucs_6s",
+          "honestLimitationNote": "Vocals separated by htdemucs_6s retain baked-in reverb/room ambience from the native YuE2 full mix and MUST NOT be misrepresented as 100% True Dry studio microphone recordings."
+        }
+      },
+      "resingAudit": {
+        "prefixExact": true,
+        "suffixExact": true,
+        "backingPreservedExact": true,
+        "backingMaxDiff": 1e-07,
+        "peakVocalTrimDb": 2.498,
+        "medianF0BeforeHz": 212.54,
+        "medianF0AfterHz": 350.6,
+        "realizedMedianPitchShiftSemitones": 8.66,
+        "audioIntegrity": "PASS",
+        "honestVocalAsset": {
+          "nativeFullMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/v000_root/master.wav",
+          "instrumentalBed": null,
+          "separatedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_1885482392/old_vocal_phrase.wav",
+          "addedVocalFxReturn": null,
+          "processedVocal": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_1885482392/new_vocal_phrase.wav",
+          "finalMix": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/versions/voc_1885482392/master.wav",
+          "vocalDrynessStatus": "SEPARATED_FROM_FULL_MIX_NOT_TRUE_DRY",
+          "separationModel": "htdemucs_6s",
+          "honestLimitationNote": "Vocals separated by htdemucs_6s retain baked-in reverb/room ambience from the native YuE2 full mix and MUST NOT be misrepresented as 100% True Dry studio microphone recordings."
+        }
+      },
+      "verificationsPassed": true,
+      "auditionClips": [
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/audition/A0_before_original_4m18_4m28.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/audition/A1_after_rising_melody_prosody_4m18_4m28.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/audition/A2_after_decoupled_timbre_shift_4m18_4m28.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/audition/A3_after_phrase_resing_4m18_4m28.wav"
+      ],
+      "jobReport": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_A_December_Table/project/job_report_test_a_december_table.json"
+    },
+    "TEST_B": {
+      "test": "TEST_B_Kieru_Yume",
+      "elapsedSec": 13.8,
+      "spotABreathResult": {
+        "versionId": "phr_e7af79fd92",
+        "masterWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/project/versions/phr_e7af79fd92/master.wav",
+        "controlCapability": "EXACT",
+        "executionMode": "deterministic_edit",
+        "insertedRestSec": 1.6094,
+        "prefixExact": true,
+        "suffixExact": true,
+        "spliceAudit": {
+          "boundariesAudited": 3,
+          "baselineNaturalDownbeatDb": -1.0,
+          "failingBoundaryCount": 1,
+          "verdict": "FAIL",
+          "boundaries": [
+            {
+              "sample": 9141840,
+              "timeSec": 190.455,
+              "attackVsPostDb": 15.38,
+              "dipVsBaselineDb": 16.38,
+              "preDb": -16.65,
+              "postDb": -32.84,
+              "silenceGap": false,
+              "doubleAttack": false,
+              "vocalCut": false,
+              "passed": true,
+              "issues": []
+            },
+            {
+              "sample": 9144000,
+              "timeSec": 190.5,
+              "attackVsPostDb": -4.95,
+              "dipVsBaselineDb": -3.95,
+              "preDb": -20.67,
+              "postDb": -31.79,
+              "silenceGap": false,
+              "doubleAttack": false,
+              "vocalCut": false,
+              "passed": true,
+              "issues": []
+            },
+            {
+              "sample": 9221253,
+              "timeSec": 192.109,
+              "attackVsPostDb": -14.4,
+              "dipVsBaselineDb": -13.4,
+              "preDb": -37.03,
+              "postDb": -20.64,
+              "silenceGap": false,
+              "doubleAttack": false,
+              "vocalCut": false,
+              "passed": false,
+              "issues": [
+                "Downbeat attack dip (-14.40 dB vs baseline -1.00 dB) — indicates empty-timeline crossfade chopping beat-1 attack."
+              ]
+            }
+          ]
+        }
+      },
+      "spotBFillResult": {
+        "versionId": "trans_9b654cc8d1",
+        "masterWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/project/versions/trans_9b654cc8d1/master.wav",
+        "controlCapability": "EXACT",
+        "executionMode": "deterministic_edit",
+        "insertedTotalSec": 3.4094,
+        "prefixExact": true,
+        "suffixExact": true,
+        "fillAudit": {
+          "verdict": "FAIL",
+          "preDb": -26.04,
+          "fillDb": -15.75,
+          "postDb": -14.91,
+          "deltaDb": 10.29,
+          "lowBandDeltaDb": 9.77,
+          "hiFreqDeltaDb": 11.97,
+          "issues": [
+            "FILL_TIMBRE_MISMATCH: High-frequency brightness jumped +11.97 dB (> +3.5 dB — likely bright external sample mismatched to band kit)."
+          ]
+        },
+        "spliceAudit": {
+          "boundariesAudited": 3,
+          "baselineNaturalDownbeatDb": -1.0,
+          "failingBoundaryCount": 1,
+          "verdict": "FAIL",
+          "boundaries": [
+            {
+              "sample": 12067680,
+              "timeSec": 251.41,
+              "attackVsPostDb": 13.9,
+              "dipVsBaselineDb": 14.9,
+              "preDb": -17.45,
+              "postDb": -33.56,
+              "silenceGap": false,
+              "doubleAttack": false,
+              "vocalCut": false,
+              "passed": true,
+              "issues": []
+            },
+            {
+              "sample": 12146853,
+              "timeSec": 253.059,
+              "attackVsPostDb": -23.2,
+              "dipVsBaselineDb": -22.2,
+              "preDb": -38.43,
+              "postDb": -12.32,
+              "silenceGap": false,
+              "doubleAttack": false,
+              "vocalCut": false,
+              "passed": false,
+              "issues": [
+                "Downbeat attack dip (-23.20 dB vs baseline -1.00 dB) — indicates empty-timeline crossfade chopping beat-1 attack."
+              ]
+            },
+            {
+              "sample": 12233253,
+              "timeSec": 254.859,
+              "attackVsPostDb": -4.28,
+              "dipVsBaselineDb": -3.28,
+              "preDb": -16.65,
+              "postDb": -14.15,
+              "silenceGap": false,
+              "doubleAttack": false,
+              "vocalCut": false,
+              "passed": true,
+              "issues": []
+            }
+          ]
+        }
+      },
+      "verificationsPassed": true,
+      "evaluation": "PASS",
+      "auditionClips": [
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/audition/B0_before_spotA_pre2_186_198.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/audition/B1_after_spotA_breath_186_200.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/audition/B2_before_spotB_bridge_245_258.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/audition/B3_after_spotB_breath_fill_247_262.wav"
+      ],
+      "jobReport": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_B_Kieru_Yume/project/job_report_test_b_kieru_yume.json"
+    },
+    "TEST_C": {
+      "test": "TEST_C_After_Hours",
+      "elapsedSec": 57.2,
+      "cfgModeVerified": "score_contrastive",
+      "arContextLimitVerified": 300,
+      "arContextFramesUsed": 300,
+      "beatAlignedJoinFilterVerified": true,
+      "chosenFrames": 222,
+      "joinScore": -5.665108,
+      "naturalJoinScore": -3.4666877,
+      "f2PrefixSampleExact": true,
+      "suffixSampleExact": true,
+      "overlapCorr": [
+        1.0,
+        1.0
+      ],
+      "verificationVerdict": "PASS",
+      "technicalVerdict": "PASS",
+      "preferenceScore": 0.6167,
+      "auditionClips": [
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_C_After_Hours/audition/C0_before_F2_full_35s.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_C_After_Hours/audition/C1_after_upgraded_yue_edit_score_contrastive_35s.wav"
+      ],
+      "jobReport": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_C_After_Hours/project/job_report_test_c_after_hours.json"
+    },
+    "TEST_D": {
+      "test": "TEST_D_Unseen_New_Song",
+      "elapsedSec": 278.21,
+      "generatedRootSha256": "b37d3710ed569d469574573baac16b237f507b57a6671da10f5cfacefa3b04b2",
+      "recomposeReport": {
+        "cfgMode": "score_guided",
+        "arContextFrames": 250,
+        "beatAlignedJoin": true,
+        "prefixExact": true,
+        "suffixExact": true
+      },
+      "energyDeltaDb": 1.64,
+      "phraseRestInsertedSec": 0.6606,
+      "verificationsPassed": false,
+      "rollbackRestoredRootExact": true,
+      "evaluationTechnical": "FAIL",
+      "auditionClips": [
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_D_Unseen_New_Song/audition/D0_generated_root_36s.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_D_Unseen_New_Song/audition/D1_after_selective_metal_recompose_36s.wav",
+        "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_D_Unseen_New_Song/audition/D2_after_energy_and_breath_edit_37s.wav"
+      ],
+      "jobReport": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Phase08_Controllable_Engine/TEST_D_Unseen_New_Song/project/job_report_test_d_unseen_new_song.json"
+    }
+  }
+}

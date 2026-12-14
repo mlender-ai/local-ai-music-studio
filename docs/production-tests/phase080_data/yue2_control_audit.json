@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "phase08.yue2_control_audit.v1",
+  "compiledNativeExtensions": {
+    "scoreGuidedCfg": true,
+    "scoreContrastiveCfg": true,
+    "arContextLimitSlidingWindow": true,
+    "beatAlignedAllowedCountsJoin": true,
+    "narWindowedRepaint": true,
+    "binaryExists": true,
+    "binaryPath": "/Users/cocteau/.gemini/antigravity/scratch/yue2cpp_edit/build/yue-edit"
+  },
+  "summaryCounts": {
+    "stockYue2": {
+      "STOCHASTIC": 6,
+      "CONDITIONAL": 3
+    },
+    "upgradedYueEdit": {
+      "CONDITIONAL": 9
+    },
+    "fullPhase08Engine": {
+      "EXACT": 4,
+      "CONDITIONAL": 5
+    }
+  },
+  "controls": [
+    {
+      "parameter": "specific_melody",
+      "stockYue2Level": "STOCHASTIC",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "EXACT",
+      "sourceEvidence": "prompt.h:113 copies identical abc_ids into uncond stream -> CFG cancels ABC edits; AR samples 25Hz full-mix tokens stochastically.",
+      "upgradedMechanism": "yue-edit cfg_mode='score_guided'/'score_contrastive' amplifies ABC note tokens directly in AR logits; VocalControlEngine provides EXACT deterministic formant-preserving pitch-contour editing over unchanged backing.",
+      "honestBoundary": "Inside YuE2 AR alone, exact note-for-note melody obedience remains CONDITIONAL (stronger with score_contrastive CFG, never 100% exact). EXACT single-line vocal pitch editing is achieved by VocalControlEngine deterministic F0 warping."
+    },
+    {
+      "parameter": "note_duration",
+      "stockYue2Level": "STOCHASTIC",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "EXACT",
+      "sourceEvidence": "sampling.h:186 draws 25Hz codec tokens one frame at a time with no explicit duration/phoneme clock.",
+      "upgradedMechanism": "yue-edit allowed_counts enforces exact beat-aligned phrase duration in frames; VocalControlEngine vowel-weighted elastic clockmap edits individual syllable/note durations with sample precision.",
+      "honestBoundary": "YuE2 AR cannot guarantee exact millisecond durations per individual note. Exact per-note duration edits on existing vocals require VocalControlEngine elastic time-warping."
+    },
+    {
+      "parameter": "chord_progression",
+      "stockYue2Level": "CONDITIONAL",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "CONDITIONAL",
+      "sourceEvidence": "prompt.h:69 cot='full' with quoted chords (\"Em9\") in ABC guides harmony; cot='off' silently drops ABC.",
+      "upgradedMechanism": "Automatic cot='full' enforcement when ABC is present + cfg_mode='score_guided'/'score_contrastive' prevents CFG cancellation of chord edits + HarmonicContext gate verifies bar-by-bar compliance.",
+      "honestBoundary": "Chord compliance is strong (~80-95% in cot='full' + score_guided) but remains CONDITIONAL, especially during rapid non-diatonic modulations; always verified post-hoc by bar-level chroma audit."
+    },
+    {
+      "parameter": "rhythm_and_meter",
+      "stockYue2Level": "CONDITIONAL",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "EXACT",
+      "sourceEvidence": "YuE2 drifts 0.65-2.7% from nominal BPM; stock score_joins() searches arbitrary +-50 frames breaking beat phase.",
+      "upgradedMechanism": "yue-edit allowed_counts restricts join frame counts strictly to beat/half-bar/bar multiples; Signalsmith Stretch micro-alignment (+-1% guard) and CoordinateMapper lock beat grids deterministically.",
+      "honestBoundary": "AR generation still exhibits natural micro-tempo drift (~1%); exact beat-phase preservation across edits is enforced by allowed_counts join filtering + BeatMap alignment."
+    },
+    {
+      "parameter": "lyric_placement",
+      "stockYue2Level": "STOCHASTIC",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "CONDITIONAL",
+      "sourceEvidence": "prompt.h:74 passes lyrics as unstructured BPE text before <abc>; no frame-to-word cross-attention alignment.",
+      "upgradedMechanism": "Exact bar-aligned prefix matching + syllable/mora density pre-check + VocalControlEngine onset shifting for existing sung phrases.",
+      "honestBoundary": "For brand-new YuE2 singing, exact beat-level word start remains CONDITIONAL/STOCHASTIC; for existing sung vocals, VocalControlEngine provides EXACT onset/offset timing control."
+    },
+    {
+      "parameter": "instrument_entry_and_exit",
+      "stockYue2Level": "STOCHASTIC",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "CONDITIONAL",
+      "sourceEvidence": "Entangled full-mix 25Hz tokens; >60s prior context causes arrangement inertia suppressing new instrument entries.",
+      "upgradedMechanism": "yue-edit ar_context_limit trims AR history to 12-25s before target bars while keeping full held latents for NAR RePaint, plus sanitized single-line V:Ins and optional stem-extracted differential insertion.",
+      "honestBoundary": "YuE2 cannot generate a truly isolated single instrument inside the model without full-mix entanglement. Isolated single-instrument removal/addition remains UNSUPPORTED natively and CONDITIONAL via Demucs+bleed gate."
+    },
+    {
+      "parameter": "vocal_entry_and_exit",
+      "stockYue2Level": "STOCHASTIC",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "EXACT",
+      "sourceEvidence": "Section tags ([instrumental], [solo]) and V:Vocal rests z4 steer vocal presence probabilistically.",
+      "upgradedMechanism": "Explicit V:Vocal rest spans + ar_context_limit + VocalControlEngine exact phrase gating/shifting and original-audio breath insertion.",
+      "honestBoundary": "Suppressing ad-lib hums in YuE2 AR is CONDITIONAL (verified post-hoc via vocal RMS); muting/shifting/shaping vocal entry & exit on existing tracks is EXACT via VocalControlEngine."
+    },
+    {
+      "parameter": "section_energy",
+      "stockYue2Level": "STOCHASTIC",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "CONDITIONAL",
+      "sourceEvidence": "Long AR context dampens requested dynamic lifts; NAR obeys AR semantic token density.",
+      "upgradedMechanism": "ar_context_limit + score_guided CFG + positive-only energy prompts for arrangement lifts, plus non-destructive stem-balanced dynamic shaping when preserving original takes.",
+      "honestBoundary": "Macroscopic energy trajectory is CONDITIONAL in YuE2 (measured via activeDynamicSpanDb & section RMS delta); relative stem/mix level shaping is EXACT."
+    },
+    {
+      "parameter": "vocal_timbre_continuity",
+      "stockYue2Level": "CONDITIONAL",
+      "upgradedYueEditLevel": "CONDITIONAL",
+      "fullEngineLevel": "CONDITIONAL",
+      "sourceEvidence": "AR KV cache preserves singer identity across continuations; NAR RePaint holds untouched latents bit-exact.",
+      "upgradedMechanism": "Prior-context KV conditioning + NAR RePaint held-latent clamping + MFCC timbre continuity gate (>=0.88) + decoupled VocalControlEngine formant & CPU bit-accurate SVC timbre transfer.",
+      "honestBoundary": "Keeping the exact same singer during untouched regions is EXACT (sample-exact splice); maintaining identical singer across a newly generated retake or decoupled timbre swap is CONDITIONAL and gated by MFCC + SNR checks."
+    }
+  ],
+  "structuralUnsupportedInYue2": [
+    "true_isolated_single_instrument_neural_generation (entangled 25Hz full-mix codec stream)",
+    "exact_frame_level_phoneme_or_pitch_conditioning_inside_yue2_ar (no F0/phoneme cross-attention)",
+    "external_wav_audio_prompt_conditioning_locally (AudioTokenizer/MERT GGUF not installed)"
+  ]
+}
