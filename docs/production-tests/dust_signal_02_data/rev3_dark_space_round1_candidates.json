@@ -1,0 +1,95 @@
+[
+  {
+    "slot": "A",
+    "runId": "ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101_norm48k.wav",
+    "durationSec": 59.999,
+    "bpm": 112.35,
+    "audioIntegrity": "PASS",
+    "drumsBy10sDb": {
+      "0_10s": -88.38,
+      "10_20s": -88.01,
+      "20_30s": -82.4,
+      "30_40s": -21.71,
+      "40_50s": -18.54,
+      "50_59s": -18.87
+    },
+    "demucsFullDb": {
+      "drums": -22.45,
+      "bass": -18.31,
+      "guitar": -85.47,
+      "piano": -29.74,
+      "other": -23.43,
+      "vocals": -86.11
+    },
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_s1/ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101_full60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 7101,
+    "stylePrompt": "Pure instrumental dark atmospheric sci-fi strategy game soundtrack, 118 bpm, C minor, cold vast hollow outer space void and dark 1990s ambient industrial electronic breakbeat, deep cavernous sub-bass drone and echoing cold metallic FM digital synth bells ringing across dark empty space, locking tightly into a tense hypnotic syncopated electronic drum beat with crisp mechanical snare, distant echoing hi-hats, and deep brooding analog synth bassline, sparse haunting 1990s Roland digital synthesizer keyboard lead and dark glassy synth plucks with wide spacious reverb and empty negative space, bleak melancholic dark minor chord progression, cold lonely interstellar atmosphere, dark cinematic studio production"
+  },
+  {
+    "slot": "B",
+    "runId": "ov02_rev3_B1_bleak_space_synthbrass_Em_cfg155_s7102",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B1_bleak_space_synthbrass_Em_cfg155_s7102.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B1_bleak_space_synthbrass_Em_cfg155_s7102_norm48k.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "audioIntegrity": "PASS",
+    "drumsBy10sDb": {
+      "0_10s": -71.44,
+      "10_20s": -62.9,
+      "20_30s": -38.96,
+      "30_40s": -23.72,
+      "40_50s": -14.47,
+      "50_59s": -17.22
+    },
+    "demucsFullDb": {
+      "drums": -19.99,
+      "bass": -19.83,
+      "guitar": -48.94,
+      "piano": -54.89,
+      "other": -35.5,
+      "vocals": -32.65
+    },
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_s1/ov02_rev3_B1_bleak_space_synthbrass_Em_cfg155_s7102_full60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.55,
+    "seed": 7102,
+    "stylePrompt": "Pure instrumental dark futuristic 1990s sci-fi military strategy soundtrack, 120 bpm, E minor, cold bleak deep-space atmosphere fused with dark industrial electronic breakbeat and brooding analog synthesizers, deep resonant pulsing synth bass and crisp mechanical syncopated electronic drums with echoing metallic percussion, sparse haunting cold digital synthesizer keyboard melody and dark subtle arpeggiated synth pulse answering slow ominous low synthetic brass swells echoing through vast empty space, bleak dark minor harmony, tense tactical solitude in deep orbit, wide dark reverb and crisp studio production"
+  },
+  {
+    "slot": "C",
+    "runId": "ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103_norm48k.wav",
+    "durationSec": 59.999,
+    "bpm": 117.45,
+    "audioIntegrity": "PASS",
+    "drumsBy10sDb": {
+      "0_10s": -51.29,
+      "10_20s": -54.32,
+      "20_30s": -21.61,
+      "30_40s": -17.69,
+      "40_50s": -18.19,
+      "50_59s": -18.39
+    },
+    "demucsFullDb": {
+      "drums": -20.39,
+      "bass": -17.27,
+      "guitar": -71.28,
+      "piano": -70.84,
+      "other": -25.74,
+      "vocals": -71.25
+    },
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_s1/ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103_full60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 7103,
+    "stylePrompt": "Pure instrumental dark bleak deep-space sci-fi real-time strategy game soundtrack, 120 bpm, D minor Dorian, dark cold outer space emptiness with tight syncopated 1990s electronic breakbeat percussion, deep sub-heavy analog synth bass, and sparse echoing cold metallic Yamaha FM digital keyboard motifs with wide hollow reverb, slowly joined in the distance by deep somber low French horns and dark brooding low contrabass sustain anchoring the vast lonely scale of space, haunting minimal dark minor modal chord progression, tense cold futuristic military atmosphere, dark spacious studio mix"
+  }
+]

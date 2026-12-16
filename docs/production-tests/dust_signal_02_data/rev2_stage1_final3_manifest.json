@@ -39,7 +39,7 @@
     "sha256": "0d4e2652498b7c58c8c1d0e284edebb709a044e9d0a7d828fffa12877450c946",
     "description": "Pure 1990s sci-fi RTS electronic keyboard lead + moving analog synth bass + punchy syncopated electronic breakbeat drums (no orchestra)",
     "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_final3/Orbital_Vanguard_Rev2_Candidate_A.mp3",
-    "status": "AWAITING_USER_SELECTION"
+    "status": "USER_REJECTED_WEIRD_CHORDS_LACKING_DARK_HOLLOW_SPACE"
   },
   {
     "candidate": "B",
@@ -81,7 +81,7 @@
     "sha256": "32df1c376962959ac4378026afc384a688c51660fbf47fdf76146df236f4593d",
     "description": "Dark 1990s industrial electronic breakbeat + gritty resonant analog/FM synth keyboard lead trading sharp call-and-response with punchy synth brass",
     "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_final3/Orbital_Vanguard_Rev2_Candidate_B.mp3",
-    "status": "AWAITING_USER_SELECTION"
+    "status": "USER_REJECTED_WEIRD_CHORDS_LACKING_DARK_HOLLOW_SPACE"
   },
   {
     "candidate": "C",
@@ -123,6 +123,6 @@
     "sha256": "02c28a17de257fdf4c10d2defae83222ff515e947218f0d0a34fdb20af84e1bc",
     "description": "Dark 1990s electronic RTS keyboard lead + syncopated breakbeat drums + synth bass with restrained heroic French horn and low string accompaniment",
     "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_final3/Orbital_Vanguard_Rev2_Candidate_C.mp3",
-    "status": "AWAITING_USER_SELECTION"
+    "status": "USER_REJECTED_WEIRD_CHORDS_LACKING_DARK_HOLLOW_SPACE"
   }
 ]

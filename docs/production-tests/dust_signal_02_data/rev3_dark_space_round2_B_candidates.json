@@ -1,0 +1,64 @@
+[
+  {
+    "slot": "B",
+    "runId": "ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201_norm48k.wav",
+    "durationSec": 59.999,
+    "bpm": 95.7,
+    "audioIntegrity": "PASS",
+    "drumsBy10sDb": {
+      "0_10s": -68.78,
+      "10_20s": -38.13,
+      "20_30s": -33.78,
+      "30_40s": -32.5,
+      "40_50s": -31.66,
+      "50_59s": -30.71
+    },
+    "demucsFullDb": {
+      "drums": -33.44,
+      "bass": -30.42,
+      "guitar": -42.26,
+      "piano": -30.74,
+      "other": -25.61,
+      "vocals": -80.11
+    },
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_s1/ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201_full60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 7201,
+    "stylePrompt": "Pure instrumental dark atmospheric 1990s sci-fi real-time strategy game soundtrack, 120 bpm, E minor, cold vast hollow outer space emptiness fused with dark industrial breakbeat drums and brooding analog synthesizers, opening with deep dark analog sub-bass pad and cold echoing metallic digital synth pings across empty space, building quickly into a tense syncopated 1990s breakbeat electronic drum groove with crisp mechanical backbeat snare, tight syncopated kick, metallic hi-hats, and gritty pulsing analog synth bass, prominent cold expressive 1990s digital synthesizer keyboard lead and dark FM plucks trading stark minimal phrases with deep ominous synthetic brass chords and heavy low brass hits echoing through dark empty space, dark minimal minor modal progression, cold futuristic space warfare mood, spacious dark studio production"
+  },
+  {
+    "slot": "B",
+    "runId": "ov02_rev3_B3_hollow_space_breakbeat_horn_Fm_cfg155_s7202",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B3_hollow_space_breakbeat_horn_Fm_cfg155_s7202.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B3_hollow_space_breakbeat_horn_Fm_cfg155_s7202_norm48k.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "audioIntegrity": "PASS",
+    "drumsBy10sDb": {
+      "0_10s": -77.45,
+      "10_20s": -74.16,
+      "20_30s": -77.73,
+      "30_40s": -19.85,
+      "40_50s": -16.65,
+      "50_59s": -16.67
+    },
+    "demucsFullDb": {
+      "drums": -20.45,
+      "bass": -26.01,
+      "guitar": -51.7,
+      "piano": -77.47,
+      "other": -23.54,
+      "vocals": -37.37
+    },
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_s1/ov02_rev3_B3_hollow_space_breakbeat_horn_Fm_cfg155_s7202_full60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.55,
+    "seed": 7202,
+    "stylePrompt": "Pure instrumental dark hollow deep-space sci-fi strategy soundtrack, 122 bpm, F minor, vast cold interstellar void and dark 1990s sci-fi workstation electronica with syncopated military breakbeat percussion, deep cavernous analog synthesizer drone, resonant dark moving synth bassline, and punchy dry syncopated electronic drums with crisp snare and mechanical percussion fills, haunting sparse cold metallic Yamaha FM keyboard melody and subtle dark arpeggiated digital plucks accompanied by deep brooding low synth-brass swells and dark distant French horn chords across empty outer space, cold melancholic dark minor chords with wide negative space, dark cinematic studio mix"
+  }
+]

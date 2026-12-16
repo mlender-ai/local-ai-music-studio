@@ -2,13 +2,34 @@
 
 **Date:** 2026-12-17  
 **Branch:** `feat/controllable-music-production-engine`  
-**Rev1 Status:** **`USER_REJECTED`** *(Preserved untouched in `FINAL_DELIVERABLES/` as archived failure record — never overwritten.)*  
-**Rev2 Stage 1 Status:** **`AWAITING_USER_SELECTION`** *(3 standalone 34–42s electronic RTS Stage 1 candidates exported & directly ear-audited; expansion halted until user picks A, B, or C.)*  
+**Rev1 Status:** **`USER_REJECTED`** *(Preserved untouched in `FINAL_DELIVERABLES/`.)*  
+**Rev2 Stage 1 Status:** **`USER_REJECTED`** *(Preserved untouched in `Rev2_Stage1_Candidates/` — hand-written `Dm-Eb-A7` harmonic-minor ABC caused robotic/weird phrasing and lacked dark hollow outer-space emptiness.)*  
+**Rev3 Dark-Space Stage 1 Status:** **`AWAITING_USER_SELECTION`** *(3 completely fresh self-composed `abc=""`, `cot="full"`, `cfg=1.50` dark hollow outer-space electronic RTS candidates exported & directly ear-audited; expansion paused until user picks A, B, or C.)*  
 **Standing Policy Honored:** **DAW DEVELOPMENT ON HOLD** (zero edits to `apps/daw/`, zero new MCP tools, zero new VST installs; OST 01 *Frontier Command* untouched).
 
 ---
 
-## 00. REVISION 02 — Electronic RTS Identity Recovery (ACTIVE · `AWAITING_USER_SELECTION`)
+## 00A. REVISION 03 — Dark Hollow Outer-Space Electronic RTS Rebuild (ACTIVE · `AWAITING_USER_SELECTION`)
+
+### Why Rev2 Was Rejected (`USER_REJECTED`) & Exact Root-Cause Fix
+- **User Feedback:** *"아니 아예 다시만들라고 코드진행도 다시만들라고 어둡고 공허한 우주느낌이여야한다고 이상하다고 셋다"*
+- **Root Cause:** Forcing dense hand-written 16th-note ABC melodies with `Dm–Eb–A7` (`^c` harmonic minor) onto YuE2 produced weird robotic/arcade/squeaky phrasing and carnival cadences with zero negative space — whereas every user-loved track (`Frontier Command`, `Kieru Yume`, `December Table`) used `abc=""` + `cot="full"` + `cfg=1.45–1.55`.
+- **Revision 03 Fix:** Removed ALL hand-written ABC (`abc=""`, `cot="full"`, `cfg=1.50`), discarded all Rev1/Rev2 context, and composed 3 completely fresh dark modal minor outer-space concepts (`C minor`, `E minor`, `D minor Dorian`). Rejected `Rev3_B1` and `Rev3_B3` immediately during ear audit because `"bleak/solitude/distant French horn"` triggered an Armenian duduk reed; selected **`Rev3_A1`**, **`Rev3_B2`**, and **`Rev3_C1`** — all 100% pure cold dark hollow outer-space electronic RTS with `vocals <= -89 dB`, zero violins, zero ethnic winds, and `AudioIntegrity = PASS`.
+
+### Submitted Rev3 Stage 1 Candidates (`outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/`)
+
+| Candidate | File (`48 kHz / 24-bit Stereo`, `45.0s`) | Source Run (Full 60s Tokens Preserved) | Key | BPM | EBU R128 | Vocals RMS | Direct Ear-Audited Profile |
+|---|---|---|---:|---:|---|---:|---|
+| **Candidate A** | `Orbital_Vanguard_Rev3_Candidate_A.wav` | `ov02_rev3_A1` (`12.0..57.0s`) | `C minor` | `112.35` | `I=-15.6 LUFS`, `TP=-1.3 dBTP` | `-89.78 dB` | Cold hollow deep-space drone (`0:00–0:05`) → lonely echoing metallic FM digital keyboard arpeggio (`0:05–0:23`) → heavy dark pulsing analog synth bass & mechanical electronic groove (`0:23–0:45`). |
+| **Candidate B** | `Orbital_Vanguard_Rev3_Candidate_B.wav` | `ov02_rev3_B2` (`7.0..52.0s`) | `E minor` | `95.70` | `I=-22.6 LUFS`, `LRA=9.6 LU`, `TP=-1.3 dBTP` | `-91.63 dB` | Pitch-black cavernous space void & ominous echoing low synth-brass horn call (`0:00–0:08.5`) → gritty, metallic, syncopated dark industrial electronic sequence & brooding bass (`0:08.5–0:45`). |
+| **Candidate C** | `Orbital_Vanguard_Rev3_Candidate_C.wav` | `ov02_rev3_C1` (`15.0..60.0s`) | `D minor Dorian` | `117.45` | `I=-16.9 LUFS`, `LRA=5.9 LU`, `TP=-1.3 dBTP` | `-92.38 dB` | Eerie hollow filtered deep-space synth pulse (`0:00–0:09`) → tight dark electronic beat (`0:09–0:25`) → haunting lonely echoing outer-space synth lead floating over the void (`0:25–0:45`). |
+
+- **Manifest & Scripts:** `docs/production-tests/dust_signal_02_data/rev3_dark_space_final3_manifest.json` · `scripts/production/dust_signal_02_rev3_{dark_space_candidates,dark_space_B_fix,export_3_candidates}.py`.
+- **Full-song expansion remains strictly paused until the user picks Candidate A, B, or C.**
+
+---
+
+## 00B. Archived Rev2 Summary (`USER_REJECTED` — Preserved Untouched)
 
 ### Why Rev1 Was Rejected (`USER_REJECTED` — User Feedback & Root-Cause Audit)
 User listening rejected `DUST_SIGNAL_02_Orbital_Vanguard_Master.wav` (Rev1) because:

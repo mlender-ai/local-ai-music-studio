@@ -47,13 +47,13 @@
     - `DUST_SIGNAL_01_Frontier_Command_Loop.wav` (`4:29.851`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-3.0 dBTP`, `deltaRatio=0.133`)
     - `DUST_SIGNAL_01_Frontier_Command_Loop.ogg` (`6.38 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-2.8 dBTP`, decoded `deltaRatio=0.335`)
     - `stems_demucs_separated/DUST_SIGNAL_01_Stem_{Drums,Bass,ElectricGuitar_Combined,OrchestraAndSynth}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
-- **Latest Original Game OST Deliverable — DUST SIGNAL 02: *Orbital Vanguard* (Rev1 = `USER_REJECTED` archived untouched; Rev2 Stage 1 = `AWAITING_USER_SELECTION` in `outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/`):**
-  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_02_ORBITAL_VANGUARD_REPORT.md` · `docs/production-tests/dust_signal_02_data/{dust_signal_02_orbital_vanguard_audit [USER_REJECTED],rev2_stage1_round1_candidates,rev2_stage1_round2_candidates,rev2_stage1_round3_dark_rts_candidates,rev2_stage1_round3_A_fix,rev2_stage1_final3_manifest}.json`
-  - **Rev2 Stage 1 Reproducible Scripts:** `scripts/production/dust_signal_02_rev2_{stage1_candidates,stage1_round2,stage1_round3_dark_rts,stage1_A_fix,export_3_candidates}.py`
-  - **3 Submitted 34–42s Electronic RTS Candidates (`48 kHz / 24-bit Stereo`, `123.05 BPM`, `-15.0 LUFS-I`, full tokens/latents preserved in `Rev2_Stage1_Candidates/raw_takes/` for post-approval continuation — DO NOT expand before user selects one!):**
-    - `Orbital_Vanguard_Rev2_Candidate_A.wav` (`34.08s`, `ov02_rev2_A4b` — pure 90s FM/digital keyboard lead + moving synth bass + crisp syncopated breakbeat at `0:07.4`)
-    - `Orbital_Vanguard_Rev2_Candidate_B.wav` (`42.00s`, `ov02_rev2_B3` — dark gritty 90s industrial breakbeat + squelchy resonant synth lead + bold synth-brass call-and-response)
-    - `Orbital_Vanguard_Rev2_Candidate_C.wav` (`42.00s`, `ov02_rev2_C3` — dark 90s electronic RTS keyboard/synth-brass lead + tight breakbeat at `0:07.8` + restrained heroic French horn & low string backing).
+- **Latest Original Game OST Deliverable — DUST SIGNAL 02: *Orbital Vanguard* (Rev1 & Rev2 = `USER_REJECTED` archived untouched; Rev3 Dark-Space Stage 1 = `AWAITING_USER_SELECTION` in `outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/`):**
+  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_02_ORBITAL_VANGUARD_REPORT.md` · `docs/production-tests/dust_signal_02_data/{rev3_dark_space_round1_candidates,rev3_dark_space_round2_B_candidates,rev3_dark_space_final3_manifest}.json`
+  - **Rev3 Stage 1 Reproducible Scripts:** `scripts/production/dust_signal_02_rev3_{dark_space_candidates,dark_space_B_fix,export_3_candidates}.py`
+  - **3 Submitted 45s Dark Hollow Outer-Space RTS Candidates (`48 kHz / 24-bit Stereo`, `abc=""`, `cot="full"`, `cfg=1.50`, zero vocals `-89.8..-92.4 dB`, full 60s tokens/latents preserved in `Rev3_DarkSpace_Candidates/raw_takes/` — DO NOT expand before user selects one!):**
+    - `Orbital_Vanguard_Rev3_Candidate_A.wav` (`45.0s`, `C minor`, `ov02_rev3_A1` — cold hollow space drone → echoing metallic FM keyboard arpeggio → dark pulsing analog synth bass & mechanical groove)
+    - `Orbital_Vanguard_Rev3_Candidate_B.wav` (`45.0s`, `E minor`, `ov02_rev3_B2` — pitch-black space void & ominous low synth-brass swell → gritty syncopated metallic industrial electronic sequence)
+    - `Orbital_Vanguard_Rev3_Candidate_C.wav` (`45.0s`, `D minor Dorian`, `ov02_rev3_C1` — hollow space synth pulse → tight dark electronic beat at `0:09` → haunting lonely outer-space synth lead).
 
 ---
 

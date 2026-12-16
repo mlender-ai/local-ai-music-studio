@@ -1,0 +1,110 @@
+[
+  {
+    "candidate": "A",
+    "fileName": "Orbital_Vanguard_Rev3_Candidate_A.wav",
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/Orbital_Vanguard_Rev3_Candidate_A.wav",
+    "sourceRunId": "ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101",
+    "sourceFull60sWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101.wav",
+    "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101_tokens.csv",
+    "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_A1_void_space_keys_breakbeat_Cm_cfg150_s7101_latents.vae",
+    "key": "C minor",
+    "trimRangeSec": [
+      12.0,
+      57.0
+    ],
+    "durationSec": 45.0,
+    "sizeMb": 12.36,
+    "bpm": 112.35,
+    "ebuR128": {
+      "integratedLufs": -15.6,
+      "lraLu": 2.5,
+      "truePeakDbtp": -1.3
+    },
+    "audioIntegrity": "PASS",
+    "demucsFullDb": {
+      "drums": -23.04,
+      "bass": -19.91,
+      "guitar": -88.43,
+      "piano": -30.2,
+      "other": -25.36,
+      "vocals": -89.78
+    },
+    "zeroVocalClean": true,
+    "sha256": "a033b5acd1cd6fab021cae5e667080c8a236afaa8b310ddc8a59141f3ae280ad",
+    "description": "Cold hollow deep-space drone opening into lonely echoing metallic digital keyboard arpeggios and a heavy pulsing dark analog synth bass & electronic groove (C minor, zero vocals)",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_final3/Orbital_Vanguard_Rev3_Candidate_A.mp3",
+    "status": "AWAITING_USER_SELECTION"
+  },
+  {
+    "candidate": "B",
+    "fileName": "Orbital_Vanguard_Rev3_Candidate_B.wav",
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/Orbital_Vanguard_Rev3_Candidate_B.wav",
+    "sourceRunId": "ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201",
+    "sourceFull60sWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201.wav",
+    "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201_tokens.csv",
+    "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201_latents.vae",
+    "key": "E minor",
+    "trimRangeSec": [
+      7.0,
+      52.0
+    ],
+    "durationSec": 45.0,
+    "sizeMb": 12.36,
+    "bpm": 95.7,
+    "ebuR128": {
+      "integratedLufs": -22.6,
+      "lraLu": 9.6,
+      "truePeakDbtp": -1.3
+    },
+    "audioIntegrity": "PASS",
+    "demucsFullDb": {
+      "drums": -37.81,
+      "bass": -35.07,
+      "guitar": -72.07,
+      "piano": -34.68,
+      "other": -29.05,
+      "vocals": -91.63
+    },
+    "zeroVocalClean": true,
+    "sha256": "b9605265bbd7c3d17f859be7f2200078dcef8df8af732f21848c45213cf78bec",
+    "description": "Pitch-black outer space void and ominous echoing low synth-brass call dropping at 0:08.5 into a gritty, tense, syncopated metallic industrial electronic sequence and dark analog bass (E minor, zero vocals)",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_final3/Orbital_Vanguard_Rev3_Candidate_B.mp3",
+    "status": "AWAITING_USER_SELECTION"
+  },
+  {
+    "candidate": "C",
+    "fileName": "Orbital_Vanguard_Rev3_Candidate_C.wav",
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/Orbital_Vanguard_Rev3_Candidate_C.wav",
+    "sourceRunId": "ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103",
+    "sourceFull60sWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103.wav",
+    "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103_tokens.csv",
+    "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/raw_takes/ov02_rev3_C1_dark_frontier_keys_horn_DmDor_cfg150_s7103_latents.vae",
+    "key": "D minor Dorian",
+    "trimRangeSec": [
+      15.0,
+      60.0
+    ],
+    "durationSec": 44.999,
+    "sizeMb": 12.36,
+    "bpm": 117.45,
+    "ebuR128": {
+      "integratedLufs": -16.9,
+      "lraLu": 5.9,
+      "truePeakDbtp": -1.3
+    },
+    "audioIntegrity": "PASS",
+    "demucsFullDb": {
+      "drums": -21.74,
+      "bass": -20.96,
+      "guitar": -82.64,
+      "piano": -85.53,
+      "other": -27.5,
+      "vocals": -92.38
+    },
+    "zeroVocalClean": true,
+    "sha256": "48a6c13a0c50e4770d8e6228eaa6d3c885f711116dc95ee7d15d29a89ce42dc8",
+    "description": "Deep hollow space synth pulse locking at 0:09 into a crisp, hypnotic dark electronic beat and unfolding into a haunting lonely deep-space synthesizer melody at 0:25 (D minor Dorian, zero vocals)",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3_final3/Orbital_Vanguard_Rev3_Candidate_C.mp3",
+    "status": "AWAITING_USER_SELECTION"
+  }
+]
