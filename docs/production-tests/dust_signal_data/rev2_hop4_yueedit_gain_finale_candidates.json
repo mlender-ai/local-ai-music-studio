@@ -1,0 +1,251 @@
+[
+  {
+    "candidateId": "fin2_A_contrastive_cfg185_s9501",
+    "cfgMode": "score_contrastive",
+    "cfgScale": 1.85,
+    "lmSeed": 9501,
+    "wallSec": 93.24,
+    "chosenFrames": 300,
+    "totalNewSec": 97.999,
+    "endedNaturally": false,
+    "protectedPrefixExact": true,
+    "audioIntegrity": "PASS",
+    "finaleStemsDb": {
+      "drums": -18.32,
+      "bass": -15.81,
+      "guitar": -27.42,
+      "piano": -55.93,
+      "other": -21.81,
+      "vocals": -26.37
+    },
+    "zeroVocalClean": false,
+    "rmsDecay1p5sDb": {
+      "85.5_87.0s": -10.27,
+      "87.0_88.5s": -10.31,
+      "88.5_90.0s": -10.09,
+      "90.0_91.5s": -10.49,
+      "91.5_93.0s": -10.36,
+      "93.0_94.5s": -10.36,
+      "94.5_96.0s": -10.61,
+      "96.0_97.5s": -10.63,
+      "97.5_98.0s": -11.7
+    },
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/10_rev2_hop4_yueedit_gain_finale/fin2_A_contrastive_cfg185_s9501/fin2_A_contrastive_cfg185_s9501_full.wav",
+    "auditionMp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_rev2_fin2/fin2_A_contrastive_cfg185_s9501_tail_78s_to_end.mp3",
+    "yueEditReport": {
+      "op": "retake",
+      "cfg_mode": "score_guided",
+      "cfg_scale": 1.85,
+      "ar_context_limit": 350,
+      "beat_aligned_join_filter": false,
+      "start_frame": 2150,
+      "stop_frame": 2300,
+      "ar_context_frames": 350,
+      "ar_generated_frames": 425,
+      "chosen_frames": 300,
+      "ended_naturally": false,
+      "total_new_frames": 2450,
+      "changed_start_frame": 2138,
+      "changed_stop_frame": 2450,
+      "held_frames_count": 2138,
+      "margin_frames": 12,
+      "nar_windows": [
+        [
+          1138,
+          2450
+        ]
+      ],
+      "decode_low_frame": 2103,
+      "decode_high_frame": 2450,
+      "decode_audio_samples": 666176,
+      "vae_halo_frames": 16,
+      "hop_samples": 1920,
+      "new_noise_runs": [
+        [
+          10302,
+          0,
+          2150
+        ],
+        [
+          10501,
+          0,
+          300
+        ]
+      ],
+      "timing": {
+        "natural_ms": 0.0,
+        "perform_ms": 12042.957,
+        "join_ms": 0.0,
+        "nar_ms": 77389.22,
+        "vae_ms": 1205.9254,
+        "total_ms": 93168.13
+      }
+    }
+  },
+  {
+    "candidateId": "fin2_B_contrastive_cfg205_s9502",
+    "cfgMode": "score_contrastive",
+    "cfgScale": 2.05,
+    "lmSeed": 9502,
+    "wallSec": 92.2,
+    "chosenFrames": 300,
+    "totalNewSec": 97.999,
+    "endedNaturally": false,
+    "protectedPrefixExact": true,
+    "audioIntegrity": "PASS",
+    "finaleStemsDb": {
+      "drums": -18.01,
+      "bass": -16.84,
+      "guitar": -21.5,
+      "piano": -57.3,
+      "other": -21.11,
+      "vocals": -57.34
+    },
+    "zeroVocalClean": true,
+    "rmsDecay1p5sDb": {
+      "85.5_87.0s": -10.62,
+      "87.0_88.5s": -10.64,
+      "88.5_90.0s": -10.52,
+      "90.0_91.5s": -10.19,
+      "91.5_93.0s": -10.17,
+      "93.0_94.5s": -10.39,
+      "94.5_96.0s": -10.84,
+      "96.0_97.5s": -10.57,
+      "97.5_98.0s": -10.92
+    },
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/10_rev2_hop4_yueedit_gain_finale/fin2_B_contrastive_cfg205_s9502/fin2_B_contrastive_cfg205_s9502_full.wav",
+    "auditionMp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_rev2_fin2/fin2_B_contrastive_cfg205_s9502_tail_78s_to_end.mp3",
+    "yueEditReport": {
+      "op": "retake",
+      "cfg_mode": "score_guided",
+      "cfg_scale": 2.05,
+      "ar_context_limit": 350,
+      "beat_aligned_join_filter": false,
+      "start_frame": 2150,
+      "stop_frame": 2300,
+      "ar_context_frames": 350,
+      "ar_generated_frames": 450,
+      "chosen_frames": 300,
+      "ended_naturally": false,
+      "total_new_frames": 2450,
+      "changed_start_frame": 2138,
+      "changed_stop_frame": 2450,
+      "held_frames_count": 2138,
+      "margin_frames": 12,
+      "nar_windows": [
+        [
+          1138,
+          2450
+        ]
+      ],
+      "decode_low_frame": 2103,
+      "decode_high_frame": 2450,
+      "decode_audio_samples": 666176,
+      "vae_halo_frames": 16,
+      "hop_samples": 1920,
+      "new_noise_runs": [
+        [
+          10302,
+          0,
+          2150
+        ],
+        [
+          10502,
+          0,
+          300
+        ]
+      ],
+      "timing": {
+        "natural_ms": 0.0,
+        "perform_ms": 12727.933,
+        "join_ms": 0.0,
+        "nar_ms": 76086.914,
+        "vae_ms": 1271.7999,
+        "total_ms": 92134.13
+      }
+    }
+  },
+  {
+    "candidateId": "fin2_C_guided_cfg175_s9503",
+    "cfgMode": "score_guided",
+    "cfgScale": 1.75,
+    "lmSeed": 9503,
+    "wallSec": 95.84,
+    "chosenFrames": 300,
+    "totalNewSec": 97.999,
+    "endedNaturally": false,
+    "protectedPrefixExact": true,
+    "audioIntegrity": "PASS",
+    "finaleStemsDb": {
+      "drums": -17.46,
+      "bass": -16.56,
+      "guitar": -23.23,
+      "piano": -59.2,
+      "other": -24.02,
+      "vocals": -43.08
+    },
+    "zeroVocalClean": false,
+    "rmsDecay1p5sDb": {
+      "85.5_87.0s": -10.71,
+      "87.0_88.5s": -10.48,
+      "88.5_90.0s": -10.42,
+      "90.0_91.5s": -10.94,
+      "91.5_93.0s": -10.73,
+      "93.0_94.5s": -10.49,
+      "94.5_96.0s": -11.12,
+      "96.0_97.5s": -10.63,
+      "97.5_98.0s": -10.72
+    },
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/10_rev2_hop4_yueedit_gain_finale/fin2_C_guided_cfg175_s9503/fin2_C_guided_cfg175_s9503_full.wav",
+    "auditionMp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_rev2_fin2/fin2_C_guided_cfg175_s9503_tail_78s_to_end.mp3",
+    "yueEditReport": {
+      "op": "retake",
+      "cfg_mode": "score_guided",
+      "cfg_scale": 1.75,
+      "ar_context_limit": 350,
+      "beat_aligned_join_filter": false,
+      "start_frame": 2150,
+      "stop_frame": 2300,
+      "ar_context_frames": 350,
+      "ar_generated_frames": 450,
+      "chosen_frames": 300,
+      "ended_naturally": false,
+      "total_new_frames": 2450,
+      "changed_start_frame": 2138,
+      "changed_stop_frame": 2450,
+      "held_frames_count": 2138,
+      "margin_frames": 12,
+      "nar_windows": [
+        [
+          1138,
+          2450
+        ]
+      ],
+      "decode_low_frame": 2103,
+      "decode_high_frame": 2450,
+      "decode_audio_samples": 666176,
+      "vae_halo_frames": 16,
+      "hop_samples": 1920,
+      "new_noise_runs": [
+        [
+          10302,
+          0,
+          2150
+        ],
+        [
+          10503,
+          0,
+          300
+        ]
+      ],
+      "timing": {
+        "natural_ms": 0.0,
+        "perform_ms": 13588.468,
+        "join_ms": 0.0,
+        "nar_ms": 78607.21,
+        "vae_ms": 1500.1661,
+        "total_ms": 95759.57
+      }
+    }
+  }
+]
