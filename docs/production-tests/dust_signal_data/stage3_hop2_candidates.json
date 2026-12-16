@@ -1,0 +1,68 @@
+[
+  {
+    "runId": "ds01_h2_A_cfg155_s8401",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/03_stage3_hop2_silence_solo/ds01_h2_A_cfg155_s8401.wav",
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_h2/ds01_h2_A_cfg155_s8401_p1_join_and_silence.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_h2/ds01_h2_A_cfg155_s8401_p2_guitar_solo.mp3"
+    ],
+    "durationSec": 94.0,
+    "newMusicSec": 76.0,
+    "measuredBpmNew": 112.35,
+    "audioIntegrityTrimmed": "PASS",
+    "rawPeakDbfs": 1.73,
+    "rmsProfileDb": {
+      "seg1_19_38s": -18.17,
+      "seg2_38_56s": -14.16,
+      "seg3_56_76s": -17.13,
+      "seg4_76_93s": -13.73
+    },
+    "demucsStemsNewDb": {
+      "drums": -25.93,
+      "bass": -23.69,
+      "guitar": -19.05,
+      "piano": -44.7,
+      "other": -29.16,
+      "vocals": -24.3
+    },
+    "zeroVocalClean": false,
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.55,
+    "seed": 8401,
+    "contextStartSec": 55.0,
+    "contextEndSec": 73.0
+  },
+  {
+    "runId": "ds01_h2_B_cfg175_s8402",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/03_stage3_hop2_silence_solo/ds01_h2_B_cfg175_s8402.wav",
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_h2/ds01_h2_B_cfg175_s8402_p1_join_and_silence.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_h2/ds01_h2_B_cfg175_s8402_p2_guitar_solo.mp3"
+    ],
+    "durationSec": 94.0,
+    "newMusicSec": 76.0,
+    "measuredBpmNew": 152.0,
+    "audioIntegrityTrimmed": "PASS",
+    "rawPeakDbfs": 1.91,
+    "rmsProfileDb": {
+      "seg1_19_38s": -21.07,
+      "seg2_38_56s": -15.37,
+      "seg3_56_76s": -17.92,
+      "seg4_76_93s": -14.66
+    },
+    "demucsStemsNewDb": {
+      "drums": -24.54,
+      "bass": -21.34,
+      "guitar": -27.12,
+      "piano": -76.58,
+      "other": -32.12,
+      "vocals": -23.09
+    },
+    "zeroVocalClean": false,
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 8402,
+    "contextStartSec": 55.0,
+    "contextEndSec": 73.0
+  }
+]

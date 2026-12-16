@@ -1,0 +1,386 @@
+{
+  "referenceTrack": "StarCraft — Terran Theme 3",
+  "sourceUrl": "https://www.youtube.com/watch?v=a9MqInsKyf0",
+  "measured": {
+    "durationSec": 268.85,
+    "sampleRate": 48000,
+    "globalBpm": 129.2,
+    "medianLocalBpm": 129.2,
+    "bpmP10P90": [
+      123.0,
+      129.2
+    ],
+    "topKeyEstimates": [
+      {
+        "key": "E minor",
+        "corr": 0.702
+      },
+      {
+        "key": "G major",
+        "corr": 0.635
+      },
+      {
+        "key": "B minor",
+        "corr": 0.601
+      },
+      {
+        "key": "A major",
+        "corr": 0.55
+      },
+      {
+        "key": "D major",
+        "corr": 0.55
+      }
+    ],
+    "dynamicRangeRmsDb": 14.2,
+    "sections15s": [
+      {
+        "range": "0:00.0-0:15.0",
+        "startSec": 0.0,
+        "endSec": 15.0,
+        "rmsDb": -18.0,
+        "bassDb": -26.2,
+        "midGuitarDb": -25.7,
+        "highDb": -47.3,
+        "stereoWidthRatio": 0.872,
+        "centroidHz": 1134.0,
+        "onsetPerSec": 2.4,
+        "dominantPitchClasses": [
+          "E",
+          "D",
+          "B"
+        ]
+      },
+      {
+        "range": "0:15.0-0:30.0",
+        "startSec": 15.0,
+        "endSec": 30.0,
+        "rmsDb": -16.5,
+        "bassDb": -23.2,
+        "midGuitarDb": -25.5,
+        "highDb": -43.9,
+        "stereoWidthRatio": 0.896,
+        "centroidHz": 1364.0,
+        "onsetPerSec": 3.6,
+        "dominantPitchClasses": [
+          "E",
+          "G",
+          "D"
+        ]
+      },
+      {
+        "range": "0:30.0-0:45.0",
+        "startSec": 30.0,
+        "endSec": 45.0,
+        "rmsDb": -15.0,
+        "bassDb": -21.0,
+        "midGuitarDb": -24.6,
+        "highDb": -43.7,
+        "stereoWidthRatio": 0.846,
+        "centroidHz": 1218.0,
+        "onsetPerSec": 3.67,
+        "dominantPitchClasses": [
+          "D",
+          "G",
+          "A"
+        ]
+      },
+      {
+        "range": "0:45.0-1:00.0",
+        "startSec": 45.0,
+        "endSec": 60.0,
+        "rmsDb": -14.6,
+        "bassDb": -20.6,
+        "midGuitarDb": -25.2,
+        "highDb": -44.2,
+        "stereoWidthRatio": 0.925,
+        "centroidHz": 1197.0,
+        "onsetPerSec": 3.53,
+        "dominantPitchClasses": [
+          "D",
+          "A",
+          "G"
+        ]
+      },
+      {
+        "range": "1:00.0-1:15.0",
+        "startSec": 60.0,
+        "endSec": 75.0,
+        "rmsDb": -14.2,
+        "bassDb": -19.1,
+        "midGuitarDb": -26.3,
+        "highDb": -39.8,
+        "stereoWidthRatio": 0.923,
+        "centroidHz": 1421.0,
+        "onsetPerSec": 3.6,
+        "dominantPitchClasses": [
+          "D",
+          "B",
+          "C#"
+        ]
+      },
+      {
+        "range": "1:15.0-1:30.0",
+        "startSec": 75.0,
+        "endSec": 90.0,
+        "rmsDb": -12.5,
+        "bassDb": -16.6,
+        "midGuitarDb": -28.5,
+        "highDb": -39.9,
+        "stereoWidthRatio": 0.848,
+        "centroidHz": 1298.0,
+        "onsetPerSec": 7.4,
+        "dominantPitchClasses": [
+          "C#",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "range": "1:30.0-1:45.0",
+        "startSec": 90.0,
+        "endSec": 105.0,
+        "rmsDb": -12.0,
+        "bassDb": -16.4,
+        "midGuitarDb": -25.3,
+        "highDb": -38.0,
+        "stereoWidthRatio": 0.866,
+        "centroidHz": 1447.0,
+        "onsetPerSec": 6.73,
+        "dominantPitchClasses": [
+          "C#",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "range": "1:45.0-2:00.0",
+        "startSec": 105.0,
+        "endSec": 120.0,
+        "rmsDb": -11.5,
+        "bassDb": -16.1,
+        "midGuitarDb": -23.4,
+        "highDb": -37.1,
+        "stereoWidthRatio": 0.844,
+        "centroidHz": 1485.0,
+        "onsetPerSec": 6.93,
+        "dominantPitchClasses": [
+          "C#",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "range": "2:00.0-2:15.0",
+        "startSec": 120.0,
+        "endSec": 135.0,
+        "rmsDb": -13.1,
+        "bassDb": -18.6,
+        "midGuitarDb": -22.1,
+        "highDb": -37.5,
+        "stereoWidthRatio": 0.834,
+        "centroidHz": 1484.0,
+        "onsetPerSec": 5.07,
+        "dominantPitchClasses": [
+          "E",
+          "C#",
+          "B"
+        ]
+      },
+      {
+        "range": "2:15.0-2:30.0",
+        "startSec": 135.0,
+        "endSec": 150.0,
+        "rmsDb": -14.7,
+        "bassDb": -21.9,
+        "midGuitarDb": -22.9,
+        "highDb": -43.0,
+        "stereoWidthRatio": 0.986,
+        "centroidHz": 1241.0,
+        "onsetPerSec": 3.67,
+        "dominantPitchClasses": [
+          "E",
+          "B",
+          "C#"
+        ]
+      },
+      {
+        "range": "2:30.0-2:45.0",
+        "startSec": 150.0,
+        "endSec": 165.0,
+        "rmsDb": -13.5,
+        "bassDb": -20.0,
+        "midGuitarDb": -21.8,
+        "highDb": -41.5,
+        "stereoWidthRatio": 0.941,
+        "centroidHz": 1246.0,
+        "onsetPerSec": 3.73,
+        "dominantPitchClasses": [
+          "E",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "range": "2:45.0-3:00.0",
+        "startSec": 165.0,
+        "endSec": 180.0,
+        "rmsDb": -14.7,
+        "bassDb": -20.8,
+        "midGuitarDb": -24.5,
+        "highDb": -43.8,
+        "stereoWidthRatio": 0.951,
+        "centroidHz": 1150.0,
+        "onsetPerSec": 4.0,
+        "dominantPitchClasses": [
+          "E",
+          "B",
+          "C#"
+        ]
+      },
+      {
+        "range": "3:00.0-3:15.0",
+        "startSec": 180.0,
+        "endSec": 195.0,
+        "rmsDb": -14.3,
+        "bassDb": -20.3,
+        "midGuitarDb": -24.4,
+        "highDb": -40.1,
+        "stereoWidthRatio": 0.871,
+        "centroidHz": 1431.0,
+        "onsetPerSec": 5.07,
+        "dominantPitchClasses": [
+          "E",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "range": "3:15.0-3:30.0",
+        "startSec": 195.0,
+        "endSec": 210.0,
+        "rmsDb": -12.6,
+        "bassDb": -18.1,
+        "midGuitarDb": -22.7,
+        "highDb": -35.2,
+        "stereoWidthRatio": 0.832,
+        "centroidHz": 1788.0,
+        "onsetPerSec": 6.07,
+        "dominantPitchClasses": [
+          "E",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "range": "3:30.0-3:45.0",
+        "startSec": 210.0,
+        "endSec": 225.0,
+        "rmsDb": -11.8,
+        "bassDb": -17.2,
+        "midGuitarDb": -21.6,
+        "highDb": -35.3,
+        "stereoWidthRatio": 0.862,
+        "centroidHz": 1693.0,
+        "onsetPerSec": 4.47,
+        "dominantPitchClasses": [
+          "G",
+          "C#",
+          "C"
+        ]
+      },
+      {
+        "range": "3:45.0-4:00.0",
+        "startSec": 225.0,
+        "endSec": 240.0,
+        "rmsDb": -10.7,
+        "bassDb": -15.8,
+        "midGuitarDb": -20.5,
+        "highDb": -33.4,
+        "stereoWidthRatio": 0.852,
+        "centroidHz": 1808.0,
+        "onsetPerSec": 5.8,
+        "dominantPitchClasses": [
+          "G",
+          "C",
+          "A"
+        ]
+      },
+      {
+        "range": "4:00.0-4:15.0",
+        "startSec": 240.0,
+        "endSec": 255.0,
+        "rmsDb": -10.1,
+        "bassDb": -16.1,
+        "midGuitarDb": -18.6,
+        "highDb": -30.5,
+        "stereoWidthRatio": 0.825,
+        "centroidHz": 1988.0,
+        "onsetPerSec": 5.73,
+        "dominantPitchClasses": [
+          "G",
+          "C",
+          "A"
+        ]
+      },
+      {
+        "range": "4:15.0-4:28.9",
+        "startSec": 255.0,
+        "endSec": 268.9,
+        "rmsDb": -24.3,
+        "bassDb": -37.9,
+        "midGuitarDb": -28.9,
+        "highDb": -52.9,
+        "stereoWidthRatio": 0.926,
+        "centroidHz": 1097.0,
+        "onsetPerSec": 4.33,
+        "dominantPitchClasses": [
+          "E",
+          "D",
+          "A"
+        ]
+      }
+    ]
+  },
+  "listeningClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_ref/terran3_part01_000_058s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_ref/terran3_part02_052_110s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_ref/terran3_part03_107_165s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_ref/terran3_part04_162_220s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_ref/terran3_part05_217_268s.mp3"
+  ],
+  "directEarAuditCompleted": true,
+  "earAuditedMusicalDNA": {
+    "0:00-0:15_atmosphere": "Wide analog synth pads (stereo width 0.87-0.90) + sparse spacey clean/chorus electric guitar chords + deep tonic bass pedal; establishes vast frontier isolation immediately without an overly long ambient intro.",
+    "0:15-1:05_swaggering_guitar_theme": "Warm overdriven/distorted electric guitar enters with a unhurried, expressive riff (bends, vibrato, generous sustain, ~3.6 onsets/sec — NOT cluttered speed metal), answered by warm analog brass/synth swells over a steady mid-tempo rock pocket.",
+    "1:05-2:00_tactical_groove_shift": "Dramatic synth filter sweep pivots into a tight, driving military prog-rock rhythm engine (onset density jumps 2x to 6.7-7.4/sec): palm-muted rhythm guitar chugs locked with punchy acoustic kick/snare & syncopated electric bass, punctuated by sharp brass/synth stabs.",
+    "2:00-2:35_clean_arpeggio_breather": "Cymbal crash releases tension into wide shimmering analog synth pads (width 0.99) and melancholic clean electric guitar arpeggios, giving ear fatigue relief before the second half.",
+    "2:35-3:30_melodic_guitar_and_orchestral_interplay": "Expressive melodic lead guitar weaves with warm orchestral/synth counter-melodies, gradually re-introducing driving rhythm guitars and crisp syncopated rock drums.",
+    "3:30-4:15_monumental_rock_orchestra_climax": "Bold staccato syncopated rock power-chord hits answered by soaring heroic brass/horn lines and sweeping strings, peaking in an expressive distorted lead guitar solo fused with full orchestral harmony (dynamic span ~8 dB from intro to climax).",
+    "4:15-4:29_frontier_bookend_outro": "Final heroic chord decays cleanly back into spacious clean electric guitar and warm analog pad, mirroring the opening texture for non-fatiguing game looping."
+  },
+  "estimated": {
+    "harmonicLanguage": "E minor / E Dorian frontier modal rock with chromatic tension turns (C#-C-B bass motion around 1:15-2:00) and heroic bVI-bVII-i / IV-V resolutions.",
+    "instrumentationEst": "Overdriven & clean electric guitars (dual-tracked wide rhythm + central expressive lead), punchy acoustic rock drum kit, clear picked electric bass, analog poly-synth pads/sweeps, orchestral brass/French horns & strings."
+  },
+  "frontierCommandFeatureMapping": {
+    "adoptPrinciples": [
+      "Wide desert synth pad + clean guitar opening (<18s) launching quickly into a gritty, spacious overdriven electric guitar motif",
+      "Strict human rock band pocket (palm-muted + open power-chord riff locked to acoustic kick/snare & articulate electric bass)",
+      "True call-and-response orchestration (French horn & brass answering guitar phrases, cello ostinato underneath — never muddy unison wall)",
+      "Mid-track tactical de-escalation ('Desert Silence') with clean guitar arpeggios & low strings to prevent listener fatigue during long gameplay loops",
+      "Expressive melodic lead electric guitar solo ('Counter Offensive') feeding into a harmonically expanded rock+orchestra climax ('Last Stand')",
+      "Bookend wind-down ('Return to Frontier') returning to the opening Dm desert pulse for invisible in-game looping"
+    ],
+    "originalDifferentiation": {
+      "newKey": "D minor (vs Terran 3 E minor)",
+      "newTempoBpm": 112.0,
+      "originalMotif": "100% original 4-bar D-minor frontier heroic motif (D-A-F-G-A / Bb-F-D / C-E-G / Gm-A7) with D Dorian tactical variation and Neapolitan Eb-A7-Dm climax lift — zero copied notes, riffs, or audio.",
+      "orchestralWeight": "Deeper acoustic symphonic integration (heroic French horn, cello ostinato, dramatic brass, soaring strings) fused with live rock band."
+    },
+    "uncontrollableInYuE2Native": [
+      "Exact DAW-level per-instrument discrete dry multitrack stems (YuE2 renders unified full mix; Demucs stems are separated approximations, labeled honestly)",
+      "Exact VST amp-sim mic placement or individual MIDI note-by-note pitch-bend curves"
+    ]
+  }
+}

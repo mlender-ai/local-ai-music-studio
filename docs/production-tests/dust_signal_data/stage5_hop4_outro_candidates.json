@@ -1,0 +1,18 @@
+[
+  {
+    "runId": "ds01_h4_outro_A_cfg160_s8601",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/05_stage5_hop4_return_to_frontier/ds01_h4_outro_A_cfg160_s8601.wav",
+    "mp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_h4/ds01_h4_outro_A_cfg160_s8601_10s_to_end.mp3",
+    "dur": 33.999,
+    "r1": -18.17,
+    "r2": -16.58
+  },
+  {
+    "runId": "ds01_h4_outro_B_cfg180_s8602",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/05_stage5_hop4_return_to_frontier/ds01_h4_outro_B_cfg180_s8602.wav",
+    "mp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_h4/ds01_h4_outro_B_cfg180_s8602_10s_to_end.mp3",
+    "dur": 33.999,
+    "r1": -16.97,
+    "r2": -16.99
+  }
+]

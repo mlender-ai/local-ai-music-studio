@@ -1,0 +1,245 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 01: Frontier Command",
+  "genre": "Cinematic Progressive Rock + Symphonic Rock + Sci-Fi Military Soundtrack",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 112.35,
+    "meter": "4/4",
+    "key": "D minor / D Phrygian",
+    "vocals": "NONE (100% Pure Instrumental)",
+    "fullMasterDurationSec": 269.5,
+    "gameplayLoopDurationSec": 269.851
+  },
+  "continuationLineage": [
+    {
+      "stage": "Stage 1 Foundation",
+      "runId": "ds01_s1_D_symphprog_self_cfg150_s8201",
+      "role": "Frontier Signal -> Deployment -> Iron Battalion launch"
+    },
+    {
+      "stage": "Stage 2 Hop 1",
+      "runId": "ds01_h1_A_cfg150_s8301",
+      "role": "Iron Battalion peak -> Tactical Advance riff variation & surge"
+    },
+    {
+      "stage": "Stage 3 Hop 2",
+      "runId": "ds01_h2_A_cfg155_s8401",
+      "role": "Desert groove -> Armored push -> Desert Silence -> Counter Offensive solo entry (stopped cleanly at 83.5s, vocals -70.5 dB)"
+    },
+    {
+      "stage": "Stage 4 Hop 3",
+      "runId": "ds01_h3_B_cfg165_s8502",
+      "role": "Counter Offensive solo peak -> Last Stand monumental symphonic prog-rock climax"
+    },
+    {
+      "stage": "Stage 5 Hop 4",
+      "runId": "ds01_h4_outro_A_cfg160_s8601",
+      "role": "Return to Frontier bookend desert cello + palm-muted pulse wind-down"
+    }
+  ],
+  "all4PhaseLockedSeams": [
+    {
+      "seamSec": 69.975,
+      "parentJoinSec": 70.0,
+      "childJoinSec": 23.44,
+      "lagSamples": 0,
+      "lagMs": 0.0,
+      "waveCrossCorr": 0.5348,
+      "rmsMatchGain": 0.94
+    },
+    {
+      "seamSec": 119.032,
+      "parentJoinSec": 119.06,
+      "childJoinSec": 17.5,
+      "lagSamples": 0,
+      "lagMs": 0.0,
+      "waveCrossCorr": 0.6006,
+      "rmsMatchGain": 0.9262
+    },
+    {
+      "seamSec": 185.032,
+      "parentJoinSec": 185.06,
+      "childJoinSec": 17.251,
+      "lagSamples": -437,
+      "lagMs": -9.104,
+      "waveCrossCorr": 0.733,
+      "rmsMatchGain": 0.8288
+    },
+    {
+      "seamSec": 254.531,
+      "parentJoinSec": 254.559,
+      "childJoinSec": 14.762,
+      "lagSamples": 598,
+      "lagMs": 12.458,
+      "waveCrossCorr": 0.6229,
+      "rmsMatchGain": 0.9333
+    }
+  ],
+  "all4SeamClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 69.975,
+      "deltaRatio": 1.539,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 119.032,
+      "deltaRatio": 0.609,
+      "clickFree": true
+    },
+    {
+      "name": "seam3",
+      "seamSec": 185.032,
+      "deltaRatio": 0.313,
+      "clickFree": true
+    },
+    {
+      "name": "seam4",
+      "seamSec": 254.531,
+      "deltaRatio": 0.481,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Frontier_Signal_0m00_0m13": -27.2,
+    "02_Deployment_Build_0m13_0m47": -24.84,
+    "03_Deployment_MainRiff_0m47_1m04": -20.9,
+    "04_Iron_Battalion_1m04_1m22": -17.92,
+    "05_Tactical_Advance_1m22_1m59": -19.21,
+    "06_Armored_Push_1m59_2m33": -17.58,
+    "07_Desert_Silence_2m33_2m49": -22.0,
+    "08_Counter_Offensive_Solo_2m49_3m23": -16.32,
+    "09_Last_Stand_Climax_3m23_4m15": -14.59,
+    "10_Return_to_Frontier_4m15_4m31": -19.72
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/DUST_SIGNAL_01_Frontier_Command_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 269.5,
+      "sizeMb": 74.02,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 12.9,
+        "truePeakDbtp": -3.0
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "94ae6a4e30de9f38fa4e04e5146003a61cd010bd1f11f7459bd4be5311203cc9"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/DUST_SIGNAL_01_Frontier_Command_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 269.851,
+      "loopStartSample": 0,
+      "loopLengthSamples": 12952826,
+      "sourceStartTrimSec": 0.5,
+      "sourceEndCutSec": 270.3505,
+      "wrapTailFoldSec": 3.2,
+      "sizeMb": 74.12,
+      "ebuR128": {
+        "integratedLufs": -15.1,
+        "lraLu": 12.8,
+        "truePeakDbtp": -3.0
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.133,
+        "clickFree": true
+      },
+      "sha256": "be9f0cefa1bdad536ed1535ecbba245a3a5791f8ac7ef634335593218676c24c"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/DUST_SIGNAL_01_Frontier_Command_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 198.3 kbps VBR, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 269.851,
+      "sizeMb": 6.38,
+      "ebuR128": {
+        "integratedLufs": -15.1,
+        "lraLu": 12.8,
+        "truePeakDbtp": -2.8
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.335,
+        "clickFree": true
+      },
+      "sha256": "0a5207124c99dbeba26c88699b824f69cb74631734493da03a8c01a6fac8d30a"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix semantic/acoustic stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated stems (NOT native discrete multitrack stems; Rhythm vs Lead Guitar and Orchestra vs Synth remain combined within the guitar and other stems).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -24.99,
+        "samples": 12936000,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -24.28,
+        "samples": 12936000,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -21.91,
+        "samples": 12936000,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -54.71,
+        "samples": 12936000,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -31.34,
+        "samples": 12936000,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -41.08,
+        "samples": 12936000,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_01_Stem_Drums_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_01_Stem_Drums_DemucsSeparated.wav",
+        "sizeMb": 74.02,
+        "rmsDb": -24.99,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_01_Stem_Bass_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_01_Stem_Bass_DemucsSeparated.wav",
+        "sizeMb": 74.02,
+        "rmsDb": -24.28,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_01_Stem_ElectricGuitar_Combined_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_01_Stem_ElectricGuitar_Combined_DemucsSeparated.wav",
+        "sizeMb": 74.02,
+        "rmsDb": -21.91,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_01_Stem_OrchestraAndSynth_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_01_Stem_OrchestraAndSynth_DemucsSeparated.wav",
+        "sizeMb": 74.02,
+        "rmsDb": -31.32,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_01_000_050s_FrontierSignal_DeploymentBuild.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_02_045_100s_DeploymentRiff_IronBattalion_Seam1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_03_095_145s_TacticalAdvance_Seam2_DesertGroove.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_04_140_195s_ArmoredAssault_DesertSilence_SoloEntry_Seam3.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_05_190_245s_CounterOffensivePeak_LastStandClimax.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_06_235_end_LastStandFinish_Seam4_ReturnToFrontier.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_07_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_final/final_08_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "directEarAuditCompleted": true,
+  "earAuditedClipsCount": 8,
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

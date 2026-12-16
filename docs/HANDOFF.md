@@ -39,6 +39,14 @@
   - `TEST_C_After_Hours/audition/C0..C1_*.wav` (AFTER HOURS F2 + upgraded Metal `yue-edit` `score_contrastive` CFG + `ar_context_limit=300` + beat-aligned `chosenFrames=222`, `overlapCorr=[1.0, 1.0]`)
   - `TEST_D_Unseen_New_Song/audition/D0..D2_*.wav` (Brand-new unseen 92 BPM D minor neo-soul *Rain on Platform 9* generated + Metal recomposed + energy/breath edited + rollback verified)
   - `TEST_E_Standalone_Parity/` (Two isolated API-key-stripped CLI runners proving `bitIdenticalPcmAudio=True`, `pcmMaxAbsDiff=0.0`)
+- **Latest Original Game OST Deliverable — DUST SIGNAL 01: *Frontier Command* (`outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/` — gitignored audio, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_01_FRONTIER_COMMAND_REPORT.md` · `docs/production-tests/dust_signal_data/{ref_terran_theme_3_analysis,stage1_foundation_candidates_v2,stage2_hop1_candidates,stage3_hop2_candidates,stage4_hop3_candidates,stage5_hop4_outro_candidates,dust_signal_01_frontier_command_audit}.json`
+  - **Reproducible 6-Stage Pipeline:** `scripts/production/dust_signal_{01_stage1_foundation,01_stage1_v2,02_hop1_tactical_and_silence,03_hop2_silence_and_solo,04_hop3_climax_and_outro,05_hop4_return_to_frontier,06_assemble_master_loop_stems}.py`
+  - **Final Audio Files (`48 kHz / 24-bit Stereo`, `112.35 BPM` locked `0.00 BPM` drift across all 5 hops, `D minor / D Phrygian`, 100% pure instrumental, all 4 seams + WAV/OGG loop seams verified `clickFree=True` & directly ear-audited via 8 clips):**
+    - `DUST_SIGNAL_01_Frontier_Command_Master.wav` (`4:29.50`, `I=-15.0 LUFS-I`, `LRA=12.9 LU`, `TP=-3.0 dBTP`)
+    - `DUST_SIGNAL_01_Frontier_Command_Loop.wav` (`4:29.851`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-3.0 dBTP`, `deltaRatio=0.133`)
+    - `DUST_SIGNAL_01_Frontier_Command_Loop.ogg` (`6.38 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-2.8 dBTP`, decoded `deltaRatio=0.335`)
+    - `stems_demucs_separated/DUST_SIGNAL_01_Stem_{Drums,Bass,ElectricGuitar_Combined,OrchestraAndSynth}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
 
 ---
 

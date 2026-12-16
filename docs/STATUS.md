@@ -20,6 +20,13 @@
   - **TEST C (AFTER HOURS F2):** Upgraded Metal `yue-edit` (`score_contrastive`, `ar_context_limit=300`, beat-aligned `chosenFrames=222`, `overlapCorr=[1.0, 1.0]`, `f2PrefixSampleExact=True`, `verification="PASS"`).
   - **TEST D (Unseen New Song — *Rain on Platform 9*, 92 BPM D minor):** End-to-end generation + Metal selective recomposition (`score_guided`, beat-aligned join `200`) + energy lift + breath edit + exact rollback; caught raw `yue-synth` `+1.28 dBTP` clipping defect and fixed via linear `-1.0 dBFS` headroom trim in `generate_new_project()`.
   - **TEST E (Standalone Agent-Free Parity):** `externalLlmCalls=0`, `bitIdenticalPcmAudio=True` (`pcmMaxAbsDiff=0.0`) across isolated `codex_runner` & `gemini_runner` subprocesses. Direct ear audit completed on `TEST A`–`D` (`AGENT_AUDITED_USER_UNVERIFIED` pending user listening).
+- **Original Game Soundtrack Validation — DUST SIGNAL OST 01: *Frontier Command* (`outputs/exports/DUST_SIGNAL_01_Frontier_Command/FINAL_DELIVERABLES/`, `docs/production-tests/DUST_SIGNAL_01_FRONTIER_COMMAND_REPORT.md`):**
+  - **Reference DNA & Originality:** Downloaded & directly ear-audited *StarCraft — Terran Theme 3* (`0:00..4:28.9`, 5 overlapping clips, `ref_terran_theme_3_analysis.json`), adopting structural & dynamic interplay principles while composing 100% original **D minor / D Phrygian** progressive symphonic rock at **`112.35 BPM`** (`0.00 BPM` drift across all 5 sequential YuE2 Metal hops; zero copied melody/riff/audio; zero vocals — full-track Demucs `vocals` stem `-41.08 dB`).
+  - **Deliverables (All 4 Continuation Seams + WAV/OGG Loop Seams `clickFree=True` & Direct 8-Clip Ear-Audited, `AGENT_AUDITED_USER_UNVERIFIED`):**
+    - `DUST_SIGNAL_01_Frontier_Command_Master.wav` (`4:29.50`, `48 kHz / 24-bit Stereo`, `74.02 MiB`, **`I = -15.0 LUFS-I`**, `LRA = 12.9 LU`, **`TP = -3.0 dBTP`**, `AudioInt = PASS`)
+    - `DUST_SIGNAL_01_Frontier_Command_Loop.wav` (`4:29.851`, `12,952,826` samples, `3.20s` wrap-around tail fold, **`I = -15.1 LUFS-I`**, `TP = -3.0 dBTP`, `loop_seam_wav deltaRatio = 0.133`)
+    - `DUST_SIGNAL_01_Frontier_Command_Loop.ogg` (`6.38 MiB`, `48 kHz Stereo Vorbis` `198.3 kbps` VBR, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, **`I = -15.1 LUFS-I`**, `TP = -2.8 dBTP`, `loop_seam_ogg_decoded deltaRatio = 0.335`)
+    - `stems_demucs_separated/` (4 time-aligned `48 kHz / 24-bit` stems: `Drums`, `Bass`, `ElectricGuitar_Combined`, `OrchestraAndSynth` — honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
 
 ---
 

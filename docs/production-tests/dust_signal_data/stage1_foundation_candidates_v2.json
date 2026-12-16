@@ -1,0 +1,83 @@
+[
+  {
+    "runId": "ds01_s1_D_symphprog_self_cfg150_s8201",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/01_stage1_foundation/ds01_s1_D_symphprog_self_cfg150_s8201.wav",
+    "auditionMp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_s1/ds01_s1_D_symphprog_self_cfg150_s8201_full.mp3",
+    "durationSec": 74.0,
+    "measuredBpm": 152.0,
+    "audioIntegrityTrimmed": "PASS",
+    "rawPeakDbfs": -0.73,
+    "dynamicArcDb": {
+      "intro_0_16s_db": -25.66,
+      "deploy_20_48s_db": -22.72,
+      "iron_50_end_db": -18.92
+    },
+    "demucsStems18sToEndDb": {
+      "drums": -27.83,
+      "bass": -25.43,
+      "guitar": -25.63,
+      "piano": -74.9,
+      "other": -35.93,
+      "vocals": -56.14
+    },
+    "zeroVocalClean": true,
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 8201,
+    "abcMode": "cot_full_self_planned"
+  },
+  {
+    "runId": "ds01_s1_E_symphprog_self_cfg165_s8202",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/01_stage1_foundation/ds01_s1_E_symphprog_self_cfg165_s8202.wav",
+    "auditionMp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_s1/ds01_s1_E_symphprog_self_cfg165_s8202_full.mp3",
+    "durationSec": 74.0,
+    "measuredBpm": 117.45,
+    "audioIntegrityTrimmed": "PASS",
+    "rawPeakDbfs": -2.87,
+    "dynamicArcDb": {
+      "intro_0_16s_db": -24.92,
+      "deploy_20_48s_db": -20.87,
+      "iron_50_end_db": -16.09
+    },
+    "demucsStems18sToEndDb": {
+      "drums": -82.95,
+      "bass": -21.32,
+      "guitar": -23.89,
+      "piano": -49.61,
+      "other": -28.03,
+      "vocals": -87.32
+    },
+    "zeroVocalClean": true,
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.65,
+    "seed": 8202,
+    "abcMode": "cot_full_self_planned"
+  },
+  {
+    "runId": "ds01_s1_F_darkriff_abc_cfg150_s8203",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_01_Frontier_Command/01_stage1_foundation/ds01_s1_F_darkriff_abc_cfg150_s8203.wav",
+    "auditionMp3": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_s1/ds01_s1_F_darkriff_abc_cfg150_s8203_full.mp3",
+    "durationSec": 45.96,
+    "measuredBpm": 112.35,
+    "audioIntegrityTrimmed": "PASS",
+    "rawPeakDbfs": -1.02,
+    "dynamicArcDb": {
+      "intro_0_16s_db": -18.37,
+      "deploy_20_48s_db": -14.82,
+      "iron_50_end_db": -99.0
+    },
+    "demucsStems18sToEndDb": {
+      "drums": -24.61,
+      "bass": -19.96,
+      "guitar": -29.45,
+      "piano": -80.84,
+      "other": -19.14,
+      "vocals": -58.22
+    },
+    "zeroVocalClean": true,
+    "stopReason": "natural_eos_stop_token",
+    "cfgScale": 1.5,
+    "seed": 8203,
+    "abcMode": "dark_riff_abc"
+  }
+]
