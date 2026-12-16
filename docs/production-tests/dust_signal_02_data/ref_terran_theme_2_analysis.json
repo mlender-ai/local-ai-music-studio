@@ -1,0 +1,378 @@
+{
+  "referenceTrack": "StarCraft \u2014 Terran Theme 2",
+  "sourceUrl": "https://www.youtube.com/watch?v=6ZndkKew65Q",
+  "measured": {
+    "durationSec": 238.76,
+    "sampleRate": 48000,
+    "globalBpm": 123.05,
+    "medianLocalBpm": 123.05,
+    "localBpms": [
+      123.05,
+      123.05,
+      123.05,
+      123.05,
+      123.05,
+      123.05,
+      123.05,
+      123.05,
+      83.35,
+      123.05,
+      123.05,
+      123.05,
+      123.05,
+      123.05
+    ],
+    "topKeyEstimates": [
+      {
+        "key": "D minor",
+        "corr": 0.561
+      },
+      {
+        "key": "F major",
+        "corr": 0.549
+      },
+      {
+        "key": "C major",
+        "corr": 0.538
+      },
+      {
+        "key": "G major",
+        "corr": 0.513
+      },
+      {
+        "key": "A minor",
+        "corr": 0.497
+      }
+    ],
+    "dynamicRangeRmsDb": 10.9,
+    "sections15s": [
+      {
+        "range": "0:00.0-0:15.0",
+        "startSec": 0.0,
+        "endSec": 15.0,
+        "rmsDb": -16.86,
+        "subBassDb_30_140": -19.61,
+        "lowMidOrchDb_140_600": -22.22,
+        "hornLeadMidDb_600_2500": -29.29,
+        "synthBellHighDb_2500_12000": -37.34,
+        "stereoWidthRatio": 0.654,
+        "centroidHz": 1391.3,
+        "onsetPerSec": 3.2,
+        "dominantPitchClasses": [
+          "B",
+          "C",
+          "E"
+        ]
+      },
+      {
+        "range": "0:15.0-0:30.0",
+        "startSec": 15.0,
+        "endSec": 30.0,
+        "rmsDb": -15.6,
+        "subBassDb_30_140": -19.34,
+        "lowMidOrchDb_140_600": -20.04,
+        "hornLeadMidDb_600_2500": -26.71,
+        "synthBellHighDb_2500_12000": -36.71,
+        "stereoWidthRatio": 0.742,
+        "centroidHz": 1384.6,
+        "onsetPerSec": 6.07,
+        "dominantPitchClasses": [
+          "B",
+          "D",
+          "E"
+        ]
+      },
+      {
+        "range": "0:30.0-0:45.0",
+        "startSec": 30.0,
+        "endSec": 45.0,
+        "rmsDb": -15.52,
+        "subBassDb_30_140": -19.03,
+        "lowMidOrchDb_140_600": -20.07,
+        "hornLeadMidDb_600_2500": -25.9,
+        "synthBellHighDb_2500_12000": -34.92,
+        "stereoWidthRatio": 0.693,
+        "centroidHz": 1624.4,
+        "onsetPerSec": 6.47,
+        "dominantPitchClasses": [
+          "A",
+          "A#",
+          "E"
+        ]
+      },
+      {
+        "range": "0:45.0-1:00.0",
+        "startSec": 45.0,
+        "endSec": 60.0,
+        "rmsDb": -19.09,
+        "subBassDb_30_140": -23.48,
+        "lowMidOrchDb_140_600": -24.03,
+        "hornLeadMidDb_600_2500": -27.83,
+        "synthBellHighDb_2500_12000": -38.8,
+        "stereoWidthRatio": 0.728,
+        "centroidHz": 1459.6,
+        "onsetPerSec": 3.93,
+        "dominantPitchClasses": [
+          "D",
+          "A",
+          "C#"
+        ]
+      },
+      {
+        "range": "1:00.0-1:15.0",
+        "startSec": 60.0,
+        "endSec": 75.0,
+        "rmsDb": -21.39,
+        "subBassDb_30_140": -23.54,
+        "lowMidOrchDb_140_600": -28.16,
+        "hornLeadMidDb_600_2500": -30.93,
+        "synthBellHighDb_2500_12000": -43.92,
+        "stereoWidthRatio": 0.655,
+        "centroidHz": 1355.2,
+        "onsetPerSec": 1.6,
+        "dominantPitchClasses": [
+          "A",
+          "A#",
+          "G#"
+        ]
+      },
+      {
+        "range": "1:15.0-1:30.0",
+        "startSec": 75.0,
+        "endSec": 90.0,
+        "rmsDb": -23.0,
+        "subBassDb_30_140": -26.84,
+        "lowMidOrchDb_140_600": -28.71,
+        "hornLeadMidDb_600_2500": -31.29,
+        "synthBellHighDb_2500_12000": -45.83,
+        "stereoWidthRatio": 0.865,
+        "centroidHz": 1273.2,
+        "onsetPerSec": 3.13,
+        "dominantPitchClasses": [
+          "E",
+          "B",
+          "D#"
+        ]
+      },
+      {
+        "range": "1:30.0-1:45.0",
+        "startSec": 90.0,
+        "endSec": 105.0,
+        "rmsDb": -20.99,
+        "subBassDb_30_140": -26.12,
+        "lowMidOrchDb_140_600": -25.4,
+        "hornLeadMidDb_600_2500": -28.63,
+        "synthBellHighDb_2500_12000": -41.26,
+        "stereoWidthRatio": 0.747,
+        "centroidHz": 1224.2,
+        "onsetPerSec": 7.6,
+        "dominantPitchClasses": [
+          "E",
+          "B",
+          "A#"
+        ]
+      },
+      {
+        "range": "1:45.0-2:00.0",
+        "startSec": 105.0,
+        "endSec": 120.0,
+        "rmsDb": -15.28,
+        "subBassDb_30_140": -19.73,
+        "lowMidOrchDb_140_600": -19.74,
+        "hornLeadMidDb_600_2500": -23.92,
+        "synthBellHighDb_2500_12000": -36.09,
+        "stereoWidthRatio": 0.649,
+        "centroidHz": 1172.8,
+        "onsetPerSec": 2.47,
+        "dominantPitchClasses": [
+          "D#",
+          "A#",
+          "G"
+        ]
+      },
+      {
+        "range": "2:00.0-2:15.0",
+        "startSec": 120.0,
+        "endSec": 135.0,
+        "rmsDb": -15.92,
+        "subBassDb_30_140": -19.04,
+        "lowMidOrchDb_140_600": -21.48,
+        "hornLeadMidDb_600_2500": -26.77,
+        "synthBellHighDb_2500_12000": -37.3,
+        "stereoWidthRatio": 0.643,
+        "centroidHz": 1240.2,
+        "onsetPerSec": 5.87,
+        "dominantPitchClasses": [
+          "C",
+          "D",
+          "G"
+        ]
+      },
+      {
+        "range": "2:15.0-2:30.0",
+        "startSec": 135.0,
+        "endSec": 150.0,
+        "rmsDb": -14.54,
+        "subBassDb_30_140": -19.12,
+        "lowMidOrchDb_140_600": -19.77,
+        "hornLeadMidDb_600_2500": -21.83,
+        "synthBellHighDb_2500_12000": -33.57,
+        "stereoWidthRatio": 0.692,
+        "centroidHz": 1561.2,
+        "onsetPerSec": 6.13,
+        "dominantPitchClasses": [
+          "D",
+          "C",
+          "G"
+        ]
+      },
+      {
+        "range": "2:30.0-2:45.0",
+        "startSec": 150.0,
+        "endSec": 165.0,
+        "rmsDb": -13.65,
+        "subBassDb_30_140": -17.46,
+        "lowMidOrchDb_140_600": -19.57,
+        "hornLeadMidDb_600_2500": -21.49,
+        "synthBellHighDb_2500_12000": -31.61,
+        "stereoWidthRatio": 0.671,
+        "centroidHz": 1810.7,
+        "onsetPerSec": 5.8,
+        "dominantPitchClasses": [
+          "G",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "range": "2:45.0-3:00.0",
+        "startSec": 165.0,
+        "endSec": 180.0,
+        "rmsDb": -14.86,
+        "subBassDb_30_140": -17.97,
+        "lowMidOrchDb_140_600": -20.88,
+        "hornLeadMidDb_600_2500": -25.09,
+        "synthBellHighDb_2500_12000": -31.47,
+        "stereoWidthRatio": 0.62,
+        "centroidHz": 1835.9,
+        "onsetPerSec": 4.87,
+        "dominantPitchClasses": [
+          "A#",
+          "F",
+          "G"
+        ]
+      },
+      {
+        "range": "3:00.0-3:15.0",
+        "startSec": 180.0,
+        "endSec": 195.0,
+        "rmsDb": -17.46,
+        "subBassDb_30_140": -23.28,
+        "lowMidOrchDb_140_600": -21.85,
+        "hornLeadMidDb_600_2500": -23.9,
+        "synthBellHighDb_2500_12000": -34.1,
+        "stereoWidthRatio": 0.707,
+        "centroidHz": 1751.7,
+        "onsetPerSec": 4.93,
+        "dominantPitchClasses": [
+          "G",
+          "C",
+          "F"
+        ]
+      },
+      {
+        "range": "3:15.0-3:30.0",
+        "startSec": 195.0,
+        "endSec": 210.0,
+        "rmsDb": -16.01,
+        "subBassDb_30_140": -21.29,
+        "lowMidOrchDb_140_600": -20.96,
+        "hornLeadMidDb_600_2500": -22.88,
+        "synthBellHighDb_2500_12000": -33.14,
+        "stereoWidthRatio": 0.709,
+        "centroidHz": 1681.8,
+        "onsetPerSec": 3.4,
+        "dominantPitchClasses": [
+          "C",
+          "G",
+          "E"
+        ]
+      },
+      {
+        "range": "3:30.0-3:45.0",
+        "startSec": 210.0,
+        "endSec": 225.0,
+        "rmsDb": -24.55,
+        "subBassDb_30_140": -47.31,
+        "lowMidOrchDb_140_600": -27.61,
+        "hornLeadMidDb_600_2500": -29.3,
+        "synthBellHighDb_2500_12000": -43.88,
+        "stereoWidthRatio": 0.811,
+        "centroidHz": 1498.4,
+        "onsetPerSec": 7.87,
+        "dominantPitchClasses": [
+          "A#",
+          "F",
+          "G"
+        ]
+      },
+      {
+        "range": "3:45.0-3:58.8",
+        "startSec": 225.0,
+        "endSec": 238.8,
+        "rmsDb": -24.05,
+        "subBassDb_30_140": -28.32,
+        "lowMidOrchDb_140_600": -28.98,
+        "hornLeadMidDb_600_2500": -32.06,
+        "synthBellHighDb_2500_12000": -47.93,
+        "stereoWidthRatio": 0.806,
+        "centroidHz": 1121.5,
+        "onsetPerSec": 6.98,
+        "dominantPitchClasses": [
+          "A#",
+          "B",
+          "F"
+        ]
+      }
+    ]
+  },
+  "listeningClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_ref/terran2_part01_000_058s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_ref/terran2_part02_052_110s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_ref/terran2_part03_104_162s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_ref/terran2_part04_156_214s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_ref/terran2_part05_208_238s.mp3"
+  ],
+  "directEarAuditCompleted": true,
+  "earAuditedMusicalDNA": {
+    "0:00-0:46_syncopated_workstation_pulse": "Opens directly with punchy, driving 90s electronic/industrial percussion (onset density 3.2->6.5/s), resonant squelchy FM/analog synth basslines, crisp syncopated digital keyboard arpeggios, and dramatic synth-brass stabs — urgent tactical energy with zero heavy rock guitar and zero EDM drop.",
+    "0:46-1:51_cosmic_mystery_and_string_rise": "Releases into shimmering interstellar sonar synth-bells (0:46-1:05) -> floating digital pads with solo woodwind/muted horn over wide space (width 0.865) -> crisp harp-like digital plucks & urgent cello/string staccato ostinato (onset density jumps to 7.6/s) building into a noble symphonic brass & orchestral swell (1:45-1:55).",
+    "1:51-2:48_electro_orchestral_forward_drive": "Steady 123 BPM electronic beat + tight syncopated bassline carrying bright 90s Roland/Yamaha PCM digital synth-brass hits, metallic digital bells, and multi-octave conversational electronic keyboard melodies soaring above the pulse.",
+    "2:48-3:29_late_rock_band_and_symphonic_brass_climax": "Only at ~72% does live acoustic rock percussion & restrained heavy power-chord electric guitar join the heroic French horns, trumpets, trombones, and sweeping symphonic strings for a monumental space-opera orchestral climax.",
+    "3:29-3:58_concert_harp_and_woodwind_outro": "Full climax releases cleanly into flowing concert harp arpeggios (onset density 7.87/s) beneath warm legato strings, clarinet/woodwind, and distant horn — creating cosmic wonder and seamless loop continuity."
+  },
+  "estimated": {
+    "harmonicLanguage": "Modal D minor / D Dorian & F/C/G shifting tonal centers with chromatic bass suspensions, pedal points, and cinematic brass modal lifts (never a static 4-chord pop loop).",
+    "instrumentationEst": "90s Roland/Yamaha PCM workstation & FM digital synthesizers (bells, plucks, resonant bass, digital brass), syncopated electronic drum/percussion kit, concert harp, French horn, trumpet, trombone, woodwinds (clarinet), cello ostinato, legato strings, plus late-entry acoustic rock drums & restrained electric guitar."
+  },
+  "orbitalVanguardFeatureMapping": {
+    "adoptPrinciples": [
+      "Multi-speed polyphonic stratification: fast 16th-note digital synth sequences + flowing 8th/16th concert harp arpeggios + syncopated electronic percussion moving UNDER broad, majestic French horn and sweeping legato string themes",
+      "Distinct 90s Roland/Yamaha FM & PCM crystalline digital bell/pluck/workstation timbres with musical melodic phrasing (never generic EDM supersaws or static ambient drones)",
+      "Four-emotion balance: tactical urgency + cosmic mystery + vast interstellar scale + heroic orchestral grandeur",
+      "Strict late-entry rock band discipline (~70% mark in Mobilization -> Orbital Vanguard): acoustic drums, electric bass & restrained overdriven guitar widen the climax without turning OST 02 into OST 01's rock-band identity",
+      "Flowing harp + electronic keyboard bookend wind-down ('Next Frontier') for invisible in-game looping"
+    ],
+    "originalDifferentiation": {
+      "originalMotifs": [
+        "Motif A (Signal): original syncopated 16th-note crystalline FM bell/keyboard pulse over D minor pedal",
+        "Motif B (Vanguard): original broad heroic French horn & brass melody (Dm-C-Bb-A7-Gm-F-Eb-A7) completely distinct from Terran 2 and Frontier Command",
+        "Motif C (Horizon): original flowing concert harp & sweeping legato high-string lyrical theme"
+      ],
+      "zeroCopying": "Zero copied melodies, riffs, scores, or audio from StarCraft Terran Theme 2 or DUST SIGNAL OST 01."
+    },
+    "uncontrollableInYuE2Native": [
+      "Exact discrete 8-stem native multitracks (YuE2 renders unified full mix; CPU htdemucs_6s stems are honestly labeled separated approximations)"
+    ]
+  }
+}

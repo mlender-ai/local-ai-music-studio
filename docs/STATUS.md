@@ -4,7 +4,7 @@
 > **현재 DAW UI/타임라인 확장, MCP 도구 추가, 신규 VST 설치는 전면 HOLD 상태입니다.**  
 > Phase 08에서는 특정 AI 에이전트(Gemini/Codex) 역량이나 임시 곡별 스크립트에 의존하지 않는 **자체 제어 가능 음악 제작·편집 엔진(`engine/music_control/`, 업그레이드된 Metal `yue-edit`, C++17 포먼트 보존 보컬 DSP)** 구축 및 실제 음원 회귀 검증(TEST A–E)에 집중했습니다.
 
-**Last Updated:** 2026-12-16  
+**Last Updated:** 2026-12-17  
 **Active Phase:** **Phase 08 — Controllable Music Production Engine (`feat/controllable-music-production-engine`, branched from `feat/music-production-intelligence-recovery` @ `bc0d885`)**
 - **Standalone Agent-Free Production & Control Engine (`engine/music_control/`, ZERO External LLM APIs):**
   - **Reverse-Engineering Audit (`reverse_engineering.py`, `PHASE_080_PRODUCTION_REVERSE_ENGINEERING.md`):** Forensically audited `26` real local takes across AFTER HOURS, December Table, Kieru Yume, and Cut The Cord, uncovering stock `prompt.h:113` ABC CFG cancellation, `cot="off"` silent ABC drops, long-context AR inertia, and off-beat join drift.
@@ -27,6 +27,13 @@
     - `DUST_SIGNAL_01_Frontier_Command_Loop.wav` (`4:29.851`, `12,952,826` samples, `3.20s` wrap-around tail fold, **`I = -15.1 LUFS-I`**, `TP = -3.0 dBTP`, `loop_seam_wav deltaRatio = 0.133`)
     - `DUST_SIGNAL_01_Frontier_Command_Loop.ogg` (`6.38 MiB`, `48 kHz Stereo Vorbis` `198.3 kbps` VBR, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, **`I = -15.1 LUFS-I`**, `TP = -2.8 dBTP`, `loop_seam_ogg_decoded deltaRatio = 0.335`)
     - `stems_demucs_separated/` (4 time-aligned `48 kHz / 24-bit` stems: `Drums`, `Bass`, `ElectricGuitar_Combined`, `OrchestraAndSynth` — honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
+- **Original Game Soundtrack Validation — DUST SIGNAL OST 02: *Orbital Vanguard* (`docs/production-tests/DUST_SIGNAL_02_ORBITAL_VANGUARD_REPORT.md`, `outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/FINAL_DELIVERABLES/`):**
+  - **Reference DNA & Complete Contrast vs OST 01:** Downloaded & directly ear-audited *StarCraft — Terran Theme 2* (`0:00..3:58.8`, 5 clips, `ref_terran_theme_2_analysis.json`), composing 100% original **Cinematic Orchestral Electronica / Symphonic Progressive** in **`D minor` at `129.20 BPM`** (`0.00 BPM` drift across all 4 sequential stages; zero EDM/trance drift; zero copied melody/riff/audio; full-track Demucs `vocals` stem **`-87.66 dB`**). Features cosmic analog pad + concert harp + soaring symphonic strings + heroic French horns + non-EDM syncopated breakbeat + ethereal cosmic flute + 16th-note harp/90s digital workstation arpeggios + spiraling *Mobilization* build + **~70% late-entry rock band climax** (`3:05–4:06`) + crystalline celesta/FM bell & cosmic pad bookend outro (`4:06–4:25`), using upgraded Metal `yue-edit` (`score_contrastive`) for two bit-exact vocal removals (`0.0` diff) and the low-inertia *Next Frontier* bookend outro.
+  - **Deliverables (All 3 Continuation Seams + WAV/OGG Loop Seams `clickFree=True` & Direct 8-Clip Ear-Audited, `AGENT_AUDITED_USER_UNVERIFIED`):**
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Master.wav` (`4:25.37`, `48 kHz / 24-bit Stereo`, `72.88 MiB`, **`I = -15.0 LUFS-I`** matched to OST 01, `LRA = 10.0 LU`, **`TP = -3.2 dBTP`**, `AudioInt = PASS`)
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav` (`4:19.47`, `12,454,346` samples, `4.50s` cosmic pad/bell wrap-around tail fold, **`I = -15.0 LUFS-I`**, `TP = -3.2 dBTP`, `loop_seam_wav deltaRatio = 0.185`)
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg` (`6.82 MiB`, `48 kHz Stereo Vorbis` `220.4 kbps` VBR, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12454346`, **`I = -15.0 LUFS-I`**, `TP = -3.0 dBTP`, `loop_seam_ogg_decoded deltaRatio = 0.639`)
+    - `stems_demucs_separated/` (4 time-aligned `48 kHz / 24-bit` stems: `DrumsAndElectronicPerc`, `BassAndSynthLow`, `ElectricGuitar_LateEntry`, `KeysHarpBrassStringsSynth` — honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
 
 ---
 

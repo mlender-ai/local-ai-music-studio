@@ -47,6 +47,14 @@
     - `DUST_SIGNAL_01_Frontier_Command_Loop.wav` (`4:29.851`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-3.0 dBTP`, `deltaRatio=0.133`)
     - `DUST_SIGNAL_01_Frontier_Command_Loop.ogg` (`6.38 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-2.8 dBTP`, decoded `deltaRatio=0.335`)
     - `stems_demucs_separated/DUST_SIGNAL_01_Stem_{Drums,Bass,ElectricGuitar_Combined,OrchestraAndSynth}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
+- **Latest Original Game OST Deliverable — DUST SIGNAL 02: *Orbital Vanguard* (`outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/FINAL_DELIVERABLES/`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_02_ORBITAL_VANGUARD_REPORT.md` · `docs/production-tests/dust_signal_02_data/{ref_terran_theme_2_analysis,stage1_foundation_candidates_v2,stage2_hop1_v2_candidates,stage2_hop1_v2_clean_patch,stage3_hop2_v3_candidates,stage3_hop2_v3_clean_patch,stage4_hop3_candidates,stage5_hop4_outro_candidates,dust_signal_02_orbital_vanguard_audit}.json`
+  - **Reproducible Pipeline:** `scripts/production/dust_signal_02_{step0_ref_analysis,stage1_v2,hop1_v2_breakbeat_orchestra,hop1_v2_clean_patch,hop2_v3_horizon_mobilization,hop2_v3_clean_patch,hop3_climax_outro,hop4_next_frontier_outro,assemble_master_loop_stems}.py`
+  - **Final Audio Files (`48 kHz / 24-bit Stereo`, `129.20 BPM` locked `0.00 BPM` drift, `D minor`, 100% pure instrumental with full-track Demucs `vocals = -87.66 dB`, 0% EDM drift, ~70% late-entry rock band climax, all 3 seams + WAV/OGG loop seams verified `clickFree=True` & directly ear-audited via 8 clips):**
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Master.wav` (`4:25.37`, `I=-15.0 LUFS-I` matched to OST 01, `LRA=10.0 LU`, `TP=-3.2 dBTP`)
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav` (`4:19.47`, `LOOPSTART=0`, `LOOPLENGTH=12454346`, `I=-15.0 LUFS-I`, `TP=-3.2 dBTP`, `deltaRatio=0.185`)
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg` (`6.82 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12454346`, `I=-15.0 LUFS-I`, `TP=-3.0 dBTP`, decoded `deltaRatio=0.639`)
+    - `stems_demucs_separated/DUST_SIGNAL_02_Stem_{DrumsAndElectronicPerc,BassAndSynthLow,ElectricGuitar_LateEntry,KeysHarpBrassStringsSynth}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
 
 ---
 

@@ -1,0 +1,17 @@
+[
+  {
+    "cid": "ov02_h1v2_P1_clean_cfg185_s4501",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/02c_stage2_hop1_v2_clean_patch/ov02_h1v2_P1_clean_cfg185_s4501/ov02_h1v2_P1_clean_cfg185_s4501_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/02c_stage2_hop1_v2_clean_patch/ov02_h1v2_P1_clean_cfg185_s4501/ov02_h1v2_P1_clean_cfg185_s4501_tokens.csv",
+    "wallSec": 114.71,
+    "protectionPassed": true,
+    "prefixMaxDiff0to31s": 0.0,
+    "suffixMaxDiff40p5to82s": 0.0,
+    "audioIntegrity": "PASS",
+    "vocalsPatchWindowDb": -87.53,
+    "vocalsFullNewDb": -86.69,
+    "zeroVocalClean": true,
+    "earAuditVerdict": "PASS — 2.5s spoken whisper completely erased; seamless dramatic horn/string swell directly into 38.24s syncopated orchestral-electronic breakbeat drop; 0..31s & 40.5..82s verified bit-exact (0.0 diff).",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_h1v2_patch/ov02_h1v2_P1_clean_cfg185_s4501_24_52s.mp3"
+  }
+]

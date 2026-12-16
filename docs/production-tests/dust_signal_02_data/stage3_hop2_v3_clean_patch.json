@@ -1,0 +1,14 @@
+{
+  "cid": "ov02_h2v3_P1_clean_cfg185_s5601",
+  "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/03d_stage3_hop2_v3_clean_patch/ov02_h2v3_P1_clean_cfg185_s5601/ov02_h2v3_P1_clean_cfg185_s5601_full.wav",
+  "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/03d_stage3_hop2_v3_clean_patch/ov02_h2v3_P1_clean_cfg185_s5601/ov02_h2v3_P1_clean_cfg185_s5601_tokens.csv",
+  "wallSec": 89.61,
+  "protectionPassed": true,
+  "prefixMaxDiff0to55p5s": 0.0,
+  "suffixMaxDiff63p5to82s": 0.0,
+  "audioIntegrity": "PASS",
+  "vocalsPatchWindowDb": -38.39,
+  "vocalsFullNewDb": -48.57,
+  "zeroVocalClean": false,
+  "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_h2v3_patch/ov02_h2v3_P1_clean_cfg185_s5601_48_74s.mp3"
+}
