@@ -1,0 +1,68 @@
+[
+  {
+    "slot": "A",
+    "runId": "ov02_rev2_A4_dark_beat1_keys_bass_drums_cfg170_s6401",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A4_dark_beat1_keys_bass_drums_cfg170_s6401.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A4_dark_beat1_keys_bass_drums_cfg170_s6401_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 8.1,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -74.83,
+      "bass": -52.95,
+      "guitar": -33.97,
+      "piano": -37.0,
+      "other": -20.45,
+      "vocals": -71.91
+    },
+    "demucsFullDb": {
+      "drums": -20.44,
+      "bass": -22.68,
+      "guitar": -27.52,
+      "piano": -43.1,
+      "other": -20.03,
+      "vocals": -73.13
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_A4_dark_beat1_keys_bass_drums_cfg170_s6401_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 6401,
+    "stylePrompt": "Pure instrumental dark retro futuristic 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, 90s electronic breakbeat and keyboard-driven digital synthesizer fusion, starting immediately on beat one with tight punchy syncopated electronic breakbeat drums, crisp dry backbeat snare, offbeat hi-hats, complex electronic percussion, and crisp drum fills every four bars, tight pulsing moving resonant analog synth bassline interlocked with the electronic kick, prominent sharp 1990s Roland and Yamaha FM digital synthesizer keyboard lead playing a dark memorable sci-fi theme, intricate metallic FM keyboard riffs, resonant digital plucks, and sparkling metallic synth bells trading rhythmic counter-melodies, urgent tactical military space command groove, compact dry 1990s studio production"
+  },
+  {
+    "slot": "A",
+    "runId": "ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 5.7,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -68.83,
+      "bass": -29.26,
+      "guitar": -72.92,
+      "piano": -72.68,
+      "other": -20.84,
+      "vocals": -73.17
+    },
+    "demucsFullDb": {
+      "drums": -20.44,
+      "bass": -21.09,
+      "guitar": -47.95,
+      "piano": -32.13,
+      "other": -21.11,
+      "vocals": -56.46
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 6402,
+    "stylePrompt": "Pure instrumental dark retro futuristic 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, 90s electronic breakbeat and keyboard-driven digital synthesizer fusion, starting immediately on beat one with tight punchy syncopated electronic breakbeat drums, crisp dry backbeat snare, offbeat hi-hats, complex electronic percussion, and crisp drum fills every four bars, tight pulsing moving resonant analog synth bassline interlocked with the electronic kick, prominent sharp 1990s Roland and Yamaha FM digital synthesizer keyboard lead playing a dark memorable sci-fi theme, intricate metallic FM keyboard riffs, resonant digital plucks, and sparkling metallic synth bells trading rhythmic counter-melodies, urgent tactical military space command groove, compact dry 1990s studio production"
+  }
+]

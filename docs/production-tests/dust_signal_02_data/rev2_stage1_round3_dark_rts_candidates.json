@@ -1,0 +1,101 @@
+[
+  {
+    "slot": "A",
+    "runId": "ov02_rev2_A3_dark_rts_keys_edrums_cfg170_s6301",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A3_dark_rts_keys_edrums_cfg170_s6301.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A3_dark_rts_keys_edrums_cfg170_s6301_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 3.4,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -83.15,
+      "bass": -25.92,
+      "guitar": -98.36,
+      "piano": -91.19,
+      "other": -22.17,
+      "vocals": -65.63
+    },
+    "demucsFullDb": {
+      "drums": -31.45,
+      "bass": -23.25,
+      "guitar": -57.48,
+      "piano": -86.53,
+      "other": -19.52,
+      "vocals": -63.27
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_A3_dark_rts_keys_edrums_cfg170_s6301_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 6301,
+    "stylePrompt": "Pure instrumental dark retro futuristic 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor Phrygian, dark 1990s industrial breakbeat and keyboard-driven sci-fi military electronica, starting immediately on beat one with punchy gritty electronic breakbeat drums, tight dry kick, crisp metallic snare, syncopated industrial hi-hats, and sharp electronic drum fills every four bars, dark brooding moving resonant analog synth bassline locked tightly to the beat, prominent sharp 1990s Roland and Yamaha FM digital synthesizer lead playing an angular mysterious sci-fi melody, intricate gritty FM keyboard riffs, icy rhythmic digital plucks, and cold metallic synth bells, urgent dark tactical command atmosphere, compact dry 1990s studio production"
+  },
+  {
+    "slot": "B",
+    "runId": "ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 1.1,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -32.09,
+      "bass": -30.11,
+      "guitar": -55.98,
+      "piano": -72.35,
+      "other": -20.77,
+      "vocals": -34.46
+    },
+    "demucsFullDb": {
+      "drums": -21.07,
+      "bass": -23.47,
+      "guitar": -34.17,
+      "piano": -51.22,
+      "other": -20.31,
+      "vocals": -38.77
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 6302,
+    "stylePrompt": "Pure instrumental dark retro futuristic 1990s sci-fi military real-time strategy game soundtrack, 123 bpm, D minor Phrygian, dark 1990s industrial breakbeat and sinister synth-brass workstation electronica, starting immediately on beat one with complex syncopated industrial electronic drums, punchy dry snare, metallic digital percussion, and aggressive dark syncopated analog synth bass, prominent edgy 1990s digital synthesizer keyboard lead and rapid metallic FM keyboard plucks trading tense call-and-response phrases with powerful dark staccato synthetic brass stabs and menacing synth-brass horn chords, brooding military fleet tension, evolving dark keyboard riffs and tight drum fills, compact studio production"
+  },
+  {
+    "slot": "C",
+    "runId": "ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 4.3,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -25.1,
+      "bass": -27.91,
+      "guitar": -73.1,
+      "piano": -72.94,
+      "other": -22.01,
+      "vocals": -73.32
+    },
+    "demucsFullDb": {
+      "drums": -20.62,
+      "bass": -23.58,
+      "guitar": -69.56,
+      "piano": -47.79,
+      "other": -20.73,
+      "vocals": -64.1
+    },
+    "rhythmInFirst10s": true,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 6303,
+    "stylePrompt": "Pure instrumental dark retro futuristic 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, dark 1990s industrial breakbeat workstation electronica with restrained dark military brass accompaniment, starting immediately on beat one with tight syncopated electronic breakbeat drums, punchy metallic snare, offbeat hi-hats, and dark pulsing moving analog synth bass, prominent sharp 1990s digital synthesizer keyboard lead, gritty FM keyboard riffs, icy rhythmic digital plucks, and cold metallic synth bells leading the main theme throughout, backed darkly in the mid-low register by short brooding heroic French horn accents, dark synth-brass hits, and tight low staccato cello pulse adding space-war gravity without overpowering the electronic keyboards, compact studio production"
+  }
+]

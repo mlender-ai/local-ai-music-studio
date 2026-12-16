@@ -1,0 +1,101 @@
+[
+  {
+    "slot": "A",
+    "runId": "ov02_rev2_A1_keys_bass_edrums_cfg170_s6101",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A1_keys_bass_edrums_cfg170_s6101.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A1_keys_bass_edrums_cfg170_s6101_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 3.8,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -74.73,
+      "bass": -24.27,
+      "guitar": -29.31,
+      "piano": -74.53,
+      "other": -21.47,
+      "vocals": -74.3
+    },
+    "demucsFullDb": {
+      "drums": -55.47,
+      "bass": -22.15,
+      "guitar": -26.66,
+      "piano": -73.95,
+      "other": -21.55,
+      "vocals": -73.65
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_A1_keys_bass_edrums_cfg170_s6101_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 6101,
+    "stylePrompt": "Pure instrumental retro futuristic 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, keyboard-driven progressive electronic fusion, immediate punchy syncopated electronic drum kit with tight kick, crisp dry snare, and offbeat hi-hats, funky moving resonant analog synth bassline, prominent expressive 1990s Roland and Yamaha digital synthesizer lead playing an intricate memorable melody, crisp FM keyboard riffs, rhythmic digital plucks, metallic synth bells, urgent tactical groove with dynamic drum fills every 4 bars, compact punchy studio production, evolving instrumental composition"
+  },
+  {
+    "slot": "B",
+    "runId": "ov02_rev2_B1_keys_beat_synthbrass_cfg175_s6102",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B1_keys_beat_synthbrass_cfg175_s6102.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B1_keys_beat_synthbrass_cfg175_s6102_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 8.3,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -38.58,
+      "bass": -22.44,
+      "guitar": -42.83,
+      "piano": -75.53,
+      "other": -23.91,
+      "vocals": -30.81
+    },
+    "demucsFullDb": {
+      "drums": -20.71,
+      "bass": -23.14,
+      "guitar": -47.97,
+      "piano": -74.83,
+      "other": -21.23,
+      "vocals": -29.33
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_B1_keys_beat_synthbrass_cfg175_s6102_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 6102,
+    "stylePrompt": "Pure instrumental retro futuristic 1990s sci-fi military real-time strategy game soundtrack, 123 bpm, D minor, keyboard-driven progressive electronic music, immediate complex syncopated electronic drums and industrial digital percussion, tight syncopated moving analog synth bass, prominent melodic 1990s digital synthesizer keyboard lead and rapid FM keyboard plucks trading sharp call-and-response phrases with powerful short synthetic brass stabs and bold synth-brass horn accents, urgent tactical military tension, intricate rhythmic interplay and evolving keyboard variations, compact studio production"
+  },
+  {
+    "slot": "C",
+    "runId": "ov02_rev2_C1_keys_edrums_horn_lowstr_cfg170_s6103",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C1_keys_edrums_horn_lowstr_cfg170_s6103.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C1_keys_edrums_horn_lowstr_cfg170_s6103_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 117.45,
+    "first10sOnsetPerSec": 3.2,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -80.2,
+      "bass": -34.88,
+      "guitar": -75.02,
+      "piano": -84.17,
+      "other": -27.1,
+      "vocals": -81.96
+    },
+    "demucsFullDb": {
+      "drums": -39.86,
+      "bass": -26.67,
+      "guitar": -53.64,
+      "piano": -51.17,
+      "other": -25.56,
+      "vocals": -83.44
+    },
+    "rhythmInFirst10s": false,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_C1_keys_edrums_horn_lowstr_cfg170_s6103_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 6103,
+    "stylePrompt": "Pure instrumental retro futuristic 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, keyboard-driven progressive electronic music, immediate punchy syncopated electronic drums, tight moving analog synth bass, prominent melodic digital synthesizer lead, intricate FM keyboard riffs, rhythmic digital plucks, metallic synth bells, powerful synthetic brass accents, urgent tactical groove, memorable electronic themes, intricate rhythmic interplay, dynamic military momentum, compact studio production, supporting low orchestral cello ostinato and heroic French horn accents, evolving instrumental composition"
+  }
+]

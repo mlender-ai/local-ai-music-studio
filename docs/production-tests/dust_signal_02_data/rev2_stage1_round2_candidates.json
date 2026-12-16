@@ -1,0 +1,101 @@
+[
+  {
+    "slot": "A",
+    "runId": "ov02_rev2_A2_breakbeat_synthfunk_keys_cfg165_s6201",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A2_breakbeat_synthfunk_keys_cfg165_s6201.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A2_breakbeat_synthfunk_keys_cfg165_s6201_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 4.5,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -25.0,
+      "bass": -30.51,
+      "guitar": -95.67,
+      "piano": -85.74,
+      "other": -22.86,
+      "vocals": -91.11
+    },
+    "demucsFullDb": {
+      "drums": -21.37,
+      "bass": -22.06,
+      "guitar": -61.78,
+      "piano": -82.0,
+      "other": -21.98,
+      "vocals": -32.48
+    },
+    "rhythmInFirst10s": true,
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_A2_breakbeat_synthfunk_keys_cfg165_s6201_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.65,
+    "seed": 6201,
+    "stylePrompt": "Pure instrumental retro 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, 90s breakbeat synth-funk and keyboard-driven electronic jazz-rock fusion, starting immediately on beat one with punchy dry breakbeat drum machine, syncopated kick, crisp backbeat snare on two and four, offbeat hi-hats, and tight electronic drum fills every four bars, bouncy funky moving resonant analog synth bassline locked to the drums, prominent expressive 1990s Roland and Yamaha FM digital synthesizer keyboard lead playing an intricate syncopated sci-fi melody, crisp FM keyboard riffs, resonant clav-like digital plucks, and bright metallic synth bells, urgent tactical RTS groove, compact dry 1990s studio production"
+  },
+  {
+    "slot": "B",
+    "runId": "ov02_rev2_B2_breakbeat_keys_synthbrass_cfg170_s6202",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B2_breakbeat_keys_synthbrass_cfg170_s6202.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B2_breakbeat_keys_synthbrass_cfg170_s6202_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 3.9,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -22.17,
+      "bass": -26.48,
+      "guitar": -79.23,
+      "piano": -41.49,
+      "other": -25.46,
+      "vocals": -41.68
+    },
+    "demucsFullDb": {
+      "drums": -19.63,
+      "bass": -20.89,
+      "guitar": -58.61,
+      "piano": -47.96,
+      "other": -25.47,
+      "vocals": -37.46
+    },
+    "rhythmInFirst10s": true,
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_B2_breakbeat_keys_synthbrass_cfg170_s6202_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 6202,
+    "stylePrompt": "Pure instrumental retro 1990s sci-fi military real-time strategy game soundtrack, 123 bpm, D minor, 90s industrial breakbeat and synth-brass keyboard fusion, starting immediately on beat one with complex syncopated electronic breakbeat drums, punchy dry snare, metallic digital percussion, and tight syncopated analog synth bass, prominent melodic 1990s digital synthesizer keyboard lead and crisp rhythmic FM keyboard plucks trading sharp call-and-response phrases with punchy staccato 1990s synthetic brass stabs and bold synth-brass horn riffs, urgent military command tension, dynamic keyboard variations and drum fills, compact punchy studio production"
+  },
+  {
+    "slot": "C",
+    "runId": "ov02_rev2_C2_breakbeat_keys_horn_backing_cfg165_s6203",
+    "rawWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C2_breakbeat_keys_horn_backing_cfg165_s6203.wav",
+    "normWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C2_breakbeat_keys_horn_backing_cfg165_s6203_norm48k.wav",
+    "durationSec": 41.999,
+    "bpm": 123.05,
+    "first10sOnsetPerSec": 3.9,
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -24.64,
+      "bass": -29.82,
+      "guitar": -73.94,
+      "piano": -82.57,
+      "other": -23.52,
+      "vocals": -85.58
+    },
+    "demucsFullDb": {
+      "drums": -22.27,
+      "bass": -24.3,
+      "guitar": -60.12,
+      "piano": -65.62,
+      "other": -22.06,
+      "vocals": -73.19
+    },
+    "rhythmInFirst10s": true,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_s1/ov02_rev2_C2_breakbeat_keys_horn_backing_cfg165_s6203_full.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.65,
+    "seed": 6203,
+    "stylePrompt": "Pure instrumental retro 1990s sci-fi real-time strategy game soundtrack, 122 bpm, D minor, 90s breakbeat synth-fusion with restrained cinematic brass backing, starting immediately on beat one with tight syncopated breakbeat electronic drums, crisp dry backbeat snare, offbeat hi-hats, and funky moving resonant analog synth bass, prominent expressive 1990s digital synthesizer keyboard lead, intricate FM keyboard riffs, rhythmic digital plucks, and metallic synth bells carrying the main melody throughout, supported cleanly in the background by short heroic French horn accents, punchy synth brass hits, and tight low staccato bass strings for subtle military scale, compact studio production"
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "candidate": "A",
+    "fileName": "Orbital_Vanguard_Rev2_Candidate_A.wav",
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/Orbital_Vanguard_Rev2_Candidate_A.wav",
+    "sourceRunId": "ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402",
+    "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402_tokens.csv",
+    "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_A4b_dark_beat1_keys_bass_drums_cfg175_s6402_latents.vae",
+    "trimRangeSec": [
+      7.92,
+      42.0
+    ],
+    "durationSec": 34.079,
+    "sizeMb": 9.36,
+    "bpm": 123.05,
+    "ebuR128": {
+      "integratedLufs": -15.0,
+      "lraLu": 1.8,
+      "truePeakDbtp": -2.7
+    },
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -26.45,
+      "bass": -24.15,
+      "guitar": -69.98,
+      "piano": -49.79,
+      "other": -22.45,
+      "vocals": -51.68
+    },
+    "demucsFullDb": {
+      "drums": -22.53,
+      "bass": -23.21,
+      "guitar": -54.2,
+      "piano": -36.64,
+      "other": -23.56,
+      "vocals": -56.8
+    },
+    "rhythmInFirst10s": true,
+    "sha256": "0d4e2652498b7c58c8c1d0e284edebb709a044e9d0a7d828fffa12877450c946",
+    "description": "Pure 1990s sci-fi RTS electronic keyboard lead + moving analog synth bass + punchy syncopated electronic breakbeat drums (no orchestra)",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_final3/Orbital_Vanguard_Rev2_Candidate_A.mp3",
+    "status": "AWAITING_USER_SELECTION"
+  },
+  {
+    "candidate": "B",
+    "fileName": "Orbital_Vanguard_Rev2_Candidate_B.wav",
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/Orbital_Vanguard_Rev2_Candidate_B.wav",
+    "sourceRunId": "ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302",
+    "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302_tokens.csv",
+    "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_B3_dark_rts_keys_synthbrass_cfg175_s6302_latents.vae",
+    "trimRangeSec": [
+      0.0,
+      42.0
+    ],
+    "durationSec": 41.999,
+    "sizeMb": 11.54,
+    "bpm": 123.05,
+    "ebuR128": {
+      "integratedLufs": -15.0,
+      "lraLu": 4.7,
+      "truePeakDbtp": -3.3
+    },
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -35.24,
+      "bass": -32.07,
+      "guitar": -62.06,
+      "piano": -82.16,
+      "other": -23.12,
+      "vocals": -37.11
+    },
+    "demucsFullDb": {
+      "drums": -23.75,
+      "bass": -26.04,
+      "guitar": -32.14,
+      "piano": -53.9,
+      "other": -22.95,
+      "vocals": -41.66
+    },
+    "rhythmInFirst10s": false,
+    "sha256": "32df1c376962959ac4378026afc384a688c51660fbf47fdf76146df236f4593d",
+    "description": "Dark 1990s industrial electronic breakbeat + gritty resonant analog/FM synth keyboard lead trading sharp call-and-response with punchy synth brass",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_final3/Orbital_Vanguard_Rev2_Candidate_B.mp3",
+    "status": "AWAITING_USER_SELECTION"
+  },
+  {
+    "candidate": "C",
+    "fileName": "Orbital_Vanguard_Rev2_Candidate_C.wav",
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/Orbital_Vanguard_Rev2_Candidate_C.wav",
+    "sourceRunId": "ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303",
+    "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303_tokens.csv",
+    "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/raw_takes/ov02_rev2_C3_dark_rts_keys_horn_cello_cfg170_s6303_latents.vae",
+    "trimRangeSec": [
+      0.0,
+      42.0
+    ],
+    "durationSec": 41.999,
+    "sizeMb": 11.54,
+    "bpm": 123.05,
+    "ebuR128": {
+      "integratedLufs": -15.0,
+      "lraLu": 4.1,
+      "truePeakDbtp": -2.8
+    },
+    "audioIntegrity": "PASS",
+    "demucsFirst10sDb": {
+      "drums": -27.54,
+      "bass": -30.33,
+      "guitar": -91.84,
+      "piano": -86.37,
+      "other": -23.32,
+      "vocals": -87.41
+    },
+    "demucsFullDb": {
+      "drums": -22.5,
+      "bass": -25.57,
+      "guitar": -87.41,
+      "piano": -49.24,
+      "other": -22.18,
+      "vocals": -62.87
+    },
+    "rhythmInFirst10s": true,
+    "sha256": "02c28a17de257fdf4c10d2defae83222ff515e947218f0d0a34fdb20af84e1bc",
+    "description": "Dark 1990s electronic RTS keyboard lead + syncopated breakbeat drums + synth bass with restrained heroic French horn and low string accompaniment",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev2_final3/Orbital_Vanguard_Rev2_Candidate_C.mp3",
+    "status": "AWAITING_USER_SELECTION"
+  }
+]

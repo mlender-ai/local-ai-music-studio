@@ -2,12 +2,43 @@
 
 **Date:** 2026-12-17  
 **Branch:** `feat/controllable-music-production-engine`  
-**Subjective Listening Gate:** `AGENT_AUDITED_USER_UNVERIFIED` *(All 8 full-bandwidth final clips — 6 overlapping full-song slices + WAV & decoded OGG loop-seam proof clips — directly ear-audited by the agent; awaiting final user listening & sign-off.)*  
-**Standing Policy Honored:** **DAW DEVELOPMENT ON HOLD** (zero edits to `apps/daw/`, zero new MCP tools, zero new VST installs).
+**Rev1 Status:** **`USER_REJECTED`** *(Preserved untouched in `FINAL_DELIVERABLES/` as archived failure record — never overwritten.)*  
+**Rev2 Stage 1 Status:** **`AWAITING_USER_SELECTION`** *(3 standalone 34–42s electronic RTS Stage 1 candidates exported & directly ear-audited; expansion halted until user picks A, B, or C.)*  
+**Standing Policy Honored:** **DAW DEVELOPMENT ON HOLD** (zero edits to `apps/daw/`, zero new MCP tools, zero new VST installs; OST 01 *Frontier Command* untouched).
 
 ---
 
-## 01. Executive Summary & Deliverables
+## 00. REVISION 02 — Electronic RTS Identity Recovery (ACTIVE · `AWAITING_USER_SELECTION`)
+
+### Why Rev1 Was Rejected (`USER_REJECTED` — User Feedback & Root-Cause Audit)
+User listening rejected `DUST_SIGNAL_02_Orbital_Vanguard_Master.wav` (Rev1) because:
+1. Completely different musical direction from *StarCraft — Terran Theme 2*.
+2. Dominated by violins and symphonic orchestra rather than electronic keyboards (`ov02_s1_F` had `drums = -32.01 dB`, `other = -17.38 dB`).
+3. Felt like Chinese/Indian or exotic fantasy OST (caused by solo flute/clarinet woodwinds & sweeping strings added to avoid EDM).
+4. Lacked intricate 1990s digital keyboard main melodies and punchy syncopated electronic beats.
+5. Lower genre fidelity and quality than OST 01 (*Frontier Command*).
+
+### Revision 02 Rebuild — Re-Listening & Root-Cause Iterations
+- Re-listened directly to `ref_terran_theme_2.wav` specifically at **`0:00–0:46`** and **`1:51–2:48`**, confirming its core identity is **compact-studio 1990s syncopated breakbeat drums + bouncy/dark resonant analog synth bass + prominent Roland/Yamaha digital keyboard leads + punchy synth-brass stabs** (NOT concert-hall violins/harp/woodwinds and NOT 4-on-the-floor house/trance).
+- Built strictly **from scratch** (ZERO Rev1 tokens/audio context) in 3 diagnostic rounds:
+  - **Round 1 (`rev2_stage1_round1_candidates.json` — `A1`, `B1`, `C1`):** Diagnosed that `cot="full"` with `abc=""` self-generated 24–32 bar drumless `% intro` sections (`A1` `-74.7 dB`, `C1` `-80.2 dB`), while `"progressive electronic"` at `123 BPM` triggered 4-on-the-floor Progressive House in `B1` (`0:23+`).
+  - **Round 2 (`rev2_stage1_round2_candidates.json` — `A2`, `B2`, `C2`):** Replaced `% intro` with 24-bar rhythmic syncopated ABC starting on Bar 1 (`% instrumental`) and switched to `1990s breakbeat` vocabulary — locking exact `123.05 BPM`, drums inside `0..10s` (`-22..-25 dB`), and zero violin/fantasy/EDM! Direct ear audit caught bright jazz-funk/major chord cheeriness (`C`/`F`/`G`).
+  - **Round 3 + Targeted A Fix (`rev2_stage1_round3_dark_rts_candidates.json`, `rev2_stage1_round3_A_fix.json`):** Removed all upbeat/jazz/funk wording and shifted to dark `D minor / Phrygian` chromatic tension (`Dm–Eb–Gm–Bb–A7`) with gritty 90s industrial breakbeat & digital workstation leads — producing 3 ear-verified winners (`A4b`, `B3`, `C3`).
+
+### Submitted Stage 1 Candidates (`outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev2_Stage1_Candidates/`)
+
+| Candidate | File (`48 kHz / 24-bit Stereo`, `-15.0 LUFS-I`) | Source Run | Duration | BPM | 1st-10s / Full Drums | Full Bass | Full Vocals | Musical Profile (Direct Ear-Audited) |
+|---|---|---|---:|---:|---:|---:|---:|---|
+| **Candidate A** | `Orbital_Vanguard_Rev2_Candidate_A.wav` | `ov02_rev2_A4b` (`7.92..42.0s`, Bar 5 exact) | `34.08s` | `123.05` | `-26.45 / -22.53 dB` | `-23.21 dB` | `-56.80 dB` | Pure 90s sci-fi RTS electronic keyboard & FM pluck lead + moving analog synth bass + crisp dry syncopated breakbeat entering at `0:07.4` (no orchestra). |
+| **Candidate B** | `Orbital_Vanguard_Rev2_Candidate_B.wav` | `ov02_rev2_B3` (`0.0..42.0s`) | `42.00s` | `123.05` | `-35.24 / -23.75 dB` | `-26.04 dB` | `-41.66 dB` *(synth lead)* | Dark gritty 90s industrial breakbeat (perc hits from `0:03.5`/`0:08`, full groove `0:15`) + squelchy resonant synth lead trading sharp call-and-response with bold punchy synth brass. |
+| **Candidate C** | `Orbital_Vanguard_Rev2_Candidate_C.wav` | `ov02_rev2_C3` (`0.0..42.0s`) | `42.00s` | `123.05` | `-27.54 / -22.50 dB` | `-25.57 dB` | `-62.87 dB` | Dark 90s digital keyboard & synth-brass lead from `0:00` + tight breakbeat at `0:07.8` + restrained heroic French horn & low string backing (`0:15–0:31`) while preserving electronic RTS propulsion. |
+
+- **Manifest & Reproducible Scripts:** `docs/production-tests/dust_signal_02_data/rev2_stage1_final3_manifest.json` · `scripts/production/dust_signal_02_rev2_{stage1_candidates,stage1_round2,stage1_round3_dark_rts,stage1_A_fix,export_3_candidates}.py`.
+- **Full-song expansion is STRICTLY PAUSED until the user selects Candidate A, B, or C.**
+
+---
+
+## 01. Archived Rev1 Summary & Deliverables (`USER_REJECTED` — Preserved Untouched)
 
 **DUST SIGNAL — OST 02: *Orbital Vanguard*** is a 100% original, pure-instrumental **Cinematic Orchestral Electronica / Symphonic Progressive / Sci-Fi Military Soundtrack** (`129.20 BPM` exact lock across all 4 sequential native YuE2 stages, `4/4`, `D minor`), built to contrast completely against OST 01 (*Frontier Command*, `112.35 BPM` desert electric-guitar rock band + orchestra) while matching its exact in-game loudness (`-15.0 LUFS-I`).
 
