@@ -47,13 +47,14 @@
     - `DUST_SIGNAL_01_Frontier_Command_Loop.wav` (`4:29.851`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-3.0 dBTP`, `deltaRatio=0.133`)
     - `DUST_SIGNAL_01_Frontier_Command_Loop.ogg` (`6.38 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=12952826`, `I=-15.1 LUFS-I`, `TP=-2.8 dBTP`, decoded `deltaRatio=0.335`)
     - `stems_demucs_separated/DUST_SIGNAL_01_Stem_{Drums,Bass,ElectricGuitar_Combined,OrchestraAndSynth}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
-- **Latest Original Game OST Deliverable — DUST SIGNAL 02: *Orbital Vanguard* (Rev1 & Rev2 = `USER_REJECTED` archived untouched; Rev3 Dark-Space Stage 1 = `AWAITING_USER_SELECTION` in `outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3_DarkSpace_Candidates/`):**
-  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_02_ORBITAL_VANGUARD_REPORT.md` · `docs/production-tests/dust_signal_02_data/{rev3_dark_space_round1_candidates,rev3_dark_space_round2_B_candidates,rev3_dark_space_final3_manifest}.json`
-  - **Rev3 Stage 1 Reproducible Scripts:** `scripts/production/dust_signal_02_rev3_{dark_space_candidates,dark_space_B_fix,export_3_candidates}.py`
-  - **3 Submitted 45s Dark Hollow Outer-Space RTS Candidates (`48 kHz / 24-bit Stereo`, `abc=""`, `cot="full"`, `cfg=1.50`, zero vocals `-89.8..-92.4 dB`, full 60s tokens/latents preserved in `Rev3_DarkSpace_Candidates/raw_takes/` — DO NOT expand before user selects one!):**
-    - `Orbital_Vanguard_Rev3_Candidate_A.wav` (`45.0s`, `C minor`, `ov02_rev3_A1` — cold hollow space drone → echoing metallic FM keyboard arpeggio → dark pulsing analog synth bass & mechanical groove)
-    - `Orbital_Vanguard_Rev3_Candidate_B.wav` (`45.0s`, `E minor`, `ov02_rev3_B2` — pitch-black space void & ominous low synth-brass swell → gritty syncopated metallic industrial electronic sequence)
-    - `Orbital_Vanguard_Rev3_Candidate_C.wav` (`45.0s`, `D minor Dorian`, `ov02_rev3_C1` — hollow space synth pulse → tight dark electronic beat at `0:09` → haunting lonely outer-space synth lead).
+- **Latest Original Game OST Deliverable — DUST SIGNAL 02: *Orbital Vanguard* (Rev1 & Rev2 = `USER_REJECTED` archived untouched; Rev3 Candidate B `ov02_rev3_B2` = `USER_SELECTED_FOR_EXPANSION`; Active Full OST Rev3B = `AGENT_AUDITED_USER_UNVERIFIED` in `outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/`):**
+  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_02_ORBITAL_VANGUARD_REPORT.md` · `docs/production-tests/dust_signal_02_data/{rev3_dark_space_final3_manifest,rev3B_hop1_candidates,rev3B_hop2_candidates,rev3B_hop3_candidates,rev3B_hop3_v2_candidates,rev3B_hop4_outro_candidates,rev3B_hop4_v2_outro_candidates,dust_signal_02_rev3B_orbital_vanguard_audit}.json`
+  - **Reproducible Rev3B Full Pipeline Scripts:** `scripts/production/dust_signal_02_rev3_{dark_space_candidates,dark_space_B_fix,export_3_candidates}.py` · `scripts/production/dust_signal_02_rev3B_{hop1_synth_brass_drive,hop2_mystery_advance,hop3_climax,hop3_v2_dark_war_climax,hop4_dark_space_outro,hop4_v2_void_outro,assemble_master_loop_stems}.py`
+  - **Final Audio Files (`48 kHz / 24-bit Stereo`, `117.45 BPM`, `D# minor`, 100% pure instrumental dark hollow outer-space 1990s RTS electronic + orchestral brass & late-entry rock climax + beatless dark void/FM-arp bookend outro, all 3 seams + WAV/OGG loop seams `clickFree=True` & directly ear-audited via 8 clips):**
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Master.wav` (`4:10.50`, `68.80 MiB`, `I=-15.0 LUFS-I`, `LRA=7.5 LU`, `TP=-2.4 dBTP`)
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav` (`4:04.20`, `LOOPSTART=0`, `LOOPLENGTH=11721521`, `I=-14.9 LUFS-I`, `TP=-2.4 dBTP`, `deltaRatio=0.157`)
+    - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg` (`5.73 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=11721521`, `I=-14.9 LUFS-I`, `TP=-2.2 dBTP`, decoded `deltaRatio=1.329`)
+    - `stems_demucs_separated/DUST_SIGNAL_02_Stem_{DrumsAndElectronicPerc,BassAndSynthLow,ElectricGuitar_LateEntry,SynthsKeysBrassStrings}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
 
 ---
 

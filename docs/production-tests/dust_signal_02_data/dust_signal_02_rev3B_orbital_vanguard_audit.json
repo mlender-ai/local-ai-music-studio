@@ -1,0 +1,244 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 02: Orbital Vanguard (Rev3B — User-Selected Candidate B Expansion)",
+  "revision": "Rev3B (Dark Hollow Outer-Space Electronic RTS Identity Recovery)",
+  "genre": "Dark Sci-Fi Electronic RTS / 1990s Industrial Breakbeat & Digital Keyboards / Symphonic Brass & Late-Entry Rock Climax",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 117.45,
+    "meter": "4/4",
+    "key": "D# minor",
+    "vocals": "NONE (100% Pure Instrumental)",
+    "fullMasterDurationSec": 250.498,
+    "gameplayLoopDurationSec": 244.198
+  },
+  "continuationLineage": [
+    {
+      "stage": "Stage 1 Foundation (USER SELECTED — Rev3 Candidate B)",
+      "runId": "ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201",
+      "role": "Pitch-black hollow outer-space sub-bass void + echoing ominous low synth-brass swells -> gritty metallic syncopated industrial electronic sequence (D# minor, vocals=-80.11 dB)"
+    },
+    {
+      "stage": "Stage 2 Hop 1",
+      "runId": "ov02_rev3B_h1_A_dark_breakbeat_keys_brass_cfg155_s7301",
+      "role": "Gritty dark industrial sequence + roaring dark synth-brass flares -> explosive punchy dry 1990s syncopated industrial breakbeat, moving dark analog synth bass, and crisp metallic digital keyboard stabs"
+    },
+    {
+      "stage": "Stage 3 Hop 2 (Strictly Pre-Vocal Cut <= 61.0s)",
+      "runId": "ov02_rev3B_h2_B_dark_interlude_march_cfg165_s7402",
+      "role": "Driving 1990s industrial electronic breakbeat + dark bass -> dramatic stop-time sharp cold 90s FM/digital keyboard solo -> full breakbeat & keyboard slam-in (cut 2.0s strictly before 63.0s vocal, vocals=-78..-80 dB)"
+    },
+    {
+      "stage": "Stage 4+5 Hop 3 v2 + Hop 4 v2 (Bit-Exact Metal yue-edit)",
+      "runId": "ov02_rev3B_h4v2_B_void_3sctx_cfg200_s7802",
+      "role": "Bit-exact ov02_rev3B_h3v2_A (dark hollow outer-space climbing analog synth arpeggio -> massive rising dark orchestral brass & low strings swells -> monumental ~70%-92% late-entry heavy industrial rock drums/guitar-bass + thunderous brass climax) -> low-inertia Metal yue-edit beatless dark outer-space void + ominous low synth-brass + haunting cold 90s FM arpeggio bookend outro (drums=-49.2 dB, vocals=-91.46 dB)"
+    }
+  ],
+  "all3PhaseLockedSeams": [
+    {
+      "seamSec": 54.572,
+      "parentJoinSec": 54.6,
+      "childJoinSec": 15.726,
+      "lagSamples": 305,
+      "lagMs": 6.354,
+      "waveCrossCorr": 0.4891,
+      "rmsMatchGain": 0.8463
+    },
+    {
+      "seamSec": 114.446,
+      "parentJoinSec": 114.474,
+      "childJoinSec": 13.735,
+      "lagSamples": 720,
+      "lagMs": 15.0,
+      "waveCrossCorr": 0.6653,
+      "rmsMatchGain": 0.8905
+    },
+    {
+      "seamSec": 158.611,
+      "parentJoinSec": 158.639,
+      "childJoinSec": 8.419,
+      "lagSamples": -57,
+      "lagMs": -1.188,
+      "waveCrossCorr": 0.5276,
+      "rmsMatchGain": 0.9851
+    }
+  ],
+  "all3SeamClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 54.572,
+      "deltaRatio": 0.506,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 114.446,
+      "deltaRatio": 0.488,
+      "clickFree": true
+    },
+    {
+      "name": "seam3",
+      "seamSec": 158.611,
+      "deltaRatio": 0.198,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Dark_Void_Opening_0m00_0m16": -21.18,
+    "02_Industrial_Space_Sequence_0m16_1m38": -20.06,
+    "03_Syncopated_90s_Breakbeat_Drive_1m38_2m28": -15.75,
+    "04_StopTime_FM_Keyboard_Solo_and_Drop_2m28_2m42": -16.46,
+    "05_Dark_Space_Analog_Arp_Build_2m42_3m03": -16.75,
+    "06_Orchestral_Brass_Swells_Advance_3m03_3m33": -13.91,
+    "07_Orbital_Vanguard_War_Climax_3m33_3m50": -13.57,
+    "08_Dark_Void_FM_Arp_Bookend_Outro_3m50_end": -18.74
+  },
+  "masteringInfo": {
+    "chain": "standard_glue_and_soft_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -2.41
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/DUST_SIGNAL_02_Orbital_Vanguard_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 250.498,
+      "sizeMb": 68.8,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 7.5,
+        "truePeakDbtp": -2.4
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "2a7d1fb6499aa72089a50ce0106f9735af20ccdce47d8dd9b853814eee74b8ea"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 244.198,
+      "loopStartSample": 0,
+      "loopLengthSamples": 11721521,
+      "sourceStartTrimSec": 0.2,
+      "sourceEndCutSec": 244.3984,
+      "wrapTailFoldSec": 4.8,
+      "sizeMb": 67.07,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 7.4,
+        "truePeakDbtp": -2.4
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.157,
+        "clickFree": true
+      },
+      "sha256": "23efcd42629a752066d832d4951ed8fbd45d9668cfa74067732ded6e3cc573ab"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 244.199,
+      "sizeMb": 5.73,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 7.4,
+        "truePeakDbtp": -2.2
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 196.8,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 02. Orbital Vanguard (Rev3B Dark Space Electronic RTS)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Sci-Fi Electronic RTS / Industrial Symphonic Rock OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "11721521"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 1.329,
+        "clickFree": true
+      },
+      "sha256": "70855ef5b602e5f64763b14c24482b26741209108158ee51e58949e7932426f5"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix semantic/acoustic stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems; Digital Keyboards, Analog Synths, Dark Brass/Horns, and Low Strings remain combined inside the `other`+`piano` stem, and Industrial Electronic Breakbeat vs Late-Entry Live Drums share the `drums` stem).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -22.0,
+        "samples": 12023921,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -20.94,
+        "samples": 12023921,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -40.47,
+        "samples": 12023921,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -36.58,
+        "samples": 12023921,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -24.19,
+        "samples": 12023921,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -44.07,
+        "samples": 12023921,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_02_Stem_DrumsAndElectronicPerc_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_02_Stem_DrumsAndElectronicPerc_DemucsSeparated.wav",
+        "sizeMb": 68.8,
+        "rmsDb": -22.0,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_02_Stem_BassAndSynthLow_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_02_Stem_BassAndSynthLow_DemucsSeparated.wav",
+        "sizeMb": 68.8,
+        "rmsDb": -20.94,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_02_Stem_ElectricGuitar_LateEntry_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_02_Stem_ElectricGuitar_LateEntry_DemucsSeparated.wav",
+        "sizeMb": 68.8,
+        "rmsDb": -40.47,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_02_Stem_SynthsKeysBrassStrings_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_02_Stem_SynthsKeysBrassStrings_DemucsSeparated.wav",
+        "sizeMb": 68.8,
+        "rmsDb": -23.64,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_01_000_050s_DarkVoid_SynthBrass_IndustrialSeq.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_02_045_105s_Seam1_IndustrialRoar_BreakbeatDrop.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_03_100_155s_BreakbeatDrive_Seam2_StopTime90sKeySolo.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_04_150_205s_Seam3_DarkSpaceSynthArp_BrassSwells.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_05_198_240s_OrchestralBrassSwells_OrbitalVanguardWarClimax.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_06_224_end_WarClimax_HornRelease_DarkSpaceBookendOutro.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_07_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_02_rev3B_final/final_08_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

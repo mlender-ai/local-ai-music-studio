@@ -4,12 +4,57 @@
 **Branch:** `feat/controllable-music-production-engine`  
 **Rev1 Status:** **`USER_REJECTED`** *(Preserved untouched in `FINAL_DELIVERABLES/`.)*  
 **Rev2 Stage 1 Status:** **`USER_REJECTED`** *(Preserved untouched in `Rev2_Stage1_Candidates/` — hand-written `Dm-Eb-A7` harmonic-minor ABC caused robotic/weird phrasing and lacked dark hollow outer-space emptiness.)*  
-**Rev3 Dark-Space Stage 1 Status:** **`AWAITING_USER_SELECTION`** *(3 completely fresh self-composed `abc=""`, `cot="full"`, `cfg=1.50` dark hollow outer-space electronic RTS candidates exported & directly ear-audited; expansion paused until user picks A, B, or C.)*  
+**Rev3 Stage 1 Status:** **`USER_SELECTED_FOR_EXPANSION` — Candidate B (`ov02_rev3_B2`, `"b로해봐"`)**  
+**Rev3B Full OST Status:** **`AGENT_AUDITED_USER_UNVERIFIED`** *(Full `4:10.50` Master WAV, `4:04.20` Seamless Gameplay Loop WAV & Vorbis OGG, and 4 time-aligned 48 kHz separated stems exported cleanly into `Rev3B_FINAL_DELIVERABLES/`, preserving archived rejected versions untouched; all 3 continuation seams, WAV/decoded OGG loop seams, and 8 overlapping full-bandwidth clips directly ear-audited.)*  
 **Standing Policy Honored:** **DAW DEVELOPMENT ON HOLD** (zero edits to `apps/daw/`, zero new MCP tools, zero new VST installs; OST 01 *Frontier Command* untouched).
 
 ---
 
-## 00A. REVISION 03 — Dark Hollow Outer-Space Electronic RTS Rebuild (ACTIVE · `AWAITING_USER_SELECTION`)
+## 00. ACTIVE DELIVERABLE — REVISION 03B Full OST Expansion from User-Selected Candidate B (`AGENT_AUDITED_USER_UNVERIFIED`)
+
+Following the user's selection of **Rev3 Candidate B** (`"b로해봐"` — `ov02_rev3_B2_dark_space_breakbeat_brass_Em_cfg150_s7201`, self-composed `D# minor`, `vocals = -80.11 dB`), **DUST SIGNAL OST 02: *Orbital Vanguard* (Rev3B)** was expanded strictly sequentially from `ov02_rev3_B2` into a cohesive **`4:10.50`** pure-instrumental dark hollow outer-space 1990s sci-fi RTS soundtrack (`117.45–120.0 BPM`, `4/4`, `D# minor`, ZERO vocals, ZERO violin/fantasy dominance, ZERO ethnic duduk/flute, ZERO 4-on-the-floor Eurodance/EDM club drift).
+
+### Final Deliverables (`outputs/exports/DUST_SIGNAL_02_Orbital_Vanguard/Rev3B_FINAL_DELIVERABLES/`)
+
+| Deliverable | Format & Specs | Duration / Size | EBU R128 Loudness | Boundary / Integrity Audit | SHA-256 (first 16) |
+|---|---|---:|---|---|---|
+| **`DUST_SIGNAL_02_Orbital_Vanguard_Master.wav`** | WAV `48 kHz / 24-bit Stereo` | `4:10.50` (`250.498s`) · `68.80 MiB` | **`I = -15.0 LUFS-I`**, `LRA = 7.5 LU`, **`TP = -2.4 dBTP`** | `AudioIntegrity = PASS`, `0` glitches, 100% ear-verified zero vocal | `2a7d1fb6499aa720` |
+| **`DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav`** | WAV `48 kHz / 24-bit Stereo` (`LOOPSTART=0`, `LOOPLENGTH=11721521`) | `4:04.20` (`244.198s`) · `67.07 MiB` | **`I = -14.9 LUFS-I`**, `LRA = 7.4 LU`, **`TP = -2.4 dBTP`** | `AudioIntegrity = PASS`, `loop_seam_wav deltaRatio = 0.157` (`clickFree=True`) | `23efcd42629a7520` |
+| **`DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg`** | OGG Vorbis (`ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `196.8 kbps` VBR, `48 kHz Stereo`, `initial_padding=0`, `LOOPSTART`/`LOOPLENGTH`) | `4:04.20` (`244.199s`) · `5.73 MiB` | **`I = -14.9 LUFS-I`**, `LRA = 7.4 LU`, **`TP = -2.2 dBTP`** | `decodedLoopBoundaryAudit deltaRatio = 1.329` (`clickFree=True`) | `70855ef5b602e5f6` |
+| **`stems_demucs_separated/`** (4 files) | WAV `48 kHz / 24-bit Stereo` (time-aligned to `12,023,921` Master samples) | `68.80 MiB` each | `DrumsAndElectronicPerc -22.00 dB` · `BassAndSynthLow -20.94 dB` · `ElectricGuitar_LateEntry -40.47 dB` · `SynthsKeysBrassStrings -23.64 dB` | **Honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`** (`vocals` bleed `-44.07 dB` = resonant dark war-horn flares; ear-audited zero voice) | Verified time-aligned |
+
+### Rev3B Sequential Continuation Lineage & Root-Cause Failure Diagnostics
+
+1. **Stage 1 Parent (`ov02_rev3_B2`, `0:00–0:54.6` — USER SELECTED):** Pitch-black hollow outer-space sub-bass void + ominous echoing low synth-brass horn calls (`0:00–0:15.5`) → gritty dark metallic syncopated industrial electronic sequence (`D# minor`, `vocals = -80.11 dB`).
+2. **Stage 2 / Hop 1 (`ov02_rev3B_h1_A`, `rev3B_hop1_candidates.json`, `0:54.6–1:54.4`):** Anchored on `B2 @ 38.88..58.76s` (`19.88s`). Rejected `h1_B` (spoken male vocal at `35s+`). Selected **`h1_A`** (`117.45 BPM`, `60..83s vocals = -58.29 dB`): continues `B2`'s gritty industrial sequence with roaring ominous dark synth-brass flares before slamming into an explosive, punchy dry 1990s syncopated industrial breakbeat, moving dark analog synth bass, and crisp metallic digital keyboard stabs at `1:38.5`.
+3. **Stage 3 / Hop 2 (`ov02_rev3B_h2_B`, `rev3B_hop2_candidates.json`, `1:54.4–2:38.6`):** Anchored on `h1_A @ 61.88..82.36s` (`20.48s`). Rejected `h2_A` (French female vocal at `47s`). Selected **`h2_B`** (`119.68 BPM`, per-second Demucs `20..63s vocals = -78..-80 dB`; female vocal entered at `63.0s`) and cut **strictly pre-vocal at `57.90s`** (`5.1s` before vocal!): driving 1990s industrial breakbeat & bass → dramatic 2-bar stop-time sharp cold 1990s FM/digital keyboard solo (`2:27–2:31`) → full heavy breakbeat & keyboard slam-in.
+4. **Stage 4 / Hop 3 — Diagnostic Fix (`rev3B_hop3_candidates.json` → `rev3B_hop3_v2_candidates.json`, `2:38.6–3:50.2`):**
+   - *v1 Root-Cause Failure:* Using `20.0s` of purely dry 120 BPM breakbeat context + `"Roland and Yamaha"` / `"mysterious space-opera"` caused all 3 v1 takes to drift into Eurodance/house (`H3_A @ 58s`, `H3_C @ 42s`) or Middle-Eastern exotic synth scales (`H3_B @ 37s`). All 3 rejected.
+   - *v2 Fix (Phase 08 Section 07):* Reduced context inertia to `12.0s` (`49.48..61.48s`, strictly pre-vocal), removed all club/exotic triggers, anchored style in dark industrial symphonic rock & dark sci-fi warfare (`cfg = 1.45–1.55`). Rejected `V2_B` (Armenian duduk at `30s`) and `V2_C` (male vocals). Selected **`ov02_rev3B_h3v2_A`** (`117.45 BPM`, `vocals = -50.56 dB`, 100% zero human voice): dark hollow outer-space climbing analog synth arpeggio (`2:47–3:03`) → heavy industrial breakbeat + huge rising dark cinematic orchestral brass & low strings swells (`3:03–3:33`) → thunderous dark space-war horn blast (`3:34`) → monumental `~71%–92%` **Orbital Vanguard War Climax** uniting heavy pounding rock drums, crunching overdriven industrial guitar/bass riff, and commanding dark brass (`3:35–3:50`)!
+5. **Stage 5 / Hop 4 — Ultra-Low-Inertia Metal `yue-edit` Dark Space Void Bookend (`rev3B_hop4_outro_candidates.json` → `rev3B_hop4_v2_outro_candidates.json`, `3:50.2–4:10.5`):**
+   - *v1 Diagnosis:* Starting retake at `frame 2099` (`83.96s`, mid-drum-groove) caused `ar_ctx=100..150` to keep drumming through `102s`.
+   - *v2 Fix:* Started retake at `frame 2032` (`81.28s`, right inside `V2_A`'s natural drum-free dark war-horn blast breath) with `ar_context_limit = 75` (`3.0s`) and `cfg_mode="score_contrastive"`. Selected **`ov02_rev3B_h4v2_B`** (`protected_pcm_exact = True`, `drums = -49.2 dB`, **`vocals = -91.46 dB`**): preserves the entire `V2_A` climax **bit-exact** (zero seam between Climax and Outro!) and dissolves naturally into **`B2`'s exact pitch-black outer-space sub-bass pulse + echoing ominous low synth-brass swell (`3:52–4:02`) + haunting cold 1990s digital FM synth arpeggio (`4:02–4:10.5`)**.
+
+### Rev3B Phase-Locked Seams, Dynamic Arc & Direct 8-Clip Ear Audit
+
+- **All 3 Continuation Seams (`clickFree = True`):**
+  - **Seam #1** (`0:54.57`, `B2 → h1_A`): `lag = +6.35 ms`, `cc = 0.4891`, `deltaRatio = 0.506` (`PASS` — invisible)
+  - **Seam #2** (`1:54.45`, `h1_A → h2_B`): `lag = +15.00 ms`, `cc = 0.6653`, `deltaRatio = 0.488` (`PASS` — invisible)
+  - **Seam #3** (`2:38.61`, `h2_B [57.90s pre-vocal] → h3v2_A+h4v2_B`): `lag = -1.19 ms`, `cc = 0.5276`, `deltaRatio = 0.198` (`PASS` — invisible)
+- **Measured Section RMS Arc (`LRA = 7.5 LU`):** Dark Void Opening `0:00–0:16` (`-21.18 dB`) → Industrial Space Sequence `0:16–1:38` (`-20.06 dB`) → Syncopated 90s Breakbeat Drive `1:38–2:28` (`-15.75 dB`) → Stop-Time FM Keyboard Solo & Drop `2:28–2:42` (`-16.46 dB`) → Dark Space Analog Arp Build `2:42–3:03` (`-16.75 dB`) → Orchestral Brass Swells Advance `3:03–3:33` (`-13.91 dB`) → **Orbital Vanguard War Climax `3:33–3:50` (`-13.57 dB`)** → Dark Void & Cold FM Arp Bookend Outro `3:50–4:10.5` (`-18.74 dB`).
+- **Direct 8-Clip Full-Bandwidth Ear Audit (`dust_signal_02_rev3B_final/*.mp3` — ALL 8 `PASS`):**
+  1. `01_000_050s` (`B2` pitch-black space void + low synth-brass + metallic industrial sequence — crisp, heavy, zero vocal)
+  2. `02_045_105s` (invisible Seam #1 + dark roaring synth-brass flares + explosive 90s breakbeat drop at `1:38.5`)
+  3. `03_100_155s` (invisible Seam #2 + punchy industrial breakbeat + dramatic stop-time sharp 90s FM keyboard solo at `2:27`)
+  4. `04_150_205s` (invisible Seam #3 + dark climbing outer-space analog synth arpeggio + surging orchestral brass & low strings swells)
+  5. `05_198_240s` (rising dark brass + thunderous space-war horn blast + monster industrial rock/guitar/brass climax + giant horn release into dark space pulse)
+  6. `06_224_end` (climax peak → beatless dark void & ominous echoing low synth-brass → haunting cold 1990s FM digital synth arpeggio fading smoothly into deep empty space)
+  7. `07_LOOP_SEAM_PROOF_WAV` (`deltaRatio = 0.157`) & 8. `08_LOOP_SEAM_PROOF_OGG_DECODED` (`deltaRatio = 1.329`, `initial_padding = 0`) — at `0:08.0`, the dying cold FM synth arpeggio wraps seamlessly across `B2`'s pitch-black sub-bass void right into `B2`'s opening low synth-brass horn swell with zero click, zero step, and zero gap!
+- **Rev3B Audit JSON & Scripts:** `docs/production-tests/dust_signal_02_data/{rev3B_hop1_candidates,rev3B_hop2_candidates,rev3B_hop3_candidates,rev3B_hop3_v2_candidates,rev3B_hop4_outro_candidates,rev3B_hop4_v2_outro_candidates,dust_signal_02_rev3B_orbital_vanguard_audit}.json` · `scripts/production/dust_signal_02_rev3B_{hop1_synth_brass_drive,hop2_mystery_advance,hop3_climax,hop3_v2_dark_war_climax,hop4_dark_space_outro,hop4_v2_void_outro,assemble_master_loop_stems}.py`.
+
+---
+
+## 00A. REVISION 03 — Dark Hollow Outer-Space Stage 1 Candidates (`USER_SELECTED_FOR_EXPANSION` — Candidate B)
 
 ### Why Rev2 Was Rejected (`USER_REJECTED`) & Exact Root-Cause Fix
 - **User Feedback:** *"아니 아예 다시만들라고 코드진행도 다시만들라고 어둡고 공허한 우주느낌이여야한다고 이상하다고 셋다"*
@@ -25,7 +70,7 @@
 | **Candidate C** | `Orbital_Vanguard_Rev3_Candidate_C.wav` | `ov02_rev3_C1` (`15.0..60.0s`) | `D minor Dorian` | `117.45` | `I=-16.9 LUFS`, `LRA=5.9 LU`, `TP=-1.3 dBTP` | `-92.38 dB` | Eerie hollow filtered deep-space synth pulse (`0:00–0:09`) → tight dark electronic beat (`0:09–0:25`) → haunting lonely echoing outer-space synth lead floating over the void (`0:25–0:45`). |
 
 - **Manifest & Scripts:** `docs/production-tests/dust_signal_02_data/rev3_dark_space_final3_manifest.json` · `scripts/production/dust_signal_02_rev3_{dark_space_candidates,dark_space_B_fix,export_3_candidates}.py`.
-- **Full-song expansion remains strictly paused until the user picks Candidate A, B, or C.**
+- **User Selection:** User selected **Candidate B** (`"b로해봐"` — `ov02_rev3_B2`, actual key `D# minor` per self-ABC), which has been expanded into the full `4:10.50` OST in Section 00 above (`Rev3B_FINAL_DELIVERABLES/`).
 
 ---
 
