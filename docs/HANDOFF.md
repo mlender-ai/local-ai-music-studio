@@ -62,6 +62,10 @@
     - `DUST_SIGNAL_03A_Master.wav` (`5:13.55`, `86.12 MiB`, `I=-14.9 LUFS-I`, `LRA=11.6 LU`, `TP=-2.9 dBTP`) · `DUST_SIGNAL_03A_Loop.wav` (`5:07.45`, `deltaRatio=0.316`) · `DUST_SIGNAL_03A_Loop.ogg` (`6.94 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=14757806`, decoded `deltaRatio=0.766`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
   - **Track C (`outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/`, `89.10 BPM`, `D# minor`, 10-clip ear-audited `PASS`, full-track `vocals=-83.68 dB`):**
     - `DUST_SIGNAL_03C_Master.wav` (`5:22.28`, `88.52 MiB`, `I=-15.0 LUFS-I`, `LRA=12.1 LU`, `TP=-3.4 dBTP`) · `DUST_SIGNAL_03C_Loop.wav` (`5:15.84`, `deltaRatio=0.103`) · `DUST_SIGNAL_03C_Loop.ogg` (`6.64 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15160065`, decoded `deltaRatio=0.139`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
+  - **Game Repo Push (`mlender-ai/dust-signal` `main @ 57130a9`):** Unified `-15.0 LUFS-I` game-ready `_loop.ogg`, `_loop.m4a`, `_master.mp3` for `03_starry_frontier` & `04_outlaw_convoy` exported via `scripts/production/dust_signal_ost_pack_add_03_04.py` and pushed with `manifest.json` (`v1.1.0`), `docs/ost/README.md`, and `public/credits.txt`.
+- **Active Stage 1 Selection — DUST SIGNAL OST 04 (Dark Outlaw Southern Blues-Rock — Zero Bright Brass, `AWAITING_USER_SELECTION`):**
+  - **Scripts & Data:** `scripts/production/dust_signal_04_{stage1_dark_southern_blues,export_stage1_candidates}.py` · `docs/production-tests/dust_signal_04_data/{stage1_round1_candidates,stage1_final2_manifest}.json`
+  - **2 Exported Candidates (`outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/`):** `DUST_SIGNAL_04_Candidate_A.wav` (*Iron Canyon Outlaw*, `ost04_s1_D2`, `83.35 BPM`, `D# minor`, `vocals=-63.68 dB`, `other=-59.09 dB`) & `DUST_SIGNAL_04_Candidate_B.wav` (*Dust Bowl Gunslinger*, `ost04_s1_D3`, `83.35 BPM`, `D# minor`, `vocals=-82.22 dB`). Awaiting user selection before any full-song expansion.
 
 ---
 

@@ -45,6 +45,10 @@
     - `DUST_SIGNAL_03C_Master.wav` (`5:22.28`, `48 kHz / 24-bit Stereo`, `88.52 MiB`, **`I = -15.0 LUFS-I`**, `LRA = 12.1 LU`, **`TP = -3.4 dBTP`**, `AudioInt = PASS`)
     - `DUST_SIGNAL_03C_Loop.wav` (`5:15.84`, `15,160,065` samples, `4.80s` tail fold, `deltaRatio = 0.103`) & `DUST_SIGNAL_03C_Loop.ogg` (`6.64 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15160065`, decoded `deltaRatio = 0.139`)
     - `stems_demucs_separated/` (4 time-aligned `48 kHz` CPU `htdemucs_6s` stems, honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
+  - **Game Repository Pack Push (`mlender-ai/dust-signal` `main @ 57130a9`):** Packed & pushed both Track A (`03_starry_frontier_*`) and Track C (`04_outlaw_convoy_*`) at unified `-15.0 LUFS-I`, `TP <= -2.3 dBTP`, `_loop.ogg` / `_loop.m4a` / `_master.mp3` + `manifest.json` (`v1.1.0`, 4 tracks) + `docs/ost/README.md` + `public/credits.txt` (8-clip decoded verification PASS).
+- **DUST SIGNAL OST 04 — Dark Outlaw Southern Blues-Rock (Zero Bright Brass, `AWAITING_USER_SELECTION`):**
+  - User approved Track A & Track C for `dust-signal` archival while requesting a brand-new dark Southern blues-rock track keeping Track C's gritty electric/slide guitar energy **without bright brass** (strictly 2 Stage 1 candidates before full-song expansion).
+  - Generated & directly ear-audited 3 fresh 60s zero-brass takes (`ost04_s1_D1..D3`, positive-only prompts, zero vocals) and exported the 2 strongest, darkest candidates into `outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/`: `DUST_SIGNAL_04_Candidate_A.wav` (*Iron Canyon Outlaw*, `83.35 BPM`, `D# minor`, `vocals=-63.68 dB`, `other=-59.09 dB`) & `DUST_SIGNAL_04_Candidate_B.wav` (*Dust Bowl Gunslinger*, `83.35 BPM`, `D# minor`, `vocals=-82.22 dB`).
 
 ---
 

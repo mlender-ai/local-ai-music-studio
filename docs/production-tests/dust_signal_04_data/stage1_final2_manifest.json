@@ -1,0 +1,53 @@
+{
+  "project": "DUST SIGNAL OST 04 — Dark Outlaw Southern Blues-Rock (Zero Bright Brass)",
+  "status": "AWAITING_USER_SELECTION",
+  "targetFullDuration": "5:00-6:00 (upon user selection)",
+  "candidates": [
+    {
+      "label": "Candidate A",
+      "title": "Iron Canyon Outlaw",
+      "outName": "DUST_SIGNAL_04_Candidate_A.wav",
+      "runId": "ost04_s1_D2_iron_canyon_outlaw_Em_cfg150_s9702",
+      "bpm": 83.35,
+      "key": "D# minor",
+      "vocalsStemDb": -63.68,
+      "otherStemDb": -59.09,
+      "profile": "Gritty Raw Tube-Overdriven Southern Blues-Rock Main Riff (0:00-0:44) -> Heavy Stomping Live Acoustic Rock Drums & Growling Electric Bass Drop (0:45-1:00) [ZERO Brass, ZERO Vocals]",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/DUST_SIGNAL_04_Candidate_A.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/raw_takes/ost04_s1_D2_iron_canyon_outlaw_Em_cfg150_s9702.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/raw_takes/ost04_s1_D2_iron_canyon_outlaw_Em_cfg150_s9702_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -18.0,
+        "lraLu": 5.5,
+        "truePeakDbtp": -1.5
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "e3f7e816a8cac55584b1684f51948b58aaa27fbf2e1d705daf09235c3d5bd3df",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04_stage1_exported/DUST_SIGNAL_04_Candidate_A.mp3"
+    },
+    {
+      "label": "Candidate B",
+      "title": "Dust Bowl Gunslinger",
+      "outName": "DUST_SIGNAL_04_Candidate_B.wav",
+      "runId": "ost04_s1_D3_dust_bowl_gunslinger_Csm_cfg150_s9703",
+      "bpm": 83.35,
+      "key": "D# minor",
+      "vocalsStemDb": -82.22,
+      "otherStemDb": -36.81,
+      "profile": "Cavernous Dark Desert Sub-Drone & Brooding Outlaw Blues Guitar Motif (0:00-0:27) -> Thunderous Gunslinger Stomp & Clap Percussion Build (0:28-0:53) -> Heavy Gritty Southern-Rock Band Drop (0:54-1:00) [ZERO Brass, ZERO Vocals]",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/DUST_SIGNAL_04_Candidate_B.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/raw_takes/ost04_s1_D3_dust_bowl_gunslinger_Csm_cfg150_s9703.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/raw_takes/ost04_s1_D3_dust_bowl_gunslinger_Csm_cfg150_s9703_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -18.6,
+        "lraLu": 8.3,
+        "truePeakDbtp": -1.5
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "f810811cadc358ea780e2ddcff7e841a39bb61a87de60a9f020547e19a84dd1c",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04_stage1_exported/DUST_SIGNAL_04_Candidate_B.mp3"
+    }
+  ]
+}
