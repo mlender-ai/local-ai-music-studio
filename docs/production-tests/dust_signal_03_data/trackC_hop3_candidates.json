@@ -1,0 +1,66 @@
+[
+  {
+    "runId": "ost03C_h3_1_badlands_war_climax_cfg148_s9401",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_Full_OST/04_hop3_badlands_climax/ost03C_h3_1_badlands_war_climax_cfg148_s9401.wav",
+    "durationSec": 91.999,
+    "newMusicSec": 75.999,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_16_41s": -16.66,
+      "seg2_41_68s": -16.93,
+      "seg3_68_91s": -13.38
+    },
+    "demucsStemsDb": {
+      "drums": -21.46,
+      "bass": -16.67,
+      "guitar": -23.34,
+      "piano": -80.42,
+      "other": -22.47,
+      "vocals": -27.04
+    },
+    "vocalFirstOverMinus34dBSec": 79,
+    "zeroVocalClean": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_h3/ost03C_h3_1_badlands_war_climax_cfg148_s9401_p1_10_55s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_h3/ost03C_h3_1_badlands_war_climax_cfg148_s9401_p2_48_end.mp3"
+    ],
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.48,
+    "seed": 9401,
+    "contextStartSec": 79.32,
+    "contextEndSec": 95.32
+  },
+  {
+    "runId": "ost03C_h3_2_outlaw_brass_finale_cfg152_s9402",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_Full_OST/04_hop3_badlands_climax/ost03C_h3_2_outlaw_brass_finale_cfg152_s9402.wav",
+    "durationSec": 73.319,
+    "newMusicSec": 57.319,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_16_41s": -13.69,
+      "seg2_41_68s": -13.16,
+      "seg3_68_72s": -14.01
+    },
+    "demucsStemsDb": {
+      "drums": -21.1,
+      "bass": -11.95,
+      "guitar": -22.7,
+      "piano": -71.15,
+      "other": -19.0,
+      "vocals": -46.94
+    },
+    "vocalFirstOverMinus34dBSec": 58,
+    "zeroVocalClean": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_h3/ost03C_h3_2_outlaw_brass_finale_cfg152_s9402_p1_10_55s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_h3/ost03C_h3_2_outlaw_brass_finale_cfg152_s9402_p2_48_end.mp3"
+    ],
+    "stopReason": "natural_eos_stop_token",
+    "cfgScale": 1.52,
+    "seed": 9402,
+    "contextStartSec": 79.32,
+    "contextEndSec": 95.32
+  }
+]

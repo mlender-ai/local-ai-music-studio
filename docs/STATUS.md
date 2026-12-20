@@ -4,7 +4,7 @@
 > **현재 DAW UI/타임라인 확장, MCP 도구 추가, 신규 VST 설치는 전면 HOLD 상태입니다.**  
 > Phase 08에서는 특정 AI 에이전트(Gemini/Codex) 역량이나 임시 곡별 스크립트에 의존하지 않는 **자체 제어 가능 음악 제작·편집 엔진(`engine/music_control/`, 업그레이드된 Metal `yue-edit`, C++17 포먼트 보존 보컬 DSP)** 구축 및 실제 음원 회귀 검증(TEST A–E)에 집중했습니다.
 
-**Last Updated:** 2026-12-17  
+**Last Updated:** 2026-12-20  
 **Active Phase:** **Phase 08 — Controllable Music Production Engine (`feat/controllable-music-production-engine`, branched from `feat/music-production-intelligence-recovery` @ `bc0d885`)**
 - **Standalone Agent-Free Production & Control Engine (`engine/music_control/`, ZERO External LLM APIs):**
   - **Reverse-Engineering Audit (`reverse_engineering.py`, `PHASE_080_PRODUCTION_REVERSE_ENGINEERING.md`):** Forensically audited `26` real local takes across AFTER HOURS, December Table, Kieru Yume, and Cut The Cord, uncovering stock `prompt.h:113` ABC CFG cancellation, `cot="off"` silent ABC drops, long-context AR inertia, and off-beat join drift.
@@ -35,6 +35,16 @@
     - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav` (`4:04.20`, `11,721,521` samples, `4.80s` dark-void/FM-arp wrap tail fold, **`I = -14.9 LUFS-I`**, `TP = -2.4 dBTP`, `loop_seam_wav deltaRatio = 0.157`)
     - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg` (`5.73 MiB`, `48 kHz Stereo Vorbis` `196.8 kbps` VBR, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=11721521`, **`I = -14.9 LUFS-I`**, `TP = -2.2 dBTP`, `decodedLoopBoundaryAudit deltaRatio = 1.329`)
     - `stems_demucs_separated/` (4 time-aligned `48 kHz / 24-bit` CPU `htdemucs_6s` stems honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`; all 8 full-song + WAV/decoded-OGG loop-seam clips directly ear-audited `PASS`, zero vocals, zero violin/fantasy/ethnic/EDM drift).
+- **Original Game Soundtrack Validation — DUST SIGNAL OST 03 (Dual-Track 5–6 Min Space-Western Suites from Terran Theme 4 DNA, `docs/production-tests/DUST_SIGNAL_03_THEME03_REPORT.md`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - **Reference & User Selection:** Downloaded & directly ear-audited *StarCraft — Terran Theme 4* (`8:53.10`, 10 overlapping clips, `ref_terran_theme_4_analysis.json`), generated 3 distinct 60s Stage 1 candidates; user selected **BOTH Candidate A and Candidate C** for full `5:00–6:00` sequential completion (kept musically distinct, 100% pure instrumental, unified `-15.0 LUFS-I` with OST 01 & OST 02).
+  - **Track A — `OST 03A` (*Starry Frontier*, `TrackA_FINAL_DELIVERABLES/`):** Space-western clean Telecaster arpeggio → heroic symphonic strings/brass → outlaw riff & soaring blues lead → crisp military snare march → grand orchestral rock climax → 45s beatless (`drums=-87.9 dB`) starry clean/slide guitar epilogue (`89.10 BPM`, `D# minor`, all 4 seams/bridge `clickFree=True`, 10-clip ear-audited `PASS`):
+    - `DUST_SIGNAL_03A_Master.wav` (`5:13.55`, `48 kHz / 24-bit Stereo`, `86.12 MiB`, **`I = -14.9 LUFS-I`**, `LRA = 11.6 LU`, **`TP = -2.9 dBTP`**, `AudioInt = PASS`)
+    - `DUST_SIGNAL_03A_Loop.wav` (`5:07.45`, `14,757,806` samples, `4.80s` tail fold, `deltaRatio = 0.316`) & `DUST_SIGNAL_03A_Loop.ogg` (`6.94 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=14757806`, decoded `deltaRatio = 0.766`)
+    - `stems_demucs_separated/` (4 time-aligned `48 kHz` CPU `htdemucs_6s` stems, honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
+  - **Track C — `OST 03C` (*Outlaw Convoy*, `TrackC_FINAL_DELIVERABLES/`):** Dusty outlaw weeping slide & desert drone → swaggering dirty southern-rock convoy riff & dark military brass stabs → blistering outlaw blues-rock solo → canyon standoff breakdown & military snare march → badlands war brass climax → 54s zero-gap midnight twangy baritone & weeping steel slide epilogue (`89.10 BPM`, `D# minor`, full-track `vocals=-83.68 dB`, all 3 seams `clickFree=True`, 10-clip ear-audited `PASS`):
+    - `DUST_SIGNAL_03C_Master.wav` (`5:22.28`, `48 kHz / 24-bit Stereo`, `88.52 MiB`, **`I = -15.0 LUFS-I`**, `LRA = 12.1 LU`, **`TP = -3.4 dBTP`**, `AudioInt = PASS`)
+    - `DUST_SIGNAL_03C_Loop.wav` (`5:15.84`, `15,160,065` samples, `4.80s` tail fold, `deltaRatio = 0.103`) & `DUST_SIGNAL_03C_Loop.ogg` (`6.64 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15160065`, decoded `deltaRatio = 0.139`)
+    - `stems_demucs_separated/` (4 time-aligned `48 kHz` CPU `htdemucs_6s` stems, honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
 
 ---
 

@@ -1,0 +1,66 @@
+[
+  {
+    "runId": "ost03A_h1_1_western_anthem_horns_cfg150_s8201",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/02_hop1_frontier_anthem/ost03A_h1_1_western_anthem_horns_cfg150_s8201.wav",
+    "durationSec": 95.999,
+    "newMusicSec": 74.679,
+    "bpm": 184.57,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_21_45s": -18.15,
+      "seg2_45_71s": -19.31,
+      "seg3_71_95s": -15.77
+    },
+    "demucsStemsDb": {
+      "drums": -24.41,
+      "bass": -20.94,
+      "guitar": -20.01,
+      "piano": -43.2,
+      "other": -38.73,
+      "vocals": -81.5
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h1/ost03A_h1_1_western_anthem_horns_cfg150_s8201_p1_15_60s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h1/ost03A_h1_1_western_anthem_horns_cfg150_s8201_p2_52_end.mp3"
+    ],
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 8201,
+    "contextStartSec": 37.56,
+    "contextEndSec": 58.88
+  },
+  {
+    "runId": "ost03A_h1_2_frontier_rock_brass_cfg155_s8202",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/02_hop1_frontier_anthem/ost03A_h1_2_frontier_rock_brass_cfg155_s8202.wav",
+    "durationSec": 95.999,
+    "newMusicSec": 74.679,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_21_45s": -17.83,
+      "seg2_45_71s": -16.33,
+      "seg3_71_95s": -16.45
+    },
+    "demucsStemsDb": {
+      "drums": -20.02,
+      "bass": -18.78,
+      "guitar": -19.78,
+      "piano": -37.23,
+      "other": -26.74,
+      "vocals": -43.97
+    },
+    "vocalFirstOverMinus34dBSec": 71,
+    "zeroVocalClean": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h1/ost03A_h1_2_frontier_rock_brass_cfg155_s8202_p1_15_60s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h1/ost03A_h1_2_frontier_rock_brass_cfg155_s8202_p2_52_end.mp3"
+    ],
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.55,
+    "seed": 8202,
+    "contextStartSec": 37.56,
+    "contextEndSec": 58.88
+  }
+]

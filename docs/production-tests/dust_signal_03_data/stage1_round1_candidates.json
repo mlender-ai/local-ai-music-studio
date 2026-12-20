@@ -1,0 +1,77 @@
+[
+  {
+    "runId": "ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101.wav",
+    "durationSec": 59.999,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_15s": -26.11,
+      "seg2_15_35s": -22.65,
+      "seg3_35_59s": -18.42
+    },
+    "demucsStemsDb": {
+      "drums": -41.12,
+      "bass": -30.12,
+      "guitar": -23.23,
+      "piano": -87.49,
+      "other": -29.7,
+      "vocals": -89.9
+    },
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_stage1/ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 8101
+  },
+  {
+    "runId": "ost03_s1_B1_frontier_baritone_brass_march_Em_cfg150_s8102",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_B1_frontier_baritone_brass_march_Em_cfg150_s8102.wav",
+    "durationSec": 59.999,
+    "bpm": 103.36,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_15s": -26.37,
+      "seg2_15_35s": -18.97,
+      "seg3_35_59s": -15.51
+    },
+    "demucsStemsDb": {
+      "drums": -26.43,
+      "bass": -19.51,
+      "guitar": -31.79,
+      "piano": -75.18,
+      "other": -20.19,
+      "vocals": -61.86
+    },
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_stage1/ost03_s1_B1_frontier_baritone_brass_march_Em_cfg150_s8102_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 8102
+  },
+  {
+    "runId": "ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103.wav",
+    "durationSec": 59.999,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_15s": -28.23,
+      "seg2_15_35s": -25.45,
+      "seg3_35_59s": -19.19
+    },
+    "demucsStemsDb": {
+      "drums": -30.81,
+      "bass": -21.72,
+      "guitar": -23.39,
+      "piano": -84.38,
+      "other": -61.01,
+      "vocals": -89.17
+    },
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_stage1/ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 8103
+  }
+]

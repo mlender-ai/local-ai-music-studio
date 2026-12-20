@@ -1,0 +1,243 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 03C: Outlaw Convoy (User-Selected Candidate C Full Suite)",
+  "referenceDna": "StarCraft — Terran Theme 4 (Outlaw Badlands Blues-Rock & Dark Military Brass DNA, target 5:00-6:00)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 89.1,
+    "meter": "4/4",
+    "key": "D# minor",
+    "vocals": "NONE (100% Pure Instrumental)",
+    "fullMasterDurationSec": 322.285,
+    "gameplayLoopDurationSec": 315.835
+  },
+  "continuationLineage": [
+    {
+      "stage": "Stage 1 Parent (USER SELECTED Candidate C)",
+      "runId": "ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103"
+    },
+    {
+      "stage": "Stage 2 Hop 1",
+      "runId": "ost03C_h1_2_badlands_slide_rock_brass_cfg152_s9202"
+    },
+    {
+      "stage": "Stage 3 Hop 2",
+      "runId": "ost03C_h2_2_badlands_standoff_march_cfg152_s9302"
+    },
+    {
+      "stage": "Stage 4 Hop 3 (Bit-exact inside h4b_1)",
+      "runId": "ost03C_h3_2_outlaw_brass_finale_cfg152_s9402"
+    },
+    {
+      "stage": "Stage 5 Hop 4+4B (Bit-exact zero-gap epilogue, vocals=-90.73 dB)",
+      "runId": "ost03C_h4b_1_outlaw_epilogue_6sctx_cfg220_s9601"
+    }
+  ],
+  "all3PhaseLockedSeams": [
+    {
+      "seamSec": 52.972,
+      "parentJoinSec": 53.0,
+      "childJoinSec": 16.186,
+      "lagSamples": -654,
+      "lagMs": -13.625,
+      "waveCrossCorr": 0.8541,
+      "rmsMatchGain": 0.8421
+    },
+    {
+      "seamSec": 130.586,
+      "parentJoinSec": 130.614,
+      "childJoinSec": 14.456,
+      "lagSamples": 754,
+      "lagMs": 15.708,
+      "waveCrossCorr": 0.8292,
+      "rmsMatchGain": 1.0371
+    },
+    {
+      "seamSec": 209.13,
+      "parentJoinSec": 209.158,
+      "childJoinSec": 13.671,
+      "lagSamples": -409,
+      "lagMs": -8.521,
+      "waveCrossCorr": 0.8081,
+      "rmsMatchGain": 0.9912
+    }
+  ],
+  "allSeamClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 52.972,
+      "deltaRatio": 0.098,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 130.586,
+      "deltaRatio": 0.339,
+      "clickFree": true
+    },
+    {
+      "name": "seam3",
+      "seamSec": 209.13,
+      "deltaRatio": 0.532,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Dusty_Outlaw_Slide_Intro_0m00_0m36": -27.62,
+    "02_Outlaw_Convoy_Riff_and_Dark_Brass_0m36_1m28": -17.09,
+    "03_Blistering_Blues_Rock_Guitar_Solo_1m28_2m12": -15.45,
+    "04_Canyon_Ambush_and_Military_March_2m12_3m28": -17.58,
+    "05_Badlands_War_Climax_and_Final_Hit_3m28_4m25": -14.62,
+    "06_Midnight_Outlaw_Slide_Epilogue_4m25_end": -20.6
+  },
+  "masteringInfo": {
+    "chain": "standard_glue_and_soft_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -3.38
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/DUST_SIGNAL_03C_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 322.285,
+      "sizeMb": 88.52,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 12.1,
+        "truePeakDbtp": -3.4
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "85a4295780b3b5a2a5a04a703b01578b6834e3aac267da872f16e7510cefb4cf"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/DUST_SIGNAL_03C_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 315.835,
+      "loopStartSample": 0,
+      "loopLengthSamples": 15160065,
+      "sourceStartTrimSec": 0.5,
+      "sourceEndCutSec": 316.3347,
+      "wrapTailFoldSec": 4.8,
+      "sizeMb": 86.75,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.8,
+        "truePeakDbtp": -3.4
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.103,
+        "clickFree": true
+      },
+      "sha256": "506764865e3f70aa919eade5d99c83c4a49dda89b82d3dd8370a3d07b79687a9"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/DUST_SIGNAL_03C_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 315.836,
+      "sizeMb": 6.64,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.8,
+        "truePeakDbtp": -3.2
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 176.5,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 03C. Outlaw Convoy (Badlands Blues-Rock & Dark Military Brass Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Space-Western Outlaw Blues-Rock & Dark Military Brass OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "15160065"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.139,
+        "clickFree": true
+      },
+      "sha256": "8fd6f8d494f72ce738359316f985603d96562b1a406f68f9705b49077761cb22"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -26.21,
+        "samples": 15469665,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -19.92,
+        "samples": 15469665,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -25.36,
+        "samples": 15469665,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -69.77,
+        "samples": 15469665,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -27.55,
+        "samples": 15469665,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -83.68,
+        "samples": 15469665,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_03C_Stem_DrumsAndMilitarySnare_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03C_Stem_DrumsAndMilitarySnare_DemucsSeparated.wav",
+        "sizeMb": 88.52,
+        "rmsDb": -26.21,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_03C_Stem_ElectricBass_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03C_Stem_ElectricBass_DemucsSeparated.wav",
+        "sizeMb": 88.52,
+        "rmsDb": -19.92,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_03C_Stem_OutlawBluesAndSlideGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03C_Stem_OutlawBluesAndSlideGuitars_DemucsSeparated.wav",
+        "sizeMb": 88.52,
+        "rmsDb": -25.36,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_03C_Stem_DarkMilitaryBrassAndStrings_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03C_Stem_DarkMilitaryBrassAndStrings_DemucsSeparated.wav",
+        "sizeMb": 88.52,
+        "rmsDb": -27.55,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_01_000_046s_DustyOutlawSlideIntro_SouthernRockDrop.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_02_042_094s_ConvoyRiff_Seam1_DarkMilitaryBrassStabs.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_03_090_142s_BlisteringOutlawBluesSolo_BrassReturn_Seam2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_04_138_188s_CanyonAmbushBreakdown_MilitarySnareMarch.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_05_184_232s_OutlawSlideLead_DarkBrassCrescendo_Seam3.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_06_228_274s_BadlandsWarClimax_FunkyBreakdown_FinalCrash.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_07_264_304s_ClimaxImpact_MidnightTwangyOutlawEpilogue.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_08_294_end_WeepingOutlawSlideEpilogue_Resolve.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03C_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

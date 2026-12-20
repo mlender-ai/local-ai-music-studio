@@ -1,0 +1,66 @@
+[
+  {
+    "runId": "ost03A_h3_1_grand_frontier_climax_cfg148_s8401",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/04_hop3_grand_climax/ost03A_h3_1_grand_frontier_climax_cfg148_s8401.wav",
+    "durationSec": 89.919,
+    "newMusicSec": 73.919,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_16_44s": -14.48,
+      "seg2_44_74s": -14.19,
+      "seg3_74_89s": -14.79
+    },
+    "demucsStemsDb": {
+      "drums": -20.33,
+      "bass": -15.14,
+      "guitar": -25.11,
+      "piano": -73.18,
+      "other": -22.52,
+      "vocals": -41.33
+    },
+    "vocalFirstOverMinus34dBSec": 69,
+    "zeroVocalClean": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h3/ost03A_h3_1_grand_frontier_climax_cfg148_s8401_p1_10_60s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h3/ost03A_h3_1_grand_frontier_climax_cfg148_s8401_p2_52_end.mp3"
+    ],
+    "stopReason": "natural_eos_stop_token",
+    "cfgScale": 1.48,
+    "seed": 8401,
+    "contextStartSec": 61.32,
+    "contextEndSec": 77.32
+  },
+  {
+    "runId": "ost03A_h3_2_western_orch_finale_cfg152_s8402",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/04_hop3_grand_climax/ost03A_h3_2_western_orch_finale_cfg152_s8402.wav",
+    "durationSec": 103.999,
+    "newMusicSec": 87.999,
+    "bpm": 89.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_16_44s": -15.51,
+      "seg2_44_74s": -15.78,
+      "seg3_74_103s": -14.78
+    },
+    "demucsStemsDb": {
+      "drums": -18.3,
+      "bass": -19.32,
+      "guitar": -29.33,
+      "piano": -72.5,
+      "other": -27.0,
+      "vocals": -23.39
+    },
+    "vocalFirstOverMinus34dBSec": 45,
+    "zeroVocalClean": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h3/ost03A_h3_2_western_orch_finale_cfg152_s8402_p1_10_60s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h3/ost03A_h3_2_western_orch_finale_cfg152_s8402_p2_52_end.mp3"
+    ],
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.52,
+    "seed": 8402,
+    "contextStartSec": 61.32,
+    "contextEndSec": 77.32
+  }
+]

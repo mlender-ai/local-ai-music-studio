@@ -1,0 +1,61 @@
+{
+  "reference": {
+    "title": "StarCraft - Terran Theme 4 (StarCraft II: Wings of Liberty Suite)",
+    "url": "https://www.youtube.com/watch?v=wHjuJaqk_DU",
+    "localWavPath": "outputs/exports/DUST_SIGNAL_03_Theme03/00_reference/ref_ost03.wav",
+    "directListeningCompleted": true,
+    "auditionClipsReviewed": 10,
+    "coverage": "0:00–8:53.10 (100% full track ear-audited via 10 overlapping 44.1 kHz / 192 kbps slices)"
+  },
+  "measuredFromAudio": {
+    "durationSec": 533.1,
+    "tempoMapBpm": {
+      "0m00_1m00_prelude": "free / ~70 bpm pulse",
+      "1m00_4m00_military_orchestra": 107.7,
+      "4m00_8m53_space_western_rock_suite": "89.1 (half-time rock groove) / 136.0 (triplet/driving fills)"
+    },
+    "globalTopPitchClasses": ["E", "A", "F#", "G", "B", "D"],
+    "rmsDynamicSpanDb": {
+      "quietest30s": -17.83,
+      "loudest30s": -11.05,
+      "spanDb": 6.78
+    }
+  },
+  "earAuditedFourActArchitecture": [
+    {
+      "act": "Act I (0:00-1:56) — Frontier Space Pad, Baritone Guitar & Heroic Military March",
+      "instruments": "Wide atmospheric sci-fi pad, deep resonant overdriven baritone western guitar chords, timpani/bass-drum thuds, agitated staccato strings, bold noble French horns & trumpets",
+      "role": "Establishes vast frontier scale and heroic military gravity before exploding into orchestral march"
+    },
+    {
+      "act": "Act II (1:56-3:56) — Brooding Lament -> Crisp Staccato March -> Triumphant Symphonic Brass Anthem",
+      "instruments": "Brooding strings, solo horn/oboe lament (2:34-2:54), military snare & crisp staccato strings (2:54-3:15), soaring Hollywood-grade heroic brass & full orchestra fanfare (3:15-3:50)",
+      "role": "Delivers dramatic emotional contrast and noble military heroism"
+    },
+    {
+      "act": "Act III (3:56-5:52) — Iconic Space-Western Clean Guitar Arpeggio -> Outlaw Rock & Orchestra Anthem",
+      "instruments": "Reverb-drenched clean/lightly-crunched twangy space-western electric guitar arpeggio + subtle slide guitar (3:56-4:30) -> explosive live rock drums, electric bass, gritty crunch guitars & triumphant soaring brass/strings (4:30-5:40)",
+      "role": "Signature heart of Terran Theme 4: dusty frontier outlaw swagger fused with grand orchestral majesty"
+    },
+    {
+      "act": "Act IV (5:52-8:53) — Dark Tension Build -> Gritty Convoy Rock Finale -> Lone Outlaw Guitar Bookend Outro",
+      "instruments": "Brooding low bass/synth tension (5:52-6:16) -> heavy blues/southern-rock power-chord riff + pounding live drums + hypnotic strummed space-western rhythm guitar convoy (6:16-7:56) -> lone reverb-drenched clean space-western guitar arpeggio bookend resolution (8:08-8:53)",
+      "role": "Massive kinetic payoff resolving cleanly back to the intimate lone frontier guitar"
+    }
+  ],
+  "dustSignalOst03Design": {
+    "targetDuration": "5:00-6:00 (condensed 4-movement arc preserving all 4 emotional pillars without 9-minute padding)",
+    "originalityRule": "100% original melodies, riffs, harmonies, and recordings; ZERO copied motifs or audio from StarCraft II",
+    "differentiationFromOst01AndOst02": {
+      "ost01_frontier_command": "112.35 BPM D minor/Phrygian desert cello + modern metal/prog-rock riffing + dark brass",
+      "ost02_orbital_vanguard": "117.45 BPM D# minor pitch-black hollow outer space + 90s gritty industrial electronic breakbeat + cold FM digital keys",
+      "ost03_new_theme": "92-106 BPM Dorian/minor Space-Western Outlaw Frontier Rock (twangy reverb-drenched clean & baritone electric guitar, subtle slide guitar, warm outlaw crunch) + Heroic Military Symphonic Brass & Marching Strings + Dusty Frontier Guitar Bookend"
+    },
+    "strictlyAvoid": [
+      "Any human vocals, singing, or choir chants",
+      "4-on-the-floor EDM/club beats",
+      "Middle-Eastern / Asian ethnic woodwinds (duduk/erhu/flute traps)",
+      "Heavy metal shredding overshadowing the warm dusty space-western outlaw swagger and noble orchestral brass"
+    ]
+  }
+}

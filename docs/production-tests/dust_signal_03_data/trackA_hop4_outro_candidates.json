@@ -1,0 +1,56 @@
+[
+  {
+    "cid": "ost03A_h4_1_western_guitar_epilogue_2sctx_cfg210_s8501",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/05_hop4_western_guitar_outro/ost03A_h4_1_western_guitar_epilogue_2sctx_cfg210_s8501/ost03A_h4_1_western_guitar_epilogue_2sctx_cfg210_s8501_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/05_hop4_western_guitar_outro/ost03A_h4_1_western_guitar_epilogue_2sctx_cfg210_s8501/ost03A_h4_1_western_guitar_epilogue_2sctx_cfg210_s8501_tokens.csv",
+    "durationSec": 138.919,
+    "outroNewSec": 50.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_80_87s": -12.74,
+      "s2_88_102s": -12.8,
+      "s3_102_118s": -11.51,
+      "s4_118_130s": -10.66,
+      "s5_130_138s": -10.92
+    },
+    "outroDemucsStemsDb": {
+      "drums": -21.23,
+      "bass": -17.33,
+      "guitar": -20.64,
+      "piano": -66.15,
+      "other": -29.82,
+      "vocals": -24.95
+    },
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h4/ost03A_h4_1_western_guitar_epilogue_2sctx_cfg210_s8501_76_end.mp3"
+  },
+  {
+    "cid": "ost03A_h4_2_western_guitar_epilogue_3sctx_cfg195_s8502",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/05_hop4_western_guitar_outro/ost03A_h4_2_western_guitar_epilogue_3sctx_cfg195_s8502/ost03A_h4_2_western_guitar_epilogue_3sctx_cfg195_s8502_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_Full_OST/05_hop4_western_guitar_outro/ost03A_h4_2_western_guitar_epilogue_3sctx_cfg195_s8502/ost03A_h4_2_western_guitar_epilogue_3sctx_cfg195_s8502_tokens.csv",
+    "durationSec": 138.919,
+    "outroNewSec": 50.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "FAIL",
+    "outroRmsTaperDb": {
+      "s1_80_87s": -12.75,
+      "s2_88_102s": -24.34,
+      "s3_102_118s": -23.05,
+      "s4_118_130s": -18.01,
+      "s5_130_138s": -17.46
+    },
+    "outroDemucsStemsDb": {
+      "drums": -25.02,
+      "bass": -33.58,
+      "guitar": -28.35,
+      "piano": -86.84,
+      "other": -37.55,
+      "vocals": -32.27
+    },
+    "zeroVocalClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_h4/ost03A_h4_2_western_guitar_epilogue_3sctx_cfg195_s8502_76_end.mp3"
+  }
+]

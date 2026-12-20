@@ -1,0 +1,63 @@
+{
+  "status": "AWAITING_USER_SELECTION",
+  "targetFullDuration": "5:00-6:00",
+  "candidates": [
+    {
+      "label": "Candidate A",
+      "outName": "DUST_SIGNAL_03_Candidate_A.wav",
+      "runId": "ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101",
+      "bpm": 89.1,
+      "key": "A minor Dorian",
+      "profile": "Space-Western Clean Electric Guitar Arpeggio (0:00-0:37) -> Warm Frontier Pad & Cello Swell -> Steady Live Rock Drums & Electric Bass Entry (0:47)",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/DUST_SIGNAL_03_Candidate_A.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -17.8,
+        "lraLu": 9.5,
+        "truePeakDbtp": -1.3
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "a875483377ca5f4b10e23f48bd6a3c684a83e0792f1e0983204139cdc44d5bc8"
+    },
+    {
+      "label": "Candidate B",
+      "outName": "DUST_SIGNAL_03_Candidate_B.wav",
+      "runId": "ost03_s1_B1_frontier_baritone_brass_march_Em_cfg150_s8102",
+      "bpm": 103.36,
+      "key": "E minor Dorian",
+      "profile": "Heroic Solo French Horn & Trumpet Call over Cosmic Strings (0:00-0:19) -> Urgent Staccato Cello Ostinato -> Soaring Full Symphonic Brass & Orchestra + Rock Drums/Guitar Explosion (0:47)",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/DUST_SIGNAL_03_Candidate_B.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_B1_frontier_baritone_brass_march_Em_cfg150_s8102.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_B1_frontier_baritone_brass_march_Em_cfg150_s8102_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -16.6,
+        "lraLu": 14.5,
+        "truePeakDbtp": -1.3
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "ee813484a9d62a6b80615cf389056ed2588efb7db1e0deb4d3cf33638224540c"
+    },
+    {
+      "label": "Candidate C",
+      "outName": "DUST_SIGNAL_03_Candidate_C.wav",
+      "runId": "ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103",
+      "bpm": 89.1,
+      "key": "G minor Dorian",
+      "profile": "Dusty Outlaw Twangy Slide & Clean Space-Western Guitar Solo over Desert Drone (0:00-0:35) -> Booming Swell into Swaggering Gritty Southern-Rock Guitar Riff & Heavy Stomping Live Drums (0:36-1:00)",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/DUST_SIGNAL_03_Candidate_C.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/Stage1_Candidates/raw_takes/ost03_s1_C1_outlaw_convoy_rock_strings_Gm_cfg150_s8103_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -19.3,
+        "lraLu": 10.3,
+        "truePeakDbtp": -1.3
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "04c1090ebf89a4cea785d2f143d572e8952dd7f23864ba269cf1f023747094db"
+    }
+  ]
+}

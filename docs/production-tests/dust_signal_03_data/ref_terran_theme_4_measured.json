@@ -1,0 +1,268 @@
+{
+  "title": "StarCraft - Terran Theme 4",
+  "url": "https://www.youtube.com/watch?v=wHjuJaqk_DU",
+  "durationSec": 533.1,
+  "globalBpm": 136.0,
+  "globalChromaRanked": [
+    [
+      "E",
+      0.453
+    ],
+    [
+      "A",
+      0.446
+    ],
+    [
+      "F#",
+      0.407
+    ],
+    [
+      "G",
+      0.401
+    ],
+    [
+      "B",
+      0.401
+    ],
+    [
+      "D",
+      0.393
+    ],
+    [
+      "F",
+      0.366
+    ],
+    [
+      "G#",
+      0.33
+    ],
+    [
+      "C",
+      0.322
+    ],
+    [
+      "D#",
+      0.314
+    ],
+    [
+      "C#",
+      0.296
+    ],
+    [
+      "A#",
+      0.288
+    ]
+  ],
+  "per30sProfile": [
+    {
+      "range": "0:00-0:30",
+      "rmsDb": -17.08,
+      "bpm": 69.8,
+      "centroidHz": 1216.1,
+      "topPitchClasses": [
+        "G",
+        "D",
+        "A"
+      ]
+    },
+    {
+      "range": "0:30-1:00",
+      "rmsDb": -17.5,
+      "bpm": 161.5,
+      "centroidHz": 1172.3,
+      "topPitchClasses": [
+        "B",
+        "C",
+        "F#"
+      ]
+    },
+    {
+      "range": "1:00-1:30",
+      "rmsDb": -16.39,
+      "bpm": 107.7,
+      "centroidHz": 1370.3,
+      "topPitchClasses": [
+        "E",
+        "F#",
+        "F"
+      ]
+    },
+    {
+      "range": "1:30-2:00",
+      "rmsDb": -13.19,
+      "bpm": 107.7,
+      "centroidHz": 1077.5,
+      "topPitchClasses": [
+        "E",
+        "F",
+        "F#"
+      ]
+    },
+    {
+      "range": "2:00-2:30",
+      "rmsDb": -16.41,
+      "bpm": 95.7,
+      "centroidHz": 1206.5,
+      "topPitchClasses": [
+        "D",
+        "F",
+        "A"
+      ]
+    },
+    {
+      "range": "2:30-3:00",
+      "rmsDb": -17.79,
+      "bpm": 107.7,
+      "centroidHz": 1135.2,
+      "topPitchClasses": [
+        "F#",
+        "F",
+        "B"
+      ]
+    },
+    {
+      "range": "3:00-3:30",
+      "rmsDb": -11.05,
+      "bpm": 107.7,
+      "centroidHz": 1234.2,
+      "topPitchClasses": [
+        "F",
+        "F#",
+        "C"
+      ]
+    },
+    {
+      "range": "3:30-4:00",
+      "rmsDb": -15.51,
+      "bpm": 107.7,
+      "centroidHz": 1499.7,
+      "topPitchClasses": [
+        "C",
+        "D",
+        "F"
+      ]
+    },
+    {
+      "range": "4:00-4:30",
+      "rmsDb": -16.85,
+      "bpm": 89.1,
+      "centroidHz": 1047.0,
+      "topPitchClasses": [
+        "A",
+        "E",
+        "G"
+      ]
+    },
+    {
+      "range": "4:30-5:00",
+      "rmsDb": -12.05,
+      "bpm": 136.0,
+      "centroidHz": 1710.7,
+      "topPitchClasses": [
+        "A",
+        "B",
+        "C"
+      ]
+    },
+    {
+      "range": "5:00-5:30",
+      "rmsDb": -13.82,
+      "bpm": 89.1,
+      "centroidHz": 1659.9,
+      "topPitchClasses": [
+        "E",
+        "B",
+        "D"
+      ]
+    },
+    {
+      "range": "5:30-6:00",
+      "rmsDb": -15.63,
+      "bpm": 89.1,
+      "centroidHz": 1214.2,
+      "topPitchClasses": [
+        "A",
+        "G",
+        "C#"
+      ]
+    },
+    {
+      "range": "6:00-6:30",
+      "rmsDb": -14.13,
+      "bpm": 89.1,
+      "centroidHz": 1675.8,
+      "topPitchClasses": [
+        "C#",
+        "G",
+        "A"
+      ]
+    },
+    {
+      "range": "6:30-7:00",
+      "rmsDb": -13.65,
+      "bpm": 136.0,
+      "centroidHz": 1979.7,
+      "topPitchClasses": [
+        "G#",
+        "E",
+        "B"
+      ]
+    },
+    {
+      "range": "7:00-7:30",
+      "rmsDb": -15.37,
+      "bpm": 184.6,
+      "centroidHz": 2096.9,
+      "topPitchClasses": [
+        "E",
+        "G#",
+        "D#"
+      ]
+    },
+    {
+      "range": "7:30-8:00",
+      "rmsDb": -13.51,
+      "bpm": 136.0,
+      "centroidHz": 1905.5,
+      "topPitchClasses": [
+        "D",
+        "A",
+        "G"
+      ]
+    },
+    {
+      "range": "8:00-8:30",
+      "rmsDb": -17.83,
+      "bpm": 89.1,
+      "centroidHz": 1008.6,
+      "topPitchClasses": [
+        "A",
+        "D",
+        "E"
+      ]
+    },
+    {
+      "range": "8:30-8:53",
+      "rmsDb": -17.29,
+      "bpm": 136.0,
+      "centroidHz": 950.2,
+      "topPitchClasses": [
+        "A",
+        "E",
+        "D"
+      ]
+    }
+  ],
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_01_0m00s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_02_0m58s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_03_1m56s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_04_2m54s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_05_3m52s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_06_4m50s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_07_5m48s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_08_6m46s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_09_7m44s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03_ref/ref_terran4_10_8m42s.mp3"
+  ]
+}

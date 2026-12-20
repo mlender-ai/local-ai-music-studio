@@ -55,6 +55,13 @@
     - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.wav` (`4:04.20`, `LOOPSTART=0`, `LOOPLENGTH=11721521`, `I=-14.9 LUFS-I`, `TP=-2.4 dBTP`, `deltaRatio=0.157`)
     - `DUST_SIGNAL_02_Orbital_Vanguard_Loop.ogg` (`5.73 MiB`, `ffmpeg -strict -2 -c:a vorbis -b:a 256k`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=11721521`, `I=-14.9 LUFS-I`, `TP=-2.2 dBTP`, decoded `deltaRatio=1.329`)
     - `stems_demucs_separated/DUST_SIGNAL_02_Stem_{DrumsAndElectronicPerc,BassAndSynthLow,ElectricGuitar_LateEntry,SynthsKeysBrassStrings}_DemucsSeparated.wav` (honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
+- **Latest Original Game OST Deliverables — DUST SIGNAL 03 Dual-Track Suite (`OST 03A` *Starry Frontier* & `OST 03C` *Outlaw Convoy*, Terran Theme 4 DNA, `5:13–5:22`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - **Report & Audits:** `docs/production-tests/DUST_SIGNAL_03_THEME03_REPORT.md` · `docs/production-tests/dust_signal_03_data/{ref_terran_theme_4_measured,ref_terran_theme_4_analysis,stage1_round1_candidates,stage1_final3_manifest,trackA_hop1..4b_*,dust_signal_03A_starry_frontier_audit,trackC_hop1..4b_*,dust_signal_03C_outlaw_convoy_audit}.json`
+  - **Reproducible Scripts:** `scripts/production/dust_signal_03_{stage1_candidates,export_stage1_candidates}.py` · `scripts/production/dust_signal_03A_{hop1_frontier_anthem,hop2_military_symphonic,hop3_grand_climax,hop4_western_guitar_outro,hop4b_epilogue_resolve,assemble_master_loop_stems}.py` · `scripts/production/dust_signal_03C_{hop1_outlaw_convoy,hop2_canyon_ambush,hop3_badlands_climax,hop4_outlaw_slide_outro,hop4b_outlaw_epilogue_resolve,assemble_master_loop_stems}.py`
+  - **Track A (`outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/`, `89.10 BPM`, `D# minor`, 10-clip ear-audited `PASS`, zero vocals):**
+    - `DUST_SIGNAL_03A_Master.wav` (`5:13.55`, `86.12 MiB`, `I=-14.9 LUFS-I`, `LRA=11.6 LU`, `TP=-2.9 dBTP`) · `DUST_SIGNAL_03A_Loop.wav` (`5:07.45`, `deltaRatio=0.316`) · `DUST_SIGNAL_03A_Loop.ogg` (`6.94 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=14757806`, decoded `deltaRatio=0.766`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
+  - **Track C (`outputs/exports/DUST_SIGNAL_03_Theme03/TrackC_FINAL_DELIVERABLES/`, `89.10 BPM`, `D# minor`, 10-clip ear-audited `PASS`, full-track `vocals=-83.68 dB`):**
+    - `DUST_SIGNAL_03C_Master.wav` (`5:22.28`, `88.52 MiB`, `I=-15.0 LUFS-I`, `LRA=12.1 LU`, `TP=-3.4 dBTP`) · `DUST_SIGNAL_03C_Loop.wav` (`5:15.84`, `deltaRatio=0.103`) · `DUST_SIGNAL_03C_Loop.ogg` (`6.64 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15160065`, decoded `deltaRatio=0.139`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
 
 ---
 

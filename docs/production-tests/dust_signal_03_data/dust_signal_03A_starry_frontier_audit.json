@@ -1,0 +1,257 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 03A: Starry Frontier (User-Selected Candidate A Full Suite)",
+  "referenceDna": "StarCraft — Terran Theme 4 (Space-Western Symphonic Rock Suite DNA, target 5:00-6:00)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 89.1,
+    "meter": "4/4",
+    "key": "D# minor",
+    "vocals": "NONE (100% Pure Instrumental)",
+    "fullMasterDurationSec": 313.554,
+    "gameplayLoopDurationSec": 307.454
+  },
+  "continuationLineage": [
+    {
+      "stage": "Stage 1 Parent (USER SELECTED Candidate A)",
+      "runId": "ost03_s1_A1_space_western_guitar_anthem_Am_cfg150_s8101"
+    },
+    {
+      "stage": "Stage 2 Hop 1",
+      "runId": "ost03A_h1_2_frontier_rock_brass_cfg155_s8202"
+    },
+    {
+      "stage": "Stage 3 Hop 2 (Strict pre-vocal cut <=77.32s)",
+      "runId": "ost03A_h2_2_frontier_symph_mobilization_cfg155_s8302"
+    },
+    {
+      "stage": "Stage 4 Hop 3 (Bit-exact inside h4b_1)",
+      "runId": "ost03A_h3_1_grand_frontier_climax_cfg148_s8401"
+    },
+    {
+      "stage": "Stage 5 Hop 4+4B (Bit-exact epilogue, strict pre-vocal cut 136.85s)",
+      "runId": "ost03A_h4b_1_epilogue_resolve_6sctx_cfg220_s8601"
+    }
+  ],
+  "all3PhaseLockedSeams": [
+    {
+      "seamSec": 51.972,
+      "parentJoinSec": 52.0,
+      "childJoinSec": 14.437,
+      "lagSamples": -145,
+      "lagMs": -3.021,
+      "waveCrossCorr": 0.8074,
+      "rmsMatchGain": 0.9944
+    },
+    {
+      "seamSec": 130.535,
+      "parentJoinSec": 130.563,
+      "childJoinSec": 12.984,
+      "lagSamples": -749,
+      "lagMs": -15.604,
+      "waveCrossCorr": 0.7783,
+      "rmsMatchGain": 1.1158
+    },
+    {
+      "seamSec": 191.751,
+      "parentJoinSec": 191.779,
+      "childJoinSec": 12.874,
+      "lagSamples": -278,
+      "lagMs": -5.792,
+      "waveCrossCorr": 0.8665,
+      "rmsMatchGain": 1.1793
+    }
+  ],
+  "climaxEpilogueBridge": {
+    "climaxTailEndSec": 88.25,
+    "epilogueStartSec": 91.1,
+    "epiloguePreVocalCutSec": 136.85,
+    "overlapMs": 350.0,
+    "deadSilenceRemovedSec": 3.2,
+    "bridgedDurSec": 133.65
+  },
+  "allSeamClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 51.972,
+      "deltaRatio": 0.68,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 130.535,
+      "deltaRatio": 0.368,
+      "clickFree": true
+    },
+    {
+      "name": "seam3",
+      "seamSec": 191.751,
+      "deltaRatio": 0.072,
+      "clickFree": true
+    },
+    {
+      "name": "climax_epilogue_bridge",
+      "seamSec": 266.985,
+      "deltaRatio": 0.0,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Starry_Clean_Guitar_Intro_0m00_0m47": -25.02,
+    "02_Frontier_Band_and_Symphonic_Brass_0m47_1m36": -17.86,
+    "03_Outlaw_Riff_and_Blues_Lead_Solo_1m36_2m12": -16.18,
+    "04_Symphonic_Rock_and_Military_March_2m12_3m13": -16.74,
+    "05_Grand_Climax_Lead_Solo_and_Summit_3m13_4m26": -14.2,
+    "06_Space_Western_Clean_Guitar_Epilogue_4m26_end": -24.15
+  },
+  "masteringInfo": {
+    "chain": "standard_glue_and_soft_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -2.93
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/DUST_SIGNAL_03A_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 313.554,
+      "sizeMb": 86.12,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 11.6,
+        "truePeakDbtp": -2.9
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "cb9af995581646eb3aebf0465c8d7a90d1ef430d4a18bb702be3fa92b7a1455d"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/DUST_SIGNAL_03A_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 307.454,
+      "loopStartSample": 0,
+      "loopLengthSamples": 14757806,
+      "sourceStartTrimSec": 0.15,
+      "sourceEndCutSec": 307.6043,
+      "wrapTailFoldSec": 4.8,
+      "sizeMb": 84.44,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 11.4,
+        "truePeakDbtp": -2.9
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.316,
+        "clickFree": true
+      },
+      "sha256": "758251293a70ed503fda79bb8f906fef1e3a12eb0f3e69f222d96fea0619b580"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/DUST_SIGNAL_03A_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 307.455,
+      "sizeMb": 6.94,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 11.4,
+        "truePeakDbtp": -2.6
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 189.3,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 03A. Starry Frontier (Space-Western Symphonic Rock Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Space-Western Symphonic Rock / Sci-Fi RTS OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "14757806"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.766,
+        "clickFree": true
+      },
+      "sha256": "d2dbe5593e709283ddcbdcb858525f372379da60f3200526f30d21eb2b9fe43d"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -25.18,
+        "samples": 15050606,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -20.78,
+        "samples": 15050606,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -25.14,
+        "samples": 15050606,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -47.23,
+        "samples": 15050606,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -26.32,
+        "samples": 15050606,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -46.43,
+        "samples": 15050606,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_03A_Stem_DrumsAndMilitarySnare_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03A_Stem_DrumsAndMilitarySnare_DemucsSeparated.wav",
+        "sizeMb": 86.12,
+        "rmsDb": -25.18,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_03A_Stem_ElectricBass_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03A_Stem_ElectricBass_DemucsSeparated.wav",
+        "sizeMb": 86.12,
+        "rmsDb": -20.78,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_03A_Stem_ElectricAndSlideGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03A_Stem_ElectricAndSlideGuitars_DemucsSeparated.wav",
+        "sizeMb": 86.12,
+        "rmsDb": -25.14,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_03A_Stem_OrchestraBrassStringsPad_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_03_Theme03/TrackA_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_03A_Stem_OrchestraBrassStringsPad_DemucsSeparated.wav",
+        "sizeMb": 86.12,
+        "rmsDb": -26.25,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_01_000_046s_StarryCleanGuitar_FrontierPad.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_02_042_092s_BandEntry_Seam1_SymphStringsBrass.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_03_088_138s_OutlawRiff_SoaringLeadSolo_Seam2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_04_134_182s_SymphRockSurge_CelloBreath_MilitarySnare.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_05_178_224s_MilitaryMarch_Seam3_GrandClimaxLeadSolo.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_06_220_264s_ClimaxGuitarSolo_FullOrchestraSummit.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_07_256_296s_CrowningCrash_Bridge_WeepingWesternEpilogue.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_08_286_end_SpaceWesternCleanGuitarEpilogue_Resolve.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_03A_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
