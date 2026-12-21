@@ -1,0 +1,60 @@
+[
+  {
+    "cid": "ost05A_h4b_1_pure_12string_epilogue_3p2sctx_cfg210_s11501",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_AshenOutpost_6Min/05b_hop4b_pure_acoustic_epilogue/ost05A_h4b_1_pure_12string_epilogue_3p2sctx_cfg210_s11501/ost05A_h4b_1_pure_12string_epilogue_3p2sctx_cfg210_s11501_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_AshenOutpost_6Min/05b_hop4b_pure_acoustic_epilogue/ost05A_h4b_1_pure_12string_epilogue_3p2sctx_cfg210_s11501/ost05A_h4b_1_pure_12string_epilogue_3p2sctx_cfg210_s11501_tokens.csv",
+    "durationSec": 244.479,
+    "outroNewSec": 67.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_168_176s": -14.87,
+      "s2_176_194s": -16.09,
+      "s3_194_214s": -14.83,
+      "s4_214_236s": -13.69,
+      "s5_236_244s": -14.67
+    },
+    "outroDemucsStemsDb": {
+      "drums": -28.2,
+      "bass": -21.08,
+      "guitar": -20.32,
+      "piano": -80.4,
+      "other": -80.89,
+      "vocals": -21.0
+    },
+    "vocalFirstOverMinus34dBSec": 194,
+    "zeroVocalClean": false,
+    "beatlessClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_h4b/ost05A_h4b_1_pure_12string_epilogue_3p2sctx_cfg210_s11501_166_end.mp3"
+  },
+  {
+    "cid": "ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_AshenOutpost_6Min/05b_hop4b_pure_acoustic_epilogue/ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502/ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_AshenOutpost_6Min/05b_hop4b_pure_acoustic_epilogue/ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502/ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502_tokens.csv",
+    "durationSec": 244.479,
+    "outroNewSec": 67.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_168_176s": -14.88,
+      "s2_176_194s": -15.95,
+      "s3_194_214s": -15.53,
+      "s4_214_236s": -15.1,
+      "s5_236_244s": -14.61
+    },
+    "outroDemucsStemsDb": {
+      "drums": -24.06,
+      "bass": -23.35,
+      "guitar": -22.9,
+      "piano": -85.35,
+      "other": -43.68,
+      "vocals": -20.32
+    },
+    "vocalFirstOverMinus34dBSec": 180,
+    "zeroVocalClean": false,
+    "beatlessClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_h4b/ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502_166_end.mp3"
+  }
+]

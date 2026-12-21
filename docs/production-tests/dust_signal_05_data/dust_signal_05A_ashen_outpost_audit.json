@@ -1,0 +1,256 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 05A: Ashen Outpost (Dark Gothic Acoustic Frontier — 6-Minute Suite)",
+  "referenceDna": "Diablo 1 - Tristram Village (AnMR6SOBa9k, 4:48.9) — 100% original composition adopting only dark 12-string acoustic/drumless/chamber-gothic atmosphere principles",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 152.0,
+    "perceivedPulseBpm": 76.0,
+    "meter": "4/4",
+    "key": "D# minor (dark chromatic/modal open-string voicings)",
+    "vocals": "NONE (100% Pure Instrumental — all Demucs `vocals` stem energy ear-verified as solo bowed cello & breathy wooden flute)",
+    "drums": "NONE / Ultra-Sparse Organic Only (ZERO rock/EDM drum kit)",
+    "fullMasterDurationSec": 358.992,
+    "gameplayLoopDurationSec": 352.052
+  },
+  "continuationLineage": [
+    {
+      "stage": "Act I — Stage 1 Parent (USER SELECTED Candidate A)",
+      "runId": "ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004"
+    },
+    {
+      "stage": "Act II — Stage 2 Hop 1 (Solo Cello + 12-String Duet)",
+      "runId": "ost05A_h1_2_layered_12string_void_cfg152_s11102"
+    },
+    {
+      "stage": "Act III — Stage 3 Hop 2 (Mandolin Tremolo + Wooden Flute, bit-exact 0..75.80s)",
+      "runId": "ost05A_h2_1_woodwind_mandolin_tremolo_cfg155_s11201"
+    },
+    {
+      "stage": "Act IV — Stage 4 Hop 3 (Metal yue-edit Gothic Tremolo & Chamber Climax, bit-exact 75.80..176.48s)",
+      "runId": "ost05A_h3_1_gothic_12string_chamber_climax_ctx320_cfg190_s11301"
+    },
+    {
+      "stage": "Act V-a — Stage 5B Hop 4B (Metal yue-edit Cello & Pure Acoustic Release, bit-exact 176.48..193.00s)",
+      "runId": "ost05A_h4b_2_pure_12string_epilogue_4p4sctx_cfg200_s11502"
+    },
+    {
+      "stage": "Act V-b — Stage 5C Hop 4C (Metal yue-edit Lone 12-String & Cello Farewell Bookend, 193.00..245.00s)",
+      "runId": "ost05A_h4c_2_cello_12string_bookend_13sctx_cfg205_s11602"
+    }
+  ],
+  "only2PhaseLockedOverlapSeams": [
+    {
+      "seamSec": 49.167,
+      "parentJoinSec": 49.2,
+      "childJoinSec": 12.066,
+      "lagSamples": -682,
+      "lagMs": -14.208,
+      "waveCrossCorr": 0.8741,
+      "rmsMatchGain": 1.0574
+    },
+    {
+      "seamSec": 124.001,
+      "parentJoinSec": 124.034,
+      "childJoinSec": 11.54,
+      "lagSamples": 5,
+      "lagMs": 0.104,
+      "waveCrossCorr": 0.8974,
+      "rmsMatchGain": 1.38
+    }
+  ],
+  "nativeSampleExactYueEditJoinsSec": {
+    "hop2_to_hop3_yue_edit_sec": 188.293,
+    "hop3_to_hop4b_yue_edit_sec": 288.974,
+    "hop4b_to_hop4c_yue_edit_sec": 305.494
+  },
+  "allSeamAndJoinClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 49.167,
+      "deltaRatio": 0.478,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 124.001,
+      "deltaRatio": 0.688,
+      "clickFree": true
+    },
+    {
+      "name": "hop2_to_hop3_yue_edit_sec",
+      "seamSec": 188.293,
+      "deltaRatio": 0.298,
+      "clickFree": true
+    },
+    {
+      "name": "hop3_to_hop4b_yue_edit_sec",
+      "seamSec": 288.974,
+      "deltaRatio": 0.321,
+      "clickFree": true
+    },
+    {
+      "name": "hop4b_to_hop4c_yue_edit_sec",
+      "seamSec": 305.494,
+      "deltaRatio": 0.24,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Act1_Solo_12String_Intro_0m00_0m52": -21.26,
+    "02_Act2_Cello_and_12String_Duet_0m52_2m00": -19.33,
+    "03_Act3_Mandolin_Tremolo_and_Wooden_Flute_2m00_3m06": -19.09,
+    "04_Act4_Gothic_Tremolo_and_Chamber_Climax_3m06_4m47": -15.64,
+    "05_Act5_Cello_Farewell_and_Lone_Acoustic_Epilogue_4m47_end": -14.99
+  },
+  "masteringInfo": {
+    "chain": "acoustic_glue_and_transparent_peak_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -3.09
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/DUST_SIGNAL_05A_Ashen_Outpost_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 358.992,
+      "sizeMb": 98.6,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 8.7,
+        "truePeakDbtp": -3.1
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "9da9c55afcd0ede72eb8307e155c3746ea0c89ba6a02a5e89eca9e9763bcdbb6"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/DUST_SIGNAL_05A_Ashen_Outpost_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 352.052,
+      "loopStartSample": 0,
+      "loopLengthSamples": 16898499,
+      "sourceStartTrimSec": 0.4,
+      "sourceEndCutSec": 352.4521,
+      "wrapTailFoldSec": 4.8,
+      "sizeMb": 96.69,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 8.6,
+        "truePeakDbtp": -2.6
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.196,
+        "clickFree": true
+      },
+      "sha256": "8865ac5556848d653df8d998e7e388f968c5c832f283874afaf930789da22bb9"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/DUST_SIGNAL_05A_Ashen_Outpost_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 352.053,
+      "sizeMb": 5.64,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 8.6,
+        "truePeakDbtp": -2.7
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 134.3,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 05A. Ashen Outpost (Dark Gothic Acoustic Frontier Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Gothic Acoustic Frontier OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "16898499"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.204,
+        "clickFree": true
+      },
+      "sha256": "7d35b8baa8756340ecd73adf9e4d3ac12ecea9c7c79be4079f391ce3ce6d4c1b"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems). In pure acoustic-chamber music, Demucs routes expressive bowed cello and breathy wooden flute partially into its `vocals` bin; direct 10-clip ear audit verified 0% human vocals across the entire 6-minute track.",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -39.87,
+        "samples": 17231619,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -25.7,
+        "samples": 17231619,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -20.54,
+        "samples": 17231619,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -45.23,
+        "samples": 17231619,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -25.83,
+        "samples": 17231619,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -25.54,
+        "samples": 17231619,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_05A_Stem_12StringAndPluckedGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05A_Stem_12StringAndPluckedGuitars_DemucsSeparated.wav",
+        "sizeMb": 98.6,
+        "rmsDb": -20.54,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05A_Stem_LowBassAndDesertDrone_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05A_Stem_LowBassAndDesertDrone_DemucsSeparated.wav",
+        "sizeMb": 98.6,
+        "rmsDb": -25.7,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05A_Stem_CelloFluteAndChamberStrings_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05A_Stem_CelloFluteAndChamberStrings_DemucsSeparated.wav",
+        "sizeMb": 98.6,
+        "rmsDb": -22.52,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05A_Stem_SubtleOrganicPercussionResidual_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05A_Stem_SubtleOrganicPercussionResidual_DemucsSeparated.wav",
+        "sizeMb": 98.6,
+        "rmsDb": -39.87,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_01_000_054s_Act1_Ashen12StringIntro_Seam1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_02_050_106s_Act2_SoloCelloEntrance_12StringDuet.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_03_102_158s_Seam2_MandolinTremoloEntry.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_04_154_210s_Act3_WoodenFluteLament_NativeJoin1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_05_206_260s_Act4_WoodwindFrenzy_12StringTremolo_DesertSlide.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_06_256_306s_Act4_GothicChamberClimax_NativeJoin2_CelloRelease.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_07_302_342s_Act5_NativeJoin3_DualCelloRelease_LoneAcousticReturn.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_08_336_end_Act5_FinalCelloFarewell_Lone12StringResolve.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "runId": "ost05A_h1_1_ashen_wind_cello_lament_cfg148_s11101",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_AshenOutpost_6Min/02_hop1_desert_wind_and_cello/ost05A_h1_1_ashen_wind_cello_lament_cfg148_s11101.wav",
+    "durationSec": 107.999,
+    "newMusicSec": 89.079,
+    "bpm": 152.0,
+    "keyEstimate": "C# major (0.774)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_18_48s": -21.0,
+      "seg2_48_77s": -21.77,
+      "seg3_77_107s": -21.15
+    },
+    "demucsStemsDb": {
+      "drums": -86.77,
+      "bass": -40.54,
+      "guitar": -22.09,
+      "piano": -32.88,
+      "other": -55.66,
+      "vocals": -78.2
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "lowDrumProfile": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_h1/ost05A_h1_1_ashen_wind_cello_lament_cfg148_s11101_p1_14_62s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_h1/ost05A_h1_1_ashen_wind_cello_lament_cfg148_s11101_p2_56_end.mp3"
+    ],
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.48,
+    "seed": 11101,
+    "contextStartSec": 37.12,
+    "contextEndSec": 56.04
+  },
+  {
+    "runId": "ost05A_h1_2_layered_12string_void_cfg152_s11102",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05A_AshenOutpost_6Min/02_hop1_desert_wind_and_cello/ost05A_h1_2_layered_12string_void_cfg152_s11102.wav",
+    "durationSec": 107.999,
+    "newMusicSec": 89.079,
+    "bpm": 152.0,
+    "keyEstimate": "C# major (0.814)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_18_48s": -19.16,
+      "seg2_48_77s": -18.73,
+      "seg3_77_107s": -18.59
+    },
+    "demucsStemsDb": {
+      "drums": -77.6,
+      "bass": -40.48,
+      "guitar": -22.97,
+      "piano": -43.73,
+      "other": -25.78,
+      "vocals": -29.91
+    },
+    "vocalFirstOverMinus34dBSec": 37,
+    "zeroVocalClean": false,
+    "lowDrumProfile": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_h1/ost05A_h1_2_layered_12string_void_cfg152_s11102_p1_14_62s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05A_h1/ost05A_h1_2_layered_12string_void_cfg152_s11102_p2_56_end.mp3"
+    ],
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.52,
+    "seed": 11102,
+    "contextStartSec": 37.12,
+    "contextEndSec": 56.04
+  }
+]
