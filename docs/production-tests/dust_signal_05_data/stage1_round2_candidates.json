@@ -1,0 +1,58 @@
+[
+  {
+    "runId": "ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004.wav",
+    "durationSec": 59.999,
+    "bpm": 152.0,
+    "keyEstimate": "C# major (0.676)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -19.08,
+      "seg2_20_40s": -21.31,
+      "seg3_40_59s": -21.6
+    },
+    "demucsStemsDb": {
+      "drums": -67.49,
+      "bass": -55.27,
+      "guitar": -20.57,
+      "piano": -87.53,
+      "other": -89.18,
+      "vocals": -75.94
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "lowDrumTristramProfile": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1/ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 11004
+  },
+  {
+    "runId": "ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005.wav",
+    "durationSec": 59.999,
+    "bpm": 143.55,
+    "keyEstimate": "A minor (0.847)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -24.03,
+      "seg2_20_40s": -22.21,
+      "seg3_40_59s": -19.82
+    },
+    "demucsStemsDb": {
+      "drums": -66.0,
+      "bass": -80.38,
+      "guitar": -22.8,
+      "piano": -33.07,
+      "other": -74.43,
+      "vocals": -71.15
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "lowDrumTristramProfile": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1/ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 11005
+  }
+]

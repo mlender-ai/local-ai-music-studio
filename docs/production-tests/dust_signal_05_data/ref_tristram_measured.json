@@ -1,0 +1,125 @@
+{
+  "sourceUrl": "https://www.youtube.com/watch?v=AnMR6SOBa9k",
+  "title": "Diablo 1 - Tristram Village music HD",
+  "durationSec": 288.891,
+  "sampleRate": 48000,
+  "measuredBpm": 152.0,
+  "topKeyEstimates": [
+    {
+      "key": "A major",
+      "corr": 0.5647
+    },
+    {
+      "key": "E major",
+      "corr": 0.5446
+    },
+    {
+      "key": "A minor",
+      "corr": 0.517
+    },
+    {
+      "key": "D major",
+      "corr": 0.451
+    },
+    {
+      "key": "E minor",
+      "corr": 0.4159
+    },
+    {
+      "key": "F# minor",
+      "corr": 0.4153
+    }
+  ],
+  "chromaMean": {
+    "C": 0.202,
+    "C#": 0.1717,
+    "D": 0.2359,
+    "D#": 0.1803,
+    "E": 0.3754,
+    "F": 0.2909,
+    "F#": 0.3654,
+    "G": 0.342,
+    "G#": 0.3146,
+    "A": 0.5461,
+    "A#": 0.2417,
+    "B": 0.4637
+  },
+  "demucs6StemRmsDb": {
+    "drums": -53.55,
+    "bass": -27.66,
+    "guitar": -19.85,
+    "piano": -55.79,
+    "other": -22.34,
+    "vocals": -36.51
+  },
+  "section20sArc": {
+    "000_020s": {
+      "rmsDb": -17.73,
+      "centroidHz": 1054.3
+    },
+    "020_040s": {
+      "rmsDb": -19.11,
+      "centroidHz": 1331.2
+    },
+    "040_060s": {
+      "rmsDb": -18.84,
+      "centroidHz": 1529.4
+    },
+    "060_080s": {
+      "rmsDb": -14.55,
+      "centroidHz": 1339.1
+    },
+    "080_100s": {
+      "rmsDb": -16.15,
+      "centroidHz": 1407.2
+    },
+    "100_120s": {
+      "rmsDb": -18.47,
+      "centroidHz": 1684.7
+    },
+    "120_140s": {
+      "rmsDb": -18.1,
+      "centroidHz": 1811.9
+    },
+    "140_160s": {
+      "rmsDb": -20.89,
+      "centroidHz": 1508.4
+    },
+    "160_180s": {
+      "rmsDb": -21.91,
+      "centroidHz": 1699.3
+    },
+    "180_200s": {
+      "rmsDb": -18.43,
+      "centroidHz": 1767.4
+    },
+    "200_220s": {
+      "rmsDb": -18.26,
+      "centroidHz": 2536.8
+    },
+    "220_240s": {
+      "rmsDb": -17.85,
+      "centroidHz": 2600.6
+    },
+    "240_260s": {
+      "rmsDb": -17.52,
+      "centroidHz": 1682.9
+    },
+    "260_280s": {
+      "rmsDb": -15.21,
+      "centroidHz": 1347.6
+    },
+    "280_288s": {
+      "rmsDb": -17.96,
+      "centroidHz": 1544.7
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/ref_tristram/ref_tristram_01_000_054s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/ref_tristram/ref_tristram_02_048_102s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/ref_tristram/ref_tristram_03_096_150s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/ref_tristram/ref_tristram_04_144_198s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/ref_tristram/ref_tristram_05_192_246s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/ref_tristram/ref_tristram_06_238_288s.mp3"
+  ]
+}

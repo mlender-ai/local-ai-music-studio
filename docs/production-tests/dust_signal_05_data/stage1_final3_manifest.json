@@ -1,0 +1,97 @@
+{
+  "project": "DUST SIGNAL OST 05 — Dark Gothic Acoustic Frontier (Tristram-Inspired Principles)",
+  "reference": "https://www.youtube.com/watch?v=AnMR6SOBa9k (Diablo 1 - Tristram Village music HD, 4:48.9)",
+  "status": "AWAITING_USER_SELECTION",
+  "targetFullDuration": "4:30-5:30 (upon user selection)",
+  "totalTakesGenerated": 5,
+  "rejectedTakes": [
+    {
+      "runId": "ost05_s1_E2_withered_relic_acoustic_flute_Em_cfg150_s11002",
+      "reason": "Direct ear-audit rejected: dry repetitive bassoon/low-cello etude, acoustic guitar suppressed (-37.31 dB)."
+    },
+    {
+      "runId": "ost05_s1_E3_forsaken_frontier_gothic_slide_Dm_cfg150_s11003",
+      "reason": "Strong dark slide/drone opening (0:00-0:32), kept in raw_takes archive; E1, E4, E5 selected as stronger, more musically complete top 3."
+    }
+  ],
+  "candidates": [
+    {
+      "label": "Candidate A",
+      "title": "Ashen Outpost",
+      "outName": "DUST_SIGNAL_05_Candidate_A.wav",
+      "runId": "ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004",
+      "measuredBpmRaw": 152.0,
+      "perceivedBpm": "~76 BPM (half-time breathing acoustic flow)",
+      "keyEstimate": "Dark modal / dissonant open-string minor (librosa raw C# major corr 0.676 due to chromatic voicings)",
+      "guitarStemDb": -20.57,
+      "drumsStemDb": -67.49,
+      "vocalsStemDb": -75.94,
+      "earVerifiedVocals": "0% (pure solo dark steel/12-string acoustic guitar)",
+      "profile": "Pure Raw Dark 12-String/Steel-String Acoustic Fingerpicking (0:00-1:00) with authentic fret-slide harmonics, haunting dissonant minor/tritone open-string voicings, and wide desolate melancholy — closest to Tristram's pure acoustic guitar core.",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/DUST_SIGNAL_05_Candidate_A.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E4_tristram_soul_12string_Am_cfg150_s11004_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -17.6,
+        "lraLu": 4.3,
+        "truePeakDbtp": -1.5
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "ba1964cbb63fb599579a78bbe58c5313698c5020d0f69aa6c5ff87115c8b4d73",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1_exported/DUST_SIGNAL_05_Candidate_A.mp3"
+    },
+    {
+      "label": "Candidate B",
+      "title": "Rusted Relic",
+      "outName": "DUST_SIGNAL_05_Candidate_B.wav",
+      "runId": "ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005",
+      "measuredBpmRaw": 143.55,
+      "perceivedBpm": "~72 BPM (half-time acoustic pulse)",
+      "keyEstimate": "A minor (0.847)",
+      "guitarStemDb": -22.8,
+      "drumsStemDb": -66.0,
+      "vocalsStemDb": -71.15,
+      "earVerifiedVocals": "0% (pure acoustic guitar + weeping slide/bowed desert tone)",
+      "profile": "Stark Intimate Solo Acoustic Guitar (0:00-0:20) -> Ghostly Weeping Desert Slide/Bowed Lament (0:20-0:36) -> Tense Hypnotic Driving Dark Acoustic Guitar Ostinato (0:37-1:00) — strongest dynamic narrative arc across 60 seconds.",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/DUST_SIGNAL_05_Candidate_B.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -19.3,
+        "lraLu": 10.8,
+        "truePeakDbtp": -1.5
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "42c295569f79d09eb9d53fad070ee258c6558fb561879dde01b3eb20bccc5885",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1_exported/DUST_SIGNAL_05_Candidate_B.mp3"
+    },
+    {
+      "label": "Candidate C",
+      "title": "Cinder Elegy",
+      "outName": "DUST_SIGNAL_05_Candidate_C.wav",
+      "runId": "ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001",
+      "measuredBpmRaw": 152.0,
+      "perceivedBpm": "~76 BPM (rubato chamber lament)",
+      "keyEstimate": "E minor (0.751)",
+      "guitarStemDb": -23.2,
+      "drumsStemDb": -78.75,
+      "vocalsStemDb": -18.04,
+      "earVerifiedVocals": "0% (Demucs -18.04 dB residual directly ear-verified as expressive bowed solo cello)",
+      "profile": "Haunting Weeping Solo Bowed Cello over Cavernous Desert Wind (0:00-0:37) -> Warm Melancholic Fingerpicked Acoustic Guitar Entering Underneath (0:38-1:00) — deepest chamber-gothic tragic elegy for ruined desert outposts.",
+      "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/DUST_SIGNAL_05_Candidate_C.wav",
+      "rawSourceWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001.wav",
+      "rawTokensCsv": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001_tokens.csv",
+      "durationSec": 59.999,
+      "ebuR128": {
+        "integratedLufs": -16.0,
+        "lraLu": 7.3,
+        "truePeakDbtp": -3.2
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "9ebc308aa364a7753b0095286187b6bd57eceba0e6459672f80dc71fd497a18b",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1_exported/DUST_SIGNAL_05_Candidate_C.mp3"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "referenceId": "AnMR6SOBa9k",
+  "sourceUrl": "https://www.youtube.com/watch?v=AnMR6SOBa9k",
+  "title": "Diablo 1 - Tristram Village music HD",
+  "composerReferenceNote": "Matt Uelmen — Tristram (Diablo, 1996); analyzed solely for instrumentation, texture, dynamic pacing, and atmospheric principles. Zero melody, chords, or audio are copied into DUST SIGNAL OST 05.",
+  "localAudioPath": "outputs/exports/DUST_SIGNAL_05_Theme05/reference/ref_AnMR6SOBa9k.wav",
+  "provenance": {
+    "measuredDirectlyFromAudio": true,
+    "directlyEarAudited": true,
+    "earAuditedClipsCount": 6,
+    "earAuditedCoverageSec": "0.0 - 288.9 (100% full track across 6 overlapping full-bandwidth MP3 slices)"
+  },
+  "measuredMetrics": {
+    "durationSec": 288.891,
+    "sampleRate": 48000,
+    "measuredBpmRaw": 152.0,
+    "perceivedPulseNote": "Half-time breathing / rubato acoustic feel (~76 BPM) rather than rigid quantized percussion",
+    "topKeyEstimates": [
+      { "key": "A major", "corr": 0.5647 },
+      { "key": "E major", "corr": 0.5446 },
+      { "key": "A minor", "corr": 0.5170 },
+      { "key": "D major", "corr": 0.4510 },
+      { "key": "E minor", "corr": 0.4159 },
+      { "key": "F# minor", "corr": 0.4153 }
+    ],
+    "harmonicInterpretation": "A/E open-string pedal foundation colored by chromatic, Dorian, and tritone dissonant voicings rather than simple diatonic major/minor triads (reflected by simultaneous high chroma energy in A, B, E, F#, G, G#, F).",
+    "demucs6StemRmsDb": {
+      "guitar": -19.85,
+      "other": -22.34,
+      "bass": -27.66,
+      "vocals": -36.51,
+      "drums": -53.55,
+      "piano": -55.79
+    },
+    "demucsInterpretation": "Acoustic guitar (-19.85 dB) is the dominant musical engine, supported by atmospheric dark ambient wind/strings/flute ('other' -22.34 dB) and warm low bass/drone (-27.66 dB). Modern drum kit energy is virtually absent (-53.55 dB). The -36.51 dB 'vocals' residual was ear-verified as airy breathy flute/wind-synth harmonics and eerie bowed overtones with zero human lyrics or singing."
+  },
+  "earAuditedSectionBreakdown": [
+    {
+      "timeRange": "0:00 - 0:44",
+      "section": "Desolate Opening Chords & Haunted Wind Chimes",
+      "observedElements": "Slow, ringing, darkly dissonant 12-string steel acoustic guitar open-string strums with wide shimmering spatial reverb; cavernous low dark wind/brass-like ambient drone; distant metallic chimes/bells; ghostly descending sustained flute/synth tone. Wide breathing silences establish dread and desolation."
+    },
+    {
+      "timeRange": "0:44 - 1:35",
+      "section": "Signature Dark Fingerpicked 12-String Arpeggio Motif",
+      "observedElements": "Restless, hypnotic, shimmering dark minor/chromatic steel-string fingerpicking ostinato enters at 0:44, gradually joined by brooding low bowed cello/strings (~0:56), dissonant dark chord swells, and subtle eerie wooden/metallic ambient clicks."
+    },
+    {
+      "timeRange": "1:35 - 2:30",
+      "section": "Haunting Woodwind Lament & Plucked-String Tension",
+      "observedElements": "Shimmering open-string acoustic chords under mournful, breathy, trembling solo wooden-flute cries (1:40, 1:54) and ghostly metallic chimes; urgent rapid plucked mandolin/bouzouki-like acoustic tremolo runs (2:15-2:25) dissolving into a deep ominous dark cello & synth drone (2:25-2:36)."
+    },
+    {
+      "timeRange": "2:36 - 3:16",
+      "section": "Intimate Melancholic Solo Acoustic Guitar & Rising Lament",
+      "observedElements": "Raw, unadorned solo steel-string acoustic fingerpicking (2:36-3:00) breathing slowly with tragic sorrow, followed by crystalline acoustic harmonic chimes (3:00) and a dramatic rising mournful solo bowed-string/woodwind swell (3:12-3:30)."
+    },
+    {
+      "timeRange": "3:16 - 4:08",
+      "section": "Dark Plucked-String Tremolo Frenzy & Gothic Climax",
+      "observedElements": "Rapid, unsettling, hypnotic tremolo picking on acoustic 12-string / mandolin-like plucked strings (3:25-4:02) building intense haunted suspense WITHOUT loud rock drums or electronic beats; resolves via a shimmering downward harp/chime glissando (4:04)."
+    },
+    {
+      "timeRange": "4:08 - 4:49",
+      "section": "Tragic Resigned Return & Dark Drone Fade",
+      "observedElements": "Melancholic fingerpicked acoustic guitar arpeggio returns cleanly (4:08), gradually enveloped by deep, mournful, dissonant dark cello/organ-like pad swells (4:22-4:49) fading slowly into a final ringing low acoustic chord and haunted silence."
+    }
+  ],
+  "dustSignalAdaptationMapping": {
+    "targetRole": "DUST SIGNAL OST 05 — Desolate Frontier Outpost / Ruined Base / Post-Battle Atmospheric Theme",
+    "principlesAdopted": [
+      "12-string & raw steel-string fingerpicked acoustic guitar as the primary emotional and melodic voice",
+      "Virtually drumless / ultra-sparse organic texture so cavernous space, string resonance, and silence breathe",
+      "Dark modal/chromatic acoustic melancholy with eerie harmonic tension rather than bright diatonic folk",
+      "Atmospheric layering of low desert-wind sub-drone, brooding bowed cello, metallic frontier chimes, mournful wooden flute, or weeping acoustic slide",
+      "Organic tension built through tremolo plucked strings and slow dark harmonic swells rather than rock drums or EDM drops"
+    ],
+    "explicitlyAvoided": [
+      "Zero copying of Tristram's exact melody, arpeggio notes, or audio recordings",
+      "Zero human vocals, singing, humming, or choir",
+      "Zero bright brass fanfares, upbeat folk strumming, modern rock drum kit takeover, or EDM beats"
+    ],
+    "stage1CandidateDirections": [
+      {
+        "candidate": "A",
+        "workingTitle": "Ashen Outpost",
+        "direction": "Pure Dark 12-String Gothic Acoustic & Haunted Desert Wind — slow ringing dissonant minor open-string 12-string chords, brooding fingerpicked arpeggios (A minor, ~76 BPM), cavernous desert wind sub-drone, rusted iron chimes, solemn low bowed cello."
+      },
+      {
+        "candidate": "B",
+        "workingTitle": "Withered Relic",
+        "direction": "Melancholic Acoustic Guitar, Mournful Wooden Flute/Cello & Plucked Tremolo Tension — dark steel & nylon fingerpicking (E minor, ~78 BPM), aching breathy wooden flute and solo cello countermelodies, restless dark mandolin-like acoustic tremolo suspense."
+      },
+      {
+        "candidate": "C",
+        "workingTitle": "Forsaken Frontier",
+        "direction": "Dark Gothic 12-String Acoustic Meets Space-Western Desert Noir — shimmering dark 12-string acoustic arpeggios (D minor, ~74 BPM), ghostly weeping acoustic resonator-dobro slide swells, ominous analog desert-void drone, brooding cello/contrabass, faint distant organic wooden/frame percussion."
+      }
+    ]
+  }
+}

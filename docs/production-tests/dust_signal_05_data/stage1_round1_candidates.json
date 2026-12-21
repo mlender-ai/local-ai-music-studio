@@ -1,0 +1,86 @@
+[
+  {
+    "runId": "ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001.wav",
+    "durationSec": 59.999,
+    "bpm": 152.0,
+    "keyEstimate": "E minor (0.751)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -18.18,
+      "seg2_20_40s": -16.56,
+      "seg3_40_59s": -15.04
+    },
+    "demucsStemsDb": {
+      "drums": -78.75,
+      "bass": -26.37,
+      "guitar": -23.2,
+      "piano": -43.63,
+      "other": -31.0,
+      "vocals": -18.04
+    },
+    "vocalFirstOverMinus34dBSec": 3,
+    "zeroVocalClean": false,
+    "lowDrumTristramProfile": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1/ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 11001
+  },
+  {
+    "runId": "ost05_s1_E2_withered_relic_acoustic_flute_Em_cfg150_s11002",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E2_withered_relic_acoustic_flute_Em_cfg150_s11002.wav",
+    "durationSec": 59.999,
+    "bpm": 86.13,
+    "keyEstimate": "A major (0.819)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -20.74,
+      "seg2_20_40s": -18.76,
+      "seg3_40_59s": -18.35
+    },
+    "demucsStemsDb": {
+      "drums": -83.13,
+      "bass": -83.1,
+      "guitar": -37.31,
+      "piano": -48.36,
+      "other": -21.44,
+      "vocals": -26.95
+    },
+    "vocalFirstOverMinus34dBSec": 1,
+    "zeroVocalClean": false,
+    "lowDrumTristramProfile": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1/ost05_s1_E2_withered_relic_acoustic_flute_Em_cfg150_s11002_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 11002
+  },
+  {
+    "runId": "ost05_s1_E3_forsaken_frontier_gothic_slide_Dm_cfg150_s11003",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Stage1_Candidates/raw_takes/ost05_s1_E3_forsaken_frontier_gothic_slide_Dm_cfg150_s11003.wav",
+    "durationSec": 59.999,
+    "bpm": 143.55,
+    "keyEstimate": "E major (0.744)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -25.04,
+      "seg2_20_40s": -23.27,
+      "seg3_40_59s": -24.92
+    },
+    "demucsStemsDb": {
+      "drums": -87.84,
+      "bass": -24.85,
+      "guitar": -35.63,
+      "piano": -85.9,
+      "other": -45.62,
+      "vocals": -46.26
+    },
+    "vocalFirstOverMinus34dBSec": 3,
+    "zeroVocalClean": false,
+    "lowDrumTristramProfile": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05_stage1/ost05_s1_E3_forsaken_frontier_gothic_slide_Dm_cfg150_s11003_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.5,
+    "seed": 11003
+  }
+]
