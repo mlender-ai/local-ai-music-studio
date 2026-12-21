@@ -4,7 +4,7 @@
 > **현재 DAW UI/타임라인 확장, MCP 도구 추가, 신규 VST 설치는 전면 HOLD 상태입니다.**  
 > Phase 08에서는 특정 AI 에이전트(Gemini/Codex) 역량이나 임시 곡별 스크립트에 의존하지 않는 **자체 제어 가능 음악 제작·편집 엔진(`engine/music_control/`, 업그레이드된 Metal `yue-edit`, C++17 포먼트 보존 보컬 DSP)** 구축 및 실제 음원 회귀 검증(TEST A–E)에 집중했습니다.
 
-**Last Updated:** 2026-12-20  
+**Last Updated:** 2026-12-21  
 **Active Phase:** **Phase 08 — Controllable Music Production Engine (`feat/controllable-music-production-engine`, branched from `feat/music-production-intelligence-recovery` @ `bc0d885`)**
 - **Standalone Agent-Free Production & Control Engine (`engine/music_control/`, ZERO External LLM APIs):**
   - **Reverse-Engineering Audit (`reverse_engineering.py`, `PHASE_080_PRODUCTION_REVERSE_ENGINEERING.md`):** Forensically audited `26` real local takes across AFTER HOURS, December Table, Kieru Yume, and Cut The Cord, uncovering stock `prompt.h:113` ABC CFG cancellation, `cot="off"` silent ABC drops, long-context AR inertia, and off-beat join drift.
@@ -46,9 +46,14 @@
     - `DUST_SIGNAL_03C_Loop.wav` (`5:15.84`, `15,160,065` samples, `4.80s` tail fold, `deltaRatio = 0.103`) & `DUST_SIGNAL_03C_Loop.ogg` (`6.64 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15160065`, decoded `deltaRatio = 0.139`)
     - `stems_demucs_separated/` (4 time-aligned `48 kHz` CPU `htdemucs_6s` stems, honestly labeled `DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK`).
   - **Game Repository Pack Push (`mlender-ai/dust-signal` `main @ 57130a9`):** Packed & pushed both Track A (`03_starry_frontier_*`) and Track C (`04_outlaw_convoy_*`) at unified `-15.0 LUFS-I`, `TP <= -2.3 dBTP`, `_loop.ogg` / `_loop.m4a` / `_master.mp3` + `manifest.json` (`v1.1.0`, 4 tracks) + `docs/ost/README.md` + `public/credits.txt` (8-clip decoded verification PASS).
-- **DUST SIGNAL OST 04 — Dark Outlaw Southern Blues-Rock (Zero Bright Brass, `AWAITING_USER_SELECTION`):**
-  - User approved Track A & Track C for `dust-signal` archival while requesting a brand-new dark Southern blues-rock track keeping Track C's gritty electric/slide guitar energy **without bright brass** (strictly 2 Stage 1 candidates before full-song expansion).
-  - Generated & directly ear-audited 3 fresh 60s zero-brass takes (`ost04_s1_D1..D3`, positive-only prompts, zero vocals) and exported the 2 strongest, darkest candidates into `outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Stage1_Candidates/`: `DUST_SIGNAL_04_Candidate_A.wav` (*Iron Canyon Outlaw*, `83.35 BPM`, `D# minor`, `vocals=-63.68 dB`, `other=-59.09 dB`) & `DUST_SIGNAL_04_Candidate_B.wav` (*Dust Bowl Gunslinger*, `83.35 BPM`, `D# minor`, `vocals=-82.22 dB`).
+- **Original Game Soundtrack Validation — DUST SIGNAL OST 04 (Dual-Track Zero-Brass Dark Southern Blues-Rock Suites, `docs/production-tests/DUST_SIGNAL_04_DARK_SOUTHERN_BLUES_REPORT.md`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - **User Selection & Strict Zero-Brass Rule:** User approved **BOTH** 60s zero-brass Stage 1 candidates (*Iron Canyon Outlaw* & *Dust Bowl Gunslinger*) for full `5:00–6:00` sequential completion keeping Track C's gritty Southern blues-rock guitar energy **without bright brass** (100% positive-only prompts + Metal `yue-edit` contrastive bookend epilogues, unified `-15.0 LUFS-I`, 100% zero vocals).
+  - **Track 04A — `OST 04A` (*Iron Canyon Outlaw*, `Track04A_FINAL_DELIVERABLES/`):** Raw smoky tube-amped Southern blues-rock riff → heavy stomping dual-guitar convoy jam & blistering solo → 37s midnight canyon dark solo bass & clean arpeggio breakdown → context-purity-fixed sustained heavy showdown (half-time slide stomp, feedback divebomb, weeping climax solo, double-time power-riff finale) → zero-vocal (`-80.71 dB`) smoky guitar bookend epilogue (`83.35 BPM`, `D# minor`, all 4 seams `clickFree=True`, 10-clip ear-audited `PASS`):
+    - `DUST_SIGNAL_04A_Master.wav` (`5:27.39`, `48 kHz / 24-bit Stereo`, `89.92 MiB`, **`I = -15.0 LUFS-I`**, `LRA = 11.4 LU`, **`TP = -3.2 dBTP`**, `AudioInt = PASS`)
+    - `DUST_SIGNAL_04A_Loop.wav` (`5:21.29`, `15,421,785` samples, `4.80s` tail fold, `deltaRatio = 0.028`) & `DUST_SIGNAL_04A_Loop.ogg` (`5.70 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15421785`, decoded `deltaRatio = 0.839`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
+  - **Track 04B — `OST 04B` (*Dust Bowl Gunslinger*, `Track04B_FINAL_DELIVERABLES/`):** Cavernous desert sub-drone & gunslinger stomp → haunting weeping pedal-steel slide lament & half-time noir fuzz riff → chilling dark solo cello breakdown & walking baritone groove → monumental dark orchestral strings & fuzz climax with drumless baritone release → zero-vocal (`-76.44 dB`), zero-brass (`other=-76.16 dB`) midnight weeping-slide & baritone epilogue (`83.35 BPM`, `D# minor`, all 3 seams `clickFree=True`, 10-clip ear-audited `PASS`):
+    - `DUST_SIGNAL_04B_Master.wav` (`5:31.06`, `48 kHz / 24-bit Stereo`, `90.93 MiB`, **`I = -15.0 LUFS-I`**, `LRA = 7.7 LU`, **`TP = -3.2 dBTP`**, `AudioInt = PASS`)
+    - `DUST_SIGNAL_04B_Loop.wav` (`5:24.46`, `15,574,054` samples, `4.80s` tail fold, `deltaRatio = 1.331`) & `DUST_SIGNAL_04B_Loop.ogg` (`4.92 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=15574054`, decoded `deltaRatio = 1.320`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
 
 ---
 

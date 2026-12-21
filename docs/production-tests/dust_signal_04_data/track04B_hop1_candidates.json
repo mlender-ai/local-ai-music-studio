@@ -1,0 +1,66 @@
+[
+  {
+    "runId": "ost04B_h1_1_noir_badlands_march_cfg148_s9901",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_Full_OST/02_hop1_noir_badlands_march/ost04B_h1_1_noir_badlands_march_cfg148_s9901.wav",
+    "durationSec": 76.039,
+    "newMusicSec": 58.679,
+    "bpm": 161.5,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_17_43s": -16.99,
+      "seg2_43_69s": -17.29,
+      "seg3_69_75s": -17.57
+    },
+    "demucsStemsDb": {
+      "drums": -17.97,
+      "bass": -68.23,
+      "guitar": -20.72,
+      "piano": -67.26,
+      "other": -39.61,
+      "vocals": -67.97
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_h1/ost04B_h1_1_noir_badlands_march_cfg148_s9901_p1_12_58s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_h1/ost04B_h1_1_noir_badlands_march_cfg148_s9901_p2_50_end.mp3"
+    ],
+    "stopReason": "natural_eos_stop_token",
+    "cfgScale": 1.48,
+    "seed": 9901,
+    "contextStartSec": 40.96,
+    "contextEndSec": 58.32
+  },
+  {
+    "runId": "ost04B_h1_2_gunslinger_cello_fuzz_cfg152_s9902",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_Full_OST/02_hop1_noir_badlands_march/ost04B_h1_2_gunslinger_cello_fuzz_cfg152_s9902.wav",
+    "durationSec": 93.759,
+    "newMusicSec": 76.399,
+    "bpm": 83.35,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_17_43s": -15.6,
+      "seg2_43_69s": -15.07,
+      "seg3_69_93s": -14.78
+    },
+    "demucsStemsDb": {
+      "drums": -18.43,
+      "bass": -29.84,
+      "guitar": -17.91,
+      "piano": -41.21,
+      "other": -24.02,
+      "vocals": -32.89
+    },
+    "vocalFirstOverMinus34dBSec": 52,
+    "zeroVocalClean": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_h1/ost04B_h1_2_gunslinger_cello_fuzz_cfg152_s9902_p1_12_58s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_h1/ost04B_h1_2_gunslinger_cello_fuzz_cfg152_s9902_p2_50_end.mp3"
+    ],
+    "stopReason": "natural_eos_stop_token",
+    "cfgScale": 1.52,
+    "seed": 9902,
+    "contextStartSec": 40.96,
+    "contextEndSec": 58.32
+  }
+]

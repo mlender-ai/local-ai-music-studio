@@ -1,0 +1,60 @@
+[
+  {
+    "cid": "ost04B_h4_1_desert_drone_epilogue_3p0sctx_cfg215_s10501",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_Full_OST/05_hop4_desert_drone_epilogue/ost04B_h4_1_desert_drone_epilogue_3p0sctx_cfg215_s10501/ost04B_h4_1_desert_drone_epilogue_3p0sctx_cfg215_s10501_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_Full_OST/05_hop4_desert_drone_epilogue/ost04B_h4_1_desert_drone_epilogue_3p0sctx_cfg215_s10501/ost04B_h4_1_desert_drone_epilogue_3p0sctx_cfg215_s10501_tokens.csv",
+    "durationSec": 131.999,
+    "outroNewSec": 41.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_78_86s": -13.01,
+      "s2_86_98s": -18.55,
+      "s3_98_112s": -16.86,
+      "s4_112_125s": -15.91,
+      "s5_125_131s": -15.93
+    },
+    "outroDemucsStemsDb": {
+      "drums": -26.2,
+      "bass": -23.18,
+      "guitar": -22.15,
+      "piano": -83.9,
+      "other": -57.54,
+      "vocals": -37.47
+    },
+    "vocalFirstOverMinus34dBSec": 123,
+    "zeroVocalClean": false,
+    "beatlessClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_h4/ost04B_h4_1_desert_drone_epilogue_3p0sctx_cfg215_s10501_78_end.mp3"
+  },
+  {
+    "cid": "ost04B_h4_2_desert_drone_epilogue_4p0sctx_cfg205_s10502",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_Full_OST/05_hop4_desert_drone_epilogue/ost04B_h4_2_desert_drone_epilogue_4p0sctx_cfg205_s10502/ost04B_h4_2_desert_drone_epilogue_4p0sctx_cfg205_s10502_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_Full_OST/05_hop4_desert_drone_epilogue/ost04B_h4_2_desert_drone_epilogue_4p0sctx_cfg205_s10502/ost04B_h4_2_desert_drone_epilogue_4p0sctx_cfg205_s10502_tokens.csv",
+    "durationSec": 131.999,
+    "outroNewSec": 41.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_78_86s": -13.01,
+      "s2_86_98s": -17.89,
+      "s3_98_112s": -13.75,
+      "s4_112_125s": -13.56,
+      "s5_125_131s": -13.48
+    },
+    "outroDemucsStemsDb": {
+      "drums": -19.69,
+      "bass": -21.56,
+      "guitar": -25.16,
+      "piano": -37.16,
+      "other": -46.21,
+      "vocals": -26.39
+    },
+    "vocalFirstOverMinus34dBSec": 120,
+    "zeroVocalClean": false,
+    "beatlessClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_h4/ost04B_h4_2_desert_drone_epilogue_4p0sctx_cfg205_s10502_78_end.mp3"
+  }
+]

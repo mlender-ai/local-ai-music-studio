@@ -1,0 +1,242 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 04B: Dust Bowl Gunslinger (Dark Space-Western Noir Blues-Rock — Zero Brass)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 83.35,
+    "meter": "4/4",
+    "key": "D# minor",
+    "brass": "NONE (100% Zero Brass — Dark Space-Western Noir Blues-Rock & Low Strings/Cello)",
+    "vocals": "NONE (100% Pure Instrumental)",
+    "fullMasterDurationSec": 331.059,
+    "gameplayLoopDurationSec": 324.459
+  },
+  "continuationLineage": [
+    {
+      "stage": "Stage 1 Parent (USER APPROVED Candidate B)",
+      "runId": "ost04_s1_D3_dust_bowl_gunslinger_Csm_cfg150_s9703"
+    },
+    {
+      "stage": "Stage 2 Hop 1",
+      "runId": "ost04B_h1_2_gunslinger_cello_fuzz_cfg152_s9902"
+    },
+    {
+      "stage": "Stage 3 Hop 2",
+      "runId": "ost04B_h2_1_ghost_town_standoff_cello_cfg148_s10301"
+    },
+    {
+      "stage": "Stage 4 Hop 3 (Bit-exact inside h4b_2)",
+      "runId": "ost04B_h3_1_badlands_noir_climax_cfg148_s10401"
+    },
+    {
+      "stage": "Stage 5 Hop 4+4B (Bit-exact through 120s + 18s Metal yue-edit resolve, vocals=-76.44 dB)",
+      "runId": "ost04B_h4b_2_noir_drone_resolve_6sctx_cfg205_s10602"
+    }
+  ],
+  "all3PhaseLockedSeams": [
+    {
+      "seamSec": 49.172,
+      "parentJoinSec": 49.2,
+      "childJoinSec": 8.23,
+      "lagSamples": -460,
+      "lagMs": -9.583,
+      "waveCrossCorr": 0.8497,
+      "rmsMatchGain": 0.9598
+    },
+    {
+      "seamSec": 126.242,
+      "parentJoinSec": 126.27,
+      "childJoinSec": 12.243,
+      "lagSamples": -821,
+      "lagMs": -17.104,
+      "waveCrossCorr": 0.7213,
+      "rmsMatchGain": 1.0499
+    },
+    {
+      "seamSec": 206.699,
+      "parentJoinSec": 206.727,
+      "childJoinSec": 14.666,
+      "lagSamples": 274,
+      "lagMs": 5.708,
+      "waveCrossCorr": 0.814,
+      "rmsMatchGain": 1.1564
+    }
+  ],
+  "allSeamClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 49.172,
+      "deltaRatio": 0.727,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 126.242,
+      "deltaRatio": 0.412,
+      "clickFree": true
+    },
+    {
+      "name": "seam3",
+      "seamSec": 206.699,
+      "deltaRatio": 0.142,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Desert_Drone_and_Gunslinger_Stomp_0m00_0m54": -21.16,
+    "02_Pedal_Steel_Lament_and_HalfTime_Noir_0m54_2m12": -16.5,
+    "03_Ghost_Town_Cello_Breakdown_and_Slide_2m12_3m28": -16.22,
+    "04_Badlands_Noir_Strings_and_Fuzz_Climax_3m28_4m39": -14.87,
+    "05_Midnight_Baritone_and_Slide_Epilogue_4m39_end": -18.19
+  },
+  "masteringInfo": {
+    "chain": "standard_glue_and_soft_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -3.09
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/DUST_SIGNAL_04B_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 331.059,
+      "sizeMb": 90.93,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 7.7,
+        "truePeakDbtp": -3.2
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "fa2af4664e5bb2d68edda04021329a3370c416eb1b0c3bbb51b909a6fa8f7391"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/DUST_SIGNAL_04B_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 324.459,
+      "loopStartSample": 0,
+      "loopLengthSamples": 15574054,
+      "sourceStartTrimSec": 0.65,
+      "sourceEndCutSec": 325.1095,
+      "wrapTailFoldSec": 4.8,
+      "sizeMb": 89.12,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 7.3,
+        "truePeakDbtp": -3.2
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 1.331,
+        "clickFree": true
+      },
+      "sha256": "ce3522246472a481632d9f69c723c18d3d5298aa3e8291a3f7d60e3376818d6f"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/DUST_SIGNAL_04B_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 324.46,
+      "sizeMb": 4.92,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 7.3,
+        "truePeakDbtp": -2.8
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 127.1,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 04B. Dust Bowl Gunslinger (Dark Space-Western Noir Blues-Rock Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Space-Western Noir Blues-Rock OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "15574054"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 1.32,
+        "clickFree": true
+      },
+      "sha256": "a19dd49bf0adde1a2514b7f0e2441bab49594c93b2526e4d6c17916812423b08"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -23.14,
+        "samples": 15890854,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -24.04,
+        "samples": 15890854,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -20.56,
+        "samples": 15890854,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -48.28,
+        "samples": 15890854,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -30.89,
+        "samples": 15890854,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -32.0,
+        "samples": 15890854,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_04B_Stem_GunslingerStompAndDrums_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04B_Stem_GunslingerStompAndDrums_DemucsSeparated.wav",
+        "sizeMb": 90.93,
+        "rmsDb": -23.14,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_04B_Stem_DarkElectricAndSubBass_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04B_Stem_DarkElectricAndSubBass_DemucsSeparated.wav",
+        "sizeMb": 90.93,
+        "rmsDb": -24.04,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_04B_Stem_NoirFuzzAndPedalSteelGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04B_Stem_NoirFuzzAndPedalSteelGuitars_DemucsSeparated.wav",
+        "sizeMb": 90.93,
+        "rmsDb": -20.56,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_04B_Stem_DarkCelloStringsAndDesertDrone_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04B_Stem_DarkCelloStringsAndDesertDrone_DemucsSeparated.wav",
+        "sizeMb": 90.93,
+        "rmsDb": -30.8,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_01_000_048s_DesertSubDroneIntro_GunslingerStomp.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_02_044_096s_Seam1_WeepingPedalSteel_HalfTimeDrop.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_03_092_144s_HeavyGunslingerRiff_CelloCallResponse_Seam2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_04_140_192s_DarkSoloCelloBreakdown_WalkingBaritoneGroove.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_05_188_236s_WeepingSlideSolo_FuzzSlam_Seam3_NoirClimax.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_06_232_280s_PalmMuteTensionBuild_CrowningStringsClimax.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_07_274_310s_CrowningSlideSolo_DrumlessBaritoneRelease.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_08_300_end_GhostlySlideMidnightEpilogue_Resolve.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04B_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

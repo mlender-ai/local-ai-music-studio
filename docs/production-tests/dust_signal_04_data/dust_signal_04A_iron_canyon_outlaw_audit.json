@@ -1,0 +1,261 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 04A: Iron Canyon Outlaw (Dark Southern Blues-Rock — Zero Brass)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 83.35,
+    "meter": "4/4",
+    "key": "D# minor",
+    "brass": "NONE (100% Zero Brass — Pure Dark Southern Blues-Rock Band)",
+    "vocals": "NONE (100% Pure Instrumental)",
+    "fullMasterDurationSec": 327.387,
+    "gameplayLoopDurationSec": 321.287
+  },
+  "continuationLineage": [
+    {
+      "stage": "Stage 1 Parent (USER APPROVED Candidate A)",
+      "runId": "ost04_s1_D2_iron_canyon_outlaw_Em_cfg150_s9702"
+    },
+    {
+      "stage": "Stage 2 Hop 1",
+      "runId": "ost04A_h1_2_badlands_twin_guitar_jam_cfg152_s9802"
+    },
+    {
+      "stage": "Stage 3 Hop 2",
+      "runId": "ost04A_h2_1_midnight_canyon_slide_breakdown_cfg148_s9901"
+    },
+    {
+      "stage": "Stage 4A Hop 3A",
+      "runId": "ost04A_h3_2_badlands_blues_finale_cfg152_s10002"
+    },
+    {
+      "stage": "Stage 4B Hop 3B (Bit-exact inside h4_2)",
+      "runId": "ost04A_h3b_2_badlands_heavy_showdown_cfg152_s10102"
+    },
+    {
+      "stage": "Stage 5 Hop 4 (Metal yue-edit smoky guitar bookend, vocals=-80.71 dB)",
+      "runId": "ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202"
+    }
+  ],
+  "all4PhaseLockedSeams": [
+    {
+      "seamSec": 49.972,
+      "parentJoinSec": 50.0,
+      "childJoinSec": 9.076,
+      "lagSamples": -212,
+      "lagMs": -4.417,
+      "waveCrossCorr": 0.7372,
+      "rmsMatchGain": 0.8815
+    },
+    {
+      "seamSec": 119.796,
+      "parentJoinSec": 119.823,
+      "childJoinSec": 6.733,
+      "lagSamples": -343,
+      "lagMs": -7.146,
+      "waveCrossCorr": 0.6611,
+      "rmsMatchGain": 1.0098
+    },
+    {
+      "seamSec": 200.563,
+      "parentJoinSec": 200.591,
+      "childJoinSec": 9.664,
+      "lagSamples": 185,
+      "lagMs": 3.854,
+      "waveCrossCorr": 0.9133,
+      "rmsMatchGain": 1.2864
+    },
+    {
+      "seamSec": 221.299,
+      "parentJoinSec": 221.326,
+      "childJoinSec": 14.698,
+      "lagSamples": 863,
+      "lagMs": 17.979,
+      "waveCrossCorr": 0.8592,
+      "rmsMatchGain": 1.38
+    }
+  ],
+  "allSeamClickAudits": [
+    {
+      "name": "seam1",
+      "seamSec": 49.972,
+      "deltaRatio": 0.163,
+      "clickFree": true
+    },
+    {
+      "name": "seam2",
+      "seamSec": 119.796,
+      "deltaRatio": 0.234,
+      "clickFree": true
+    },
+    {
+      "name": "seam3",
+      "seamSec": 200.563,
+      "deltaRatio": 1.027,
+      "clickFree": true
+    },
+    {
+      "name": "seam4",
+      "seamSec": 221.299,
+      "deltaRatio": 0.8,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Smoky_Outlaw_Riff_Intro_0m00_0m45": -24.05,
+    "02_Heavy_Outlaw_Convoy_and_Solo_0m45_2m35": -17.43,
+    "03_Midnight_Canyon_Bass_Arp_Breakdown_2m35_3m20": -19.63,
+    "04_Heavy_Climax_Divebomb_and_Showdown_3m20_4m55": -14.44,
+    "05_Smoky_Midnight_Guitar_Epilogue_4m55_end": -19.04
+  },
+  "masteringInfo": {
+    "chain": "standard_glue_and_soft_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -3.21
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/DUST_SIGNAL_04A_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 327.387,
+      "sizeMb": 89.92,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.4,
+        "truePeakDbtp": -3.2
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "6859ecc6f6cd1197d945571e48a3893f248909c62ef4979bb2cbc1552c8710da"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/DUST_SIGNAL_04A_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 321.287,
+      "loopStartSample": 0,
+      "loopLengthSamples": 15421785,
+      "sourceStartTrimSec": 0.15,
+      "sourceEndCutSec": 321.4372,
+      "wrapTailFoldSec": 4.8,
+      "sizeMb": 88.24,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.2,
+        "truePeakDbtp": -3.2
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.028,
+        "clickFree": true
+      },
+      "sha256": "bec608c74dee68972a07eef36593e9fb3d9e4d71955669bda3b592cb44d316e5"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/DUST_SIGNAL_04A_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 321.288,
+      "sizeMb": 5.7,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.2,
+        "truePeakDbtp": -2.9
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 148.7,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 04A. Iron Canyon Outlaw (Dark Southern Blues-Rock Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Space-Western Southern Blues-Rock OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "15421785"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.839,
+        "clickFree": true
+      },
+      "sha256": "674d24f8946218f310e1cc9e872c1872635cdbb87e5bfe06b8978034df32eb36"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -25.79,
+        "samples": 15714585,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -20.06,
+        "samples": 15714585,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -23.15,
+        "samples": 15714585,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -66.39,
+        "samples": 15714585,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -34.77,
+        "samples": 15714585,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -35.83,
+        "samples": 15714585,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_04A_Stem_LiveRockDrums_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04A_Stem_LiveRockDrums_DemucsSeparated.wav",
+        "sizeMb": 89.92,
+        "rmsDb": -25.79,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_04A_Stem_OverdrivenElectricBass_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04A_Stem_OverdrivenElectricBass_DemucsSeparated.wav",
+        "sizeMb": 89.92,
+        "rmsDb": -20.06,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_04A_Stem_OutlawBluesAndSlideGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04A_Stem_OutlawBluesAndSlideGuitars_DemucsSeparated.wav",
+        "sizeMb": 89.92,
+        "rmsDb": -23.15,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_04A_Stem_DesertDroneAndCelloShadow_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_04A_Stem_DesertDroneAndCelloShadow_DemucsSeparated.wav",
+        "sizeMb": 89.92,
+        "rmsDb": -34.76,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_01_000_048s_SmokyOutlawRiffIntro_HeavyDrumDrop.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_02_044_096s_Seam1_HeavyConvoyJam_TwinGuitars.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_03_092_144s_BlisteringBluesSolo_Seam2_SoloCarry.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_04_140_192s_MidnightCanyonBreakdown_SoloBassCleanArp.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_05_188_236s_HeavyRiffDrop_Seam3_Seam4_HalfTimeGroove.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_06_232_280s_FeedbackDivebomb_WeepingBluesClimaxSolo.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_07_274_310s_DoubleTimePowerRiffFinale_SlideRelease.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_08_300_end_SmokyMidnightGuitarEpilogue_Resolve.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

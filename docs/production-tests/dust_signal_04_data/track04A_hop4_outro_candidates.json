@@ -1,0 +1,60 @@
+[
+  {
+    "cid": "ost04A_h4_1_smoky_guitar_epilogue_2p4sctx_cfg215_s10201",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_Full_OST/05_hop4_smoky_guitar_epilogue/ost04A_h4_1_smoky_guitar_epilogue_2p4sctx_cfg215_s10201/ost04A_h4_1_smoky_guitar_epilogue_2p4sctx_cfg215_s10201_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_Full_OST/05_hop4_smoky_guitar_epilogue/ost04A_h4_1_smoky_guitar_epilogue_2p4sctx_cfg215_s10201/ost04A_h4_1_smoky_guitar_epilogue_2p4sctx_cfg215_s10201_tokens.csv",
+    "durationSec": 119.759,
+    "outroNewSec": 44.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_66_74s": -11.56,
+      "s2_74_88s": -13.19,
+      "s3_88_102s": -12.67,
+      "s4_102_113s": -12.58,
+      "s5_113_119s": -12.53
+    },
+    "outroDemucsStemsDb": {
+      "drums": -21.3,
+      "bass": -17.0,
+      "guitar": -25.6,
+      "piano": -86.23,
+      "other": -44.97,
+      "vocals": -22.32
+    },
+    "vocalFirstOverMinus34dBSec": 94,
+    "zeroVocalClean": false,
+    "beatlessClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_h4/ost04A_h4_1_smoky_guitar_epilogue_2p4sctx_cfg215_s10201_64_end.mp3"
+  },
+  {
+    "cid": "ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_Full_OST/05_hop4_smoky_guitar_epilogue/ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202/ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_04_DarkSouthernBluesRock/Track04A_Full_OST/05_hop4_smoky_guitar_epilogue/ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202/ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202_tokens.csv",
+    "durationSec": 119.759,
+    "outroNewSec": 44.999,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "outroRmsTaperDb": {
+      "s1_66_74s": -11.56,
+      "s2_74_88s": -11.52,
+      "s3_88_102s": -16.27,
+      "s4_102_113s": -17.99,
+      "s5_113_119s": -17.87
+    },
+    "outroDemucsStemsDb": {
+      "drums": -22.34,
+      "bass": -19.0,
+      "guitar": -23.5,
+      "piano": -78.32,
+      "other": -59.89,
+      "vocals": -80.71
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "beatlessClean": false,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_04A_h4/ost04A_h4_2_smoky_guitar_epilogue_3p4sctx_cfg205_s10202_64_end.mp3"
+  }
+]
