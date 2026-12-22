@@ -1,0 +1,66 @@
+[
+  {
+    "cid": "ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301_request.json",
+    "durationSec": 306.839,
+    "newSec": 87.999,
+    "bpm": 152.0,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_218_248s": -14.99,
+      "seg2_248_277s": -17.2,
+      "seg3_277_306s": -18.02
+    },
+    "newDemucsStemsDb": {
+      "drums": -77.45,
+      "bass": -26.48,
+      "guitar": -18.41,
+      "piano": -29.23,
+      "other": -47.02,
+      "vocals": -37.95
+    },
+    "vocalFirstOverMinus30dBSec": 262,
+    "lowDrumProfile": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h3/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301_p1_210_263s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h3/ost05C_h3_1_monumental_chamber_climax_ctx340_cfg215_s13301_p2_256_end.mp3"
+    ]
+  },
+  {
+    "cid": "ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/04_hop3_tragic_chamber_climax/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302_request.json",
+    "durationSec": 306.839,
+    "newSec": 87.999,
+    "bpm": 152.0,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_218_248s": -15.72,
+      "seg2_248_277s": -13.57,
+      "seg3_277_306s": -16.34
+    },
+    "newDemucsStemsDb": {
+      "drums": -25.32,
+      "bass": -19.16,
+      "guitar": -19.98,
+      "piano": -43.39,
+      "other": -23.5,
+      "vocals": -68.94
+    },
+    "vocalFirstOverMinus30dBSec": null,
+    "lowDrumProfile": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h3/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302_p1_210_263s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h3/ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302_p2_256_end.mp3"
+    ]
+  }
+]

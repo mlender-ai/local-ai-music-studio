@@ -1,0 +1,66 @@
+[
+  {
+    "cid": "ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211_request.json",
+    "durationSec": 219.919,
+    "newSec": 79.999,
+    "bpm": 76.0,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_139_166s": -16.84,
+      "seg2_166_192s": -20.02,
+      "seg3_192_219s": -18.77
+    },
+    "newDemucsStemsDb": {
+      "drums": -28.33,
+      "bass": -26.25,
+      "guitar": -24.39,
+      "piano": -81.33,
+      "other": -23.5,
+      "vocals": -30.23
+    },
+    "vocalFirstOverMinus30dBSec": 139,
+    "lowDrumProfile": false,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h2b/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211_p1_131_180s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h2b/ost05C_h2b_1_somber_cello_viola_ctx340_cfg215_s13211_p2_173_end.mp3"
+    ]
+  },
+  {
+    "cid": "ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/03b_hop2b_chamber_nocturne/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212_request.json",
+    "durationSec": 219.919,
+    "newSec": 79.999,
+    "bpm": 152.0,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_139_166s": -15.72,
+      "seg2_166_192s": -16.35,
+      "seg3_192_219s": -14.18
+    },
+    "newDemucsStemsDb": {
+      "drums": -70.76,
+      "bass": -32.27,
+      "guitar": -17.79,
+      "piano": -25.56,
+      "other": -25.96,
+      "vocals": -25.51
+    },
+    "vocalFirstOverMinus30dBSec": 139,
+    "lowDrumProfile": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h2b/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212_p1_131_180s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h2b/ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212_p2_173_end.mp3"
+    ]
+  }
+]

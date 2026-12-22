@@ -1,0 +1,64 @@
+[
+  {
+    "cid": "ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401_request.json",
+    "durationSec": 351.599,
+    "newSec": 45.999,
+    "bpm": 76.0,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_305_320s": -16.21,
+      "seg2_320_335s": -18.19,
+      "seg3_335_351s": -15.24
+    },
+    "newDemucsStemsDb": {
+      "drums": -85.37,
+      "bass": -27.73,
+      "guitar": -19.77,
+      "piano": -85.6,
+      "other": -20.17,
+      "vocals": -81.08
+    },
+    "vocalFirstOverMinus30dBSec": null,
+    "lowDrumProfile": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h4/ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401_297_end.mp3"
+    ]
+  },
+  {
+    "cid": "ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_CinderElegy_6Min/05_hop4_cinder_cello_epilogue/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402_request.json",
+    "durationSec": 351.599,
+    "newSec": 45.999,
+    "bpm": 152.0,
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_305_320s": -15.72,
+      "seg2_320_335s": -16.92,
+      "seg3_335_351s": -17.29
+    },
+    "newDemucsStemsDb": {
+      "drums": -48.29,
+      "bass": -25.02,
+      "guitar": -18.53,
+      "piano": -83.74,
+      "other": -74.71,
+      "vocals": -27.33
+    },
+    "vocalFirstOverMinus30dBSec": 311,
+    "lowDrumProfile": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_h4/ost05C_h4_2_cinder_sanctuary_coda_ctx120_cfg220_s13402_297_end.mp3"
+    ]
+  }
+]

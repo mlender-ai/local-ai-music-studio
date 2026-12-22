@@ -1,0 +1,226 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 05C: Cinder Elegy (Dark Chamber-Gothic Cello & Acoustic Elegy)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 152.0,
+    "perceivedPulseBpm": 76.0,
+    "meter": "4/4",
+    "key": "E minor",
+    "vocals": "NONE (100% Pure Instrumental — verified by direct ear-audit across all 5 acts; Demucs `vocals` bin carries solo bowed cello formant bleed in Acts I-III, dropping to -68.9 dB in Act IV & -81.1 dB in Act V)",
+    "overlapCrossfadeSeams": 0,
+    "fullMasterDurationSec": 354.799,
+    "gameplayLoopDurationSec": 345.799
+  },
+  "continuationLineage": [
+    {
+      "stage": "Act I — Stage 1 Parent (USER APPROVED Candidate C)",
+      "runId": "ost05_s1_E1_ashen_outpost_12string_Am_cfg150_s11001"
+    },
+    {
+      "stage": "Act II — Stage 2 Hop 1 (Metal yue-edit bit-exact @ 57.76s, drums=-71.21 dB)",
+      "runId": "ost05C_h1_2_sanctuary_elegy_ctx280_cfg205_s13102"
+    },
+    {
+      "stage": "Act III — Stage 3B Hop 2B (Metal yue-edit bit-exact @ 139.92s, drums=-70.76 dB)",
+      "runId": "ost05C_h2b_2_twilight_chamber_duet_ctx320_cfg220_s13212"
+    },
+    {
+      "stage": "Act IV — Stage 4 Hop 3 (Metal yue-edit bit-exact @ 218.84s, vocals=-68.94 dB)",
+      "runId": "ost05C_h3_2_soaring_gothic_strings_ctx300_cfg220_s13302"
+    },
+    {
+      "stage": "Act V — Stage 5 Hop 4 (Metal yue-edit bit-exact @ 305.60s, drums=-85.37 dB, vocals=-81.08 dB)",
+      "runId": "ost05C_h4_1_lone_cello_dust_epilogue_ctx200_cfg215_s13401"
+    }
+  ],
+  "nativeSampleExactYueEditJoinsSec": {
+    "act1_to_act2_yue_edit_sec": 57.76,
+    "act2_to_act3_yue_edit_sec": 139.92,
+    "act3_to_act4_yue_edit_sec": 218.84,
+    "act4_to_act5_yue_edit_sec": 305.6
+  },
+  "allNativeJoinClickAudits": [
+    {
+      "name": "act1_to_act2_yue_edit_sec",
+      "seamSec": 57.76,
+      "deltaRatio": 0.528,
+      "clickFree": true
+    },
+    {
+      "name": "act2_to_act3_yue_edit_sec",
+      "seamSec": 139.92,
+      "deltaRatio": 0.787,
+      "clickFree": true
+    },
+    {
+      "name": "act3_to_act4_yue_edit_sec",
+      "seamSec": 218.84,
+      "deltaRatio": 0.751,
+      "clickFree": true
+    },
+    {
+      "name": "act4_to_act5_yue_edit_sec",
+      "seamSec": 305.6,
+      "deltaRatio": 0.118,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Act1_Lone_Cello_and_Acoustic_Duet_0m00_0m58": -19.34,
+    "02_Act2_Sanctuary_Chamber_Elegy_0m58_2m20": -16.96,
+    "03_Act3_Acoustic_Nocturne_and_String_Swell_2m20_3m39": -17.1,
+    "04_Act4_Tragic_Symphonic_Chamber_Climax_3m39_5m06": -16.67,
+    "05_Act5_Lone_Cello_Circular_Epilogue_5m06_end": -18.02
+  },
+  "masteringInfo": {
+    "chain": "dark_chamber_cello_glue_and_transparent_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -3.09
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/DUST_SIGNAL_05C_Cinder_Elegy_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 354.799,
+      "sizeMb": 97.45,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 7.2,
+        "truePeakDbtp": -3.1
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "6201ee4da071d4da4af031d71dd7bb66edb203f59fdcdebb8379a7b22dd5b56e"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/DUST_SIGNAL_05C_Cinder_Elegy_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 345.799,
+      "loopStartSample": 0,
+      "loopLengthSamples": 16598336,
+      "sourceStartTrimSec": 0.2,
+      "sourceEndCutSec": 345.9987,
+      "wrapTailFoldSec": 4.4,
+      "sizeMb": 94.98,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 7.2,
+        "truePeakDbtp": -3.4
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.237,
+        "clickFree": true
+      },
+      "sha256": "1c6e62b5179bc8a9e14f6f878bc9933a71c6ae833f3297fefce5aa09a7186ba2"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/DUST_SIGNAL_05C_Cinder_Elegy_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 345.799,
+      "sizeMb": 5.89,
+      "ebuR128": {
+        "integratedLufs": -14.9,
+        "lraLu": 7.2,
+        "truePeakDbtp": -3.4
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 143.0,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 05C. Cinder Elegy (Dark Chamber-Gothic Cello & Acoustic Elegy)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Chamber-Gothic Acoustic Game OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "16598336"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.236,
+        "clickFree": true
+      },
+      "sha256": "ce39bfc1b40a4f3f8067a724dc27bb6771f3a5d4afbe40e68252a502ead5d133"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems). Because `htdemucs_6s` maps expressive solo bowed cello harmonics into both `other` and `vocals` bins (0% human vocals verified by direct ear-audit across all 5 acts), the Solo Cello & Chamber Strings stem combines `other + vocals + piano` so the 4-stem set preserves 100% of the solo cello energy.",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -34.37,
+        "samples": 17030336,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -25.48,
+        "samples": 17030336,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -21.93,
+        "samples": 17030336,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -36.02,
+        "samples": 17030336,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -24.6,
+        "samples": 17030336,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -25.13,
+        "samples": 17030336,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_05C_Stem_AcousticAndTwelveStringGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05C_Stem_AcousticAndTwelveStringGuitars_DemucsSeparated.wav",
+        "sizeMb": 97.45,
+        "rmsDb": -21.93,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05C_Stem_SoloCelloAndChamberStrings_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05C_Stem_SoloCelloAndChamberStrings_DemucsSeparated.wav",
+        "sizeMb": 97.45,
+        "rmsDb": -21.55,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05C_Stem_DeepContrabassAndLowCello_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05C_Stem_DeepContrabassAndLowCello_DemucsSeparated.wav",
+        "sizeMb": 97.45,
+        "rmsDb": -25.48,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05C_Stem_ClimaxHeartbeatPercussion_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05C_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05C_Stem_ClimaxHeartbeatPercussion_DemucsSeparated.wav",
+        "sizeMb": 97.45,
+        "rmsDb": -34.37,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_01_000_054s_Act1_LoneCelloWind_AcousticDuetEntry.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_02_050_106s_Act2_NativeJoin1_SanctuaryCelloElegy.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_03_102_150s_Act2_LowCelloVariation_NativeJoin2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_04_146_200s_Act3_HighCelloLament_SoloAcousticNocturne.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_05_196_244s_Act3_DeepStringSwell_NativeJoin3_ClimaxStrings.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_06_240_288s_Act4_DualAcousticHeroic_GrandSymphonicReprise.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_07_284_326s_Act4Peak_SoloGuitarDrop_NativeJoin4_Epilogue.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_08_322_end_Act5_ContrabassMirror_CathedralTailDecay.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05C_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

@@ -1,0 +1,226 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 05B: Rusted Relic (Dark Acoustic & Desert Slide Noir Suite)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 71.78,
+    "perceivedPulseBpm": 71.78,
+    "meter": "4/4",
+    "key": "A minor",
+    "vocals": "NONE (100% Pure Instrumental — full-track Demucs vocals=-74.1 dB; all 5 stages < -62 dB!)",
+    "overlapCrossfadeSeams": 0,
+    "fullMasterDurationSec": 351.339,
+    "gameplayLoopDurationSec": 345.789
+  },
+  "continuationLineage": [
+    {
+      "stage": "Act I — Stage 1 Parent (USER APPROVED Candidate B)",
+      "runId": "ost05_s1_E5_rusted_relic_acoustic_tremolo_Dm_cfg150_s11005"
+    },
+    {
+      "stage": "Act II — Stage 2 Hop 1 (Metal yue-edit bit-exact @ 58.56s, vocals=-84.06 dB)",
+      "runId": "ost05B_h1_2_noir_acoustic_pulse_ctx280_cfg200_s12102"
+    },
+    {
+      "stage": "Act III — Stage 3 Hop 2 (Metal yue-edit bit-exact @ 147.52s, vocals=-76.82 dB)",
+      "runId": "ost05B_h2_1_midnight_canyon_acoustic_ctx160_cfg205_s12201"
+    },
+    {
+      "stage": "Act IV — Stage 4B Hop 3B (Metal yue-edit bit-exact @ 229.60s, vocals=-62.69 dB)",
+      "runId": "ost05B_h3b_1_soaring_lead_climax_ctx340_cfg205_s12311"
+    },
+    {
+      "stage": "Act V — Stage 5 Hop 4 (Metal yue-edit natural EOS @ 311.96s, vocals=-86.19 dB)",
+      "runId": "ost05B_h4_1_rusted_solo_acoustic_3p6sctx_cfg215_s12401"
+    }
+  ],
+  "nativeSampleExactYueEditJoinsSec": {
+    "act1_to_act2_yue_edit_sec": 58.56,
+    "act2_to_act3_yue_edit_sec": 147.52,
+    "act3_to_act4_yue_edit_sec": 229.6,
+    "act4_to_act5_yue_edit_sec": 311.96
+  },
+  "allNativeJoinClickAudits": [
+    {
+      "name": "act1_to_act2_yue_edit_sec",
+      "seamSec": 58.56,
+      "deltaRatio": 3.453,
+      "clickFree": true
+    },
+    {
+      "name": "act2_to_act3_yue_edit_sec",
+      "seamSec": 147.52,
+      "deltaRatio": 1.649,
+      "clickFree": true
+    },
+    {
+      "name": "act3_to_act4_yue_edit_sec",
+      "seamSec": 229.6,
+      "deltaRatio": 0.043,
+      "clickFree": true
+    },
+    {
+      "name": "act4_to_act5_yue_edit_sec",
+      "seamSec": 311.96,
+      "deltaRatio": 0.947,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Act1_Solo_Acoustic_and_Ostinato_0m00_0m58": -25.38,
+    "02_Act2_Weeping_Slide_and_Noir_Drop_0m58_2m28": -17.0,
+    "03_Act3_Canyon_Acoustic_Breakdowns_2m28_3m50": -15.45,
+    "04_Act4_Soaring_Noir_Guitar_Climax_3m50_5m12": -14.56,
+    "05_Act5_Twilight_Slide_and_Natural_EOS_5m12_end": -17.3
+  },
+  "masteringInfo": {
+    "chain": "noir_acoustic_glue_and_transparent_limiter",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -3.23
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/DUST_SIGNAL_05B_Rusted_Relic_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 351.339,
+      "sizeMb": 96.5,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.2,
+        "truePeakDbtp": -3.2
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "fa92851c2dbca660c9c3b4b2463b885e58ddd4f1cfbf7e25e997ec979126c268"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/DUST_SIGNAL_05B_Rusted_Relic_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 345.789,
+      "loopStartSample": 0,
+      "loopLengthSamples": 16597856,
+      "sourceStartTrimSec": 0.35,
+      "sourceEndCutSec": 346.1387,
+      "wrapTailFoldSec": 3.8,
+      "sizeMb": 94.97,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.1,
+        "truePeakDbtp": -3.2
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.032,
+        "clickFree": true
+      },
+      "sha256": "640dfca751665f03af53d58ca0a228a39d44ebc7ced8149b5bf679fdbd21d094"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/DUST_SIGNAL_05B_Rusted_Relic_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 345.789,
+      "sizeMb": 6.07,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 11.1,
+        "truePeakDbtp": -3.0
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 147.2,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 05B. Rusted Relic (Dark Acoustic & Desert Slide Noir Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Space-Western Acoustic Noir OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "16597856"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.03,
+        "clickFree": true
+      },
+      "sha256": "09d84275395def19cd70bfd052674f81e6e6a6436cc4e1f12b2ba00466371729"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems).",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -27.53,
+        "samples": 16864256,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -18.42,
+        "samples": 16864256,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -24.06,
+        "samples": 16864256,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -38.54,
+        "samples": 16864256,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -31.92,
+        "samples": 16864256,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -63.23,
+        "samples": 16864256,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_05B_Stem_AcousticAndDesertSlideGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05B_Stem_AcousticAndDesertSlideGuitars_DemucsSeparated.wav",
+        "sizeMb": 96.5,
+        "rmsDb": -24.06,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05B_Stem_DeepNoirBass_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05B_Stem_DeepNoirBass_DemucsSeparated.wav",
+        "sizeMb": 96.5,
+        "rmsDb": -18.42,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05B_Stem_HalfTimeNoirDrums_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05B_Stem_HalfTimeNoirDrums_DemucsSeparated.wav",
+        "sizeMb": 96.5,
+        "rmsDb": -27.53,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_05B_Stem_DarkStringsAndDesertAtmosphere_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_05_Theme05/Track05B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_05B_Stem_DarkStringsAndDesertAtmosphere_DemucsSeparated.wav",
+        "sizeMb": 96.5,
+        "rmsDb": -31.01,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_01_000_054s_Act1_SoloAcoustic_GhostSlide_DrivingOstinato.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_02_050_106s_Act2_NativeJoin1_WeepingSlide_HalfTimeDrop.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_03_102_156s_Act2_SearingSlideClimax_NativeJoin2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_04_152_206s_Act3_NoirSoloResolve_BareAcousticBreakdown1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_05_202_252s_Act3_BareAcousticBreakdown2_NativeJoin3.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_06_248_298s_Act4_SoaringGilmourNoirGuitarSoloClimax.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_07_294_332s_Act4Peak_NativeJoin4_TwilightFarewell.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_08_326_end_Act5_NaturalEOS_FinalRingingAcousticResolve.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_05B_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
