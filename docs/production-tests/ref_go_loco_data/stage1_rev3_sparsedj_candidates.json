@@ -1,0 +1,151 @@
+[
+  {
+    "runId": "th01_rev3_V1_balkan_sax_loco_Gsm_s15201",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev3_SparseDJ/raw_takes/th01_rev3_V1_balkan_sax_loco_Gsm_s15201.wav",
+    "durationSec": 59.999,
+    "bpm": 83.35,
+    "keyGlobal": {
+      "topKey": "E minor (0.822)",
+      "bestMinor": "E minor (0.822)",
+      "bestMajor": "E major (0.78)"
+    },
+    "spectralCentroidHz": 2841.2,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -22.22,
+      "seg2_20_40s": -20.29,
+      "seg3_40_59s": -18.03
+    },
+    "demucsStemsDb": {
+      "drums": -21.65,
+      "bass": -22.7,
+      "guitar": -39.48,
+      "piano": -71.79,
+      "other": -25.23,
+      "vocals": -38.03
+    },
+    "vocalActiveSecsOverMinus26dB": [
+      14
+    ],
+    "vocalActivePct": 1.7,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev3_sparsedj/th01_rev3_V1_balkan_sax_loco_Gsm_s15201_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15201
+  },
+  {
+    "runId": "th01_rev3_V2_senorita_horn_Fsm_s15202",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev3_SparseDJ/raw_takes/th01_rev3_V2_senorita_horn_Fsm_s15202.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyGlobal": {
+      "topKey": "F# minor (0.596)",
+      "bestMinor": "F# minor (0.596)",
+      "bestMajor": "F# major (0.537)"
+    },
+    "spectralCentroidHz": 2442.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -23.08,
+      "seg2_20_40s": -20.88,
+      "seg3_40_59s": -16.12
+    },
+    "demucsStemsDb": {
+      "drums": -20.93,
+      "bass": -21.53,
+      "guitar": -34.78,
+      "piano": -71.53,
+      "other": -33.67,
+      "vocals": -35.73
+    },
+    "vocalActiveSecsOverMinus26dB": [
+      32
+    ],
+    "vocalActivePct": 1.7,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev3_sparsedj/th01_rev3_V2_senorita_horn_Fsm_s15202_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15202
+  },
+  {
+    "runId": "th01_rev3_V3_culo_minimal_Dm_s15203",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev3_SparseDJ/raw_takes/th01_rev3_V3_culo_minimal_Dm_s15203.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "keyGlobal": {
+      "topKey": "D# major (0.824)",
+      "bestMinor": "D# minor (0.663)",
+      "bestMajor": "D# major (0.824)"
+    },
+    "spectralCentroidHz": 1809.6,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -22.05,
+      "seg2_20_40s": -16.35,
+      "seg3_40_59s": -15.12
+    },
+    "demucsStemsDb": {
+      "drums": -18.11,
+      "bass": -24.59,
+      "guitar": -74.7,
+      "piano": -68.17,
+      "other": -24.29,
+      "vocals": -28.99
+    },
+    "vocalActiveSecsOverMinus26dB": [
+      4,
+      5,
+      6,
+      7,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "vocalActivePct": 15.3,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev3_sparsedj/th01_rev3_V3_culo_minimal_Dm_s15203_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15203
+  },
+  {
+    "runId": "th01_rev3_V4_uno_dos_tres_sax_Em_s15204",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev3_SparseDJ/raw_takes/th01_rev3_V4_uno_dos_tres_sax_Em_s15204.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyGlobal": {
+      "topKey": "A major (0.776)",
+      "bestMinor": "A minor (0.677)",
+      "bestMajor": "A major (0.776)"
+    },
+    "spectralCentroidHz": 2177.1,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -22.14,
+      "seg2_20_40s": -16.88,
+      "seg3_40_59s": -18.99
+    },
+    "demucsStemsDb": {
+      "drums": -22.84,
+      "bass": -27.26,
+      "guitar": -75.44,
+      "piano": -33.55,
+      "other": -21.29,
+      "vocals": -30.92
+    },
+    "vocalActiveSecsOverMinus26dB": [
+      0,
+      1,
+      2,
+      7,
+      8,
+      9
+    ],
+    "vocalActivePct": 10.2,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev3_sparsedj/th01_rev3_V4_uno_dos_tres_sax_Em_s15204_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15204
+  }
+]
