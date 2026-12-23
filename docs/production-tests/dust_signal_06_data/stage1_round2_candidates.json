@@ -1,0 +1,56 @@
+[
+  {
+    "runId": "ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyEstimate": "D# major (0.748)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -19.57,
+      "seg2_20_40s": -16.78,
+      "seg3_40_59s": -14.51
+    },
+    "demucsStemsDb": {
+      "drums": -24.5,
+      "bass": -19.75,
+      "guitar": -42.11,
+      "piano": -72.01,
+      "other": -21.89,
+      "vocals": -52.41
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1/ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.65,
+    "seed": 14004
+  },
+  {
+    "runId": "ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyEstimate": "D# minor (0.826)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -23.16,
+      "seg2_20_40s": -20.35,
+      "seg3_40_59s": -16.84
+    },
+    "demucsStemsDb": {
+      "drums": -27.49,
+      "bass": -27.75,
+      "guitar": -60.89,
+      "piano": -31.49,
+      "other": -23.79,
+      "vocals": -84.06
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1/ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.65,
+    "seed": 14005
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "runId": "ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyEstimate": "E minor (0.687)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -22.16,
+      "seg2_20_40s": -18.42,
+      "seg3_40_59s": -17.49
+    },
+    "demucsStemsDb": {
+      "drums": -23.59,
+      "bass": -23.0,
+      "guitar": -27.09,
+      "piano": -36.29,
+      "other": -33.79,
+      "vocals": -80.87
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1/ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.6,
+    "seed": 14001
+  },
+  {
+    "runId": "ost06_s1_T2_orbital_overdrive_synth_funk_Gm_cfg160_s14002",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T2_orbital_overdrive_synth_funk_Gm_cfg160_s14002.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyEstimate": "E minor (0.767)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -19.98,
+      "seg2_20_40s": -17.27,
+      "seg3_40_59s": -16.72
+    },
+    "demucsStemsDb": {
+      "drums": -19.69,
+      "bass": -23.8,
+      "guitar": -37.08,
+      "piano": -71.46,
+      "other": -22.92,
+      "vocals": -70.93
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1/ost06_s1_T2_orbital_overdrive_synth_funk_Gm_cfg160_s14002_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.6,
+    "seed": 14002
+  },
+  {
+    "runId": "ost06_s1_T3_nebula_drydock_cosmic_prog_Dm_cfg160_s14003",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T3_nebula_drydock_cosmic_prog_Dm_cfg160_s14003.wav",
+    "durationSec": 59.999,
+    "bpm": 117.45,
+    "keyEstimate": "D# minor (0.827)",
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -26.27,
+      "seg2_20_40s": -19.03,
+      "seg3_40_59s": -16.29
+    },
+    "demucsStemsDb": {
+      "drums": -21.08,
+      "bass": -25.21,
+      "guitar": -35.29,
+      "piano": -68.96,
+      "other": -25.04,
+      "vocals": -86.67
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1/ost06_s1_T3_nebula_drydock_cosmic_prog_Dm_cfg160_s14003_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.6,
+    "seed": 14003
+  }
+]

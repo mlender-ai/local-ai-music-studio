@@ -1,0 +1,102 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 06 (Stage 1 Candidates — Terran Two 1998 Industrial Synth-Rock & Cosmic RTS DNA)",
+  "reference": {
+    "videoId": "2BiiqC3SD24",
+    "title": "Terran Two (Glenn Stafford — StarCraft Original Soundtrack)",
+    "url": "https://www.youtube.com/watch?v=2BiiqC3SD24",
+    "directEarAudit": true
+  },
+  "rejectedAndAlternateTakes": [
+    {
+      "runId": "ost06_s1_T2_orbital_overdrive_synth_funk_Gm_cfg160_s14002",
+      "status": "REJECTED_BY_AGENT_EAR_AUDIT",
+      "reason": "Drifted into cheerful 80s/90s disco-pop due to funk/slap/clean-guitar prompt wording."
+    },
+    {
+      "runId": "ost06_s1_T3_nebula_drydock_cosmic_prog_Dm_cfg160_s14003",
+      "status": "RETAINED_ALTERNATE_IN_RAW_TAKES",
+      "reason": "Clean zero-vocal cosmic arpeggio -> prog detonation, but stayed on one ostinato for 53s; T5 selected for richer 3-movement arc."
+    }
+  ],
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Starport Ignition",
+      "outName": "DUST_SIGNAL_06_Candidate_A.wav",
+      "runId": "ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001",
+      "bpm": 123.05,
+      "key": "E minor",
+      "demucsVocalsDb": -80.87,
+      "description": "Gritty 1998 industrial space-dock syncopated synth-bass groove + sharp vintage workstation stabs + crunchy distorted electric guitar power-chugs (0:31-0:47) returning to tight tactical industrial funk-rock.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/DUST_SIGNAL_06_Candidate_A.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T1_starport_ignition_ind_funk_Dm_cfg160_s14001_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1_exported/DUST_SIGNAL_06_Candidate_A.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 6.1,
+        "truePeakDbtp": -2.8
+      },
+      "truePeakDbtp": -2.83,
+      "audioIntegrity": "PASS",
+      "sha256": "2368c6fc824bc550524e7cda0afab300b7e932fbf22a01cc85d961d302f0bd05"
+    },
+    {
+      "slot": "B",
+      "title": "Valkyrie Overdrive",
+      "outName": "DUST_SIGNAL_06_Candidate_B.wav",
+      "runId": "ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004",
+      "bpm": 123.05,
+      "key": "C minor / D# modal",
+      "demucsVocalsDb": -52.41,
+      "description": "Dark industrial synth-bass drop & eerie sci-fi synth siren with heavy rock power chords (0:00-0:21) -> snarling 16th-note Moog bass sequencer (0:21-0:30) -> soaring harmonized 1998 workstation poly-synth lead over punchy rock drums.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/DUST_SIGNAL_06_Candidate_B.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T4_valkyrie_fusion_dark_prog_synth_Dm_cfg165_s14004_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1_exported/DUST_SIGNAL_06_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 6.6,
+        "truePeakDbtp": -3.1
+      },
+      "truePeakDbtp": -3.13,
+      "audioIntegrity": "PASS",
+      "sha256": "7002f5905cfbfed36c765cb3541e690c7315bb3d7ebc3f860b84a0db61a0c13f"
+    },
+    {
+      "slot": "C",
+      "title": "Citadel Horizon",
+      "outName": "DUST_SIGNAL_06_Candidate_C.wav",
+      "runId": "ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005",
+      "bpm": 123.05,
+      "key": "D# minor",
+      "demucsVocalsDb": -84.06,
+      "description": "Brooding deep French horn & dark cello space-cathedral overture (0:00-0:24) -> urgent ticking 16th-note analog sci-fi sequencer & soaring strings (0:24-0:40) -> pounding industrial percussion & dramatic orchestral brass war hits (0:40-1:00).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/DUST_SIGNAL_06_Candidate_C.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/raw_takes/ost06_s1_T5_bunker_vanguard_ind_brass_rock_Dm_cfg165_s14005_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_stage1_exported/DUST_SIGNAL_06_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 6.6,
+        "truePeakDbtp": -3.1
+      },
+      "truePeakDbtp": -3.09,
+      "audioIntegrity": "PASS",
+      "sha256": "d44f1e25dfdc533dec810d3e6172f50691691ff4c17ec635e59097d830a5a71f"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

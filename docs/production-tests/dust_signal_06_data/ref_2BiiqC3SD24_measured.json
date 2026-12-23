@@ -1,0 +1,88 @@
+{
+  "videoId": "2BiiqC3SD24",
+  "url": "https://www.youtube.com/watch?v=2BiiqC3SD24",
+  "title": "Terran Two",
+  "uploader": "Glenn Stafford - Topic",
+  "durationSec": 236.213,
+  "sampleRate": 48000,
+  "measuredTempoBpm": 123.05,
+  "topKeyCandidates": [
+    [
+      "G major",
+      0.603
+    ],
+    [
+      "C major",
+      0.572
+    ],
+    [
+      "D minor",
+      0.567
+    ],
+    [
+      "A minor",
+      0.533
+    ],
+    [
+      "F major",
+      0.515
+    ]
+  ],
+  "topChroma": [
+    [
+      "D",
+      0.486
+    ],
+    [
+      "C",
+      0.473
+    ],
+    [
+      "A#",
+      0.46
+    ],
+    [
+      "G",
+      0.456
+    ],
+    [
+      "A",
+      0.453
+    ],
+    [
+      "B",
+      0.445
+    ]
+  ],
+  "spectralCentroidHz": 2137.4,
+  "spectralRolloffHz": 4387.3,
+  "rmsArc20sDb": {
+    "000_020s": -16.89,
+    "020_040s": -15.68,
+    "040_060s": -17.23,
+    "060_080s": -18.6,
+    "080_100s": -18.83,
+    "100_120s": -15.02,
+    "120_140s": -15.54,
+    "140_160s": -14.03,
+    "160_180s": -16.4,
+    "180_200s": -16.43,
+    "200_220s": -18.37,
+    "220_236s": -18.76
+  },
+  "demucs6StemRmsDb": {
+    "drums": -26.09,
+    "bass": -25.42,
+    "guitar": -29.34,
+    "piano": -56.93,
+    "other": -20.46,
+    "vocals": -33.81
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_ref/ref_01_000_054s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_ref/ref_02_046_100s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_ref/ref_03_092_146s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_ref/ref_04_138_192s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_ref/ref_05_184_236s.mp3"
+  ]
+}

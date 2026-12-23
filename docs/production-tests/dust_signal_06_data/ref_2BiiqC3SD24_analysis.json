@@ -1,0 +1,97 @@
+{
+  "videoId": "2BiiqC3SD24",
+  "url": "https://www.youtube.com/watch?v=2BiiqC3SD24",
+  "title": "Terran Two",
+  "artist": "Glenn Stafford (StarCraft Original Soundtrack)",
+  "directEarAuditCompleted": true,
+  "clipsDirectlyAudited": [
+    "ref_01_000_054s.mp3",
+    "ref_02_046_100s.mp3",
+    "ref_03_092_146s.mp3",
+    "ref_04_138_192s.mp3",
+    "ref_05_184_236s.mp3"
+  ],
+  "measuredFacts": {
+    "durationSec": 236.213,
+    "measuredTempoBpm": 123.05,
+    "topChroma": [
+      ["D", 0.486],
+      ["C", 0.473],
+      ["A#", 0.460],
+      ["G", 0.456],
+      ["A", 0.453],
+      ["B", 0.445]
+    ],
+    "spectralCentroidHz": 2137.4,
+    "spectralRolloffHz": 4387.3,
+    "demucs6StemRmsDb": {
+      "drums": -26.09,
+      "bass": -25.42,
+      "guitar": -29.34,
+      "piano": -56.93,
+      "other": -20.46,
+      "vocals": -33.81
+    }
+  },
+  "sectionBySectionEarAnalysis": [
+    {
+      "timeRange": "0:00-0:15",
+      "sectionName": "Industrial Space-Dock Stomp & Filter Riser",
+      "observedInstruments": "Cavernous metallic industrial stomp hits, gritty distorted low analog synth-bass growl, sweeping resonant sci-fi filter riser",
+      "musicalFunction": "Establishes gritty blue-collar industrial space-frontier atmosphere immediately without slow ambient dead air."
+    },
+    {
+      "timeRange": "0:15-0:46",
+      "sectionName": "Gritty Syncopated Industrial Funk-Rock & 90s Workstation Clav/Synth Groove",
+      "observedInstruments": "Punchy crisp 90s rock/machine drums, swaggering syncopated bassline, distorted electric guitar power-chugs, biting retro 90s workstation clavinet/FM keyboard stabs and filtered riffing",
+      "musicalFunction": "Core driving tactical momentum: tightly locked funk-industrial pocket with sharp rhythmic punctuation."
+    },
+    {
+      "timeRange": "0:46-1:32",
+      "sectionName": "Space-Cathedral Cosmic Interlude",
+      "observedInstruments": "Shimmering digital harp/bell arpeggios, wide warm analog synth string pads, deep half-time industrial tom/kick impacts, melancholic soaring orchestral strings and French horn motifs",
+      "musicalFunction": "Dramatic textural contrast: zooms out from cramped industrial machinery to vast interstellar scale and loneliness."
+    },
+    {
+      "timeRange": "1:32-1:51",
+      "sectionName": "Dark Tension Bridge",
+      "observedInstruments": "Brooding low orchestral brass swells, buzzing dark analog synth-bass, ominous rising modal chord tension",
+      "musicalFunction": "Builds coiled military suspense before detonating into the track's signature synth-funk breakout."
+    },
+    {
+      "timeRange": "1:51-2:40",
+      "sectionName": "90s Progressive Workstation Synth-Funk & Jazz-Rock Breakout",
+      "observedInstruments": "Tight syncopated funk-rock drums, infectious driving/slapping synth-bass, bright expressive 90s Roland/Korg digital poly-synth brass & pitch-bent FM lead solos, funky rhythmic guitar chops, punchy horn stabs",
+      "musicalFunction": "High-energy progressive keyboard-driven centerpiece blending jazz-fusion swagger, 90s workstation synth brilliance, and military forward drive."
+    },
+    {
+      "timeRange": "2:40-3:14",
+      "sectionName": "Heavy Prog-Metal Crunch Hits & Floating Symphonic Fanfare",
+      "observedInstruments": "Syncopated palm-muted distorted electric guitar, pounding drums, dramatic staccato orchestral brass hits transitioning into luminous floating orchestral brass & string fanfare",
+      "musicalFunction": "Peak percussive impact followed by heroic harmonic release."
+    },
+    {
+      "timeRange": "3:14-3:56",
+      "sectionName": "Heroic Prog-Rock Anthem & Floating Cosmic Coda",
+      "observedInstruments": "Crashing rock drums, soaring overdriven electric guitar + brass anthem resolving into serene floating outer-space strings, French horn, and glowing cosmic synth pads",
+      "musicalFunction": "Heroic emotional payoff dissolving smoothly back into deep-space calm for seamless looping."
+    }
+  ],
+  "creativeTranslationForDustSignalOst06": {
+    "originalityPolicy": "100% original compositions — zero copied melodies, riffs, chord charts, or audio samples. Only structural contrast, 1998 workstation synth-funk + industrial prog-rock + cosmic orchestral interplay principles are adopted.",
+    "threeDistinctCandidateDirections": [
+      {
+        "slot": "Candidate A — Starport Ignition",
+        "focus": "Industrial space-dock stomp -> gritty syncopated 1998 industrial funk-rock groove, biting retro workstation clav/FM synth riffs, distorted guitar chugs & tight punchy drums (~122 BPM, D minor / Dorian)"
+      },
+      {
+        "slot": "Candidate B — Orbital Overdrive",
+        "focus": "Virtuosic 90s Roland/Korg workstation progressive synth-funk & jazz-rock breakout — driving slap/analog synth-bass, bright expressive pitch-bent FM lead & synth-brass stabs, tight funk-rock kit & crisp guitar chops (~124 BPM, G minor / Dorian)"
+      },
+      {
+        "slot": "Candidate C — Nebula Drydock",
+        "focus": "Vast cosmic space-cathedral analog pads, crystalline cascading digital harp/synth arpeggios & ominous low brass swells detonating into heavy syncopated industrial prog-rock guitar, pounding drums & heroic soaring brass/synth lead (~120 BPM, D minor / C Lydian)"
+      }
+    ]
+  }
+}
