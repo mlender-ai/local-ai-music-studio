@@ -82,11 +82,12 @@
     - `DUST_SIGNAL_05C_Cinder_Elegy_Master.wav` (`5:54.80`, `97.45 MiB`, `I=-15.0 LUFS-I`, `LRA=7.2 LU`, `TP=-3.1 dBTP`, `AudioInt=PASS`) · `Loop.wav` (`5:45.80`, `16,598,336` samples, `deltaRatio=0.237`) · `Loop.ogg` (`5.89 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=16598336`, decoded `deltaRatio=0.236`) + 4 honest CPU `htdemucs_6s` 48 kHz stems (`SoloCelloAndChamberStrings` combines `other+vocals+piano` to retain 100% of solo bowed cello energy).
   - **Game Repo Push (`mlender-ai/dust-signal` `main @ 7c971ce`):** Packed & pushed `07_ashen_outpost_*`, `08_rusted_relic_*`, `09_cinder_elegy_*` (`_loop.ogg`, `_loop.m4a`, `_master.mp3`, unified `-15.0 LUFS-I`, OGG/M4A seams `0.027–0.244` all 6 directly ear-audited `PASS`), preserving Tracks 01–06 untouched, updating `manifest.json` (`v1.3.0`, 9 tracks), `docs/ost/README.md`, and `public/credits.txt`.
 - **Active Stage 1 Candidates — DUST SIGNAL OST 06 (*Terran Two* `2BiiqC3SD24` 1998 Industrial Synth-Rock & Cosmic RTS DNA, `AGENT_AUDITED_USER_UNVERIFIED`):**
-  - **Audits & Scripts:** `docs/production-tests/dust_signal_06_data/{ref_2BiiqC3SD24_measured,ref_2BiiqC3SD24_analysis,stage1_round1_candidates,stage1_round2_candidates,stage1_final3_manifest}.json` · `scripts/production/dust_signal_06_{stage1_terran2_candidates,stage1_round2_dark_workstation,export_stage1_candidates}.py`
-  - **Exported 60s Mastered Candidates (`outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Candidates/`, `-15.0 LUFS-I`, `48 kHz / 24-bit Stereo`, `AI=PASS`, 0% vocals):**
-    - `DUST_SIGNAL_06_Candidate_A.wav` (*Starport Ignition*, `T1`, `123.05 BPM`, `E minor`, `vocals=-80.87 dB`)
-    - `DUST_SIGNAL_06_Candidate_B.wav` (*Valkyrie Overdrive*, `T4`, `123.05 BPM`, `C minor / D# modal`, `vocals=-52.41 dB`)
-    - `DUST_SIGNAL_06_Candidate_C.wav` (*Citadel Horizon*, `T5`, `123.05 BPM`, `D# minor`, `vocals=-84.06 dB`) — awaiting user selection before full-track expansion.
+  - **Audits & Scripts:** `docs/production-tests/dust_signal_06_data/{ref_2BiiqC3SD24_*,stage1_round1_candidates,stage1_round2_candidates,stage1_final3_manifest,stage1_rev2_dark_b_candidates,stage1_rev2_dark_b_final3_manifest}.json` · `scripts/production/dust_signal_06_{stage1_terran2_candidates,stage1_round2_dark_workstation,export_stage1_candidates,rev2_dark_b_candidates,rev2_export_dark_b_candidates}.py`
+  - **Rev1 Candidates (Archived, `Stage1_Candidates/`):** `DUST_SIGNAL_06_Candidate_{A,B,C}.wav` (user requested re-generating 3 darker candidates from Candidate B elements since `T4` shifted into bright `D# major` at `0:30`).
+  - **Active Rev2 Dark B-Element 60s Mastered Candidates (`outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/`, `-15.0 LUFS-I`, `TP <= -1.6 dBTP`, `48 kHz / 24-bit Stereo`, `AI=PASS`, 0% vocals):**
+    - `DUST_SIGNAL_06_Rev2_Candidate_A.wav` (*Dark Valkyrie*, `D1`, `T4` bit-exact `0:00–0:28.24` + `score_contrastive` dark `D# minor` industrial drop, `123.05 BPM`, `vocals=-54.89 dB`)
+    - `DUST_SIGNAL_06_Rev2_Candidate_B.wav` (*Iron Pulse*, `D2`, dark 16th-note acid/Moog sequencer → industrial metal guitar detonation, `117.45 BPM`, `D# minor`, `vocals=-85.84 dB`)
+    - `DUST_SIGNAL_06_Rev2_Candidate_C.wav` (*Void Protocol*, `D4`, cold deep-space siren → metallic breach roll → icy menacing dark 16th-note industrial bass & workstation groove, `89.10 BPM`, `vocals=-87.45 dB`) — awaiting user selection before full-track expansion.
 
 ---
 

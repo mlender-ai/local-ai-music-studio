@@ -1,0 +1,96 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 06 Rev2 (Dark B-Element Stage 1 Candidates)",
+  "userFeedbackAddressed": "b 요소를 가지고 다시 3개를 뽑아야겠는데 b는 너무 밝은 느낌이야.",
+  "priorCandidateBStatus": "USER_FEEDBACK_TOO_BRIGHT_REWORKED_IN_REV2 (D# major shift at 0:30 replaced with dark minor/Phrygian)",
+  "rejectedTakesInRev2": [
+    {
+      "runId": "ost06_rev2_D3_abyssal_reactor_dark_prog_Cm_s14103",
+      "status": "REJECTED_BY_AGENT_EAR_AUDIT",
+      "reason": "Stayed on slow ambient synth-horn drone without rhythm/sequencer drive (drums=-54.28 dB)."
+    }
+  ],
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Dark Valkyrie",
+      "outName": "DUST_SIGNAL_06_Rev2_Candidate_A.wav",
+      "runId": "ost06_rev2_D1_dark_valkyrie_rework_s14101",
+      "bpm": 123.05,
+      "key": "D# minor",
+      "demucsVocalsDb": -54.89,
+      "spectralCentroid30_59sHz": 1961.6,
+      "description": "Bit-exact dark rework of T4 from 0:28.24 via Metal yue-edit score_contrastive: keeps T4's sinister dark sub-bass drop, eerie sci-fi synth siren, heavy power chords & snarling 16th-note Moog sequencer (0:00-0:28.24), then locks into crushing dark D# minor industrial synth-bass & gritty cyberpunk rock drums with zero bright major lift.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/DUST_SIGNAL_06_Rev2_Candidate_A.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D1_dark_valkyrie_rework_s14101.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D1_dark_valkyrie_rework_s14101_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D1_dark_valkyrie_rework_s14101_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D1_dark_valkyrie_rework_s14101_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_rev2_exported/DUST_SIGNAL_06_Rev2_Candidate_A.mp3",
+      "durationSec": 60.239,
+      "sizeMb": 16.55,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 7.2,
+        "truePeakDbtp": -1.8
+      },
+      "truePeakDbtp": -1.84,
+      "audioIntegrity": "PASS",
+      "sha256": "220cd4f28060ff4b56a106648d01ada4359e25930c8235be89d8e65a7279a7e3"
+    },
+    {
+      "slot": "B",
+      "title": "Iron Pulse",
+      "outName": "DUST_SIGNAL_06_Rev2_Candidate_B.wav",
+      "runId": "ost06_rev2_D2_iron_pulse_dark_seq_Dm_s14102",
+      "bpm": 117.45,
+      "key": "D# minor",
+      "demucsVocalsDb": -85.84,
+      "spectralCentroid30_59sHz": 1676.8,
+      "description": "Relentless prowling dark 16th-note analog acid/Moog bass sequencer with cold metallic filter sweeps (0:00-0:40), detonating into heavy palm-muted industrial metal distorted guitar riffs and tight dark rock drums (0:40-1:00).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/DUST_SIGNAL_06_Rev2_Candidate_B.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D2_iron_pulse_dark_seq_Dm_s14102.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D2_iron_pulse_dark_seq_Dm_s14102_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D2_iron_pulse_dark_seq_Dm_s14102_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D2_iron_pulse_dark_seq_Dm_s14102_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_rev2_exported/DUST_SIGNAL_06_Rev2_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 5.1,
+        "truePeakDbtp": -1.6
+      },
+      "truePeakDbtp": -1.56,
+      "audioIntegrity": "PASS",
+      "sha256": "eddb3d7cf39e9b20314cfefb12084209463cc12255b9a15a9451732876c77104"
+    },
+    {
+      "slot": "C",
+      "title": "Void Protocol",
+      "outName": "DUST_SIGNAL_06_Rev2_Candidate_C.wav",
+      "runId": "ost06_rev2_D4_void_protocol_cold_workstation_Fm_s14104",
+      "bpm": 89.1,
+      "key": "C minor / F minor dark modal",
+      "demucsVocalsDb": -87.45,
+      "spectralCentroid30_59sHz": 1479.0,
+      "description": "Cold desolate deep-space sub-drone, eerie high sci-fi synth siren & dark echoing chord stabs (0:00-0:21) -> metallic industrial percussion breach roll (0:21-0:27) -> icy menacing dark 16th-note industrial bass sequencer and cold sinister minor workstation synth melody (0:27-1:00).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/DUST_SIGNAL_06_Rev2_Candidate_C.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D4_void_protocol_cold_workstation_Fm_s14104.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D4_void_protocol_cold_workstation_Fm_s14104_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D4_void_protocol_cold_workstation_Fm_s14104_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/raw_takes/ost06_rev2_D4_void_protocol_cold_workstation_Fm_s14104_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06_rev2_exported/DUST_SIGNAL_06_Rev2_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -15.0,
+        "lraLu": 10.0,
+        "truePeakDbtp": -1.6
+      },
+      "truePeakDbtp": -1.59,
+      "audioIntegrity": "PASS",
+      "sha256": "81feafc36020ce3138c4bcc883b7801bae3ab4894fa0913b03ce69c9a23be409"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
