@@ -1,0 +1,118 @@
+[
+  {
+    "cid": "ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201_request.json",
+    "durationSec": 144.439,
+    "newSec": 85.999,
+    "bpm": 80.75,
+    "darkness": {
+      "spectralCentroidHz": 2589.5,
+      "topChroma": [
+        [
+          "D#",
+          0.71
+        ],
+        [
+          "A#",
+          0.462
+        ],
+        [
+          "G#",
+          0.415
+        ],
+        [
+          "F#",
+          0.4
+        ],
+        [
+          "E",
+          0.396
+        ]
+      ],
+      "dSharpPhrygianEnergy": 2.213
+    },
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_58_86s": -16.19,
+      "seg2_86_115s": -16.69,
+      "seg3_115_143s": -16.99
+    },
+    "newDemucsStemsDb": {
+      "drums": -21.88,
+      "bass": -21.85,
+      "guitar": -22.83,
+      "piano": -62.12,
+      "other": -32.51,
+      "vocals": -62.18
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_h1/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201_p1_050_102s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_h1/ost06B_h1_1_armored_foundry_assault_ctx320_cfg215_s15201_p2_095_end.mp3"
+    ]
+  },
+  {
+    "cid": "ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202",
+    "outWav": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202_full.wav",
+    "outTokens": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202_tokens.csv",
+    "outLatents": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202_latents.vae",
+    "outRequest": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_IronPulse_Suite/02_hop1_armored_assault/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202_request.json",
+    "durationSec": 144.439,
+    "newSec": 85.999,
+    "bpm": 80.75,
+    "darkness": {
+      "spectralCentroidHz": 2451.9,
+      "topChroma": [
+        [
+          "D#",
+          0.803
+        ],
+        [
+          "E",
+          0.499
+        ],
+        [
+          "A#",
+          0.437
+        ],
+        [
+          "D",
+          0.425
+        ],
+        [
+          "C#",
+          0.405
+        ]
+      ],
+      "dSharpPhrygianEnergy": 2.479
+    },
+    "endedNaturally": false,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_58_86s": -15.82,
+      "seg2_86_115s": -15.77,
+      "seg3_115_143s": -16.16
+    },
+    "newDemucsStemsDb": {
+      "drums": -19.97,
+      "bass": -21.27,
+      "guitar": -23.6,
+      "piano": -63.52,
+      "other": -30.66,
+      "vocals": -63.85
+    },
+    "vocalFirstOverMinus34dBSec": null,
+    "zeroVocalClean": true,
+    "auditionClips": [
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_h1/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202_p1_050_102s.mp3",
+      "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_h1/ost06B_h1_2_mechanized_phrygian_riffevol_ctx260_cfg220_s15202_p2_095_end.mp3"
+    ]
+  }
+]

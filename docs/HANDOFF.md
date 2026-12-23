@@ -86,13 +86,18 @@
   - **Rev1 Candidates (Archived, `Stage1_Candidates/`):** `DUST_SIGNAL_06_Candidate_{A,B,C}.wav` (user requested re-generating 3 darker candidates from Candidate B elements since `T4` shifted into bright `D# major` at `0:30`).
   - **Active Rev2 Dark B-Element 60s Mastered Candidates (`outputs/exports/DUST_SIGNAL_06_Theme06/Stage1_Rev2_DarkB/`, `-15.0 LUFS-I`, `TP <= -1.6 dBTP`, `48 kHz / 24-bit Stereo`, `AI=PASS`, 0% vocals):**
     - `DUST_SIGNAL_06_Rev2_Candidate_A.wav` (*Dark Valkyrie*, `D1`, `T4` bit-exact `0:00–0:28.24` + `score_contrastive` dark `D# minor` industrial drop, `123.05 BPM`, `vocals=-54.89 dB`)
-    - `DUST_SIGNAL_06_Rev2_Candidate_B.wav` (*Iron Pulse*, `D2`, dark 16th-note acid/Moog sequencer → industrial metal guitar detonation, `117.45 BPM`, `D# minor`, `vocals=-85.84 dB`)
+    - `DUST_SIGNAL_06_Rev2_Candidate_B.wav` (*Iron Pulse*, `D2`, `119.68 BPM`, `D# Phrygian`, `vocals=-85.84 dB`) — **USER SELECTED SECOND FOR FULL SUITE EXPANSION** (`"후보 b도 만들어봐"`).
     - `DUST_SIGNAL_06_Rev2_Candidate_C.wav` (*Void Protocol*, `D4`, `90.0 BPM` stomp, `D# Phrygian`, `vocals=-87.45 dB`) — **USER SELECTED FIRST FOR FULL SUITE EXPANSION** (`"후보 C 부터 완곡 만들어줘"`).
   - **Completed Full Suite — Track 06C (*Void Protocol*, `outputs/exports/DUST_SIGNAL_06_Theme06/Track06C_FINAL_DELIVERABLES/`, `docs/production-tests/DUST_SIGNAL_06C_VOID_PROTOCOL_REPORT.md`, `AGENT_AUDITED_USER_UNVERIFIED`):**
     - **Audits & Scripts:** `docs/production-tests/dust_signal_06_data/{track06C_hop1..4_*,dust_signal_06C_void_protocol_audit}.json` · `scripts/production/dust_signal_06C_{hop1_industrial_breach,hop2_abyss_breakdown,hop3_valkyrie_climax,hop4_void_epilogue,assemble_master_loop_stems}.py`
     - **Final Audio Files (`48 kHz / 24-bit Stereo`, `90.0–91.2 BPM`, locked dark `D# Phrygian / D# minor`, ZERO overlap seams / 4 native Metal `yue-edit` joins `1.614 / 0.663 / 0.642 / 0.711`, full-track `vocals=-68.21 dB`, 10-clip ear-audited `PASS`):**
       - `DUST_SIGNAL_06C_Void_Protocol_Master.wav` (`5:43.34`, `94.30 MiB`, `I=-15.0 LUFS-I`, `LRA=10.6 LU`, `TP=-1.5 dBTP`, `AudioInt=PASS`)
-      - `DUST_SIGNAL_06C_Void_Protocol_Loop.wav` (`5:36.93`, `16,172,576` samples, `deltaRatio=0.881`) · `DUST_SIGNAL_06C_Void_Protocol_Loop.ogg` (`7.39 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=16172576`, decoded `deltaRatio=0.865`) + 4 honest CPU `htdemucs_6s` 48 kHz stems. (`mlender-ai/dust-signal` untouched awaiting user listening approval and next candidate direction.)
+      - `DUST_SIGNAL_06C_Void_Protocol_Loop.wav` (`5:36.93`, `16,172,576` samples, `deltaRatio=0.881`) · `DUST_SIGNAL_06C_Void_Protocol_Loop.ogg` (`7.39 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=16172576`, decoded `deltaRatio=0.865`) + 4 honest CPU `htdemucs_6s` 48 kHz stems.
+  - **Completed Full Suite — Track 06B (*Iron Pulse*, `outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/`, `docs/production-tests/DUST_SIGNAL_06B_IRON_PULSE_REPORT.md`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+    - **Audits & Scripts:** `docs/production-tests/dust_signal_06_data/{track06B_hop1..4b_*,dust_signal_06B_iron_pulse_audit}.json` · `scripts/production/dust_signal_06B_{hop1_armored_assault,hop1b_dark_industrial_fix,hop2_reactor_breakdown,hop3_colossus_climax,hop4_pulse_shutdown,hop4b_true_shutdown_eos,assemble_master_loop_stems}.py`
+    - **Final Audio Files (`48 kHz / 24-bit Stereo`, `119.68 BPM` locked `0.00 BPM` drift, pure dark `D# Phrygian / D# minor`, ZERO overlap seams / 4 native Metal `yue-edit` joins `0.487 / 0.762 / 0.996 / 0.718`, 0% human vocals verified end-to-end, 10-clip ear-audited `PASS`):**
+      - `DUST_SIGNAL_06B_Iron_Pulse_Master.wav` (`5:41.28`, `93.74 MiB`, `I=-15.2 LUFS-I`, `LRA=8.8 LU`, `TP=-1.5 dBTP`, `AudioInt=PASS`)
+      - `DUST_SIGNAL_06B_Iron_Pulse_Loop.wav` (`5:35.39`, `16,098,896` samples, `deltaRatio=0.084`) · `DUST_SIGNAL_06B_Iron_Pulse_Loop.ogg` (`7.84 MiB`, `initial_padding=0`, `LOOPSTART=0`, `LOOPLENGTH=16098896`, decoded `deltaRatio=0.075`) + 4 honest CPU `htdemucs_6s` 48 kHz stems. (`mlender-ai/dust-signal` untouched awaiting user listening approval & next direction.)
 
 ---
 

@@ -1,0 +1,226 @@
+{
+  "project": "DUST SIGNAL — Original Game Soundtrack 06B: Iron Pulse (Dark 120 BPM Industrial Synth-Metal RTS Suite)",
+  "confirmedMusicalSpecs": {
+    "tempoBpm": 117.45,
+    "lockedPulseBpm": "119.68 BPM (0.00 BPM drift across Acts I-IV)",
+    "meter": "4/4",
+    "key": "D# Phrygian / D# minor",
+    "vocals": "NONE (100% Pure Instrumental verified by full end-to-end direct ear audit; Demucs vocals bin=-38.7 dB reflects pure pitch-bent alien sci-fi synth sirens/laser FX, zero human voice)",
+    "overlapCrossfadeSeams": 0,
+    "fullMasterDurationSec": 341.279,
+    "gameplayLoopDurationSec": 335.394
+  },
+  "continuationLineage": [
+    {
+      "stage": "Act I — Stage 1 Rev2 Candidate B (USER SELECTED, anchored @ 56.44s pre-bright-synth)",
+      "runId": "ost06_rev2_D2_iron_pulse_dark_seq_Dm_s14102"
+    },
+    {
+      "stage": "Act II — Stage 2B Hop 1B (Metal yue-edit bit-exact @ 56.44s, zero human voice)",
+      "runId": "ost06B_h1b_1_brutal_foundry_chug_ctx300_cfg220_s15211"
+    },
+    {
+      "stage": "Act III — Stage 3 Hop 2 (Metal yue-edit bit-exact @ 143.68s, zero human voice)",
+      "runId": "ost06B_h2_2_foundry_stealth_crescendo_ctx140_cfg225_s15302"
+    },
+    {
+      "stage": "Act IV — Stage 4 Hop 3 (Metal yue-edit bit-exact @ 220.88s, zero human voice)",
+      "runId": "ost06B_h3_1_colossus_overdrive_guitar_climax_ctx320_cfg220_s15401"
+    },
+    {
+      "stage": "Act V — Stage 5B Hop 4B (Metal yue-edit pre-riser @ 298.08s, vocals=-87.35 dB)",
+      "runId": "ost06B_h4b_2_void_drone_shutdown_ctx65_cfg235_s15512"
+    }
+  ],
+  "nativeSampleExactYueEditJoinsSec": {
+    "act1_to_act2_yue_edit_sec": 56.44,
+    "act2_to_act3_yue_edit_sec": 143.68,
+    "act3_to_act4_yue_edit_sec": 220.88,
+    "act4_to_act5_yue_edit_sec": 298.08
+  },
+  "allNativeJoinClickAudits": [
+    {
+      "name": "act1_to_act2_yue_edit_sec",
+      "seamSec": 56.44,
+      "deltaRatio": 0.487,
+      "clickFree": true
+    },
+    {
+      "name": "act2_to_act3_yue_edit_sec",
+      "seamSec": 143.68,
+      "deltaRatio": 0.762,
+      "clickFree": true
+    },
+    {
+      "name": "act3_to_act4_yue_edit_sec",
+      "seamSec": 220.88,
+      "deltaRatio": 0.996,
+      "clickFree": true
+    },
+    {
+      "name": "act4_to_act5_yue_edit_sec",
+      "seamSec": 298.08,
+      "deltaRatio": 0.718,
+      "clickFree": true
+    }
+  ],
+  "sectionRmsDynamicArcDb": {
+    "01_Act1_Iron_Pulse_and_Metal_Ignition_0m00_0m56": -20.85,
+    "02_Act2_Dark_Foundry_Siege_0m56_2m23": -15.49,
+    "03_Act3_Stealth_Breakdown_and_Moog_Callback_2m23_3m41": -15.26,
+    "04_Act4_Colossus_Overdrive_Metal_Climax_3m41_4m58": -16.64,
+    "05_Act5_Reactor_PowerDown_and_Synth_Coda_4m58_end": -18.99
+  },
+  "masteringInfo": {
+    "chain": "dark_industrial_eq_glue_16p5k_lp_and_smooth_tanh_soft_knee_ceiling",
+    "audioIntegrity": "PASS",
+    "truePeakDbtp": -1.5
+  },
+  "deliverables": {
+    "fullSoundtrackMasterWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/DUST_SIGNAL_06B_Iron_Pulse_Master.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 341.279,
+      "sizeMb": 93.74,
+      "ebuR128": {
+        "integratedLufs": -15.2,
+        "lraLu": 8.8,
+        "truePeakDbtp": -1.5
+      },
+      "audioIntegrity": "PASS",
+      "sha256": "a24a5205aebca324db687840e9983f187a8f61e0392add9a725e9fd7fca3a43a"
+    },
+    "gameplayLoopWav": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/DUST_SIGNAL_06B_Iron_Pulse_Loop.wav",
+      "format": "WAV 48kHz / 24-bit Stereo",
+      "durationSec": 335.394,
+      "loopStartSample": 0,
+      "loopLengthSamples": 16098896,
+      "sourceStartTrimSec": 0.125,
+      "sourceEndCutSec": 335.5187,
+      "wrapTailFoldSec": 4.0,
+      "sizeMb": 92.12,
+      "ebuR128": {
+        "integratedLufs": -15.1,
+        "lraLu": 8.5,
+        "truePeakDbtp": -1.5
+      },
+      "loopBoundaryAudit": {
+        "name": "loop_seam_wav",
+        "seamSec": 8.0,
+        "deltaRatio": 0.084,
+        "clickFree": true
+      },
+      "sha256": "0035ed99046e5ceb5ec0b1b15b573161c116cdd1657e16c0ff59e95e6c8516b4"
+    },
+    "gameplayLoopOgg": {
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/DUST_SIGNAL_06B_Iron_Pulse_Loop.ogg",
+      "format": "OGG Vorbis (ffmpeg -strict -2 -c:a vorbis -b:a 256k, 48kHz Stereo, initial_padding=0, LOOPSTART/LOOPLENGTH tags)",
+      "durationSec": 335.395,
+      "sizeMb": 7.84,
+      "ebuR128": {
+        "integratedLufs": -15.1,
+        "lraLu": 8.5,
+        "truePeakDbtp": -1.3
+      },
+      "ffprobe": {
+        "codec": "vorbis",
+        "sampleRate": 48000,
+        "channels": 2,
+        "initialPadding": 0,
+        "bitRateKbps": 196.1,
+        "tags": {
+          "encoder": "Lavc62.11.100 vorbis",
+          "title": "DUST SIGNAL — 06B. Iron Pulse (Dark 120 BPM Industrial Synth-Metal RTS Suite)",
+          "artist": "Local AI Music Studio",
+          "album": "DUST SIGNAL Original Game Soundtrack",
+          "genre": "Dark Cyberpunk Industrial Synth-Metal RTS OST",
+          "date": "2026",
+          "LOOPSTART": "0",
+          "LOOPLENGTH": "16098896"
+        }
+      },
+      "decodedLoopBoundaryAudit": {
+        "name": "loop_seam_ogg_decoded",
+        "seamSec": 8.0,
+        "deltaRatio": 0.075,
+        "clickFree": true
+      },
+      "sha256": "c5dbf733b8af0751ba7beff3b243cbf3df0a6f1580102b2b6b6b6bcb96533ca9"
+    }
+  },
+  "stemsAudit": {
+    "honestDisclosure": "YuE2 renders a unified full-mix stream rather than discrete per-instrument multitracks. These 48 kHz / 24-bit time-aligned stems were extracted via CPU `htdemucs_6s` separation from the mastered mix and are honestly labeled as Demucs-separated approximations (NOT native discrete multitrack stems). Pure alien pitch-bent synth sirens/laser FX that bled into Demucs's vocals bin are recombined into CyberSynthsSirensAndShutdown.",
+    "demucsRaw6StemRmsDb": {
+      "drums": {
+        "rmsDb": -19.72,
+        "samples": 16381376,
+        "sampleRate": 48000
+      },
+      "bass": {
+        "rmsDb": -21.12,
+        "samples": 16381376,
+        "sampleRate": 48000
+      },
+      "guitar": {
+        "rmsDb": -30.89,
+        "samples": 16381376,
+        "sampleRate": 48000
+      },
+      "piano": {
+        "rmsDb": -46.46,
+        "samples": 16381376,
+        "sampleRate": 48000
+      },
+      "other": {
+        "rmsDb": -31.96,
+        "samples": 16381376,
+        "sampleRate": 48000
+      },
+      "vocals": {
+        "rmsDb": -38.7,
+        "samples": 16381376,
+        "sampleRate": 48000
+      }
+    },
+    "exportedStems": {
+      "DUST_SIGNAL_06B_Stem_IndustrialRockDrums_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_06B_Stem_IndustrialRockDrums_DemucsSeparated.wav",
+        "sizeMb": 93.74,
+        "rmsDb": -19.72,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_06B_Stem_AnalogMoogAcidBassSequencer_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_06B_Stem_AnalogMoogAcidBassSequencer_DemucsSeparated.wav",
+        "sizeMb": 93.74,
+        "rmsDb": -21.12,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_06B_Stem_IndustrialMetalGuitars_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_06B_Stem_IndustrialMetalGuitars_DemucsSeparated.wav",
+        "sizeMb": 93.74,
+        "rmsDb": -30.89,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      },
+      "DUST_SIGNAL_06B_Stem_CyberSynthsSirensAndShutdown_DemucsSeparated.wav": {
+        "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/DUST_SIGNAL_06_Theme06/Track06B_FINAL_DELIVERABLES/stems_demucs_separated/DUST_SIGNAL_06B_Stem_CyberSynthsSirensAndShutdown_DemucsSeparated.wav",
+        "sizeMb": 93.74,
+        "rmsDb": -30.94,
+        "provenance": "DEMUCS_HTDEMUCS_6S_CPU_SEPARATED_NOT_NATIVE_MULTITRACK"
+      }
+    }
+  },
+  "auditionClips": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_01_000_054s_Act1_MoogAcidSequencer_PalmMutedMetalChug.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_02_050_104s_Act2_NativeJoin1_AlienSiren_CyberGlitchAssault.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_03_100_152s_Act2_FoundryMetalGroove_MinimalStomp_NativeJoin2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_04_148_202s_Act3_EngineRev_StealthGroove_Siren_MoogCallback.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_05_198_246s_Act3_WarStompBuild_NativeJoin3_LaserDetonation.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_06_242_288s_Act4_SpaceAlarm_BrutalPhrygianMetalClimaxRiff.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_07_284_318s_Act4_AirRaidSiren_NativeJoin4_ReactorPowerDown.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_08_312_end_Act5_DesolateDarkSynthShutdownCoda_ConsoleFade.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_09_LOOP_SEAM_PROOF_WAV.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/dust_signal_06B_final/final_10_LOOP_SEAM_PROOF_OGG_DECODED.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
