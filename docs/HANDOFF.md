@@ -104,7 +104,11 @@
   - **Exported 60s Club-Mastered Candidates (`outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/`, `48 kHz / 24-bit Stereo`, `129.2 BPM`, `TP=-1.2 dBTP`, `AI=PASS`, 100% original, all raw + mastered ear-audited `PASS`):**
     - `TechHouse_01_Candidate_A.wav` (*Bazaar Bounce*, `T4`, `129.2 BPM`, `F# minor / Phrygian`, `I=-12.7 LUFS-I`): Stuttered vocal-chop riser + Balkan reed wail + hip-house MC chant + explosive Balkan/Latin sax drop + rap verse.
     - `TechHouse_01_Candidate_B.wav` (*Fuego Floor*, `T2`, `129.2 BPM`, `D minor`, `I=-11.9 LUFS-I`): Dry female hip-house MC rap + vocal-chop groove + Latin congas/shakers + punchy Latin brass drop.
-    - `TechHouse_01_Candidate_C.wav` (*Velvet Bassline*, `T3`, `129.2 BPM`, `F# minor`, `I=-11.6 LUFS-I`): Dark minimal tech house + rubbery rolling sub-bass + pitched-down male club vocal hook + Balkan clarinet & muted trumpet riff drop. (Awaiting user selection before full-song expansion.)
+    - `TechHouse_01_Candidate_C.wav` (*Velvet Bassline*, `T3`, `129.2 BPM`, `F# minor`, `I=-11.6 LUFS-I`): Dark minimal tech house + rubbery rolling sub-bass + pitched-down male club vocal hook + Balkan clarinet & muted trumpet riff drop.
+  - **Active Rev2 Candidate A-Style Pure Word-Chop 60s Candidates (`outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/`, `stage1_rev2_achop_final3_manifest.json`, `scripts/production/go_loco_01_rev2_{a_chopped_candidates,export_achop_candidates}.py`, ZERO sentence lyrics — pure `Culo / Señorita / Loco / Bounce / Uno, dos, tres / Dale` DJ word-chopping & mixing, `48 kHz / 24-bit Stereo`, `TP=-1.2 dBTP`, `AI=PASS`, all raw + mastered ear-audited `PASS`):**
+    - `TechHouse_01_Rev2_Candidate_A.wav` (*Señorita Bounce*, `R2`, `~129 BPM`, `F# minor`, `I=-12.3 LUFS-I`): Bouncing sax-riff opener + whisper-chopped `"Señorita / Bounce / Uno, dos, tres / Culo / Loco"` → slamming `0:31` minimal bassline drop.
+    - `TechHouse_01_Rev2_Candidate_B.wav` (*Bazaar Chop Drop*, `R4`, `129.2 BPM`, `E minor / A modal`, `I=-11.7 LUFS-I`): Stuttered vocal-chop riser → pounding kick + funky Balkan/Latin sax & horn riff + snare/vocal-stutter build → `0:51` peak-hour club drop.
+    - `TechHouse_01_Rev2_Candidate_C.wav` (*Culo Fuego Chop*, `R3`, `123.05 BPM`, `D# minor / Phrygian`, `I=-11.9 LUFS-I`): Dark hypnotic underground `"Culo cu-cu-culo / Uno, dos, tres"` + snarling dark acid-Balkan groove + Latin congas & ultra-minimal `"Loco bounce / Señorita dale bounce"` triggers. (Awaiting user selection before full-song expansion.)
 
 ---
 

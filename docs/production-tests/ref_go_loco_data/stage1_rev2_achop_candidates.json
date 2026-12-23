@@ -1,0 +1,122 @@
+[
+  {
+    "runId": "th01_rev2_R1_uno_dos_tres_loco_Gsm_s15101",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R1_uno_dos_tres_loco_Gsm_s15101.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "keyGlobal": {
+      "topKey": "D major (0.522)",
+      "bestMinor": "B minor (0.443)",
+      "bestMajor": "D major (0.522)"
+    },
+    "spectralCentroidHz": 4499.4,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -22.28,
+      "seg2_20_40s": -22.46,
+      "seg3_40_59s": -21.3
+    },
+    "demucsStemsDb": {
+      "drums": -24.1,
+      "bass": -77.91,
+      "guitar": -77.23,
+      "piano": -77.03,
+      "other": -26.7,
+      "vocals": -29.63
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_achop/th01_rev2_R1_uno_dos_tres_loco_Gsm_s15101_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15101
+  },
+  {
+    "runId": "th01_rev2_R2_senorita_bounce_Fsm_s15102",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R2_senorita_bounce_Fsm_s15102.wav",
+    "durationSec": 59.999,
+    "bpm": 99.38,
+    "keyGlobal": {
+      "topKey": "F# minor (0.761)",
+      "bestMinor": "F# minor (0.761)",
+      "bestMajor": "F# major (0.577)"
+    },
+    "spectralCentroidHz": 2679.3,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -21.88,
+      "seg2_20_40s": -17.07,
+      "seg3_40_59s": -16.06
+    },
+    "demucsStemsDb": {
+      "drums": -20.65,
+      "bass": -23.59,
+      "guitar": -55.32,
+      "piano": -70.51,
+      "other": -22.66,
+      "vocals": -31.44
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_achop/th01_rev2_R2_senorita_bounce_Fsm_s15102_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15102
+  },
+  {
+    "runId": "th01_rev2_R3_culo_fuego_chop_Dm_s15103",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R3_culo_fuego_chop_Dm_s15103.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyGlobal": {
+      "topKey": "D# major (0.549)",
+      "bestMinor": "D# minor (0.542)",
+      "bestMajor": "D# major (0.549)"
+    },
+    "spectralCentroidHz": 2055.7,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -18.78,
+      "seg2_20_40s": -16.9,
+      "seg3_40_59s": -18.32
+    },
+    "demucsStemsDb": {
+      "drums": -18.78,
+      "bass": -25.83,
+      "guitar": -70.94,
+      "piano": -83.12,
+      "other": -22.25,
+      "vocals": -36.12
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_achop/th01_rev2_R3_culo_fuego_chop_Dm_s15103_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15103
+  },
+  {
+    "runId": "th01_rev2_R4_bazaar_chop_drop_Em_s15104",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R4_bazaar_chop_drop_Em_s15104.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "keyGlobal": {
+      "topKey": "A major (0.727)",
+      "bestMinor": "A minor (0.67)",
+      "bestMajor": "A major (0.727)"
+    },
+    "spectralCentroidHz": 2120.7,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -16.59,
+      "seg2_20_40s": -18.21,
+      "seg3_40_59s": -14.91
+    },
+    "demucsStemsDb": {
+      "drums": -17.62,
+      "bass": -22.68,
+      "guitar": -68.9,
+      "piano": -75.57,
+      "other": -28.24,
+      "vocals": -23.4
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_achop/th01_rev2_R4_bazaar_chop_drop_Em_s15104_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 15104
+  }
+]

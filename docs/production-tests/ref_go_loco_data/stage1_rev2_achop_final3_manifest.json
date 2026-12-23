@@ -1,0 +1,91 @@
+{
+  "project": "Go_Loco_TechHouse_01 Rev2 — Candidate A-Style Pure Chopped-Word DJ Tech House (Zero Sentence Lyrics)",
+  "userFeedbackAddressed": "a로 다시 후보 3개. 피드백은 가사가 없어. 그냥 단어의 조합이야. 단어의 조합 챠핑, 믹싱, 보컬은 하나의 믹싱요소야. 꼴로 세뇨리따, 로꼬, 바운스, 우노또뜨레스.",
+  "runnerUpNotExported": [
+    {
+      "runId": "th01_rev2_R1_uno_dos_tres_loco_Gsm_s15101",
+      "reason": "Clean chopped words but lacked sub-bass weight (Demucs bass=-77.91 dB, centroid=4499 Hz); R2/R4/R3 all delivered pounding low-end and massive club drops."
+    }
+  ],
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Señorita Bounce",
+      "outName": "TechHouse_01_Rev2_Candidate_A.wav",
+      "runId": "th01_rev2_R2_senorita_bounce_Fsm_s15102",
+      "bpmAudited": "~129 BPM (4-on-the-floor club pocket; librosa 3/4 sub-harmonic=99.38)",
+      "key": "F# minor",
+      "lowShelfDb": 1.0,
+      "description": "Zero-lyric DJ club weapon: dirty bouncing sax-riff opener + whisper-chopped 'Señorita / se-se-señorita / bounce, bounce' + 'Uno, dos, tres / Culo / Lo-lo-loco' -> slamming minimal tech-house bassline drop (0:31) riding groove-locked 'Uno, dos, tres / Culo Señorita Loco' chops and exotic sax stabs.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/TechHouse_01_Rev2_Candidate_A.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R2_senorita_bounce_Fsm_s15102.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R2_senorita_bounce_Fsm_s15102_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R2_senorita_bounce_Fsm_s15102_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R2_senorita_bounce_Fsm_s15102_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_exported/TechHouse_01_Rev2_Candidate_A.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -12.3,
+        "lraLu": 6.0,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "1e211980e7c7aad83ea4dbd8e1b36a912839a418f48628eb2b10ea7bbceee8d9"
+    },
+    {
+      "slot": "B",
+      "title": "Bazaar Chop Drop",
+      "outName": "TechHouse_01_Rev2_Candidate_B.wav",
+      "runId": "th01_rev2_R4_bazaar_chop_drop_Em_s15104",
+      "bpmAudited": "129.2 BPM",
+      "key": "E minor / A modal",
+      "lowShelfDb": 0.5,
+      "description": "Peak-hour Ibiza mainstage chop weapon (129.2 BPM): explosive stuttered vocal-chop riser -> pounding kick + 'Bounce / Uno, dos, tres / Lo-lo-loco' + funky Balkan/Latin sax & horn riff -> accelerating snare + vocal stutter roll ('ba-ba-ba-ba-BRRR!') into a massive 0:51 club drop.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/TechHouse_01_Rev2_Candidate_B.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R4_bazaar_chop_drop_Em_s15104.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R4_bazaar_chop_drop_Em_s15104_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R4_bazaar_chop_drop_Em_s15104_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R4_bazaar_chop_drop_Em_s15104_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_exported/TechHouse_01_Rev2_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.7,
+        "lraLu": 5.9,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "b73ee499f3e9637722dcbade75b587d9afd15ed52b1f6b94eee1fa8c99b3ca60"
+    },
+    {
+      "slot": "C",
+      "title": "Culo Fuego Chop",
+      "outName": "TechHouse_01_Rev2_Candidate_C.wav",
+      "runId": "th01_rev2_R3_culo_fuego_chop_Dm_s15103",
+      "bpmAudited": "123.05 BPM",
+      "key": "D# minor / Phrygian",
+      "lowShelfDb": 1.6,
+      "description": "Dark hypnotic underground minimal tech house (123.05 BPM): 'Culo, cu-cu-culo / Uno, dos, tres!' -> snarling dark acid-Balkan synth-bass hook + relentless Latin congas & crisp hi-hats + ultra-minimal 'Loco bounce / Señorita dale bounce' DJ vocal triggers (vocals=-36.12 dB).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/TechHouse_01_Rev2_Candidate_C.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R3_culo_fuego_chop_Dm_s15103.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R3_culo_fuego_chop_Dm_s15103_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R3_culo_fuego_chop_Dm_s15103_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev2_AChop/raw_takes/th01_rev2_R3_culo_fuego_chop_Dm_s15103_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_rev2_exported/TechHouse_01_Rev2_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.9,
+        "lraLu": 5.5,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "c7266bae04f4a806b8a10e13403336d10500ba97ae178f778e8775a3dcd86d33"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
