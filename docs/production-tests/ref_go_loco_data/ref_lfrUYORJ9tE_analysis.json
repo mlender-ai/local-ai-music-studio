@@ -1,0 +1,135 @@
+{
+  "project": "Go_Loco_TechHouse_01",
+  "reference": {
+    "videoId": "lfrUYORJ9tE",
+    "url": "https://www.youtube.com/watch?v=lfrUYORJ9tE",
+    "title": "Go Loco — Rafael & N.O.Y (DHB Records)",
+    "durationSec": 198.75,
+    "audioAccessVerified": true,
+    "directEarAuditCompleted": true,
+    "auditionClipsListened": [
+      "ref_clip_01_000_056s.mp3",
+      "ref_clip_02_050_106s.mp3",
+      "ref_clip_03_100_156s.mp3",
+      "ref_clip_04_148_198s.mp3"
+    ]
+  },
+  "measuredAudioFacts": {
+    "sampleRateHz": 48000,
+    "tempoBpm": 129.2,
+    "tempoConsistency": "129.2 BPM locked across all 4 start-tempo probes (95/115/125/130)",
+    "topKeys": [
+      { "key": "G# minor", "score": 0.508 },
+      { "key": "G# major", "score": 0.474 },
+      { "key": "D# major", "score": 0.370 }
+    ],
+    "topChromaPitchClasses": ["G#", "G", "F#", "A#", "A", "D#"],
+    "modalCharacter": "G# minor / G# Phrygian-Hijaz exotic chromatic tension (G#-A-B/C-D#)",
+    "spectralCentroidHz": 2926.0,
+    "demucs6StemRmsDb": {
+      "drums": -14.43,
+      "bass": -15.24,
+      "vocals": -22.37,
+      "other": -28.18,
+      "guitar": -48.86,
+      "piano": -76.47
+    },
+    "rmsArc15sDb": {
+      "000_015s": -9.59,
+      "015_030s": -9.43,
+      "030_045s": -11.27,
+      "045_060s": -10.0,
+      "060_075s": -9.54,
+      "075_090s": -9.23,
+      "090_105s": -11.49,
+      "105_120s": -11.5,
+      "120_135s": -12.74,
+      "135_150s": -21.39,
+      "150_165s": -9.67,
+      "165_180s": -9.29,
+      "180_195s": -9.2,
+      "195_198s": -23.98
+    }
+  },
+  "directEarAuditSectionBreakdown": [
+    {
+      "timeRange": "0:00-0:46",
+      "section": "Groove Intro & Hypnotic Vocal-Chop Pocket",
+      "observations": "Opens with a swaggering club vocal hook then drops straight into a super-tight 129 BPM four-on-the-floor tech-house kick, rolling bouncy sub-bassline, crisp offbeat open hi-hat, shuffled Latin shaker/conga percussion, and a hypnotic stuttered pitched vocal-chop loop riding the groove like a percussion instrument."
+    },
+    {
+      "timeRange": "0:46-0:55",
+      "section": "Exotic Balkan/Middle-Eastern Horn & Reed Hook Drop #1",
+      "observations": "Explosive virtuosic Balkan/Middle-Eastern solo sax/clarinet/brass riff with chromatic trills and Hijaz ornaments slicing directly over the pounding 129 BPM tech-house kick and rolling sub-bass — the signature earworm contrast."
+    },
+    {
+      "timeRange": "0:55-1:02",
+      "section": "Hip-House Club-MC Rap Build",
+      "observations": "Confident rhythmic female hip-house club-MC rap cadence riding over stripped percussion and tight tension build right into the main drop."
+    },
+    {
+      "timeRange": "1:02-1:17",
+      "section": "Main Minimal Club Drop",
+      "observations": "Stripped-back, bouncy minimal tech-house drop alternating punchy sub-bass groove with deadpan call-and-response rhythmic vocal hook chants. Zero bloated EDM supersaw chords — pure club pocket and low-end bounce."
+    },
+    {
+      "timeRange": "1:17-1:33",
+      "section": "Extended Brass/Sax Riff Break",
+      "observations": "Funky extended Balkan/Latin brass & reed riff riding over the full rolling 129 BPM beat."
+    },
+    {
+      "timeRange": "1:33-1:47",
+      "section": "Filtered Snare-Roll & Siren Tension Transition",
+      "observations": "High-passed percussion and tight snare roll tension transition."
+    },
+    {
+      "timeRange": "1:47-2:18",
+      "section": "Hip-House MC Rap Verse + Stuttered Vocal-Chop Riser",
+      "observations": "Full confident hip-house club-MC rap verse over crisp claps and sub-bass (1:47-2:01), escalating into stuttered vocal-chop tension buildup (2:01-2:17) and white-noise sweep."
+    },
+    {
+      "timeRange": "2:20-2:31",
+      "section": "Kick-Out Acapella Rap & Reed Riser Breakdown",
+      "observations": "Kick completely drops out (RMS drops to -21.39 dB), isolating dry rhythmic MC rap and exotic Balkan/Middle-Eastern reed whine riser."
+    },
+    {
+      "timeRange": "2:31-3:18",
+      "section": "Final Drop, Brass/Sax Climax & DJ Vocal-Chop Outro",
+      "observations": "Slamming minimal tech-house drop (2:31-2:48), blazing horn/sax climax (2:48-3:03), and hypnotic DJ vocal-chop outro (3:03-3:17)."
+    }
+  ],
+  "musicalDnaTranslation": {
+    "genreIdentity": "Modern Ibiza / Underground Club Latin-Balkan Tech House & Minimal Groove House",
+    "coreIngredients": [
+      "Tight 128-130 BPM four-on-the-floor punchy tech-house kick + rolling bouncy sub-bassline pocket",
+      "Crisp offbeat open hi-hat, tight claps, and shuffled Afro-Latin conga/shaker/timbale percussion",
+      "Rhythmic stuttered club vocal-chop loops and confident hip-house MC rap phrasing (vocals acting as percussive groove hooks)",
+      "Signature organic Balkan / Middle-Eastern / Latin brass, sax, clarinet, or muted trumpet earworm riffs contrasting against minimal dark-club sub-bass",
+      "Stripped minimal drop discipline — punchy groove bounce and call-and-response hooks instead of festival EDM supersaw walls"
+    ],
+    "originalityGuardrails": "100% original compositions, hooks, horn motifs, and club lyrics. Zero melodies, lyrics, vocal phrases, or audio reused from Go Loco."
+  },
+  "stage1CandidateBlueprint": [
+    {
+      "slot": "A",
+      "workingTitle": "Midnight Souk",
+      "targetBpm": 129,
+      "targetKey": "G# minor / Phrygian-Hijaz",
+      "angle": "Closest core DNA: tight 129 BPM rolling minimal tech-house bassline + rhythmic club vocal-chop groove + explosive exotic Balkan/Middle-Eastern sax & brass riff hook"
+    },
+    {
+      "slot": "B",
+      "workingTitle": "Fuego Floor",
+      "targetBpm": 128,
+      "targetKey": "A minor",
+      "angle": "Swaggering female hip-house club-MC rap cadence over syncopated Latin congas, timbales, shuffled shakers, funky rolling sub-bass, and punchy Latin brass stabs"
+    },
+    {
+      "slot": "C",
+      "workingTitle": "Velvet Bassline",
+      "targetBpm": 130,
+      "targetKey": "F# minor",
+      "angle": "Sleek late-night underground minimal tech house with hypnotic stuttered vocal chops, deep bouncy sub-bass pocket, crisp metallic hats, and seductive jazz-Latin trumpet/clarinet riff"
+    }
+  ]
+}

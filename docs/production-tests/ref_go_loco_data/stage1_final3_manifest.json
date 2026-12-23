@@ -1,0 +1,92 @@
+{
+  "project": "Go_Loco_TechHouse_01 — Stage 1 Candidates (3 Distinct Original 129.2 BPM Club Tech-House Tracks)",
+  "referenceVideoId": "lfrUYORJ9tE",
+  "referenceTitle": "Go Loco — Rafael & N.O.Y (129.2 BPM, G# minor / Phrygian-Hijaz)",
+  "runnerUpNotExported": [
+    {
+      "runId": "th01_s1_T1_midnight_souk_balkan_sax_Gsm_s15001",
+      "reason": "Clean sleek 123.05 BPM tech house without the signature Balkan/Latin horn/reed drop; T4/T2/T3 all locked 129.2 BPM with explosive horn/brass/clarinet hooks."
+    }
+  ],
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Bazaar Bounce",
+      "outName": "TechHouse_01_Candidate_A.wav",
+      "runId": "th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004",
+      "bpm": 129.2,
+      "key": "F# minor / Phrygian",
+      "lowShelfDb": 2.2,
+      "description": "Closest Go Loco core DNA (129.2 BPM): atmospheric female club intro -> stuttered vocal-chop riser & exotic Balkan reed wail -> high-energy hip-house MC chant -> explosive Balkan/Latin baritone & tenor sax solo riff slicing over a tight tech-house groove -> confident hip-house rap verse.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/TechHouse_01_Candidate_A.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_exported/TechHouse_01_Candidate_A.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -12.7,
+        "lraLu": 6.9,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "f87b8cb785eee7899390f5edf0e4b701d0fec745db3e037c03f19dd10fc2c944"
+    },
+    {
+      "slot": "B",
+      "title": "Fuego Floor",
+      "outName": "TechHouse_01_Candidate_B.wav",
+      "runId": "th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002",
+      "bpm": 129.2,
+      "key": "D minor",
+      "lowShelfDb": 0.5,
+      "description": "Afro-Latin hip-house & brass groove (129.2 BPM): dry swaggering female club-MC rap -> hypnotic chopped vocal stutter groove -> syncopated Latin congas & shakers -> catchy club hook -> punchy funky Latin brass and horn riff drop.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/TechHouse_01_Candidate_B.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_exported/TechHouse_01_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.9,
+        "lraLu": 6.2,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "6f9a8f19860ade9dfce68c9dde5e161cac0ee6cdb1212e6c1ac1dd24c076f79a"
+    },
+    {
+      "slot": "C",
+      "title": "Velvet Bassline",
+      "outName": "TechHouse_01_Candidate_C.wav",
+      "runId": "th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003",
+      "bpm": 129.2,
+      "key": "F# minor",
+      "lowShelfDb": 0.0,
+      "description": "Sleek dark-club underground minimal tech house (129.2 BPM): sultry late-night male vocal intro -> deep rubbery bouncing sub-bassline -> pitched-down monster club vocal hook ('Bounce, bounce, feel that bassline hit') -> quirky exotic Balkan clarinet & muted trumpet hook riff over minimal club percussion.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/TechHouse_01_Candidate_C.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_exported/TechHouse_01_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.6,
+        "lraLu": 5.4,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "54f177e9944013e175e608f628c6fc0130d589da566f244f21c9ac7a463b51bd"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

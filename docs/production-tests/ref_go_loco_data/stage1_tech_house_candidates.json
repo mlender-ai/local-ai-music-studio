@@ -1,0 +1,122 @@
+[
+  {
+    "runId": "th01_s1_T1_midnight_souk_balkan_sax_Gsm_s15001",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T1_midnight_souk_balkan_sax_Gsm_s15001.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "keyGlobal": {
+      "topKey": "F# minor (0.771)",
+      "bestMinor": "F# minor (0.771)",
+      "bestMajor": "F# major (0.734)"
+    },
+    "spectralCentroidHz": 1752.8,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -18.23,
+      "seg2_20_40s": -15.4,
+      "seg3_40_59s": -13.98
+    },
+    "demucsStemsDb": {
+      "drums": -20.66,
+      "bass": -20.24,
+      "guitar": -49.23,
+      "piano": -43.42,
+      "other": -26.09,
+      "vocals": -22.69
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_stage1/th01_s1_T1_midnight_souk_balkan_sax_Gsm_s15001_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 15001
+  },
+  {
+    "runId": "th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "keyGlobal": {
+      "topKey": "D minor (0.75)",
+      "bestMinor": "D minor (0.75)",
+      "bestMajor": "D major (0.659)"
+    },
+    "spectralCentroidHz": 2338.3,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -21.36,
+      "seg2_20_40s": -17.53,
+      "seg3_40_59s": -14.5
+    },
+    "demucsStemsDb": {
+      "drums": -21.5,
+      "bass": -20.89,
+      "guitar": -30.43,
+      "piano": -76.56,
+      "other": -24.85,
+      "vocals": -23.26
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_stage1/th01_s1_T2_fuego_floor_latin_hiphouse_Am_s15002_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 15002
+  },
+  {
+    "runId": "th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "keyGlobal": {
+      "topKey": "F# minor (0.865)",
+      "bestMinor": "F# minor (0.865)",
+      "bestMajor": "F# major (0.552)"
+    },
+    "spectralCentroidHz": 1598.8,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -20.44,
+      "seg2_20_40s": -16.51,
+      "seg3_40_59s": -14.78
+    },
+    "demucsStemsDb": {
+      "drums": -18.86,
+      "bass": -20.82,
+      "guitar": -48.54,
+      "piano": -51.61,
+      "other": -27.28,
+      "vocals": -25.48
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_stage1/th01_s1_T3_velvet_bassline_minimal_chop_Fsm_s15003_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 15003
+  },
+  {
+    "runId": "th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Candidates/raw_takes/th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "keyGlobal": {
+      "topKey": "F# minor (0.687)",
+      "bestMinor": "F# minor (0.687)",
+      "bestMajor": "D major (0.462)"
+    },
+    "spectralCentroidHz": 2881.3,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "seg1_0_20s": -21.65,
+      "seg2_20_40s": -17.16,
+      "seg3_40_59s": -16.43
+    },
+    "demucsStemsDb": {
+      "drums": -21.35,
+      "bass": -27.67,
+      "guitar": -52.49,
+      "piano": -46.31,
+      "other": -29.81,
+      "vocals": -22.74
+    },
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01_stage1/th01_s1_T4_bazaar_bounce_ibiza_brass_Dm_s15004_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.7,
+    "seed": 15004
+  }
+]
