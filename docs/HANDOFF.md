@@ -112,7 +112,12 @@
   - **Active Rev3 Instrumental-First Ultra-Sparse DJ Cue 60s Candidates (`outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev3_SparseDJ/`, `stage1_rev3_sparsedj_final3_manifest.json`, `scripts/production/go_loco_01_rev3_{sparse_dj_candidates,export_sparsedj_candidates}.py`, 85–98% pure instrumental club groove + ONLY occasional isolated 1-word DJ cue drops, `48 kHz / 24-bit Stereo`, `I=-12.0..-12.1 LUFS-I`, `TP=-1.2 dBTP`, `AI=PASS`, all raw + mastered ear-audited `PASS`):**
     - `TechHouse_01_Rev3_Candidate_A.wav` (*Loco Sax Groove*, `V1`, `E minor`, `vocAct=1.7%`): Balkan/Latin sax hook + minimal rolling groove + rare single dry `"Loco"` (`0:14`, `0:59`).
     - `TechHouse_01_Rev3_Candidate_B.wav` (*Señorita Tribal Drop*, `V2`, `123.05 BPM`, `F# minor`, `vocAct=1.7%`): Tribal Latin congas + isolated `"Señorita"` (`0:03`) & `"Uno, dos, tres"` (`0:31`) delay chops + filthy `0:45` minimal sub-bass & horn drop.
-    - `TechHouse_01_Rev3_Candidate_C.wav` (*Bazaar Reed 129*, `V3`, `129.2 BPM`, `D# Phrygian / modal`): Solo Middle-Eastern/Balkan reed intro + tribal congas & brief wordless hum + slamming 36s pure instrumental `129.2 BPM` brass/tech-house club drop (`0:24–1:00`). (Awaiting user selection before full-song expansion.)
+    - `TechHouse_01_Rev3_Candidate_C.wav` (*Bazaar Reed 129*, `V3`, `129.2 BPM`, `D# Phrygian / modal`) — **USER SELECTED FOR FULL CLUB MIX EXPANSION** (`"후보 c로가자"`).
+  - **Completed Full Club Mix — Track C (*Bazaar Reed 129*, `outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FINAL_MASTER/`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+    - **Audits & Scripts:** `docs/production-tests/ref_go_loco_data/{trackC_hop1_candidates,trackC_hop2_candidates,trackC_hop3_outro_candidates,trackC_hop4_eos_candidates,trackC_bazaar_reed_129_final_audit}.json` · `scripts/production/go_loco_01C_{hop1_groove_evolution,hop2_breakdown_climax,hop3_dj_outro,hop4_natural_eos,assemble_final_master}.py`
+    - **Final Audio Files (`3:56.80`, `48 kHz / 24-bit Stereo`, `129.20 BPM` locked `0.000 BPM` drift, `D# Phrygian`, ZERO overlap seams / 4 native Metal `yue-edit` joins `0.817 / 0.336 / 0.266 / 0.124`, `vocAct=5.1%` with ONLY 3 isolated drop cues `"Loco."` / `"Uno, dos, tres!"`, 4-slice end-to-end ear-audited `PASS`):**
+      - `Bazaar_Reed_129_FINAL_MASTER.wav` (`65.04 MB`, `I=-12.3 LUFS-I`, `LRA=9.2 LU`, `TP=-1.2 dBTP`, `AudioInt=PASS`)
+      - `Bazaar_Reed_129_FINAL_MASTER.mp3` (`320 kbps CBR`, `9.04 MB`, `I=-12.3 LUFS-I`, `TP=-1.0 dBTP`).
 
 ---
 

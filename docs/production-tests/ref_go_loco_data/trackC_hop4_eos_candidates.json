@@ -1,0 +1,122 @@
+[
+  {
+    "cid": "th01C_h4_1_reed_conga_natural_eos_ctx50_s15601",
+    "fullWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601_full.wav",
+    "tokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601_tokens.csv",
+    "latentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601_latents.vae",
+    "requestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601_request.json",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01C_h4/th01C_h4_1_reed_conga_natural_eos_ctx50_s15601_seam_and_new.mp3",
+    "startSec": 219.4,
+    "durationSec": 236.199,
+    "newSec": 16.799,
+    "totalFrames": 5905,
+    "bpm": 129.2,
+    "spectralCentroidHz": 2523.9,
+    "seamDeltaRatio": 0.123,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "219_234s": -22.78,
+      "234_236s": -27.78
+    },
+    "newDemucsStemsDb": {
+      "drums": -30.17,
+      "bass": -25.09,
+      "guitar": -45.88,
+      "piano": -81.11,
+      "other": -36.35,
+      "vocals": -92.07
+    },
+    "vocalActivePct": 0.0,
+    "vocalActiveTimesSec": [],
+    "elapsedSec": 92.6,
+    "stopReason": "ok",
+    "noiseRuns": [
+      [
+        16203,
+        0,
+        1451
+      ],
+      [
+        16301,
+        1451,
+        2858
+      ],
+      [
+        16401,
+        2858,
+        4498
+      ],
+      [
+        16501,
+        4498,
+        5485
+      ],
+      [
+        16601,
+        5485,
+        5905
+      ]
+    ]
+  },
+  {
+    "cid": "th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602",
+    "fullWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602_full.wav",
+    "tokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602_tokens.csv",
+    "latentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602_latents.vae",
+    "requestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FullMix/05_hop4_natural_eos/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602_request.json",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01C_h4/th01C_h4_2_ambient_tail_natural_eos_ctx40_s15602_seam_and_new.mp3",
+    "startSec": 219.4,
+    "durationSec": 236.199,
+    "newSec": 16.799,
+    "totalFrames": 5905,
+    "bpm": 129.2,
+    "spectralCentroidHz": 2902.7,
+    "seamDeltaRatio": 0.147,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "rmsArcDb": {
+      "219_234s": -16.09,
+      "234_236s": -13.95
+    },
+    "newDemucsStemsDb": {
+      "drums": -17.22,
+      "bass": -22.95,
+      "guitar": -38.5,
+      "piano": -77.67,
+      "other": -31.81,
+      "vocals": -86.63
+    },
+    "vocalActivePct": 0.0,
+    "vocalActiveTimesSec": [],
+    "elapsedSec": 92.7,
+    "stopReason": "ok",
+    "noiseRuns": [
+      [
+        16203,
+        0,
+        1451
+      ],
+      [
+        16301,
+        1451,
+        2858
+      ],
+      [
+        16401,
+        2858,
+        4498
+      ],
+      [
+        16501,
+        4498,
+        5485
+      ],
+      [
+        16602,
+        5485,
+        5905
+      ]
+    ]
+  }
+]

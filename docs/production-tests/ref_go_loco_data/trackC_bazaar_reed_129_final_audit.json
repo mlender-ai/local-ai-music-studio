@@ -1,0 +1,96 @@
+{
+  "title": "Bazaar Reed 129 (Ibiza Club Mix)",
+  "project": "Go_Loco_TechHouse_01_TrackC",
+  "referenceDna": "Rafael & N.O.Y — Go Loco (lfrUYORJ9tE, 129.2 BPM — 100% original composition)",
+  "sourceChain": {
+    "act1": "th01_rev3_V3_culo_minimal_Dm_s15203 (0:00.00-0:58.04)",
+    "act2": "th01C_h1_1_tribal_reed_evolution_ctx240_s15301 (0:58.04-1:54.32)",
+    "act3": "th01C_h2_1_reed_breakdown_unodostres_climax_ctx160_s15401 (1:54.32-2:59.92)",
+    "act4": "th01C_h3_1_dj_stripdown_reed_outro_ctx90_s15501 (2:59.92-3:39.40)",
+    "act5": "th01C_h4_1_reed_conga_natural_eos_ctx50_s15601 (3:39.40-3:56.20 + 0.60s tail)"
+  },
+  "durationSec": 236.799,
+  "sampleRateHz": 48000,
+  "actBpms": {
+    "act1_024_058": 129.2,
+    "act2_084_114": 129.2,
+    "act3_136_180": 129.2,
+    "act4_198_219": 129.2
+  },
+  "bpmDriftMax": 0.0,
+  "seams": [
+    {
+      "timeSec": 58.04,
+      "deltaRatio": 0.817,
+      "clickFree": true
+    },
+    {
+      "timeSec": 114.32,
+      "deltaRatio": 0.336,
+      "clickFree": true
+    },
+    {
+      "timeSec": 179.92,
+      "deltaRatio": 0.266,
+      "clickFree": true
+    },
+    {
+      "timeSec": 219.4,
+      "deltaRatio": 0.124,
+      "clickFree": true
+    }
+  ],
+  "allSeamsClickFree": true,
+  "audioIntegrity": "PASS",
+  "wavMaster": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FINAL_MASTER/Bazaar_Reed_129_FINAL_MASTER.wav",
+    "sizeMb": 65.04,
+    "ebuR128": {
+      "integratedLufs": -12.3,
+      "lraLu": 9.2,
+      "truePeakDbtp": -1.2
+    },
+    "truePeakDbtp": -1.2,
+    "sha256": "b9321daf937818f84e043a7c1da246f3e84fbf733787f62879dac297525d3d36"
+  },
+  "mp3Master": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_BazaarReed129_FINAL_MASTER/Bazaar_Reed_129_FINAL_MASTER.mp3",
+    "sizeMb": 9.04,
+    "ebuR128": {
+      "integratedLufs": -12.3,
+      "lraLu": 9.2,
+      "truePeakDbtp": -1.0
+    },
+    "sha256": "ca0855725d5c12eb5da1a3bb380eca47cb70eb338f2718813447ee1737c88911"
+  },
+  "fullTrackDemucs6StemDb": {
+    "drums": -16.68,
+    "bass": -22.0,
+    "guitar": -38.78,
+    "piano": -61.91,
+    "other": -22.27,
+    "vocals": -32.29
+  },
+  "vocalActivePctOverMinus24dB": 5.1,
+  "vocalActiveSeconds": [
+    4,
+    5,
+    6,
+    7,
+    12,
+    13,
+    14,
+    15,
+    16,
+    136,
+    149,
+    150
+  ],
+  "auditionSlices": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01C_final_master/bazaar_reed_129_01_000_064s_act1_and_seam1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01C_final_master/bazaar_reed_129_02_056_122s_act2_and_seam2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01C_final_master/bazaar_reed_129_03_112_186s_act3_and_seam3.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_01C_final_master/bazaar_reed_129_04_176_237s_act4_act5_seam4_end.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
