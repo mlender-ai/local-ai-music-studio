@@ -117,7 +117,12 @@
   - **Active Stage 1 Rev4 — Heavy-Bass Hypnotic Low-Variation Minimal Tech House (`outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/`, `stage1_rev4_heavybass_final3_manifest.json`, `scripts/production/go_loco_02_{heavy_bass_stage1_candidates,export_heavy_bass_candidates}.py`, `48 kHz / 24-bit Stereo`, `-11.8..-12.0 LUFS-I`, `TP=-1.2 dBTP`, `AI=PASS`, all raw + mastered ear-audited `PASS`):**
     - `TechHouse_02_Rev4_Candidate_A.wav` (*Dark Pocket Bounce*, `HB2`, `123.05 BPM`, `F# minor`, `subVsMid=+10.64 dB`, `openSub=-12.11 dB`, `vocAct=1.7%`): Instant bar-1 heavy kick & rolling sub-bass + single `"Bounce."` + snarling acid-bass filter build into `0:45` heavy sub drop.
     - `TechHouse_02_Rev4_Candidate_B.wav` (*Low-End 123*, `HB3`, `123.05 BPM`, `G# minor`, `subVsMid=+10.37 dB`, `bass−other=+34.35 dB`, `openSub=-13.44 dB`): Subwoofer-earthquake minimal pocket + dark `"Uno, dos, tres"` DJ chop cues + `0:32–0:40` stripped bass delay break.
-    - `TechHouse_02_Rev4_Candidate_C.wav` (*Sub Pit Loco*, `HB1`, `123.05 BPM`, `G# minor`, `subVsMid=+8.31 dB`): Dark whisper intro → `"Loco."` → ONE colossal rolling warehouse sub-bassline riff with rising grit & crisp offbeat hi-hats. (Awaiting user selection before full-song expansion with strict locked-motif low-variation discipline.)
+    - `TechHouse_02_Rev4_Candidate_C.wav` (*Sub Pit Loco*, `HB1`, `123.05 BPM`, `G# minor`, `subVsMid=+8.31 dB`): **USER SELECTED FOR FULL CLUB MIX EXPANSION** (`"c로해봐"`).
+  - **Completed Full Club Mix — Track C (*Sub Pit Loco*, `outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FINAL_MASTER/`, `AGENT_AUDITED_USER_UNVERIFIED`):**
+    - **Audits & Scripts:** `docs/production-tests/ref_go_loco_data/{track02C_subpitloco_hop1_candidates,track02C_subpitloco_hop2_candidates,track02C_subpitloco_hop3_outro_candidates,track02C_sub_pit_loco_final_audit}.json` · `scripts/production/go_loco_02C_{hop1_locked_groove,hop2_breakdown_return,hop3_minimal_outro,assemble_final_master}.py`
+    - **Final Club Masters (`48 kHz / 24-bit Stereo`, `3:34.68` / `214.679s`, `123.05 BPM` locked `0.000` drift, `G# minor`, ZERO overlap splices / 3 sample-exact native Metal `yue-edit` joins `0.111 / 0.079 / 0.065`, `subVsMid=+7.16 dB`, `bass−other=+7.89 dB`, `motif sim 0.863/0.822/0.812`, `vocAct=3.3%`, 1 breakdown `2:01–2:22` + `"Loco."` @ `2:07`, 4/4 end-to-end ear-audited `PASS`):**
+      - `Sub_Pit_Loco_FINAL_MASTER.wav` (`58.96 MB`, `I=-11.9 LUFS-I`, `LRA=6.4 LU`, `TP=-1.2 dBTP`, `AudioInt=PASS`)
+      - `Sub_Pit_Loco_FINAL_MASTER.mp3` (`320 kbps CBR`, `8.19 MB`, `I=-11.9 LUFS-I`, `TP=-1.1 dBTP`).
 
 ---
 

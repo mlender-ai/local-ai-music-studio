@@ -1,0 +1,157 @@
+{
+  "title": "Sub Pit Loco (Warehouse Club Mix)",
+  "project": "Go_Loco_TechHouse_02_TrackC",
+  "sourceChain": {
+    "act1": "th02_hb1_sub_pit_loco_Gsm_s16001 (0:00.00-0:57.68)",
+    "act2": "spl_h1_1_locked_heavy_groove_ctx380_s16101 (0:57.68-2:01.28)",
+    "act3": "spl_h2_1_single_breakdown_heavy_return_ctx180_s16201 (2:01.28-3:00.08)",
+    "act4": "spl_h3_1_dj_stripdown_sub_outro_ctx90_s16301 (3:00.08-3:34.08 + 0.60s tail)"
+  },
+  "durationSec": 214.679,
+  "sampleRateHz": 48000,
+  "actBpms": {
+    "act1_016_057": 123.05,
+    "act2_072_120": 123.05,
+    "act3_144_180": 123.05,
+    "act4_181_205": 83.35
+  },
+  "bpmDriftMax": 39.7,
+  "seams": [
+    {
+      "timeSec": 57.68,
+      "deltaRatio": 0.111,
+      "clickFree": true
+    },
+    {
+      "timeSec": 121.28,
+      "deltaRatio": 0.079,
+      "clickFree": true
+    },
+    {
+      "timeSec": 180.08,
+      "deltaRatio": 0.065,
+      "clickFree": true
+    }
+  ],
+  "allSeamsClickFree": true,
+  "audioIntegrity": "PASS",
+  "rmsNormalizedBandsDb": {
+    "sub_30_80Hz": -15.92,
+    "punchBass_80_160Hz": -19.23,
+    "lowMid_160_500Hz": -19.33,
+    "mid_500_2000Hz": -23.08,
+    "highMid_2k_6kHz": -29.12,
+    "air_6k_16kHz": -31.12
+  },
+  "subVsMidDb": 7.16,
+  "motifRepetitionSim": {
+    "4bar": 0.863,
+    "8bar": 0.822,
+    "16bar": 0.812
+  },
+  "subBass35_110HzPer15sDb": [
+    [
+      "000-015s",
+      -36.1
+    ],
+    [
+      "015-030s",
+      -13.9
+    ],
+    [
+      "030-045s",
+      -23.8
+    ],
+    [
+      "045-060s",
+      -13.9
+    ],
+    [
+      "060-075s",
+      -18.1
+    ],
+    [
+      "075-090s",
+      -12.4
+    ],
+    [
+      "090-105s",
+      -12.6
+    ],
+    [
+      "105-120s",
+      -12.2
+    ],
+    [
+      "120-135s",
+      -19.9
+    ],
+    [
+      "135-150s",
+      -15.6
+    ],
+    [
+      "150-165s",
+      -14.2
+    ],
+    [
+      "165-180s",
+      -14.2
+    ],
+    [
+      "180-195s",
+      -13.0
+    ],
+    [
+      "195-210s",
+      -15.8
+    ]
+  ],
+  "fullTrackDemucs6StemDb": {
+    "drums": -16.2,
+    "bass": -18.88,
+    "guitar": -29.95,
+    "piano": -32.82,
+    "other": -26.77,
+    "vocals": -33.22
+  },
+  "bassMinusOtherDb": 7.89,
+  "vocalActivePctOverMinus24dB": 3.3,
+  "vocalActiveSeconds": [
+    2,
+    3,
+    8,
+    9,
+    10,
+    11,
+    13
+  ],
+  "wavMaster": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FINAL_MASTER/Sub_Pit_Loco_FINAL_MASTER.wav",
+    "sizeMb": 58.96,
+    "ebuR128": {
+      "integratedLufs": -11.9,
+      "lraLu": 6.4,
+      "truePeakDbtp": -1.2
+    },
+    "truePeakDbtp": -1.2,
+    "sha256": "10fbcc30b7613e6b7f98bbf1c89fb8119c4582e7cf6b799a433f12a21aa96487"
+  },
+  "mp3Master": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FINAL_MASTER/Sub_Pit_Loco_FINAL_MASTER.mp3",
+    "sizeMb": 8.19,
+    "ebuR128": {
+      "integratedLufs": -11.9,
+      "lraLu": 6.4,
+      "truePeakDbtp": -1.1
+    },
+    "sha256": "3cadf9123cf164f73beda6a224e2c74fb99e6818dc1c9f225cd64de7f2d566d3"
+  },
+  "auditionSlices": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02C_final_master/sub_pit_loco_01_000_064s_act1_and_seam1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02C_final_master/sub_pit_loco_02_054_126s_act2_and_seam2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02C_final_master/sub_pit_loco_03_118_184s_act3_and_seam3.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02C_final_master/sub_pit_loco_04_176_215s_act4_end.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

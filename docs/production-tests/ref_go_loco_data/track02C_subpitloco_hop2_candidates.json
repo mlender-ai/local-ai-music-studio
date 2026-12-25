@@ -1,0 +1,119 @@
+[
+  {
+    "cid": "spl_h2_1_single_breakdown_heavy_return_ctx180_s16201",
+    "fullWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201_full.wav",
+    "tokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201_tokens.csv",
+    "latentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201_latents.vae",
+    "requestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201_request.json",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02C_h2/spl_h2_1_single_breakdown_heavy_return_ctx180_s16201_seam_and_new.mp3",
+    "startSec": 121.28,
+    "durationSec": 187.279,
+    "newSec": 65.999,
+    "totalFrames": 4682,
+    "bpm": 123.05,
+    "spectralCentroidHz": 1856.7,
+    "subVsMidDb": 6.64,
+    "bassMinusOtherDb": 17.9,
+    "motif4BarSim": 0.844,
+    "seamDeltaRatio": 0.083,
+    "protectionPassed": true,
+    "audioIntegrity": "PASS",
+    "subBass35_110HzArcDb": {
+      "121_136s": -20.2,
+      "136_151s": -14.8,
+      "151_166s": -14.2,
+      "166_181s": -14.4,
+      "181_187s": -15.1
+    },
+    "newDemucsStemsDb": {
+      "drums": -17.03,
+      "bass": -18.15,
+      "guitar": -26.46,
+      "piano": -26.99,
+      "other": -36.05,
+      "vocals": -42.09
+    },
+    "vocalActivePct": 1.5,
+    "vocalActiveTimesSec": [
+      127.3
+    ],
+    "elapsedSec": 237.8,
+    "stopReason": "ok",
+    "noiseRuns": [
+      [
+        17001,
+        0,
+        1442
+      ],
+      [
+        17101,
+        1442,
+        3032
+      ],
+      [
+        17201,
+        3032,
+        4682
+      ]
+    ]
+  },
+  {
+    "cid": "spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202",
+    "fullWavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202_full.wav",
+    "tokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202_tokens.csv",
+    "latentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202_latents.vae",
+    "requestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/TrackC_SubPitLoco_FullMix/03_hop2_breakdown_return/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202_request.json",
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02C_h2/spl_h2_2_tight_breakdown_sub_climax_ctx220_s16202_seam_and_new.mp3",
+    "startSec": 121.28,
+    "durationSec": 187.279,
+    "newSec": 65.999,
+    "totalFrames": 4682,
+    "bpm": 123.05,
+    "spectralCentroidHz": 2046.6,
+    "subVsMidDb": 2.67,
+    "bassMinusOtherDb": -1.22,
+    "motif4BarSim": 0.864,
+    "seamDeltaRatio": 0.241,
+    "protectionPassed": true,
+    "audioIntegrity": "FAIL",
+    "subBass35_110HzArcDb": {
+      "121_136s": -38.5,
+      "136_151s": -15.5,
+      "151_166s": -13.3,
+      "166_181s": -17.2,
+      "181_187s": -19.1
+    },
+    "newDemucsStemsDb": {
+      "drums": -16.96,
+      "bass": -22.88,
+      "guitar": -35.41,
+      "piano": -32.46,
+      "other": -21.66,
+      "vocals": -37.24
+    },
+    "vocalActivePct": 3.1,
+    "vocalActiveTimesSec": [
+      142.3,
+      185.3
+    ],
+    "elapsedSec": 241.7,
+    "stopReason": "ok",
+    "noiseRuns": [
+      [
+        17001,
+        0,
+        1442
+      ],
+      [
+        17101,
+        1442,
+        3032
+      ],
+      [
+        17202,
+        3032,
+        4682
+      ]
+    ]
+  }
+]
