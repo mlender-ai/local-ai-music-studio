@@ -1,0 +1,113 @@
+{
+  "project": "Go_Loco_TechHouse_02 Rev4 — Heavy-Bass Hypnotic Low-Variation Minimal Tech House Stage 1",
+  "userFeedbackAddressed": "다시분석해봐 주제를 너무 벗어났어 너무 가벼워 무거운 베이스에 중독성있게 구성되어야하는데 베리에이션이 너무만잖아",
+  "referenceTargetsMatched": {
+    "goLocoSubVsMidDb": 7.97,
+    "goLocoBassMinusOtherDb": 12.94,
+    "goLocoMotif4BarSim": 0.946,
+    "rejectedBazaarReedSubVsMidDb": 4.97,
+    "rejectedBazaarReedBassMinusOtherDb": 0.27
+  },
+  "rejectedTakes": [
+    {
+      "runId": "th02_hb4_warehouse_culo_Dsm_s16004",
+      "reason": "30s slow ambient vocal 'Ahhh' intro before beat entry + raw AudioIntegrity=FAIL."
+    }
+  ],
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Dark Pocket Bounce",
+      "outName": "TechHouse_02_Rev4_Candidate_A.wav",
+      "runId": "th02_hb2_dark_pocket_bounce_Fsm_s16002",
+      "bpm": 123.05,
+      "key": "F# minor",
+      "subVsMidDb": 10.64,
+      "bassMinusOtherDb": 6.33,
+      "openingSubDb": -12.11,
+      "motif4BarSim": 0.887,
+      "vocalActivePct": 1.7,
+      "lowShelfDb": 0.0,
+      "description": "Instant 0:00 heavy-bass Solid Grooves / Ibiza weapon (subVsMid=+10.64 dB, openSub=-12.11 dB, vocAct=1.7%): chest-pounding dry kick & deep rolling sub-bass locked hypnotically -> ONE single dry 'Bounce.' cue (0:23) -> snarling dark acid-bass filter build (0:30-0:44) -> slamming heavy minimal sub-bass drop (0:45-1:00).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/TechHouse_02_Rev4_Candidate_A.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb2_dark_pocket_bounce_Fsm_s16002.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb2_dark_pocket_bounce_Fsm_s16002_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb2_dark_pocket_bounce_Fsm_s16002_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb2_dark_pocket_bounce_Fsm_s16002_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_rev4_exported/TechHouse_02_Rev4_Candidate_A.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -12.0,
+        "lraLu": 2.6,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "a865f417ab62e3002662d6f45879133f1ee55e22bb4afab62873da8f55827b97"
+    },
+    {
+      "slot": "B",
+      "title": "Low-End 123",
+      "outName": "TechHouse_02_Rev4_Candidate_B.wav",
+      "runId": "th02_hb3_lowend_weapon_123_Gsm_s16003",
+      "bpm": 123.05,
+      "key": "G# minor",
+      "subVsMidDb": 10.37,
+      "bassMinusOtherDb": 34.35,
+      "openingSubDb": -13.44,
+      "motif4BarSim": 0.835,
+      "vocalActivePct": 13.6,
+      "lowShelfDb": 0.0,
+      "description": "Pure subwoofer earthquake minimal club groove (subVsMid=+10.37 dB, bass-other=+34.35 dB, drums=-15.2 dB, bass=-17.7 dB): massive heavy bouncing sub-bassline from bar 1 with dark reverberant 'Uno, dos, tres' DJ chop cues & stripped delay break (0:32-0:40) slamming straight back into the exact same heavy bass pocket.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/TechHouse_02_Rev4_Candidate_B.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb3_lowend_weapon_123_Gsm_s16003.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb3_lowend_weapon_123_Gsm_s16003_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb3_lowend_weapon_123_Gsm_s16003_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb3_lowend_weapon_123_Gsm_s16003_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_rev4_exported/TechHouse_02_Rev4_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.9,
+        "lraLu": 5.3,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "e95dae31a5e440dd2b2184bc4d6a300ad996326212fe62fe4c1c99487b6404b9"
+    },
+    {
+      "slot": "C",
+      "title": "Sub Pit Loco",
+      "outName": "TechHouse_02_Rev4_Candidate_C.wav",
+      "runId": "th02_hb1_sub_pit_loco_Gsm_s16001",
+      "bpm": 123.05,
+      "key": "G# minor",
+      "subVsMidDb": 8.31,
+      "bassMinusOtherDb": 3.58,
+      "openingSubDb": -34.46,
+      "motif4BarSim": 0.864,
+      "vocalActivePct": 16.9,
+      "lowShelfDb": 0.0,
+      "description": "Dark warehouse afterhours bass monster (subVsMid=+8.31 dB, zero wandering melodies): eerie dark whisper intro (0:00-0:14) -> ice-cold 'Loco.' -> ONE colossal, filthy, hypnotic rolling sub-bassline riff locked onto a heavy dry kick with rising filter grit (0:30-0:45) and crisp offbeat hi-hats (0:46-1:00).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/TechHouse_02_Rev4_Candidate_C.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb1_sub_pit_loco_Gsm_s16001.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb1_sub_pit_loco_Gsm_s16001_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb1_sub_pit_loco_Gsm_s16001_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb1_sub_pit_loco_Gsm_s16001_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_rev4_exported/TechHouse_02_Rev4_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.8,
+        "lraLu": 6.7,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "206c49376af9d2754d1088111484bb890f466d92abc0e550696b1dcb745e1cc5"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}

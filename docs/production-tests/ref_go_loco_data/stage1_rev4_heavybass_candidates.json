@@ -1,0 +1,160 @@
+[
+  {
+    "runId": "th02_hb1_sub_pit_loco_Gsm_s16001",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb1_sub_pit_loco_Gsm_s16001.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "spectralCentroidHz": 1074.9,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.48,
+      "punch_80_160Hz": -19.76,
+      "mid_500_2kHz": -23.79
+    },
+    "subVsMidDb": 8.31,
+    "opening0_15sSubDb": -34.46,
+    "motif4BarRepetitionSim": 0.864,
+    "demucsStemsDb": {
+      "drums": -18.41,
+      "bass": -20.41,
+      "guitar": -73.02,
+      "piano": -72.37,
+      "other": -23.99,
+      "vocals": -27.49
+    },
+    "bassMinusOtherDb": 3.58,
+    "vocalActivePct": 16.9,
+    "vocalActiveSecs": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      10,
+      11,
+      13
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_heavy_bass/th02_hb1_sub_pit_loco_Gsm_s16001_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 16001
+  },
+  {
+    "runId": "th02_hb2_dark_pocket_bounce_Fsm_s16002",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb2_dark_pocket_bounce_Fsm_s16002.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "spectralCentroidHz": 2343.7,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.05,
+      "punch_80_160Hz": -18.94,
+      "mid_500_2kHz": -25.69
+    },
+    "subVsMidDb": 10.64,
+    "opening0_15sSubDb": -12.11,
+    "motif4BarRepetitionSim": 0.887,
+    "demucsStemsDb": {
+      "drums": -16.59,
+      "bass": -21.93,
+      "guitar": -34.17,
+      "piano": -47.68,
+      "other": -28.26,
+      "vocals": -40.83
+    },
+    "bassMinusOtherDb": 6.33,
+    "vocalActivePct": 1.7,
+    "vocalActiveSecs": [
+      23
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_heavy_bass/th02_hb2_dark_pocket_bounce_Fsm_s16002_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 16002
+  },
+  {
+    "runId": "th02_hb3_lowend_weapon_123_Gsm_s16003",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb3_lowend_weapon_123_Gsm_s16003.wav",
+    "durationSec": 59.999,
+    "bpm": 123.05,
+    "spectralCentroidHz": 1833.5,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -14.96,
+      "punch_80_160Hz": -17.34,
+      "mid_500_2kHz": -25.33
+    },
+    "subVsMidDb": 10.37,
+    "opening0_15sSubDb": -13.44,
+    "motif4BarRepetitionSim": 0.835,
+    "demucsStemsDb": {
+      "drums": -15.23,
+      "bass": -17.7,
+      "guitar": -37.09,
+      "piano": -43.8,
+      "other": -52.05,
+      "vocals": -29.11
+    },
+    "bassMinusOtherDb": 34.35,
+    "vocalActivePct": 13.6,
+    "vocalActiveSecs": [
+      0,
+      9,
+      16,
+      24,
+      32,
+      39,
+      40,
+      55
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_heavy_bass/th02_hb3_lowend_weapon_123_Gsm_s16003_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 16003
+  },
+  {
+    "runId": "th02_hb4_warehouse_culo_Dsm_s16004",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/Go_Loco_TechHouse_01/Stage1_Rev4_HeavyBass/raw_takes/th02_hb4_warehouse_culo_Dsm_s16004.wav",
+    "durationSec": 59.999,
+    "bpm": 129.2,
+    "spectralCentroidHz": 926.0,
+    "audioIntegrity": "FAIL",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.75,
+      "punch_80_160Hz": -17.68,
+      "mid_500_2kHz": -24.66
+    },
+    "subVsMidDb": 8.91,
+    "opening0_15sSubDb": -20.95,
+    "motif4BarRepetitionSim": 0.928,
+    "demucsStemsDb": {
+      "drums": -19.07,
+      "bass": -21.73,
+      "guitar": -44.89,
+      "piano": -56.63,
+      "other": -35.26,
+      "vocals": -29.75
+    },
+    "bassMinusOtherDb": 13.53,
+    "vocalActivePct": 18.6,
+    "vocalActiveSecs": [
+      0,
+      4,
+      8,
+      11,
+      15,
+      19,
+      22,
+      26,
+      41,
+      56,
+      58
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/go_loco_02_heavy_bass/th02_hb4_warehouse_culo_Dsm_s16004_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.75,
+    "seed": 16004
+  }
+]

@@ -1,0 +1,53 @@
+{
+  "title": "Deep Forensic Re-Analysis v2 — Go Loco (lfrUYORJ9tE) vs Rejected Bazaar Reed 129",
+  "userFeedback": "다시분석해봐 주제를 너무 벗어났어 너무 가벼워 무거운 베이스에 중독성있게 구성되어야하는데 베리에이션이 너무만잖아",
+  "statusOfPriorTrackC": "USER_REJECTED_TOO_LIGHT_AND_TOO_MANY_VARIATIONS",
+  "measuredComparison": {
+    "REF_Go_Loco": {
+      "rmsNormalizedBandsDb": {
+        "sub_30_80Hz": -14.99,
+        "punchBass_80_160Hz": -19.07,
+        "lowMid_160_500Hz": -23.08,
+        "mid_500_2000Hz": -22.96,
+        "highMid_2k_6kHz": -26.34,
+        "air_6k_16kHz": -27.34
+      },
+      "subPlusBassVsMidDb": 7.97,
+      "demucsBassVsOtherDb": 12.94,
+      "demucsStemsDb": { "drums": -14.43, "bass": -15.24, "other": -28.18, "vocals": -22.37 },
+      "motifRepetitionSim": { "4bar_7p4s": 0.946, "8bar_14p9s": 0.920, "16bar_29p7s": 0.897 },
+      "sectionTimbreDriftMeanL2": 48.19,
+      "subBassDropoutsCount": 1,
+      "opening0_15sSubBass35_110HzDb": -12.9
+    },
+    "OURS_Bazaar_Reed_129_REJECTED": {
+      "rmsNormalizedBandsDb": {
+        "sub_30_80Hz": -15.78,
+        "punchBass_80_160Hz": -20.19,
+        "lowMid_160_500Hz": -21.51,
+        "mid_500_2000Hz": -20.75,
+        "highMid_2k_6kHz": -24.08,
+        "air_6k_16kHz": -26.78
+      },
+      "subPlusBassVsMidDb": 4.97,
+      "demucsBassVsOtherDb": 0.27,
+      "demucsStemsDb": { "drums": -16.68, "bass": -22.00, "other": -22.27, "vocals": -32.29 },
+      "motifRepetitionSim": { "4bar_7p4s": 0.815, "8bar_14p9s": 0.779, "16bar_29p7s": 0.768 },
+      "sectionTimbreDriftMeanL2": 60.84,
+      "subBassDropoutsCount": 5,
+      "opening0_15sSubBass35_110HzDb": -32.5
+    }
+  },
+  "exactRootCausesFound": [
+    "LIGHTNESS (-3.0 dB sub-vs-mid deficit & -12.7 dB bass-vs-other deficit): Go Loco is dominated by colossal 30-110 Hz sub-bass (-15.24 dB) with scooped minimal mids (-22.96 dB) and rare horns (-28.18 dB). Bazaar Reed had loud continuous sax/brass melodies (-22.27 dB) equal to bass (-22.00 dB) and +2.2 dB louder mid/high-mid clutter.",
+    "TOO MANY VARIATIONS (4-bar chroma sim 0.815 vs Go Loco 0.946; timbre drift 60.84 vs 48.19): Bazaar Reed invented a new sax/reed solo or breakdown every 30-45 seconds (5 sub-bass dropouts!). Go Loco locks ONE hypnotic heavy bassline groove for 90% of the track with ONLY ONE short breakdown (2:20-2:31).",
+    "SLOW AMBIENT INTRO: Go Loco drops full -12.9 dB sub-bass at 0:02; Bazaar Reed waited 24 seconds of light solo reed/congas (-32.5 dB sub-bass)."
+  ],
+  "correctedProductionRulesV2": [
+    "Instant heavy sub-bass & kick lock within first 0-4 seconds (opening 0-15s 35-110 Hz sub-bass >= -16 dB).",
+    "Heavy low-end dominance: sub_30_80Hz - mid_500_2000Hz >= +6.5 dB and Demucs bass louder than other.",
+    "Hypnotic locked 2-bar/4-bar heavy bassline motif (4-bar chroma similarity >= 0.88; ZERO wandering sax/brass/flute solos!).",
+    "Stripped minimal dark midrange — let the heavy rolling sub-bassline be the addictive hook.",
+    "Only 1-2 ultra-sparse dry isolated single-word DJ triggers in 60s (never chained words or lyrics)."
+  ]
+}
