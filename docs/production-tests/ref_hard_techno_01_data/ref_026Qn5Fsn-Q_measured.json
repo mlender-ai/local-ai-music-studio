@@ -1,0 +1,171 @@
+{
+  "youtubeId": "026Qn5Fsn-Q",
+  "title": "BROMANCE #3 - BRODINSKI FEAT. LOUISAHHH!!! - Nobody Rules The Streets",
+  "durationSec": 268.07,
+  "sampleRateHz": 48000,
+  "tempoAllBpm": 127.84,
+  "tempoMidBpm": 127.84,
+  "estimatedKey": "A minor",
+  "keyCorr": 0.47,
+  "rmsNormalizedBandsDb": {
+    "sub_30_80Hz": -22.8,
+    "punchBass_80_160Hz": -28.35,
+    "lowMid_160_500Hz": -29.97,
+    "mid_500_2000Hz": -31.29,
+    "sirenMidHigh_1k_4kHz": -30.48,
+    "highMid_2k_6kHz": -32.24,
+    "air_6k_16kHz": -33.96
+  },
+  "subVsMidDb": 8.49,
+  "motifRepetitionSim": {
+    "4bar": 0.848,
+    "8bar": 0.794,
+    "16bar": 0.751
+  },
+  "demucs6StemCpuDb": {
+    "drums": -14.65,
+    "bass": -16.55,
+    "guitar": -38.34,
+    "piano": -51.21,
+    "other": -27.39,
+    "vocals": -23.25
+  },
+  "bassMinusOtherDb": 10.84,
+  "drumsMinusOtherDb": 12.74,
+  "vocalActivePctOverMinus24dB": 36.2,
+  "timeline15s": [
+    {
+      "range": "000-015s",
+      "rmsDb": -12.1,
+      "subDb": -13.91,
+      "siren1k4kDb": -21.9,
+      "centroidHz": 2174.0
+    },
+    {
+      "range": "015-030s",
+      "rmsDb": -9.1,
+      "subDb": -10.8,
+      "siren1k4kDb": -19.51,
+      "centroidHz": 2373.0
+    },
+    {
+      "range": "030-045s",
+      "rmsDb": -8.9,
+      "subDb": -10.7,
+      "siren1k4kDb": -20.79,
+      "centroidHz": 3241.0
+    },
+    {
+      "range": "045-060s",
+      "rmsDb": -8.7,
+      "subDb": -10.38,
+      "siren1k4kDb": -20.12,
+      "centroidHz": 3464.0
+    },
+    {
+      "range": "060-075s",
+      "rmsDb": -7.6,
+      "subDb": -9.47,
+      "siren1k4kDb": -18.42,
+      "centroidHz": 3274.0
+    },
+    {
+      "range": "075-090s",
+      "rmsDb": -7.5,
+      "subDb": -9.38,
+      "siren1k4kDb": -19.13,
+      "centroidHz": 3952.0
+    },
+    {
+      "range": "090-105s",
+      "rmsDb": -7.6,
+      "subDb": -9.54,
+      "siren1k4kDb": -18.84,
+      "centroidHz": 4247.0
+    },
+    {
+      "range": "105-120s",
+      "rmsDb": -9.0,
+      "subDb": -13.43,
+      "siren1k4kDb": -18.86,
+      "centroidHz": 4688.0
+    },
+    {
+      "range": "120-135s",
+      "rmsDb": -8.5,
+      "subDb": -14.83,
+      "siren1k4kDb": -16.53,
+      "centroidHz": 5405.0
+    },
+    {
+      "range": "135-150s",
+      "rmsDb": -9.9,
+      "subDb": -16.24,
+      "siren1k4kDb": -18.86,
+      "centroidHz": 4311.0
+    },
+    {
+      "range": "150-165s",
+      "rmsDb": -11.5,
+      "subDb": -18.83,
+      "siren1k4kDb": -20.36,
+      "centroidHz": 4679.0
+    },
+    {
+      "range": "165-180s",
+      "rmsDb": -9.3,
+      "subDb": -11.97,
+      "siren1k4kDb": -19.8,
+      "centroidHz": 4360.0
+    },
+    {
+      "range": "180-195s",
+      "rmsDb": -7.7,
+      "subDb": -9.4,
+      "siren1k4kDb": -19.08,
+      "centroidHz": 4494.0
+    },
+    {
+      "range": "195-210s",
+      "rmsDb": -7.7,
+      "subDb": -9.32,
+      "siren1k4kDb": -18.96,
+      "centroidHz": 4033.0
+    },
+    {
+      "range": "210-225s",
+      "rmsDb": -7.9,
+      "subDb": -9.37,
+      "siren1k4kDb": -19.06,
+      "centroidHz": 3207.0
+    },
+    {
+      "range": "225-240s",
+      "rmsDb": -8.9,
+      "subDb": -10.73,
+      "siren1k4kDb": -19.01,
+      "centroidHz": 2997.0
+    },
+    {
+      "range": "240-255s",
+      "rmsDb": -10.2,
+      "subDb": -12.65,
+      "siren1k4kDb": -20.05,
+      "centroidHz": 2199.0
+    },
+    {
+      "range": "255-268s",
+      "rmsDb": -12.7,
+      "subDb": -15.09,
+      "siren1k4kDb": -24.82,
+      "centroidHz": 2335.0
+    }
+  ],
+  "earAuditSlices": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_hard_techno_01/slices/ref_slice_01_000_062s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_hard_techno_01/slices/ref_slice_02_058_122s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_hard_techno_01/slices/ref_slice_03_118_182s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_hard_techno_01/slices/ref_slice_04_178_242s.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/ref_hard_techno_01/slices/ref_slice_05_236_269s.mp3"
+  ]
+}

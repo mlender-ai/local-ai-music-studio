@@ -1,0 +1,154 @@
+[
+  {
+    "runId": "ht01_r1_police_siren_lockdown_142_Am_s17101",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r1_police_siren_lockdown_142_Am_s17101.wav",
+    "durationSec": 59.999,
+    "bpm": 143.55,
+    "estimatedKey": "F major",
+    "spectralCentroidHz": 2581.8,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.51,
+      "punch_80_160Hz": -22.22,
+      "mid_500_2kHz": -17.94,
+      "siren_1k_4kHz": -20.94
+    },
+    "subVsMidDb": 2.43,
+    "opening0_15sSubDb": -16.23,
+    "motif4BarRepetitionSim": 0.886,
+    "demucsStemsDb": {
+      "drums": -23.22,
+      "bass": -24.59,
+      "guitar": -72.19,
+      "piano": -73.5,
+      "other": -27.35,
+      "vocals": -28.16
+    },
+    "bassMinusOtherDb": 2.76,
+    "drumsMinusOtherDb": 4.13,
+    "vocalActivePctOverMinus24dB": 16.9,
+    "vocalActiveSecs": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_stage1/ht01_r1_police_siren_lockdown_142_Am_s17101_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.85,
+    "seed": 17101
+  },
+  {
+    "runId": "ht01_r2_street_alarm_danger_138_Am_s17102",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r2_street_alarm_danger_138_Am_s17102.wav",
+    "durationSec": 59.999,
+    "bpm": 136.0,
+    "estimatedKey": "E minor",
+    "spectralCentroidHz": 1717.8,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.5,
+      "punch_80_160Hz": -19.32,
+      "mid_500_2kHz": -22.5,
+      "siren_1k_4kHz": -25.77
+    },
+    "subVsMidDb": 7.0,
+    "opening0_15sSubDb": -37.23,
+    "motif4BarRepetitionSim": 0.894,
+    "demucsStemsDb": {
+      "drums": -17.46,
+      "bass": -20.93,
+      "guitar": -40.19,
+      "piano": -56.4,
+      "other": -24.17,
+      "vocals": -47.39
+    },
+    "bassMinusOtherDb": 3.24,
+    "drumsMinusOtherDb": 6.71,
+    "vocalActivePctOverMinus24dB": 0.0,
+    "vocalActiveSecs": [],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_stage1/ht01_r2_street_alarm_danger_138_Am_s17102_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.85,
+    "seed": 17102
+  },
+  {
+    "runId": "ht01_r3_bunker_klaxon_warning_146_Fm_s17103",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103.wav",
+    "durationSec": 59.999,
+    "bpm": 143.55,
+    "estimatedKey": "D# major",
+    "spectralCentroidHz": 1680.5,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.12,
+      "punch_80_160Hz": -19.45,
+      "mid_500_2kHz": -23.27,
+      "siren_1k_4kHz": -29.8
+    },
+    "subVsMidDb": 8.15,
+    "opening0_15sSubDb": -22.84,
+    "motif4BarRepetitionSim": 0.959,
+    "demucsStemsDb": {
+      "drums": -18.23,
+      "bass": -20.74,
+      "guitar": -77.62,
+      "piano": -68.19,
+      "other": -28.13,
+      "vocals": -36.86
+    },
+    "bassMinusOtherDb": 7.39,
+    "drumsMinusOtherDb": 9.9,
+    "vocalActivePctOverMinus24dB": 1.7,
+    "vocalActiveSecs": [
+      3
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_stage1/ht01_r3_bunker_klaxon_warning_146_Fm_s17103_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.85,
+    "seed": 17103
+  },
+  {
+    "runId": "ht01_r4_dub_alarm_alert_144_Gm_s17104",
+    "wavPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104.wav",
+    "durationSec": 59.999,
+    "bpm": 143.55,
+    "estimatedKey": "D# major",
+    "spectralCentroidHz": 1530.6,
+    "audioIntegrity": "PASS",
+    "bandsRmsNormDb": {
+      "sub_30_80Hz": -15.01,
+      "punch_80_160Hz": -18.19,
+      "mid_500_2kHz": -26.83,
+      "siren_1k_4kHz": -32.81
+    },
+    "subVsMidDb": 11.82,
+    "opening0_15sSubDb": -21.81,
+    "motif4BarRepetitionSim": 0.904,
+    "demucsStemsDb": {
+      "drums": -17.39,
+      "bass": -21.3,
+      "guitar": -53.88,
+      "piano": -60.85,
+      "other": -27.66,
+      "vocals": -32.75
+    },
+    "bassMinusOtherDb": 6.36,
+    "drumsMinusOtherDb": 10.27,
+    "vocalActivePctOverMinus24dB": 3.4,
+    "vocalActiveSecs": [
+      5,
+      6
+    ],
+    "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_stage1/ht01_r4_dub_alarm_alert_144_Gm_s17104_00_60s.mp3",
+    "stopReason": "duration_budget_cap",
+    "cfgScale": 1.85,
+    "seed": 17104
+  }
+]

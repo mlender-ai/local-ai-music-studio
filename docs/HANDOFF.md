@@ -123,6 +123,12 @@
     - **Final Club Masters (`48 kHz / 24-bit Stereo`, `3:34.68` / `214.679s`, `123.05 BPM` locked `0.000` drift, `G# minor`, ZERO overlap splices / 3 sample-exact native Metal `yue-edit` joins `0.111 / 0.079 / 0.065`, `subVsMid=+7.16 dB`, `bass−other=+7.89 dB`, `motif sim 0.863/0.822/0.812`, `vocAct=3.3%`, 1 breakdown `2:01–2:22` + `"Loco."` @ `2:07`, 4/4 end-to-end ear-audited `PASS`):**
       - `Sub_Pit_Loco_FINAL_MASTER.wav` (`58.96 MB`, `I=-11.9 LUFS-I`, `LRA=6.4 LU`, `TP=-1.2 dBTP`, `AudioInt=PASS`)
       - `Sub_Pit_Loco_FINAL_MASTER.mp3` (`320 kbps CBR`, `8.19 MB`, `I=-11.9 LUFS-I`, `TP=-1.1 dBTP`).
+- **Active Stage 1 Candidates — `HardTechno_01_Siren` (*Brodinski feat. Louisahhh!!! — Nobody Rules The Streets* `026Qn5Fsn-Q` Industrial Siren DNA pushed to `143.55 BPM` Hard Techno, `AGENT_AUDITED_USER_UNVERIFIED`):**
+  - **Audits & Scripts:** `docs/production-tests/ref_hard_techno_01_data/{ref_026Qn5Fsn-Q_measured,ref_026Qn5Fsn-Q_analysis,stage1_hard_techno_siren_candidates,stage1_hard_techno_round2_true_siren,stage1_hard_techno_final3_manifest}.json` · `scripts/production/hard_techno_01_{stage1_siren_candidates,round2_true_siren_candidates,export_stage1_candidates}.py`
+  - **Exported 60s Club-Mastered Candidates (`outputs/exports/HardTechno_01_Siren/Stage1_Candidates/`, `48 kHz / 24-bit Stereo`, `143.55 BPM`, `TP=-1.2 dBTP`, `AI=PASS`, zero lyrics, all 3 raw + mastered directly ear-audited `PASS`; raw takes + tokens + latents preserved in `raw_takes/` for zero-seam Metal `yue-edit` full-track expansion upon user choice):**
+    - `HardTechno_01_Candidate_A.wav` (*Bunker Siren 144*, `S5`, `143.55 BPM`, `G minor`, `subVsMid=+7.39 dB`, `I=-11.8 LUFS-I`): Unmistakable two-tone rave siren / air-raid alarm lead hook + screaming pitch-up siren riser → heavy-sub hard techno drop, 100% zero lyrics.
+    - `HardTechno_01_Candidate_B.wav` (*Klaxon Warning 144*, `R3`, `143.55 BPM`, `D# minor/modal`, `subVsMid=+8.15 dB`, `sim4=0.959`, `vocAct=1.7%`, `I=-12.2 LUFS-I`): Dark bunker air-raid klaxon horn blasts + echoing single-word `"WARNING..."` (`0:03`, `0:10`) → acid-stutter buildup → massive locked Berlin warehouse drop & klaxon return (`0:53`).
+    - `HardTechno_01_Candidate_C.wav` (*Sub Siren Pulse 144*, `R4`, `143.55 BPM`, `G minor/modal`, `subVsMid=+11.82 dB`, `sim4=0.904`, `I=-13.4 LUFS-I`): Sweeping dark warehouse siren opener (`0:00–0:05`) → hypnotic bouncing dark acid-alarm riff → subwoofer-earthquake `143.55 BPM` hard techno stomp with sweeping siren risers (`0:27`, `0:52`), zero lyrics.
 
 ---
 

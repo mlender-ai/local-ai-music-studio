@@ -1,0 +1,66 @@
+{
+  "youtubeId": "026Qn5Fsn-Q",
+  "title": "BROMANCE #3 - BRODINSKI FEAT. LOUISAHHH!!! - Nobody Rules The Streets",
+  "durationSec": 268.07,
+  "measuredSummary": {
+    "tempoBpm": 127.84,
+    "estimatedKey": "A minor",
+    "subVsMidDb": 8.49,
+    "demucs6StemCpuDb": {
+      "drums": -14.65,
+      "bass": -16.55,
+      "guitar": -38.34,
+      "piano": -51.21,
+      "other": -27.39,
+      "vocals": -23.25
+    },
+    "bassMinusOtherDb": 10.84,
+    "drumsMinusOtherDb": 12.74,
+    "motifRepetitionSim": {
+      "4bar": 0.848,
+      "8bar": 0.794,
+      "16bar": 0.751
+    }
+  },
+  "directEarAuditBySection": [
+    {
+      "range": "0:00-0:52",
+      "section": "Dark Siren Intro & Build",
+      "observations": "Cold stripped opening with rising/falling urban police siren wail, hollow metallic percussion ticks, pounding four-on-the-floor kick entering at 0:08, building tension via higher pitched siren sweep and stuttered vocal cue ('me, me, me, me') into drop."
+    },
+    {
+      "range": "0:53-1:52",
+      "section": "Drop 1 — Hypnotic Locked Industrial Techno Riff",
+      "observations": "Explodes into one relentless, filthy, robotic syncopated low-end techno bassline & sharp electro-industrial offbeat stab over pounding 128 BPM kick and crisp 909 claps/hi-hats. Stripped cold midrange keeps sub-bass and kick huge."
+    },
+    {
+      "range": "1:52-2:52",
+      "section": "Breakdown & Stuttered Siren Riser",
+      "observations": "Mid-track breakdown drops sub energy while building relentless tension via chopped 1-word stuttered vocal ('me-me-me...') accelerating into a screaming filter/siren riser (peak 120-135s siren band -16.5 dB, centroid 5405 Hz) before dead-stop drop."
+    },
+    {
+      "range": "2:53-3:55",
+      "section": "Drop 2 — Peak Hypnotic Climax",
+      "observations": "Returns directly to the exact same locked hypnotic bassline & pounding kick pocket with maximal forward drive and rhythmic cohesion."
+    },
+    {
+      "range": "3:55-4:28",
+      "section": "Siren Echo Strip-Down Outro",
+      "observations": "Strips away main riff back down to pounding kick, metallic snare ticks, and haunting rising/falling urban police siren wails bookending 0:00 before fading out on a lone echoing siren."
+    }
+  ],
+  "userDirectionMapping": {
+    "userRequest": "사이렌소리가 들리는 하드 테크노 곡 후보 3개 뽑아봐 중독적으로 가사없는걸로 단어정도만 들리게",
+    "keepFromReference": [
+      "Prominent dark urban/rave/air-raid siren wails woven directly into intro, transitions, and groove",
+      "Massive chest-pounding low-end dominance (target subVsMid >= +7 dB, bass & drums dominating other)",
+      "Stripped cold industrial midrange with ONE locked hypnotic repetitive techno groove/riff (high 4-bar similarity)",
+      "Single-word percussive DJ trigger / chopped stutter energy instead of melodic singing"
+    ],
+    "adaptForUser": [
+      "Push energy into harder Berlin/industrial Hard Techno (target 134-145 BPM pounding 909 rumble kick & warehouse intensity)",
+      "Remove full sentence lyrics completely (user explicitly requested NO lyrics, only sparse single-word triggers)"
+    ]
+  },
+  "originalityRule": "Zero copied melodies, riffs, lyrics, or audio samples from 026Qn5Fsn-Q; purely original YuE2 Metal native synthesis."
+}

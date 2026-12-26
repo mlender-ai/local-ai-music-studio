@@ -1,0 +1,145 @@
+{
+  "project": "HardTechno_01_Siren — Stage 1 Siren Hard Techno Candidates",
+  "reference": {
+    "youtubeId": "026Qn5Fsn-Q",
+    "title": "BROMANCE #3 - BRODINSKI FEAT. LOUISAHHH!!! - Nobody Rules The Streets",
+    "bpm": 127.84,
+    "subVsMidDb": 8.49,
+    "bassMinusOtherDb": 10.84,
+    "motif4BarSim": 0.848
+  },
+  "userRequest": "사이렌소리가 들리는 하드 테크노 곡 후보 3개 뽑아봐 중독적으로 가사없는걸로 단어정도만 들리게",
+  "rejectedAndRunnerUpTakes": [
+    {
+      "runId": "ht01_s1_street_siren_138_Am_s17001",
+      "status": "REJECTED",
+      "reason": "Addictive 136 BPM groove but no real siren + brief vocalise intro."
+    },
+    {
+      "runId": "ht01_s2_airraid_rumble_144_Fm_s17002",
+      "status": "RUNNER_UP",
+      "reason": "Cool 'Warning' + drop, but lighter subVsMid (+2.92 dB) & softer banshee/flute opening vs S5/R3/R4."
+    },
+    {
+      "runId": "ht01_s3_acid_klaxon_142_Em_s17003",
+      "status": "REJECTED",
+      "reason": "No sub-bass (-31.07 dB subVsMid) and distorted horn noise without kick."
+    },
+    {
+      "runId": "ht01_s4_dub_siren_stomp_140_Gm_s17004",
+      "status": "REJECTED",
+      "reason": "Exotic/operatic vocal wailing 0:00-0:26 triggered by 'wailing' prompt word."
+    },
+    {
+      "runId": "ht01_s6_midnight_patrol_136_Am_s17006",
+      "status": "REJECTED",
+      "reason": "Choral female vocalise intro 0:00-0:08 and missing siren."
+    },
+    {
+      "runId": "ht01_r1_police_siren_lockdown_142_Am_s17101",
+      "status": "REJECTED",
+      "reason": "Female vocalise 0:00-0:12 before techno rhythm."
+    },
+    {
+      "runId": "ht01_r2_street_alarm_danger_138_Am_s17102",
+      "status": "RUNNER_UP",
+      "reason": "Great 136 BPM Brodinski-style acid groove + 'Danger.' cue (+7.00 dB sub), but acid-riff led rather than unmistakable siren."
+    }
+  ],
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Bunker Siren 144",
+      "outName": "HardTechno_01_Candidate_A.wav",
+      "runId": "ht01_s5_bunker_alarm_145_Dm_s17005",
+      "bpm": 143.55,
+      "key": "G minor",
+      "subVsMidDb": 7.39,
+      "bassMinusOtherDb": 4.16,
+      "motif4BarSim": 0.811,
+      "vocalActivePct": 0.0,
+      "vocalCue": "None (100% pure instrumental rave siren lead)",
+      "lowShelfDb": 0.0,
+      "description": "Unmistakable two-tone electronic rave siren / air-raid alarm lead hook (0:05-0:32) building through a screaming rising-pitch alarm riser (0:39-0:44) into a crushing 143.55 BPM heavy-sub hard techno drop (subVsMid=+7.39 dB) where the siren hook slices right over the distorted kick & sub-bass, zero lyrics.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/HardTechno_01_Candidate_A.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_s5_bunker_alarm_145_Dm_s17005.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_s5_bunker_alarm_145_Dm_s17005_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_s5_bunker_alarm_145_Dm_s17005_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_s5_bunker_alarm_145_Dm_s17005_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_exported/HardTechno_01_Candidate_A.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.8,
+        "lraLu": 5.6,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "aad2af7bb773ca35f15d47a48b8d0b5f85c53b06db5185d8c8d60cf59b77babd"
+    },
+    {
+      "slot": "B",
+      "title": "Klaxon Warning 144",
+      "outName": "HardTechno_01_Candidate_B.wav",
+      "runId": "ht01_r3_bunker_klaxon_warning_146_Fm_s17103",
+      "bpm": 143.55,
+      "key": "D# minor / modal",
+      "subVsMidDb": 8.15,
+      "bassMinusOtherDb": 7.39,
+      "motif4BarSim": 0.959,
+      "vocalActivePct": 1.7,
+      "vocalCue": "Single echoing cold robotic word 'Warning' (0:03, 0:10)",
+      "lowShelfDb": 0.0,
+      "description": "Dark Berlin bunker air-raid klaxon horn blasts (0:00-0:15) paired with cold echoing single-word 'WARNING...' cues (0:03, 0:10) -> relentless 143.55 BPM acid-industrial stutter & alarm sweep riser -> massive chest-crushing locked warehouse hard techno drop (subVsMid=+8.15 dB, sim4=0.959) with klaxon return (0:53).",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/HardTechno_01_Candidate_B.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_exported/HardTechno_01_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -12.2,
+        "lraLu": 7.4,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "a5925c47924f37024bfe4f0b6f5a5361193baf903ff96c9319908bfe11a87b94"
+    },
+    {
+      "slot": "C",
+      "title": "Sub Siren Pulse 144",
+      "outName": "HardTechno_01_Candidate_C.wav",
+      "runId": "ht01_r4_dub_alarm_alert_144_Gm_s17104",
+      "bpm": 143.55,
+      "key": "G minor / D# modal",
+      "subVsMidDb": 11.82,
+      "bassMinusOtherDb": 6.36,
+      "motif4BarSim": 0.904,
+      "vocalActivePct": 0.0,
+      "vocalCue": "None (pure sweeping siren + bouncing dark synth-alarm hook)",
+      "lowShelfDb": 0.0,
+      "description": "Sweeping dark warehouse siren opener (0:00-0:05) straight into an ultra-addictive hypnotic bouncing dark acid-alarm motif -> subwoofer-earthquake (+11.82 dB sub-vs-mid) 143.55 BPM pounding industrial hard techno stomp (0:14-1:00) with sweeping siren transitions (0:27, 0:52), zero lyrics.",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/HardTechno_01_Candidate_C.wav",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104_latents.vae",
+      "sourceRequestPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104_request.json",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_exported/HardTechno_01_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -13.4,
+        "lraLu": 6.2,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "934b19cb372889640768fe37ed31877ba89247c4331dc945bf9e2a89253ffcb6"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
