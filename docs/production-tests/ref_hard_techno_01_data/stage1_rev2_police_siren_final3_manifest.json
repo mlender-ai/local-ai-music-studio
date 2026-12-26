@@ -1,0 +1,96 @@
+{
+  "project": "HardTechno_01_Siren Rev2 — Real Police Car Siren Hard Techno Stage 1 Candidates",
+  "userFeedbackAddressed": "아니 그 경찰차 사이렌소리가 후보세곡에 하나도없잖아",
+  "failureDiagnosis": {
+    "category": "MODEL_CONTROL_LIMITATION",
+    "detail": "Stock YuE2 text-to-music failed across 10 raw takes to generate a realistic police car siren (producing choral vocalise or generic rave horns/foghorns). Switched to hybrid architecture: YuE2 heavy-sub hard techno foundation + physical-acoustics 100W roof-bullhorn Police Car Siren DSP (engine/dsp/police_siren.py) locked to exact beat grid, musical key, warehouse reverb, and 35-135 Hz kick-triggered sidechain compression."
+  },
+  "rev1Status": "USER_REJECTED_MISSING_REAL_POLICE_SIREN",
+  "candidates": [
+    {
+      "slot": "A",
+      "title": "Night Patrol Danger 137",
+      "outName": "HardTechno_01_Rev2_Candidate_A.wav",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Rev2_PoliceSiren/HardTechno_01_Rev2_Candidate_A.wav",
+      "sourceRunId": "ht01_r2_street_alarm_danger_138_Am_s17102",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r2_street_alarm_danger_138_Am_s17102.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r2_street_alarm_danger_138_Am_s17102_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r2_street_alarm_danger_138_Am_s17102_latents.vae",
+      "bpm": 137.2,
+      "key": "E minor",
+      "policeSirenStyle": "US Police Cruiser WAIL + Stereo Doppler Pass-By + Pre-Drop YELP Riser",
+      "vocalCue": "Single icy dry word 'Danger.' (0:12) — zero lyrics",
+      "subVsMidDb": 4.87,
+      "sirenBand650_2200HzDb": -21.43,
+      "description": "Direct dark French-electro / Berlin street-techno evolution of Nobody Rules The Streets (137.2 BPM, E minor): unmistakable US police cruiser WAIL + stereo Doppler pass-by sweeping through the filthy opening riff -> ice-cold single word 'Danger.' (0:12) -> frantic WAIL-to-YELP pursuit buildup slamming into the 0:28 stomp drop with kick-sidechained police sirens weaving cleanly through the climax.",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_rev2_police_siren/HardTechno_01_Rev2_Candidate_A.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -11.9,
+        "lraLu": 4.3,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "1a632ae70afbbbadea165bdc6dca581fd6e38b10f8f814ed2f297f02f088df1a"
+    },
+    {
+      "slot": "B",
+      "title": "Pursuit Warning 141",
+      "outName": "HardTechno_01_Rev2_Candidate_B.wav",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Rev2_PoliceSiren/HardTechno_01_Rev2_Candidate_B.wav",
+      "sourceRunId": "ht01_r3_bunker_klaxon_warning_146_Fm_s17103",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r3_bunker_klaxon_warning_146_Fm_s17103_latents.vae",
+      "bpm": 140.62,
+      "key": "D# minor",
+      "policeSirenStyle": "Berlin Warehouse Police Cruiser WAIL -> Frantic Pursuit YELP Chase",
+      "vocalCue": "Cold echoing robotic single word 'Warning.' (0:03, 0:10) — zero lyrics",
+      "subVsMidDb": 5.08,
+      "sirenBand650_2200HzDb": -21.51,
+      "description": "Relentless Berlin warehouse bunker hard techno (140.6 BPM, D# minor, sim4=0.959): haunting police cruiser WAIL intertwined with echoing cold single-word 'WARNING...' calls (0:03, 0:10) -> frantic acid-stutter + screaming WAIL-to-YELP police chase escalation slamming straight into a crushing warehouse drop with sidechained pursuit sirens.",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_rev2_police_siren/HardTechno_01_Rev2_Candidate_B.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -12.0,
+        "lraLu": 5.8,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "8eb4031ed8a724b8add3b52164040e74b110031abda946716c5b65a7a4e76baf"
+    },
+    {
+      "slot": "C",
+      "title": "Hi-Lo Sub Riot 141",
+      "outName": "HardTechno_01_Rev2_Candidate_C.wav",
+      "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Rev2_PoliceSiren/HardTechno_01_Rev2_Candidate_C.wav",
+      "sourceRunId": "ht01_r4_dub_alarm_alert_144_Gm_s17104",
+      "sourceRawPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104.wav",
+      "sourceTokensPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104_tokens.csv",
+      "sourceLatentsPath": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/Stage1_Candidates/raw_takes/ht01_r4_dub_alarm_alert_144_Gm_s17104_latents.vae",
+      "bpm": 140.62,
+      "key": "D# minor / G minor",
+      "policeSirenStyle": "European/Korean Two-Tone Police HI-LO (삐뽀삐뽀, key-locked A#5/F5) + Cruiser WAIL Hybrid",
+      "vocalCue": "None (100% pure instrumental hard techno + iconic two-tone police siren)",
+      "subVsMidDb": 7.6,
+      "sirenBand650_2200HzDb": -24.21,
+      "description": "Subwoofer-earthquake dark industrial hard techno (140.6 BPM, D# minor, pure instrumental): iconic European/Korean two-tone police cruiser HI-LO (삐뽀삐뽀, key-locked F5/A#5, exact beat-grid synced) & cruiser WAIL pass-by sirens pumping with kick-triggered sidechain over a monstrous sub-bass stomp and hypnotic bouncing dark acid riff.",
+      "auditionClip": "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01_rev2_police_siren/HardTechno_01_Rev2_Candidate_C.mp3",
+      "durationSec": 59.999,
+      "sizeMb": 16.48,
+      "ebuR128": {
+        "integratedLufs": -13.3,
+        "lraLu": 5.1,
+        "truePeakDbtp": -1.2
+      },
+      "truePeakDbtp": -1.2,
+      "audioIntegrity": "PASS",
+      "sha256": "7e2f91ef2347c7e35afd8b8303dcee920fecab153831480d4790b81decee3f3d"
+    }
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
