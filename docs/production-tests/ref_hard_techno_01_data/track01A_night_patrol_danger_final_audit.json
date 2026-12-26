@@ -18,7 +18,7 @@
     "drop3": 148.53,
     "drop4": 178.079
   },
-  "sirenEventCount": 18,
+  "sirenEventCount": 7,
   "seams": [
     {
       "timeSec": 57.84,
@@ -32,58 +32,58 @@
     },
     {
       "timeSec": 180.04,
-      "deltaRatio": 0.135,
+      "deltaRatio": 0.136,
       "clickFree": true
     }
   ],
   "allSeamsClickFree": true,
   "audioIntegrity": "PASS",
   "rmsNormalizedBandsDb": {
-    "sub_30_80Hz": -15.42,
-    "punchBass_80_160Hz": -19.86,
-    "lowMid_160_500Hz": -21.19,
-    "mid_500_2000Hz": -21.14,
-    "siren_650_2200Hz": -22.07,
-    "highMid_2k_6kHz": -27.56,
-    "air_6k_16kHz": -29.74
+    "sub_30_80Hz": -15.28,
+    "punchBass_80_160Hz": -19.72,
+    "lowMid_160_500Hz": -21.05,
+    "mid_500_2000Hz": -22.28,
+    "siren_650_2200Hz": -23.53,
+    "highMid_2k_6kHz": -27.43,
+    "air_6k_16kHz": -29.61
   },
-  "subVsMidDb": 5.72,
+  "subVsMidDb": 7.0,
   "motifRepetitionSim": {
-    "4bar": 0.906,
-    "8bar": 0.895,
-    "16bar": 0.886
+    "4bar": 0.908,
+    "8bar": 0.897,
+    "16bar": 0.889
   },
   "fullTrackDemucs6StemDb": {
-    "drums": -16.71,
-    "bass": -20.4,
-    "guitar": -41.18,
-    "piano": -33.34,
-    "other": -25.19,
-    "vocals": -35.56
+    "drums": -16.56,
+    "bass": -20.47,
+    "guitar": -42.02,
+    "piano": -35.95,
+    "other": -26.01,
+    "vocals": -37.94
   },
-  "bassMinusOtherDb": 4.79,
+  "bassMinusOtherDb": 5.54,
   "masteringMeta": {
-    "preGainDb": 4.8
+    "preGainDb": 5.0
   },
   "wavMaster": {
     "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/TrackA_NightPatrolDanger_FINAL_MASTER/Night_Patrol_Danger_137_FINAL_MASTER.wav",
     "sizeMb": 60.61,
     "ebuR128": {
-      "integratedLufs": -12.8,
-      "lraLu": 5.6,
+      "integratedLufs": -12.9,
+      "lraLu": 5.9,
       "truePeakDbtp": -1.3
     },
-    "sha256": "9ebcd8586454f1ec3145126af6c6f4ee24bfc7b6f922a815cfd6cf893857fe45"
+    "sha256": "8a59ab69ab24e56d998f10dea79cf91a00d4a2a2548706d6d01dfdd6d65f23c4"
   },
   "mp3Master": {
     "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/TrackA_NightPatrolDanger_FINAL_MASTER/Night_Patrol_Danger_137_FINAL_MASTER.mp3",
     "sizeMb": 8.42,
     "ebuR128": {
-      "integratedLufs": -12.8,
-      "lraLu": 5.6,
-      "truePeakDbtp": -1.3
+      "integratedLufs": -12.9,
+      "lraLu": 5.9,
+      "truePeakDbtp": -1.4
     },
-    "sha256": "c3912d50ed35fa2508535a27e03f8a044911921bba9aaec3d83f1f05f9c17c7d"
+    "sha256": "8499881d93f774f9d134a0d446494fab1eb02a5ea47110ecc6f47d0b057ff823"
   },
   "auditionSlices": [
     "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01A_final_master/night_patrol_01_000_064s_act1_and_seam1.mp3",

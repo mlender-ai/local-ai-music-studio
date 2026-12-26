@@ -158,53 +158,32 @@ def main() -> None:
     # rise, crest, chop, yelp, and offbeat pump locks within <3ms of the real kick & hi-hat!
     siren_total = np.zeros_like(backing_n)
 
+    # Restrained, sparse, club-grade beat-locked police siren plan (addressing user feedback:
+    # "사이렌 소리가 너무많이 나잖아... 다시해"):
+    # Reduced from 18 events (~47% coverage) down to ONLY 7 brief surgical beat-locked accents
+    # (~30.9s total = 14% of 3:40.7 -> 86% of the track is 100% PURE RAW HARD TECHNO!).
     section_plans = [
         (
             "Act1_and_Act2_Drop1",
             make_section_beat_times(A1, 0.0, 88.0, dt),
             [
-                # Intro (0:00.39 - 0:10.89, 6 bars = 24 beats): Beat-locked approaching cruiser WAIL, clears 0.9s before "Danger." @ 0:11.8!
-                SirenEvent(A1 - 64 * dt, A1 - 40 * dt, mode="beat_passby_wail", f_lo_hz=659.3, f_hi_hz=1480.0, period_beats=8.0, offbeat_pump=0.25, gain_db=-10.2, pan_start=-0.55, pan_end=0.50, fade_in_sec=0.35, fade_out_sec=0.40, horn_drive=2.3, doppler_drop_pct=0.05),
-                # Pre-Drop 1 Quantized Riser (0:21.39 - 0:28.17, exact 4 bars = 16 beats -> 4->2->1->0.5 beat doublings -> hard stop 210ms before Drop 1!)
-                SirenEvent(A1 - 16 * dt, A1 - 0.48 * dt, mode="beat_step_riser", f_lo_hz=659.3, f_hi_hz=1500.0, offbeat_pump=0.30, gain_db=-9.6, pan_start=0.25, pan_end=-0.25, fade_in_sec=0.20, fade_out_sec=0.10, horn_drive=2.5),
-                # Drop 1 Bars 5-8 (0:35.38 - 0:42.38): Addictive 16th-note syncopated rhythmic police siren hook!
-                SirenEvent(A1 + 16 * dt, A1 + 32 * dt, mode="beat_chop_wail", f_lo_hz=659.3, f_hi_hz=1480.0, period_beats=4.0, offbeat_pump=0.45, gain_db=-9.8, pan_start=-0.30, pan_end=0.30, fade_in_sec=0.12, fade_out_sec=0.20, horn_drive=2.4),
-                # Pre-microbreak burst (0:49.38 - 0:52.44, 7 beats): Crisp 1-beat pursuit YELP launching straight into R2 solo bass turn @ 0:52.6!
-                SirenEvent(A1 + 48 * dt, A1 + 55 * dt, mode="beat_yelp", f_lo_hz=720.0, f_hi_hz=1520.0, period_beats=1.0, offbeat_pump=0.55, gain_db=-10.2, pan_start=0.25, pan_end=-0.25, fade_in_sec=0.08, fade_out_sec=0.12, horn_drive=2.5),
-                # Act II Peak Groove Bars 5-8 (1:03.37 - 1:10.37): Heavy offbeat-pumping 2-bar cruiser WAIL grooving with 909 hi-hats!
-                SirenEvent(A1 + 80 * dt, A1 + 96 * dt, mode="beat_wail", f_lo_hz=659.3, f_hi_hz=1480.0, period_beats=8.0, offbeat_pump=0.72, gain_db=-10.0, pan_start=-0.35, pan_end=0.35, fade_in_sec=0.18, fade_out_sec=0.20, horn_drive=2.4),
-                # Act II Peak Groove Bars 9-12 (1:10.37 - 1:17.37): Syncopated 16th-note rhythmic police siren hook!
-                SirenEvent(A1 + 96 * dt, A1 + 112 * dt, mode="beat_chop_wail", f_lo_hz=659.3, f_hi_hz=1500.0, period_beats=4.0, offbeat_pump=0.45, gain_db=-9.8, pan_start=0.30, pan_end=-0.30, fade_in_sec=0.12, fade_out_sec=0.25, horn_drive=2.4),
+                # 1) Intro Bookend (0:00.39 - 0:07.39, ONLY 4 bars = 7.0s): ONE dark approaching cruiser sweep, clearing 4.4s before "Danger." @ 0:11.8
+                SirenEvent(A1 - 64 * dt, A1 - 48 * dt, mode="beat_passby_wail", f_lo_hz=659.3, f_hi_hz=1460.0, period_beats=8.0, offbeat_pump=0.20, gain_db=-11.5, pan_start=-0.55, pan_end=0.50, fade_in_sec=0.40, fade_out_sec=0.55, horn_drive=2.2, doppler_drop_pct=0.055),
+                # 2) Pre-Drop 1 Crisp Launch (0:24.89 - 0:28.17, ONLY 2 bars = 3.28s): Tight beat-locked doubling riser -> dead stop before Drop 1!
+                SirenEvent(A1 - 8 * dt, A1 - 0.48 * dt, mode="beat_step_riser", f_lo_hz=659.3, f_hi_hz=1480.0, offbeat_pump=0.25, gain_db=-10.8, pan_start=0.25, pan_end=-0.25, fade_in_sec=0.18, fade_out_sec=0.10, horn_drive=2.4),
+                # (0:28.4 - 1:10.3 = 42 FULL SECONDS of 100% PURE RAW HARD TECHNO!)
+                # 3) Act II Single Mid-Groove Signature Hook (1:10.37 - 1:13.87, ONLY 2 bars = 3.5s): Crisp 16th-note syncopated siren accent!
+                SirenEvent(A1 + 96 * dt, A1 + 104 * dt, mode="beat_chop_wail", f_lo_hz=659.3, f_hi_hz=1480.0, period_beats=4.0, offbeat_pump=0.50, gain_db=-10.8, pan_start=-0.30, pan_end=0.30, fade_in_sec=0.12, fade_out_sec=0.20, horn_drive=2.4),
             ],
-            5.8,
+            6.0,
         ),
         (
             "Act2_Breakdown1_and_Drop2",
             make_section_beat_times(A2, 85.0, 134.0, dt),
             [
-                # Breakdown 1 dark street echo (1:27.33 - 1:34.33, 4 bars): Distant eerie warehouse cruiser pass-by!
-                SirenEvent(A2 - 40 * dt, A2 - 24 * dt, mode="beat_passby_wail", f_lo_hz=659.3, f_hi_hz=1440.0, period_beats=8.0, offbeat_pump=0.0, gain_db=-11.6, pan_start=-0.55, pan_end=0.55, fade_in_sec=0.45, fade_out_sec=0.45, horn_drive=2.2, doppler_drop_pct=0.06),
-                # Breakdown 1 Quantized Riser into Nuclear Drop 2 (1:37.83 - 1:44.62, exact 4 bars -> 4->2->1->0.5 beat doublings -> hard stop before 104.825s Drop 2!)
-                SirenEvent(A2 - 16 * dt, A2 - 0.48 * dt, mode="beat_step_riser", f_lo_hz=659.3, f_hi_hz=1540.0, offbeat_pump=0.25, gain_db=-9.2, pan_start=-0.25, pan_end=0.25, fade_in_sec=0.25, fade_out_sec=0.10, horn_drive=2.6),
-                # Drop 2 Bars 5-6 (1:51.82 - 1:55.10): Crisp 1-beat pursuit YELP leading cleanly into 1:55.4 iconic R2 riff callback!
-                SirenEvent(A2 + 16 * dt, A2 + 23.5 * dt, mode="beat_yelp", f_lo_hz=720.0, f_hi_hz=1520.0, period_beats=1.0, offbeat_pump=0.60, gain_db=-10.0, pan_start=0.25, pan_end=-0.25, fade_in_sec=0.08, fade_out_sec=0.14, horn_drive=2.5),
-                # Act III Opening Drive (2:00.57 - 2:07.57, 4 bars): Heavy offbeat-pumping 1-bar WAIL into the 2:11 "Danger" break!
-                SirenEvent(A2 + 36 * dt, A2 + 52 * dt, mode="beat_wail", f_lo_hz=659.3, f_hi_hz=1480.0, period_beats=4.0, offbeat_pump=0.72, gain_db=-10.0, pan_start=-0.30, pan_end=0.30, fade_in_sec=0.15, fade_out_sec=0.25, horn_drive=2.4),
-            ],
-            6.0,
-        ),
-        (
-            "Act3_DangerBreak_and_Drop3",
-            make_section_beat_times(A3, 132.0, 175.0, dt),
-            [
-                # Between "Danger" #1 (2:11) and "Danger" #2 (2:21): Subtle beat-locked cruiser sweep under industrial scratch (2:14.4 - 2:19.7), 100% clear of both "Danger" cues!
-                SirenEvent(A3 - 32 * dt, A3 - 20 * dt, mode="beat_wail", f_lo_hz=659.3, f_hi_hz=1440.0, period_beats=4.0, offbeat_pump=0.35, gain_db=-11.2, pan_start=0.40, pan_end=-0.40, fade_in_sec=0.25, fade_out_sec=0.30, horn_drive=2.3),
-                # Pre-Drop 3 Urgent Quantized Chase (2:25.03 - 2:28.31, 2 bars -> 1-beat & 0.5-beat chase -> hard stop before Drop 3 @ 148.530s!)
-                SirenEvent(A3 - 8 * dt, A3 - 0.50 * dt, mode="beat_step_riser", f_lo_hz=680.0, f_hi_hz=1520.0, offbeat_pump=0.30, gain_db=-9.5, pan_start=-0.25, pan_end=0.25, fade_in_sec=0.15, fade_out_sec=0.10, horn_drive=2.5),
-                # Drop 3 Bars 5-8 (2:35.52 - 2:42.52): Addictive 16th-note syncopated rhythmic police siren hook!
-                SirenEvent(A3 + 16 * dt, A3 + 32 * dt, mode="beat_chop_wail", f_lo_hz=659.3, f_hi_hz=1500.0, period_beats=4.0, offbeat_pump=0.50, gain_db=-9.6, pan_start=-0.35, pan_end=0.35, fade_in_sec=0.12, fade_out_sec=0.15, horn_drive=2.5),
-                # Drop 3 Bars 9-12 (2:42.52 - 2:49.52): Heavy offbeat-pumping 1-bar WAIL escalating into final "Danger" break!
-                SirenEvent(A3 + 32 * dt, A3 + 48 * dt, mode="beat_wail", f_lo_hz=659.3, f_hi_hz=1500.0, period_beats=4.0, offbeat_pump=0.75, gain_db=-9.8, pan_start=0.35, pan_end=-0.35, fade_in_sec=0.12, fade_out_sec=0.25, horn_drive=2.5),
+                # 4) Breakdown 1 -> Nuclear Drop 2 Launch (1:41.33 - 1:44.62, ONLY 2 bars = 3.28s): Tight beat-locked riser into Drop 2!
+                SirenEvent(A2 - 8 * dt, A2 - 0.48 * dt, mode="beat_step_riser", f_lo_hz=659.3, f_hi_hz=1510.0, offbeat_pump=0.25, gain_db=-10.4, pan_start=-0.25, pan_end=0.25, fade_in_sec=0.20, fade_out_sec=0.10, horn_drive=2.5),
+                # (1:44.8 - 2:56.3 = 71.5 FULL SECONDS covering Drop 2, "Danger" dub break, & Drop 3 with ZERO siren clutter!)
             ],
             6.0,
         ),
@@ -212,15 +191,13 @@ def main() -> None:
             "Act4_FinalClimax_and_Outro",
             make_section_beat_times(A4, 174.0, dur_total, dt),
             [
-                # Right after final "Danger..." (2:53.5-2:56.0): 4-beat frantic 8th-note police YELP detonating into Drop 4 @ 178.079s!
-                SirenEvent(A4 - 4 * dt, A4 - 0.45 * dt, mode="beat_yelp", f_lo_hz=720.0, f_hi_hz=1540.0, period_beats=0.5, offbeat_pump=0.20, gain_db=-9.4, pan_start=-0.20, pan_end=0.20, fade_in_sec=0.08, fade_out_sec=0.08, horn_drive=2.6),
-                # Final Peak Climax Bars 5-8 (3:05.07 - 3:12.07): Peak-hour offbeat-pumping cruiser WAIL!
-                SirenEvent(A4 + 16 * dt, A4 + 32 * dt, mode="beat_wail", f_lo_hz=659.3, f_hi_hz=1510.0, period_beats=4.0, offbeat_pump=0.75, gain_db=-9.6, pan_start=-0.35, pan_end=0.35, fade_in_sec=0.12, fade_out_sec=0.15, horn_drive=2.5),
-                # Final Peak Climax Bars 9-12 (3:12.07 - 3:19.07): Syncopated 16th-note police siren hook riding into DJ strip-down!
-                SirenEvent(A4 + 32 * dt, A4 + 48 * dt, mode="beat_chop_wail", f_lo_hz=659.3, f_hi_hz=1480.0, period_beats=4.0, offbeat_pump=0.50, gain_db=-9.8, pan_start=0.30, pan_end=-0.30, fade_in_sec=0.12, fade_out_sec=0.25, horn_drive=2.4),
-                # Brodinski-Style Haunting Night-Street Outro (3:26.07 - 3:38.32, 7 bars after kick drops at 3:24.1!):
-                # Lone distant beat-locked police cruiser WAIL echoing smoothly across stereo night streets into stillness!
-                SirenEvent(A4 + 64 * dt, A4 + 92 * dt, mode="beat_passby_wail", f_lo_hz=659.3, f_hi_hz=1460.0, period_beats=8.0, offbeat_pump=0.0, gain_db=-10.2, pan_start=-0.50, pan_end=0.55, fade_in_sec=0.60, fade_out_sec=1.60, horn_drive=2.2, doppler_drop_pct=0.065),
+                # 5) Final Climax Ignition (2:56.33 - 2:57.88, ONLY 1 bar = 1.55s): Crisp 8th-note YELP burst right after final "Danger..." into Drop 4!
+                SirenEvent(A4 - 4 * dt, A4 - 0.45 * dt, mode="beat_yelp", f_lo_hz=720.0, f_hi_hz=1520.0, period_beats=0.5, offbeat_pump=0.20, gain_db=-10.4, pan_start=-0.20, pan_end=0.20, fade_in_sec=0.08, fade_out_sec=0.08, horn_drive=2.5),
+                # 6) Final Peak Climax Accent (3:05.07 - 3:08.57, ONLY 2 bars = 3.5s): Single offbeat-pumping 1-bar WAIL hook at peak climax!
+                SirenEvent(A4 + 16 * dt, A4 + 24 * dt, mode="beat_wail", f_lo_hz=659.3, f_hi_hz=1490.0, period_beats=4.0, offbeat_pump=0.75, gain_db=-10.6, pan_start=-0.35, pan_end=0.35, fade_in_sec=0.12, fade_out_sec=0.22, horn_drive=2.4),
+                # (3:08.6 - 3:26.5 = 18s of pure raw minimal DJ strip-down!)
+                # 7) Night-Street Outro Bookend (3:26.51 - 3:35.26, ONLY 5 bars = 8.75s): Lone distant cruiser echoing into dark stillness (mirrors Intro)!
+                SirenEvent(A4 + 65 * dt, A4 + 85 * dt, mode="beat_passby_wail", f_lo_hz=659.3, f_hi_hz=1450.0, period_beats=8.0, offbeat_pump=0.0, gain_db=-11.2, pan_start=-0.50, pan_end=0.55, fade_in_sec=0.60, fade_out_sec=1.50, horn_drive=2.2, doppler_drop_pct=0.065),
             ],
             6.0,
         ),
