@@ -1,0 +1,95 @@
+{
+  "title": "Night Patrol Danger 137 (Beat-Locked Police Siren Club Mix)",
+  "project": "HardTechno_01_TrackA",
+  "sourceChain": {
+    "act1": "ht01_r2_street_alarm_danger_138_Am_s17102 (0:00.00-0:57.84, BIT-EXACT)",
+    "act2": "np_h1_1_locked_street_stomp_ctx380_s17201 (0:57.84-1:58.92)",
+    "act3": "np_h2_2_danger_turn_climax_ctx300_s17302 (1:58.92-3:00.04)",
+    "act4": "np_h3_1_dj_stripdown_warehouse_outro_ctx95_s17401 (3:00.04-3:38.44 + 2.25s tail -> 3:40.69)"
+  },
+  "durationSec": 220.689,
+  "sampleRateHz": 48000,
+  "lockedBpm": 137.195,
+  "bpmDriftMax": 0.0,
+  "key": "E minor",
+  "beatGridAnchorsSec": {
+    "drop1": 28.384,
+    "drop2": 104.825,
+    "drop3": 148.53,
+    "drop4": 178.079
+  },
+  "sirenEventCount": 18,
+  "seams": [
+    {
+      "timeSec": 57.84,
+      "deltaRatio": 0.024,
+      "clickFree": true
+    },
+    {
+      "timeSec": 118.92,
+      "deltaRatio": 0.144,
+      "clickFree": true
+    },
+    {
+      "timeSec": 180.04,
+      "deltaRatio": 0.135,
+      "clickFree": true
+    }
+  ],
+  "allSeamsClickFree": true,
+  "audioIntegrity": "PASS",
+  "rmsNormalizedBandsDb": {
+    "sub_30_80Hz": -15.42,
+    "punchBass_80_160Hz": -19.86,
+    "lowMid_160_500Hz": -21.19,
+    "mid_500_2000Hz": -21.14,
+    "siren_650_2200Hz": -22.07,
+    "highMid_2k_6kHz": -27.56,
+    "air_6k_16kHz": -29.74
+  },
+  "subVsMidDb": 5.72,
+  "motifRepetitionSim": {
+    "4bar": 0.906,
+    "8bar": 0.895,
+    "16bar": 0.886
+  },
+  "fullTrackDemucs6StemDb": {
+    "drums": -16.71,
+    "bass": -20.4,
+    "guitar": -41.18,
+    "piano": -33.34,
+    "other": -25.19,
+    "vocals": -35.56
+  },
+  "bassMinusOtherDb": 4.79,
+  "masteringMeta": {
+    "preGainDb": 4.8
+  },
+  "wavMaster": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/TrackA_NightPatrolDanger_FINAL_MASTER/Night_Patrol_Danger_137_FINAL_MASTER.wav",
+    "sizeMb": 60.61,
+    "ebuR128": {
+      "integratedLufs": -12.8,
+      "lraLu": 5.6,
+      "truePeakDbtp": -1.3
+    },
+    "sha256": "9ebcd8586454f1ec3145126af6c6f4ee24bfc7b6f922a815cfd6cf893857fe45"
+  },
+  "mp3Master": {
+    "path": "/Users/cocteau/.gemini/antigravity/scratch/local-ai-music-studio/outputs/exports/HardTechno_01_Siren/TrackA_NightPatrolDanger_FINAL_MASTER/Night_Patrol_Danger_137_FINAL_MASTER.mp3",
+    "sizeMb": 8.42,
+    "ebuR128": {
+      "integratedLufs": -12.8,
+      "lraLu": 5.6,
+      "truePeakDbtp": -1.3
+    },
+    "sha256": "c3912d50ed35fa2508535a27e03f8a044911921bba9aaec3d83f1f05f9c17c7d"
+  },
+  "auditionSlices": [
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01A_final_master/night_patrol_01_000_064s_act1_and_seam1.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01A_final_master/night_patrol_02_055_125s_act2_and_seam2.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01A_final_master/night_patrol_03_115_185s_act3_and_seam3.mp3",
+    "/Users/cocteau/.gemini/antigravity/brain/ebc3e188-7892-4bec-80b0-fb3cf59caa03/scratch/audition/hard_techno_01A_final_master/night_patrol_04_175_222s_act4_climax_and_outro.mp3"
+  ],
+  "subjectiveStatus": "AGENT_AUDITED_USER_UNVERIFIED"
+}
